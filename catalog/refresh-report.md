@@ -1,10 +1,14 @@
 # Refresh report
 
-Run 2026-11-26. Review this with the snapshot diff; merging the PR publishes it.
+Run 2026-11-30 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 61 | 0 | 0 | 61 | 0 | 0 | 0 | 61 | 1 |
+| 62 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+
+## Warnings
+
+- Case-study-only run: public projects, their last inventory date and coverage status are preserved without rereading their repositories.
 
 ## New
 
@@ -28,67 +32,7 @@ Run 2026-11-26. Review this with the snapshot diff; merging the PR publishes it.
 
 ## Pending upstream adoption (read from catalog/projects)
 
-- 3d-agentic-evacuation-simulation
-- after-the-corridor-report
-- agentic-behavior-observatory
-- agentic-language-development
-- ai-carbon-footprint
-- ai-models-research
-- ai-research-question-assistant
-- ariane-501-blind-spot-lab
-- arts-provenance-agent
-- avatar-impact-stories
-- brooklyn-bridge-3d
-- cerai-ar
-- colab-board
-- commons-collective
-- cyber-dictionary
-- digital-3d-shared-contracts
-- digital-passport-artworks
-- diplomacy-table-live
-- diplomatic-simulator
-- dpa
-- dropboard
-- dumbo-district-3d
-- energy-cyber-society
-- ercf
-- ethical-ai-proxy
-- evac-sim-melanie
-- evacuation-inform-index-carolina
-- exodus
-- felementum
-- forced-labor-structural-risk-index
-- fraternity
-- gbv-patterns
-- grant-valuation-tool
-- india-evacsimulation
-- manhattan-bridge-3d
-- manhattan-bridge-noise-dumbo
-- mariupol-evacuation-model
-- plumb
-- project-startup-guide
-- provenance-search
-- read-as-book
-- reverse-stress
-- turnstone
-- usage-calc
-- vango
-- war-games
-- website
-- what-is-ethical-ai
-- williamsburg-bridge-3d
-- agentic-ontology
-- bare-metal-jacket
-- crowddeck
-- ethical-ai-field-guide
-- neocloud-supply-os
-- nyu-violet-lab-preview
-- pageturn-book
-- quest-payments
-- race-condition-mod
-- sovereign-agent-trust-mesh
-- teardown-3d
-- webpage-note
+- none
 
 ## Demo checks
 

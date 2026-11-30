@@ -27,5 +27,15 @@ export function validateRecord(record, { repo } = {}) {
   if (!ids.includes(record.defaultImageId)) problems.push(`/defaultImageId "${record.defaultImageId}" is not one of the three images`);
   if (repo && record.repo.toLowerCase() !== repo.toLowerCase() && !(record.aliases || []).some(a => a.toLowerCase() === repo.toLowerCase())) problems.push(`/repo "${record.repo}" does not match the repository it was read from (${repo})`);
   if (record.contribution.date < '2026-01-01') problems.push('/contribution/date is before the 2026-01-01 cutoff');
+  if (record.sourceVisibility === 'private') {
+    if (record.methodTags.includes('open-source')) problems.push('/methodTags private-source case studies must not be tagged open-source');
+    const localImage = /^\.portfolio\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)$/;
+    for (const image of record.images) if (!localImage.test(image.src)) problems.push(`/images/${image.id}/src must be an approved local .portfolio image`);
+    if (record.icons?.shareImage && !localImage.test(record.icons.shareImage)) problems.push('/icons/shareImage must be an approved local .portfolio image');
+    for (const link of record.evidence.links) {
+      const url = new URL(link.url);
+      if (url.hostname.toLowerCase() === 'github.com' && (url.pathname.toLowerCase() === `/${record.repo.toLowerCase()}` || url.pathname.toLowerCase().startsWith(`/${record.repo.toLowerCase()}/`))) problems.push('/evidence/links must not present private repository contents as public evidence');
+    }
+  }
   return problems;
 }

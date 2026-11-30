@@ -112,7 +112,7 @@ async function commitFiles(repo, files, message) {
 }
 
 const results = [];
-for (const p of snapshot.projects.filter(p => !only.length || only.includes(p.id))) {
+for (const p of snapshot.projects.filter(p => p.sourceVisibility !== 'private' && (!only.length || only.includes(p.id)))) {
   const draftDir = join('catalog/projects', p.id);
   const needs = existsSync(join('.work/upstream', p.id, 'needs.json')) ? JSON.parse(readFileSync(join('.work/upstream', p.id, 'needs.json'), 'utf8')) : { favicon: false, share: false };
   const files = [];

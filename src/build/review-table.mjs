@@ -9,7 +9,7 @@ const notes = existsSync('catalog/review-notes.json') ? JSON.parse(readFileSync(
 const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const rows = [...snap.projects].sort((a, b) => a.repo.localeCompare(b.repo)).map(p => [
   `[${p.title}](../catalog/projects/${p.id}/portfolio.json)`,
-  `[${p.repo}](${p.links.source})`,
+  p.sourceVisibility === 'private' ? `${p.repo} (source not yet public; approved case study)` : `[${p.repo}](${p.links.source})`,
   `${vocab.roles[p.contribution.role]}${p.contribution.roleNote ? ` (${p.contribution.roleNote})` : ''}`,
   p.contribution.credits.map(c => `${c.name}${c.role ? ` (${c.role})` : ''}`).join('; ') || '—',
   vocab.evidenceLevels[p.evidence.level],

@@ -50,7 +50,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const only = process.argv.slice(2);
   const browser = await chromium.launch({ executablePath: chromePath() });
   let n = 0;
-  for (const p of snapshot.projects.filter(p => !only.length || only.includes(p.id))) {
+  for (const p of snapshot.projects.filter(p => p.sourceVisibility !== 'private' && (!only.length || only.includes(p.id)))) {
     const ctxFile = `.work/context/${(p.aliases?.length && !existsSync(`.work/context/${p.repo.replace('/', '__')}.json`) ? p.aliases[0] : p.repo).replace('/', '__')}.json`;
     const ctx = JSON.parse(readFileSync(ctxFile, 'utf8'));
     const dir = join('.work/upstream', p.id);

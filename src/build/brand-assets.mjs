@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 import { chromePath } from './capture.mjs';
 import { inlineFontFaces } from '../lib/fonts.mjs';
+import { PORTFOLIO_TITLE } from './html.mjs';
 
 const site = JSON.parse(readFileSync('config/site.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,6 +41,6 @@ export async function renderShareImage({ eyebrow, title, line, foot, out, brand 
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await renderShareImage({ eyebrow: 'Open Source Portfolio · work since January 2026', title: site.name, line: site.bioLine, foot: 'AI · agentic workloads · commerce · blockchain · decision models · edge hardware', out: 'src/site/brand/og.png' });
+  await renderShareImage({ eyebrow: `${PORTFOLIO_TITLE} · work since January 2026`, title: site.name, line: site.bioLine, foot: 'AI · agentic workloads · commerce · blockchain · decision models · edge hardware', out: 'src/site/brand/og.png' });
   console.log('brand assets written to src/site/brand/');
 }

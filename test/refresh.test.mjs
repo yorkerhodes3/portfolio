@@ -43,6 +43,20 @@ test('roles follow commit history: only others → Advisor/Prof, ≥80% Yorke �
   assert.equal(roleFor(new Map()), 'advisor-prof');
 });
 
+test('private-source records require local media, public evidence, and no open-source claim', () => {
+  const r = record({
+    sourceVisibility: 'private',
+    evidence: { level: 'design', links: [{ label: 'Approved screenshot', url: 'https://yorkerhodes3.github.io/portfolio/media/alpha/i1.webp', date: '2026-03-01' }] },
+  });
+  assert.deepEqual(validateRecord(r), []);
+  assert.match(validateRecord({ ...r, methodTags: ['open-source'] }).join(), /must not be tagged open-source/);
+  for (const src of ['https://example.com/private.png', '../private.png', '.portfolio/../../private.png']) {
+    assert.match(validateRecord({ ...r, images: r.images.map((img, i) => i ? img : { ...img, src }) }).join(), /approved local/);
+  }
+  assert.match(validateRecord({ ...r, icons: { shareImage: 'https://example.com/private.png' } }).join(), /approved local/);
+  assert.match(validateRecord({ ...r, evidence: record().evidence }).join(), /private repository contents/);
+});
+
 // Offline refresh fixtures: drafts with local pictures, run in a temporary working directory.
 async function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'refresh-'));
@@ -119,6 +133,55 @@ test('refresh: inventory date advances on a successful online listing, not offli
   f.run(['--no-links']);
   assert.equal(f.snap().inventoryDate, oldDate, 'partial listing does not claim a newer inventory');
   assert.equal(f.snap().complete, false);
+});
+
+test('refresh: approved case studies use local content only, preserve public inventory, and require continued opt-in', async t => {
+  const f = await fixture(t);
+  f.run();
+  const before = f.snap();
+  writeFileSync(join(f.dir, 'catalog/snapshot.json'), JSON.stringify({ ...before, complete: true, inventoryDate: '2026-03-01' }));
+  const betaPath = join(f.dir, 'catalog/projects/beta/portfolio.json');
+  const beta = JSON.parse(readFileSync(betaPath, 'utf8'));
+  const curated = {
+    ...beta, sourceVisibility: 'private', icons: { shareImage: '.portfolio/i1.png' },
+    evidence: { level: 'design', links: [{ label: 'Approved screenshot', url: 'https://example.com/approved.webp', date: '2026-03-01' }] },
+  };
+  writeFileSync(betaPath, JSON.stringify(curated));
+  const decisionsPath = join(f.dir, 'catalog/dispositions.json');
+  const decisions = { excluded: {}, duplicates: {}, withdrawn: {}, caseStudies: { 'yorkerhodes3/beta': 'Owner-approved public case study.' } };
+  writeFileSync(decisionsPath, JSON.stringify(decisions));
+  const inventoryPath = join(f.dir, 'catalog/inventory.json');
+  const inventory = JSON.parse(readFileSync(inventoryPath, 'utf8'));
+  inventory.candidates.find(c => c.id === 'beta').pages = true;
+  writeFileSync(inventoryPath, JSON.stringify(inventory));
+  writeFileSync(join(f.dir, 'src/lib/github.mjs'), `
+    const forbidden = async () => { throw new Error('Private case-study refresh must not fetch repositories'); };
+    export const listOwnerRepos = forbidden, fileOrNull = forbidden, gh = forbidden, pagesUrl = forbidden;
+  `);
+  f.run(['--case-studies']);
+  const after = f.snap();
+  assert.deepEqual(after.projects.find(p => p.id === 'alpha'), before.projects.find(p => p.id === 'alpha'));
+  assert.equal(after.inventoryDate, '2026-03-01');
+  assert.equal(after.complete, true);
+  assert.equal(after.counts.projects, 2);
+  const published = after.projects.find(p => p.id === 'beta');
+  assert.equal(published.source, 'case-study');
+  assert.equal(published.sourceVisibility, 'private');
+  assert.equal(published.links.demo, undefined, 'no demo inferred from Pages metadata');
+  assert.equal(published.sourceCommit, undefined);
+  const social = await sharp(join(f.dir, published.socialImage.full)).metadata();
+  assert.deepEqual([social.width, social.height], [1200, 630]);
+  writeFileSync(betaPath, JSON.stringify({ ...curated, images: curated.images.map((img, i) => i ? img : { ...img, src: 'https://example.com/private.png' }) }));
+  f.run(['--case-studies']);
+  assert.deepEqual(f.snap().projects.find(p => p.id === 'beta'), published, 'invalid private media keeps the last approved case study');
+  writeFileSync(betaPath, JSON.stringify(curated));
+  writeFileSync(decisionsPath, JSON.stringify({ ...decisions, caseStudies: {} }));
+  f.run(['--case-studies']);
+  assert.deepEqual(f.snap().projects.map(p => p.id), ['alpha'], 'removing the opt-in removes the private-source case study');
+  writeFileSync(decisionsPath, JSON.stringify(decisions));
+  writeFileSync(join(f.dir, 'catalog/exclusions.json'), JSON.stringify({ sha256: [createHash('sha256').update('yorkerhodes3/beta').digest('hex')] }));
+  f.run(['--case-studies']);
+  assert.deepEqual(f.snap().projects.map(p => p.id), ['alpha'], 'hidden exclusions override the explicit opt-in');
 });
 
 test('refresh: a malformed revision keeps the last approved record; a withdrawal removes it', async t => {

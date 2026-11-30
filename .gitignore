@@ -9,3 +9,6 @@ playwright-report/
 
 # Local working files (repository context, captures in progress)
 .work/
+
+# Owner-supplied DTSF originals; publish only reviewed WebP derivatives.
+media/dtsf/*.png

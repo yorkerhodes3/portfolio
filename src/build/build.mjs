@@ -2,7 +2,7 @@
 // the career record (career/career.json) and config/site.json. Output: dist/.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles } from './html.mjs';
+import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
 import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
@@ -32,7 +32,13 @@ for (const [pkg, files] of Object.entries({ 'bebas-neue': ['bebas-neue-latin-400
   for (const f of files) cpSync(`node_modules/@fontsource/${pkg}/files/${f}`, join(DIST, 'assets/fonts', f));
   cpSync(`node_modules/@fontsource/${pkg}/LICENSE`, join(DIST, 'assets/fonts', `${pkg}-OFL.txt`));
 }
-for (const p of projects) cpSync(join('media', p.id), join(DIST, 'media', p.id), { recursive: true });
+for (const p of projects) {
+  const paths = [...p.images.flatMap(img => [p.media[img.id].full, p.media[img.id].thumb]), ...(p.socialImage ? [p.socialImage.full] : [])];
+  for (const path of new Set(paths)) {
+    mkdirSync(join(DIST, path, '..'), { recursive: true });
+    cpSync(path, join(DIST, path));
+  }
+}
 // Print copies of each default picture as JPEG: Chrome embeds JPEG unchanged but re-encodes WebP losslessly.
 mkdirSync(join(DIST, 'print/img'), { recursive: true });
 await Promise.all(projects.map(p => sharp(p.media[p.defaultImageId].full).resize({ width: 1400, withoutEnlargement: true }).flatten({ background: '#0c0812' }).jpeg({ quality: 74, mozjpeg: true }).toFile(join(DIST, 'print/img', `${p.id}.jpg`))));
@@ -62,7 +68,7 @@ function card(p) {
     <p class="summary">${esc(p.summary)}</p>
     <div class="tags">${p.methodTags.map(t => `<span class="tag">${esc(METHOD[t])}</span>`).join('')}${p.domainTags.map(t => `<span class="tag">${esc(DOMAIN[t])}</span>`).join('')}</div>
     <div class="owner">${esc(KIND[p.kind])} · ${esc(owner(p))} · updated ${esc(longDate(p.contribution.date))}</div>
-    <div class="foot">${d ? `<a class="btn sm" href="${href(p.links.demo)}" title="${esc(d.note)}">${esc(d.label)} ↗</a>` : ''}<a class="btn sm" href="${href(p.links.source)}">Source ↗</a></div>
+    <div class="foot">${d ? `<a class="btn sm" href="${href(p.links.demo)}" title="${esc(d.note)}">${esc(d.label)} ↗</a>` : ''}${p.sourceVisibility === 'private' ? '<span class="small muted">Source not yet public</span>' : `<a class="btn sm" href="${href(p.links.source)}">Source ↗</a>`}</div>
   </div>
 </li>`;
 }
@@ -79,9 +85,9 @@ function dashboard() {
   const featured = featuredProjects(site.featured, projects);
   const chips = (facet, labels, counts) => Object.keys(labels).filter(k => counts[k]).map(k => `<button type="button" class="chip" data-facet="${facet}" data-tag="${esc(k)}" aria-pressed="false">${esc(labels[k])} <span class="n">${counts[k]}</span></button>`).join('');
   const catalogData = { projects: projects.map(p => ({ id: p.id, title: p.title, contribution: { role: p.contribution.role, date: p.contribution.date }, methods: p.methodTags, domains: p.domainTags, kinds: [p.kind] })), labels: { method: METHOD, domain: DOMAIN, kind: KIND } };
-  const description = `${site.name}: ${c.projects} open-source projects since ${longDate(snapshot.cutoff)} across AI, agentic systems, commerce, blockchain, decision models and edge hardware. ${site.bioLine}`;
+  const description = `${site.name}: ${c.projects} projects across open-source work and approved case studies since ${longDate(snapshot.cutoff)}. ${site.bioLine}`;
   return `<!doctype html><html lang="en"><head>
-${head({ title: `${site.name} · Open Source Portfolio`, description, canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: `${site.name} open-source portfolio: ${site.bioLine}`, prefix: '' })}
+${head({ title: `${site.name} · ${PORTFOLIO_TITLE}`, description, canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: `${site.name}: open-source work and approved case studies. ${site.bioLine}`, prefix: '' })}
 </head><body>
 ${siteHeader('', 'home')}
 <main id="main">
@@ -93,11 +99,11 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   }).join('')}</div>
 </div></section>` : ''}
 <section class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
-  <span class="eyebrow">Open Source Portfolio · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
-  <h1 class="sr-only">${esc(site.name)} · Open Source Portfolio</h1>
+  <span class="eyebrow">${esc(PORTFOLIO_TITLE)} · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
+  <h1 class="sr-only">${esc(site.name)} · ${esc(PORTFOLIO_TITLE)}</h1>
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
-  <p class="note">Publicly visible open-source work only. Private and proprietary work is not included.</p>
+  <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
   <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
@@ -163,7 +169,7 @@ function projectPage(p) {
   const canonical = abs(`p/${p.id}/`);
   const credits = p.contribution.credits;
   return `<!doctype html><html lang="en"><head>
-${head({ title: `${p.title} · ${site.name}`, description: p.summary, canonical, image: abs(m.full), imageAlt: img.alt, prefix })}
+${head({ title: `${p.title}${p.sourceVisibility === 'private' ? ' · Case study' : ''} · ${site.name}`, description: `${p.sourceVisibility === 'private' ? 'Source not yet public. ' : ''}${p.summary}`, canonical, image: abs(p.socialImage?.full || m.full), imageAlt: img.alt, prefix })}
 </head><body>
 ${siteHeader(prefix, 'work')}
 <main id="main"><div class="wrap">
@@ -172,6 +178,7 @@ ${siteHeader(prefix, 'work')}
     <span class="eyebrow">${esc(KIND[p.kind])} · ${esc(owner(p))}</span>
     <h1>${esc(p.title)}</h1>
     <p class="summary">${esc(p.summary)}</p>
+    ${p.sourceVisibility === 'private' ? '<p class="note">Owner-approved public case study · Source not yet public.</p>' : ''}
     <div class="row"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge ev-${esc(p.evidence.level)}">${esc(EVIDENCE[p.evidence.level])}</span><span class="badge">Updated ${esc(longDate(p.contribution.date))}</span></div>
     <div class="tags" style="margin-top:14px">${p.methodTags.map(t => `<a class="tag" href="${prefix}?m=${t}#work">${esc(METHOD[t])}</a>`).join('')}${p.domainTags.map(t => `<a class="tag" href="${prefix}?d=${t}#work">${esc(DOMAIN[t])}</a>`).join('')}</div>
   </header>
@@ -185,9 +192,9 @@ ${siteHeader(prefix, 'work')}
     </figure>
     <aside class="facts">
       <div class="panel actions">
-        ${d ? `<a class="btn primary" href="${href(p.links.demo)}">${d.live ? 'Try the live demo ↗' : 'Open the demo link ↗'}</a><span class="check">${esc(d.note)}</span>` : `<p class="small muted" style="margin:0">No demo: this project's evidence is in its repository and documents.</p>`}
-        ${p.narrative.caveat ? `<p class="caveat"><b>Before you try it:</b> ${esc(p.narrative.caveat)}</p>` : ''}
-        <a class="btn" href="${href(p.links.source)}">View the source ↗</a>
+        ${d ? `<a class="btn primary" href="${href(p.links.demo)}">${d.live ? 'Try the live demo ↗' : 'Open the demo link ↗'}</a><span class="check">${esc(d.note)}</span>` : `<p class="small muted" style="margin:0">${p.sourceVisibility === 'private' ? 'No public interactive demo: see the approved screenshots and case study.' : "No demo: this project's evidence is in its repository and documents."}</p>`}
+        ${p.narrative.caveat ? `<p class="caveat"><b>${p.sourceVisibility === 'private' ? 'Case-study note:' : 'Before you try it:'}</b> ${esc(p.narrative.caveat)}</p>` : ''}
+        ${p.sourceVisibility === 'private' ? '<p class="small muted">Source not yet public</p>' : `<a class="btn" href="${href(p.links.source)}">View the source ↗</a>`}
       </div>
       <div class="panel fact"><h2>Who did the work</h2>
         <p><strong>Yorke: ${esc(ROLE[p.contribution.role])}.</strong>${p.contribution.roleNote ? ` ${esc(p.contribution.roleNote)}` : ''}</p>

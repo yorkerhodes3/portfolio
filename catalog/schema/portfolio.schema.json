@@ -12,6 +12,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60, "description": "Stable; never changes on rename." },
     "title": { "type": "string", "minLength": 2, "maxLength": 80 },
     "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", "description": "Canonical owner/repo." },
+    "sourceVisibility": { "enum": ["public", "private"], "description": "Defaults to public. Private source requires an explicit caseStudies entry in catalog/dispositions.json; only the curated local case study is published." },
     "aliases": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }, "uniqueItems": true },
     "summary": { "type": "string", "minLength": 20, "maxLength": 220 },
     "kind": { "type": "string" },

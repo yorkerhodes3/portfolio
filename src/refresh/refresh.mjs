@@ -6,6 +6,7 @@
 //   npm run refresh                  full refresh from GitHub
 //   npm run refresh -- --offline     rebuild from drafts and the last snapshot only
 //   npm run refresh -- --no-links    skip demo link checks (e.g. where *.github.io is unreachable)
+//   npm run refresh -- --case-studies  update approved local case studies only; preserve the public inventory
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, normalize } from 'node:path';
@@ -15,7 +16,8 @@ import { validateRecord } from '../lib/validate.mjs';
 import { OWNERS, CUTOFF } from './config.mjs';
 
 const args = new Set(process.argv.slice(2));
-const OFFLINE = args.has('--offline');
+const CASE_STUDIES = args.has('--case-studies');
+const OFFLINE = args.has('--offline') || CASE_STUDIES;
 const LINKS = !args.has('--no-links') && !OFFLINE;
 const today = new Date().toISOString().slice(0, 10);
 const readJson = (p, fallback) => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fallback;
@@ -29,10 +31,13 @@ export const idFor = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').repl
 const dispositions = readJson('catalog/dispositions.json', { excluded: {}, duplicates: {}, withdrawn: {} });
 const hidden = new Set(readJson('catalog/exclusions.json', { sha256: [] }).sha256);
 const previous = readJson('catalog/snapshot.json', { projects: [] });
+const priorInventory = readJson('catalog/inventory.json', { candidates: [] });
 const prevById = new Map(previous.projects.map(p => [p.id, p]));
 const checks = readJson('catalog/checks.json', { demos: {} });
 const lower = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k.toLowerCase(), v]));
 const excluded = lower(dispositions.excluded), duplicates = lower(dispositions.duplicates), withdrawn = lower(dispositions.withdrawn);
+const caseStudies = lower(dispositions.caseStudies);
+const caseRepos = new Set([...Object.keys(caseStudies), ...previous.projects.filter(p => p.sourceVisibility === 'private').map(p => p.repo.toLowerCase())]);
 
 // Drafts: records awaiting adoption by their source repository (PLAN D-04).
 const drafts = new Map();
@@ -55,10 +60,12 @@ const isHttp = u => typeof u === 'string' && /^https?:\/\//i.test(u);
 // 1. Discover candidates.
 const warnings = [];
 let candidates = [];
-let hiddenCount = 0;
+let hiddenCount = CASE_STUDIES ? priorInventory.privateExclusions || 0 : 0;
 const failedOwners = new Set();
-if (OFFLINE) {
-  candidates = readJson('catalog/inventory.json', { candidates: [] }).candidates.map(c => ({ full_name: c.repo, offline: true, default_branch: c.branch || 'main', has_pages: !!c.pages, homepage: c.homepage || '' }));
+if (CASE_STUDIES) {
+  warnings.push('Case-study-only run: public projects, their last inventory date and coverage status are preserved without rereading their repositories.');
+} else if (OFFLINE) {
+  candidates = priorInventory.candidates.map(c => ({ full_name: c.repo, offline: true, default_branch: c.branch || 'main', has_pages: !!c.pages, homepage: c.homepage || '' }));
   warnings.push('Offline run: repository listings and upstream records were not reread.');
 } else {
   for (const owner of OWNERS) {
@@ -66,14 +73,18 @@ if (OFFLINE) {
     catch (err) { failedOwners.add(owner.toLowerCase()); warnings.push(`Incomplete listing for ${owner}: ${err.message}. Its approved projects are kept unchanged; coverage cannot be called complete.`); }
   }
 }
-candidates = candidates.filter(r => hidden.has(sha(r.full_name)) ? (hiddenCount++, false) : true);
+for (const repo of Object.keys(caseStudies)) {
+  if (!candidates.some(r => r.full_name.toLowerCase() === repo)) candidates.push({ full_name: repo, default_branch: 'main' });
+}
+candidates = candidates.filter(r => hidden.has(sha(r.full_name)) ? (hiddenCount += CASE_STUDIES ? 0 : 1, false) : true);
 
 // 2. Resolve, validate and mirror each candidate.
-const inventory = [];
-const projects = [];
+const inventory = CASE_STUDIES ? priorInventory.candidates.filter(c => !caseRepos.has(c.repo.toLowerCase())) : [];
+const projects = CASE_STUDIES ? previous.projects.filter(p => !caseRepos.has(p.repo.toLowerCase())) : [];
 const report = { new: [], changed: [], unchanged: [], blocked: [], withdrawn: [], pending: [], awaiting: [] };
 
 async function readImage(src, { repo, sha: ref, dir, source }) {
+  if (source === 'case-study') return readFileSync(join(dir, src));
   if (/^https:\/\//.test(src)) { const r = await fetch(src); if (!r.ok) throw new Error(`${r.status} for ${src}`); return Buffer.from(await r.arrayBuffer()); }
   const rel = normalize(src).replace(/^(\.\.(\/|$))+/, '');
   if (source === 'draft' && existsSync(join(dir, rel))) return readFileSync(join(dir, rel));
@@ -86,6 +97,7 @@ async function readImage(src, { repo, sha: ref, dir, source }) {
 // Reads and encodes all three pictures before writing any, so a failure never leaves media half-replaced.
 async function mirror(record, ctx) {
   const media = {}, writes = [];
+  let socialImage;
   for (const img of record.images) {
     const buf = await readImage(img.src, ctx);
     const base = join('media', record.id, img.id);
@@ -95,7 +107,13 @@ async function mirror(record, ctx) {
     const meta = await sharp(full).metadata();
     media[img.id] = { full: `media/${record.id}/${img.id}.webp`, thumb: `media/${record.id}/${img.id}-640.webp`, width: meta.width, height: meta.height };
   }
-  return { media, commit: () => { mkdirSync(join('media', record.id), { recursive: true }); for (const [p, b] of writes) if (!existsSync(p) || !readFileSync(p).equals(b)) writeFileSync(p, b); } };
+  if (ctx.source === 'case-study' && record.icons?.shareImage) {
+    const buf = await readImage(record.icons.shareImage, ctx);
+    const full = `media/${record.id}/social-preview.webp`;
+    writes.push([join('media', record.id, 'social-preview.webp'), await sharp(buf).resize(1200, 630, { fit: 'contain', background: '#120c1a' }).webp({ quality: 84 }).toBuffer()]);
+    socialImage = { full, width: 1200, height: 630 };
+  }
+  return { media, socialImage, commit: () => { mkdirSync(join('media', record.id), { recursive: true }); for (const [p, b] of writes) if (!existsSync(p) || !readFileSync(p).equals(b)) writeFileSync(p, b); } };
 }
 
 for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name))) {
@@ -109,13 +127,13 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
   const draftError = draftErrors.get(prev?.id) || draftErrors.get(entry.id);
   if (draftError) problems.push(draftError);
   try {
-    const upstream = OFFLINE ? null : await fileOrNull(repo, 'portfolio.json');
+    const upstream = OFFLINE || caseStudies[key] ? null : await fileOrNull(repo, 'portfolio.json');
     if (upstream) {
       source = 'upstream';
       ref = (await gh(`repos/${repo}/commits/${r.default_branch}`)).sha;
       try { record = JSON.parse(upstream.toString('utf8')); } catch (err) { problems.push(`portfolio.json is not valid JSON: ${err.message}`); }
     } else if (drafts.get(key)) {
-      source = 'draft'; record = drafts.get(key).record; dir = drafts.get(key).dir;
+      source = caseStudies[key] ? 'case-study' : 'draft'; record = drafts.get(key).record; dir = drafts.get(key).dir;
     }
   } catch (err) {
     problems.push(`could not read the repository: ${err.message}`);
@@ -133,6 +151,8 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
     continue;
   }
   if (record) problems.push(...validateRecord(record, { repo }));
+  if (record?.sourceVisibility === 'private' && !caseStudies[key]) problems.push('Private-source case studies require explicit owner inclusion in dispositions.caseStudies');
+  if (caseStudies[key] && record && record.sourceVisibility !== 'private') problems.push('A curated private-source case study must declare sourceVisibility: private');
   const id = record?.id || prev?.id || entry.id;
   if (withdrawn[key] || withdrawn[id]) { inventory.push({ ...entry, id, disposition: 'withdrawn', reason: 'Withdrawn by the owner.' }); if (prevById.has(id)) report.withdrawn.push(id); continue; }
   const owner = prevById.get(id);
@@ -141,9 +161,9 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
   if (prev && record && record.id !== prev.id) problems.push(`id changed from "${prev.id}" to "${record.id}"; ids are stable`);
   if (record?.links && !isHttp(record.links.source)) problems.push('/links/source must be an http(s) URL');
 
-  let media;
+  let media, socialImage;
   if (!problems.length) {
-    try { const m = await mirror(record, { repo, sha: ref, dir, source }); m.commit(); media = m.media; }
+    try { const m = await mirror(record, { repo, sha: ref, dir, source }); m.commit(); media = m.media; socialImage = m.socialImage; }
     catch (err) { problems.push(`picture could not be read: ${err.message}`); }
   }
   if (problems.length) {
@@ -153,14 +173,14 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
     inventory.push({ ...entry, id, disposition: prev ? 'included' : 'awaiting confirmation', reason: prev ? 'Last approved version kept; latest revision is invalid.' : 'Record is invalid.', source });
     continue;
   }
-  const demo = record.links.demo || (r.has_pages ? pagesUrl(repo) : (isHttp(r.homepage) ? r.homepage : undefined));
-  const project = { ...record, links: { ...record.links, ...(demo ? { demo } : {}) }, source, ...(ref ? { sourceCommit: ref } : prev?.sourceCommit ? { sourceCommit: prev.sourceCommit } : {}), media };
+  const demo = record.links.demo || (source === 'case-study' ? undefined : r.has_pages ? pagesUrl(repo) : (isHttp(r.homepage) ? r.homepage : undefined));
+  const project = { ...record, links: { ...record.links, ...(demo ? { demo } : {}) }, source, ...(source === 'case-study' ? {} : ref ? { sourceCommit: ref } : prev?.sourceCommit ? { sourceCommit: prev.sourceCommit } : {}), media, ...(socialImage ? { socialImage } : {}) };
   if (source === 'draft') report.pending.push(id);
   if (!prev) report.new.push(id);
   else if (JSON.stringify(stripVolatile(prev)) !== JSON.stringify(stripVolatile(project))) report.changed.push(id);
   else report.unchanged.push(id);
   projects.push(project);
-  inventory.push({ ...entry, id, disposition: 'included', source, ...(r.has_pages ? { pages: true } : {}), ...(r.homepage ? { homepage: r.homepage } : {}), branch: r.default_branch });
+  inventory.push({ ...entry, id, disposition: 'included', source, ...(source === 'case-study' ? {} : { ...(r.has_pages ? { pages: true } : {}), ...(r.homepage ? { homepage: r.homepage } : {}), branch: r.default_branch }) });
 }
 function stripVolatile(p) { const { sourceCommit, ...rest } = p; return rest; }
 
@@ -175,7 +195,7 @@ for (const p of previous.projects) {
   projects.push(p);
   report.blocked.push({ repo: p.repo, problems: ['owner listing failed'], kept: true });
 }
-const kept = projects.filter(p => !report.withdrawn.includes(p.id)).sort((a, b) => a.id.localeCompare(b.id));
+const kept = projects.filter(p => !report.withdrawn.includes(p.id) && (p.sourceVisibility !== 'private' || (caseStudies[p.repo.toLowerCase()] && !hidden.has(sha(p.repo)) && !excluded[p.repo.toLowerCase()] && !duplicates[p.repo.toLowerCase()]))).sort((a, b) => a.id.localeCompare(b.id));
 
 // 3. Demo link checks, kept apart from content so unchanged reruns produce no content diff.
 if (LINKS) {
@@ -202,8 +222,8 @@ const counts = {
   byKind: count(p => p.kind), byRole: count(p => p.contribution.role), byEvidence: count(p => p.evidence.level),
   byMethod: count(p => p.methodTags), byDomain: count(p => p.domainTags),
 };
-const complete = !OFFLINE && failedOwners.size === 0;
-const snapshot = { schemaVersion: 1, inventoryDate: complete || !previous.inventoryDate ? today : previous.inventoryDate, cutoff: CUTOFF, owners: OWNERS, complete, counts, projects: kept };
+const complete = CASE_STUDIES ? previous.complete === true : !OFFLINE && failedOwners.size === 0;
+const snapshot = { schemaVersion: 1, inventoryDate: (complete && !CASE_STUDIES) || !previous.inventoryDate ? today : previous.inventoryDate, cutoff: CUTOFF, owners: OWNERS, complete, counts, projects: kept };
 
 writeJson('catalog/snapshot.json', snapshot);
 writeJson('catalog/inventory.json', { $comment: 'Every candidate and its disposition. Public: reasons are neutral.', privateExclusions: hiddenCount, candidates: inventory });
@@ -213,7 +233,7 @@ const list = (xs) => xs.length ? xs.map(x => `- ${typeof x === 'string' ? x : `*
 const demoLines = kept.filter(p => p.links.demo).map(p => { const c = checks.demos[p.id]; return `| ${p.id} | ${c?.status || 'not checked'} | ${c?.checked || '—'} | ${c?.lastAttemptResult && c.lastAttempt > (c.checked || '') ? `${c.lastAttempt}: ${c.lastAttemptResult}` : ''} |`; });
 const md = `# Refresh report
 
-Run ${today}${OFFLINE ? ' (offline)' : ''}. Review this with the snapshot diff; merging the PR publishes it.
+Run ${today}${CASE_STUDIES ? ' (approved local case studies only)' : OFFLINE ? ' (offline)' : ''}. Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

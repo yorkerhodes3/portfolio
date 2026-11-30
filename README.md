@@ -2,7 +2,7 @@
 
 > I make complex decisions testable, from what an AI agent can share to where a model helps predict outcomes, to where a 3rd party risk can break a company.
 
-**Live site:** <https://yorkerhodes3.github.io/portfolio/> · Publicly visible open-source work since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab), filterable by method, domain and type, with four PDF downloads: the full illustrated portfolio, a traditional CV, a Full Bio and a Speaker Bio. Private and proprietary work is not included in the project catalog.
+**Live site:** <https://yorkerhodes3.github.io/portfolio/> · Publicly visible open-source work and explicitly approved public case studies since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab), filterable by method, domain and type, with four PDF downloads: the full illustrated portfolio, a traditional CV, a Full Bio and a Speaker Bio. Private source code and unapproved proprietary material are not published.
 
 The project follows the Ethical Tech CoLab [project-startup-guide](https://github.com/Ethical-Tech-CoLab/project-startup-guide): [CONCEPT-IDEA](CONCEPT-IDEA.md) → [SPECIFICATION](SPECIFICATION.md) → [PLAN](PLAN.md) → [BACKLOG](BACKLOG.md), each reviewed before building. The visual style is [Wayfinder](https://yorkerhodes3.github.io/agentic-ontology/style-guide.html)'s default CoLab theme.
 
@@ -16,6 +16,8 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 
 - **Each project describes itself** in a `portfolio.json` at its repository root: summary, type, method and domain tags, Yorke's role and the credits, a decision and its trade-off, a known limitation, dated evidence, and three pictures with a default. The contract is [catalog/schema/portfolio.schema.json](catalog/schema/portfolio.schema.json); valid tags are in [catalog/tags.json](catalog/tags.json).
 - Until a repository adopts its record, the refresh reads the draft in `catalog/projects/<id>/` and reports it as *pending upstream*.
+- **Private-source case studies are explicit exceptions, not private-repository discovery.** An owner-approved `caseStudies` entry in [catalog/dispositions.json](catalog/dispositions.json) opts in a curated record with `sourceVisibility: "private"`. Refresh reads only that local record and its approved `.portfolio/` images, never the private repository. It does not infer a demo, publish private evidence links, tag the implementation as open source, or propose metadata upstream. Hidden exclusions and withdrawals still take precedence; removing the opt-in removes the private-source case study.
+- DTSF is such a case study: Built, contribution dated July 15, 2026, with owner-confirmed attribution and three approved screenshots. Its Efficacy Lab capture compares twin against twin, not a live service; its AI Fix capture has no configured agent. Source buttons are replaced with **Source not yet public** in the site and PDF.
 - **Nothing publishes without review.** The refresh writes `catalog/snapshot.json` and [catalog/refresh-report.md](catalog/refresh-report.md); merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
 - Visitors read the approved snapshot; the site makes no GitHub calls, uses no tracking and needs no account.
 - The framework reads Volume, Depth, Domains, Methods, then Type on the dashboard and in the full portfolio PDF. Featured projects use 16:9 previews that show the whole screenshot without cropping.
@@ -28,6 +30,7 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | Task | How |
 | --- | --- |
 | **Refresh the catalog** | GitHub → Actions → **Refresh catalog** → Run workflow. It opens a PR with the report; review and merge. Locally: `npm run refresh` (add `--no-links` where `*.github.io` is unreachable). |
+| Update approved case studies only | `node src/refresh/refresh.mjs --case-studies` rereads the explicitly approved local case studies and updates counts/media, preserving public records, their inventory date, and coverage status without any repository fetches. Review and publish the resulting diff. Original DTSF PNGs stay local and ignored; only referenced WebP derivatives are built. |
 | Change the bio line | Edit `bioLine` in [config/site.json](config/site.json). It feeds the dashboard, share images, CV and bios. Rerun `node src/build/brand-assets.mjs` to update the site's share image. |
 | Change featured projects | Edit `featured.projects` in [config/site.json](config/site.json) with up to three distinct approved project IDs, or set `featured.enabled` to `false` to hide the strip. |
 | Change a project's tags or text | Edit its `portfolio.json` (in the project repo once adopted, otherwise `catalog/projects/<id>/`), then refresh. `npm run validate` checks drafts. |

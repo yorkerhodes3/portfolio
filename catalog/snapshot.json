@@ -8,17 +8,17 @@
   ],
   "complete": true,
   "counts": {
-    "projects": 61,
+    "projects": 62,
     "withDemo": 56,
     "byOwner": {
       "Ethical-Tech-CoLab": 49,
-      "yorkerhodes3": 12
+      "yorkerhodes3": 13
     },
     "byMonth": {
       "2026-11": 11,
       "2026-10": 16,
       "2026-09": 6,
-      "2026-07": 11,
+      "2026-07": 12,
       "2026-08": 16,
       "2026-02": 1
     },
@@ -27,22 +27,22 @@
       "research": 14,
       "tool": 11,
       "application": 19,
-      "infrastructure": 4
+      "infrastructure": 5
     },
     "byRole": {
       "co-built": 9,
       "advisor-prof": 25,
-      "built": 27
+      "built": 28
     },
     "byEvidence": {
       "working-demo": 38,
-      "design": 4,
+      "design": 5,
       "evaluated-result": 18,
       "field-use": 1
     },
     "byMethod": {
-      "decision-models": 21,
-      "digital-twins": 13,
+      "decision-models": 22,
+      "digital-twins": 14,
       "data-visualization": 12,
       "open-source": 25,
       "applied-ai": 20,
@@ -59,7 +59,7 @@
       "civic-infrastructure": 9,
       "human-rights": 5,
       "ai-governance": 13,
-      "education": 21,
+      "education": 22,
       "climate-energy": 3,
       "cultural-heritage": 9,
       "commerce": 4,
@@ -2914,6 +2914,111 @@
           "width": 1600,
           "height": 900
         }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "dtsf",
+      "title": "DTSF - Digital Twin Systems Framework",
+      "repo": "yorkerhodes3/dtsf",
+      "sourceVisibility": "private",
+      "summary": "A framework for stateful behavioral twins of APIs, helping developers test workflows and failure scenarios without depending on live services.",
+      "kind": "infrastructure",
+      "methodTags": [
+        "digital-twins",
+        "decision-models"
+      ],
+      "domainTags": [
+        "education"
+      ],
+      "contribution": {
+        "date": "2026-07-15",
+        "role": "built",
+        "roleNote": "Role and contribution date confirmed by the owner; screenshots provided for this public case study.",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "Live API dependencies make development and testing harder when access is limited, responses change, or experiments could affect real systems. Fixed-response mocks do not capture how a service behaves as its state changes.",
+        "decision": "Represent a service with an isolated, stateful behavioral twin that can be exercised with controlled scenarios, including failure conditions, instead of relying only on fixed responses.",
+        "tradeoff": "A behavioral twin can make experiments more repeatable, but it must be maintained as the service changes. Results establish behavior within the modeled boundary, not equivalence to every real-world interaction.",
+        "limitation": "The source is not yet public. The screenshots record a local implementation, not independently verified coverage, production equivalence, or benchmark results. Efficacy Lab shows twin-versus-twin comparison; the AI Fix capture has no configured agent and no actions.",
+        "caveat": "Public case study; source not yet public. Screenshots show a local implementation, not a public interactive demo or independently verified autonomous repair."
+      },
+      "evidence": {
+        "level": "design",
+        "links": [
+          {
+            "label": "Owner-provided Mission Control screenshot",
+            "url": "https://yorkerhodes3.github.io/portfolio/media/dtsf/mission-control.webp",
+            "date": "2026-11-30"
+          },
+          {
+            "label": "Owner-provided twin-versus-twin comparison screenshot",
+            "url": "https://yorkerhodes3.github.io/portfolio/media/dtsf/efficacy-lab.webp",
+            "date": "2026-11-30"
+          },
+          {
+            "label": "Owner-provided intervention controls screenshot",
+            "url": "https://yorkerhodes3.github.io/portfolio/media/dtsf/ai-fix-controls.webp",
+            "date": "2026-11-30"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/yorkerhodes3/dtsf"
+      },
+      "images": [
+        {
+          "id": "mission-control",
+          "src": ".portfolio/mission-control.webp",
+          "alt": "DTSF Mission Control showing a fleet of twin cards, status indicators, capability tags, request counts, and dashboard, API, pause, stop, and recycle controls.",
+          "caption": "Mission Control gives a fleet-level view of the local twins and their lifecycle controls; the displayed status and counts belong to this captured session.",
+          "credit": "Owner-provided screenshot of DTSF Mission Control"
+        },
+        {
+          "id": "efficacy-lab",
+          "src": ".portfolio/efficacy-lab.webp",
+          "alt": "DTSF Efficacy Lab in Phase 1, Twin vs Twin, showing 66 tests, 55 passing, 11 to investigate, variance rules, and a per-request test log.",
+          "caption": "A recorded twin-versus-twin comparison distinguishes matches, expected variance, and cases to investigate. Its displayed confidence is not a measure of fidelity to a live external service.",
+          "credit": "Owner-provided screenshot of DTSF Efficacy Lab"
+        },
+        {
+          "id": "ai-fix-controls",
+          "src": ".portfolio/ai-fix-controls.webp",
+          "alt": "A DTSF twin console with lifecycle and snapshot controls and four agent tiers, from deterministic triage to autonomous fixes; the selected tier has no configured agent and zero actions.",
+          "caption": "The console exposes snapshot restoration and intervention tiers. This capture shows an unconfigured agent and no actions, not a demonstration of successful autonomous repair.",
+          "credit": "Owner-provided screenshot of DTSF twin dashboard"
+        }
+      ],
+      "defaultImageId": "mission-control",
+      "icons": {
+        "shareImage": ".portfolio/social-preview.webp"
+      },
+      "source": "case-study",
+      "media": {
+        "mission-control": {
+          "full": "media/dtsf/mission-control.webp",
+          "thumb": "media/dtsf/mission-control-640.webp",
+          "width": 1510,
+          "height": 1013
+        },
+        "efficacy-lab": {
+          "full": "media/dtsf/efficacy-lab.webp",
+          "thumb": "media/dtsf/efficacy-lab-640.webp",
+          "width": 1510,
+          "height": 1013
+        },
+        "ai-fix-controls": {
+          "full": "media/dtsf/ai-fix-controls.webp",
+          "thumb": "media/dtsf/ai-fix-controls-640.webp",
+          "width": 1510,
+          "height": 1013
+        }
+      },
+      "socialImage": {
+        "full": "media/dtsf/social-preview.webp",
+        "width": 1200,
+        "height": 630
       }
     },
     {

@@ -3,6 +3,8 @@ export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const monthLabel = ym => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const longDate = d => { const [y, m, day] = d.split('-'); return `${MONTHS[Number(m) - 1]} ${Number(day)}, ${y}`; };
+export const PORTFOLIO_TITLE = 'Open Source & Case Study Portfolio';
+export const PORTFOLIO_SCOPE = 'Publicly visible open-source work and explicitly approved case studies with private source. Private code and unapproved proprietary work are not published.';
 
 export function depthRoles(counts, roles) {
   return [
@@ -59,7 +61,7 @@ export function siteHeader(prefix, current) {
 
 export function siteFooter(snapshot) {
   return `<footer class="site-foot"><div class="wrap">
-  <p>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong>: publicly visible open-source work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}. Private and proprietary work is not included.${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
-  <p>Each project is described by its own <code>portfolio.json</code>; roles and credits come from repository history and the project's own documentation. Student work is credited to the students, with Yorke as Advisor/Prof. Screenshots were captured from the projects' own sites. <a href="https://github.com/yorkerhodes3/portfolio">Source, refresh function and corrections</a>.</p>
+  <p>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong>: work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}. ${esc(PORTFOLIO_SCOPE)}${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
+  <p>Each project is described by its own <code>portfolio.json</code>; roles and credits come from repository history, project documentation, or explicit owner confirmation for curated case studies. Student work is credited to the students, with Yorke as Advisor/Prof. Screenshots were captured from the projects' own sites or provided by the owner. <a href="https://github.com/yorkerhodes3/portfolio">Source, refresh function and corrections</a>.</p>
 </div></footer>`;
 }

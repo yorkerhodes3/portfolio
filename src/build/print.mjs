@@ -1,4 +1,4 @@
-import { esc, longDate, plural, depthRoles } from './html.mjs';
+import { esc, longDate, plural, depthRoles, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const ym = v => v == null ? 'Present' : /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`;
@@ -23,13 +23,13 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
     return `<section class="sheet project" data-project="${esc(p.id)}">
   <div class="p-head"><span class="eyebrow">${esc(KIND[p.kind])} · ${esc(owner(p))} · updated ${esc(longDate(p.contribution.date))}</span>
   <h2>${esc(p.title)}</h2><p class="summary">${esc(p.summary)}</p>
-  <div class="badges"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge">${esc(EVIDENCE[p.evidence.level])}</span>${p.methodTags.map(t => `<span class="tag">${esc(METHOD[t])}</span>`).join('')}${p.domainTags.map(t => `<span class="tag">${esc(DOMAIN[t])}</span>`).join('')}</div></div>
+  <div class="badges"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge">${esc(EVIDENCE[p.evidence.level])}</span>${p.sourceVisibility === 'private' ? '<span class="badge">Source not yet public</span>' : ''}${p.methodTags.map(t => `<span class="tag">${esc(METHOD[t])}</span>`).join('')}${p.domainTags.map(t => `<span class="tag">${esc(DOMAIN[t])}</span>`).join('')}</div></div>
   <figure><img src="img/${esc(p.id)}.jpg" alt="${esc(img.alt)}"><figcaption>${esc(img.caption)} <span class="dim">${esc(img.credit)}</span></figcaption></figure>
   <div class="cols">
     <div><h3>The problem</h3><p>${esc(p.narrative.problem)}</p><h3>A decision that mattered</h3><p>${esc(p.narrative.decision)}</p><h3>The trade-off</h3><p>${esc(p.narrative.tradeoff)}</p></div>
     <div><h3>Known limitation</h3><p>${esc(p.narrative.limitation)}</p>${p.narrative.caveat ? `<p class="caveat"><b>Note:</b> ${esc(p.narrative.caveat)}</p>` : ''}
       <h3>Who did the work</h3><p>Yorke: ${esc(ROLE[p.contribution.role])}.${p.contribution.roleNote ? ` ${esc(p.contribution.roleNote)}` : ''}${p.contribution.credits.length ? ` With ${p.contribution.credits.slice(0, 6).map(cr => `${esc(cr.name)}${cr.role ? ` (${esc(cr.role)})` : ''}`).join(', ')}${p.contribution.credits.length > 6 ? ` and ${p.contribution.credits.length - 6} more, listed on the portfolio page` : ''}.` : ''}</p>
-      <h3>Evidence and links</h3><ul class="links">${p.evidence.links.slice(0, 4).map(e => `<li><b>${esc(e.label)}</b> (${esc(e.date)}): ${esc(bare(e.url.replace(/\/commit\/([0-9a-f]{7})[0-9a-f]+/, '/commit/$1')))}</li>`).join('')}${p.evidence.links.length > 4 ? `<li class="dim">${p.evidence.links.length - 4} more on the portfolio page</li>` : ''}${demo(p)}<li><b>Source:</b> ${esc(bare(p.links.source))}</li><li><b>Portfolio page:</b> ${esc(bare(share(p)))}</li></ul></div>
+      <h3>Evidence and links</h3><ul class="links">${p.evidence.links.slice(0, 4).map(e => `<li><b>${esc(e.label)}</b> (${esc(e.date)}): ${esc(bare(e.url.replace(/\/commit\/([0-9a-f]{7})[0-9a-f]+/, '/commit/$1')))}</li>`).join('')}${p.evidence.links.length > 4 ? `<li class="dim">${p.evidence.links.length - 4} more on the portfolio page</li>` : ''}${demo(p)}<li><b>Source:</b> ${p.sourceVisibility === 'private' ? 'Source not yet public' : esc(bare(p.links.source))}</li><li><b>Portfolio page:</b> ${esc(bare(share(p)))}</li></ul></div>
   </div>
   <footer class="pf">${esc(site.name)} · Portfolio · ${esc(share(p))}</footer>
 </section>`;
@@ -37,11 +37,11 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   return `${pageHead(`${site.name} · Full portfolio · ${snapshot.inventoryDate}`, 'print-portfolio.css')}<body>
 <section class="sheet cover">
   <div class="grid-bg"></div>
-  <span class="eyebrow">Open Source Portfolio · work since ${esc(longDate(snapshot.cutoff))}</span>
+  <span class="eyebrow">${esc(PORTFOLIO_TITLE)} · work since ${esc(longDate(snapshot.cutoff))}</span>
   <h1>${esc(site.name)}</h1>
   <p class="bio">${esc(site.bioLine)}</p>
   <p class="headline">${esc(site.headline)}</p>
-  <p class="dim">Publicly visible open-source work only. Private and proprietary work is not included.</p>
+  <p class="dim">${esc(PORTFOLIO_SCOPE)}</p>
   <div class="cover-stats"><div><b>${c.projects}</b><span>projects</span></div><div><b>${c.withDemo}</b><span>demo links</span></div><div><b>${Object.keys(c.byDomain).length}</b><span>domains</span></div><div><b>${Object.keys(c.byMethod).length}</b><span>methods</span></div></div>
   <p class="edition">Edition ${esc(longDate(snapshot.inventoryDate))} · ${esc(site.siteUrl)}</p>
 </section>

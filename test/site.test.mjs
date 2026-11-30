@@ -1,13 +1,14 @@
 // Browser smoke test of the built site (run after `npm run build`): filters, grouping, gallery, downloads.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
 import { featuredProjects, depthRoles } from '../src/build/html.mjs';
 import { compareProjects } from '../src/site/js/project-order.js';
+import sharp from 'sharp';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ready = existsSync(resolve(ROOT, 'dist/index.html'));
@@ -40,6 +41,34 @@ test('Depth combines builder counts and omits empty roles without changing proje
   assert.deepEqual(depthRoles({ 'co-built': 2, directed: 1 }, roles), [['Built / Co-built', 2], ['Directed', 1]]);
 });
 
+test('DTSF publishes approved case-study media without a private source button or unreviewed originals', { skip: !ready && 'run npm run build first' }, async () => {
+  const snap = JSON.parse(readFileSync(resolve(ROOT, 'catalog/snapshot.json'), 'utf8'));
+  const p = snap.projects.find(p => p.id === 'dtsf');
+  assert.equal(p.sourceVisibility, 'private');
+  assert.equal(p.source, 'case-study');
+  assert.equal(p.links.demo, undefined);
+  assert.ok(!p.methodTags.includes('open-source'));
+  const html = readFileSync(resolve(ROOT, 'dist/p/dtsf/index.html'), 'utf8');
+  const dashboard = readFileSync(resolve(ROOT, 'dist/index.html'), 'utf8');
+  const print = readFileSync(resolve(ROOT, 'dist/print/portfolio.html'), 'utf8');
+  assert.match(html, /Source not yet public/);
+  assert.match(html, /No public interactive demo/);
+  assert.match(html, /twin-versus-twin/);
+  for (const page of [html, dashboard, print]) assert.ok(!page.includes(`href="${p.links.source}"`));
+  const sheet = print.split('data-project="dtsf"')[1].split('</section>')[0];
+  assert.match(sheet, /Source not yet public/);
+  assert.ok(!sheet.includes('github.com/yorkerhodes3/dtsf'));
+  const expected = [...p.images.flatMap(img => [p.media[img.id].full, p.media[img.id].thumb]), p.socialImage.full].map(path => path.split('/').pop()).sort();
+  assert.deepEqual(readdirSync(resolve(ROOT, 'dist/media/dtsf')).sort(), expected, 'only referenced media is deployed');
+  const social = await sharp(resolve(ROOT, 'dist', p.socialImage.full)).metadata();
+  assert.deepEqual([social.width, social.height], [1200, 630]);
+  assert.ok(html.includes(`content="https://yorkerhodes3.github.io/portfolio/${p.socialImage.full}"`));
+  for (const link of p.evidence.links) {
+    const path = new URL(link.url).pathname.replace(/^\/portfolio\//, '');
+    assert.ok(existsSync(resolve(ROOT, 'dist', path)), 'each public screenshot evidence link resolves to a built asset');
+  }
+});
+
 test('dashboard filters, groups and project gallery work in a browser', { skip: !ready && 'run npm run build first' }, async () => {
   process.chdir(ROOT);
   const snap = JSON.parse(readFileSync('catalog/snapshot.json', 'utf8'));
@@ -62,8 +91,8 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.goto(`${origin}/`);
     assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
-    assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Open Source Portfolio · work since Jan 2026');
-    assert.match(await page.locator('.hero').textContent(), /Private and proprietary work is not included/);
+    assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Open Source & Case Study Portfolio · work since Jan 2026');
+    assert.match(await page.locator('.hero').textContent(), /explicitly approved case studies with private source/);
     assert.doesNotMatch(await page.locator('.hero').textContent(), /NYU Center for Global Affairs/);
     const volume = page.locator('.lens').nth(0);
     assert.doesNotMatch(await volume.textContent(), /NYU Center for Global Affairs/);
@@ -158,11 +187,11 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     await page.focus('.gallery .stage');
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('.gallery .pos').innerText(), `${((idx + 1) % 3) + 1} / 3`);
-    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), new URL(p.media[p.defaultImageId].full, 'https://yorkerhodes3.github.io/portfolio/').href);
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), new URL(p.socialImage?.full || p.media[p.defaultImageId].full, 'https://yorkerhodes3.github.io/portfolio/').href);
 
     // Accessibility: no WCAG 2.1 A/AA violations on the dashboard or a project page.
     const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
-    for (const path of ['/', `/p/${p.id}/`]) {
+    for (const path of ['/', `/p/${p.id}/`, '/p/dtsf/']) {
       await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
       await page.addScriptTag({ content: axe });
       const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
@@ -171,7 +200,7 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
 
     await page.goto(`${origin}/print/portfolio.html`);
     assert.deepEqual(await page.locator('.framework .lens h3').allTextContents(), ['01 · Volume', '02 · Depth', '03 · Domains', '04 · Methods', '05 · Type']);
-    assert.match(await page.locator('.cover').textContent(), /Open Source Portfolio|Private and proprietary work is not included/);
+    assert.match(await page.locator('.cover').textContent(), /Open Source & Case Study Portfolio/);
     assert.match(await page.locator('.framework .lens').nth(1).textContent(), new RegExp(`Built / Co-built ${snap.counts.byRole.built + snap.counts.byRole['co-built']}`));
     assert.doesNotMatch(await page.locator('.framework .lens').nth(1).textContent(), /Directed/);
     assertOrder(await page.locator('.sheet.project').evaluateAll(sheets => sheets.map(sheet => sheet.dataset.project)));
