@@ -16,7 +16,7 @@ const DIST = 'dist';
 const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
 const projects = [...snapshot.projects].sort((a, b) => b.contribution.date.localeCompare(a.contribution.date) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 export const DOWNLOADS = [
-  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', edition: snapshot.inventoryDate, available: projects.length > 0 },
+  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', text: 'Every published project, its credits, evidence and default picture.', edition: snapshot.inventoryDate, available: projects.length > 0 },
   { key: 'cv', file: 'yorke-rhodes-cv.pdf', title: 'CV', text: 'A traditional, single-column CV: profile, experience, selected work, education.', edition: career?.edition.revised, available: !!career },
   { key: 'full-bio', file: 'yorke-rhodes-full-bio.pdf', title: 'Full Bio', text: 'A one-page third-person biography.', edition: career?.edition.revised, available: !!career?.fullBio },
   { key: 'speaker-bio', file: 'yorke-rhodes-speaker-bio.pdf', title: 'Speaker Bio', text: 'A short introduction to read aloud before a talk or panel.', edition: career?.edition.revised, available: !!career?.speakerBio },

@@ -34,8 +34,8 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     assert.equal(downloadLabels.length, 6);
     assert.ok(downloadLabels.every(label => !label.includes('(PDF)')), 'download buttons omit the PDF suffix');
     const portfolioDownload = page.locator('.download').filter({ has: page.getByRole('heading', { name: 'Full portfolio', exact: true }) });
-    assert.equal(await portfolioDownload.locator('p:not(.edition)').count(), 0, 'full portfolio has no description');
-    assert.equal(await page.locator('.download p:not(.edition)').count(), 3, 'other download descriptions remain');
+    assert.equal(await portfolioDownload.locator('p:not(.edition)').textContent(), 'Every published project, its credits, evidence and default picture.');
+    assert.equal(await page.locator('.download p:not(.edition)').count(), 4, 'all download descriptions remain');
     assert.deepEqual(await page.locator('.featured-item').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
       'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',
     ]);
