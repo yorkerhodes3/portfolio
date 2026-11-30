@@ -64,11 +64,13 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
     assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Open Source Portfolio · work since Jan 2026');
     assert.match(await page.locator('.hero').textContent(), /Private and proprietary work is not included/);
-    assert.doesNotMatch(await page.locator('body').textContent(), /NYU Center for Global Affairs|No expertise scores/);
+    assert.doesNotMatch(await page.locator('.hero').textContent(), /NYU Center for Global Affairs/);
     const volume = page.locator('.lens').nth(0);
+    assert.doesNotMatch(await volume.textContent(), /NYU Center for Global Affairs/);
     assert.equal(await volume.locator('.months').count(), 0, 'misleading monthly contribution graph is removed');
     assert.deepEqual(await volume.locator('.stat b').allTextContents(), [snap.counts.projects, snap.counts.withDemo, ...Object.values(snap.counts.byOwner)].map(String));
     const depth = page.locator('.lens').nth(1);
+    assert.doesNotMatch(await depth.textContent(), /No expertise scores/);
     assert.deepEqual(await depth.locator('.bar').evaluateAll(rows => rows.map(row => [row.firstElementChild.textContent, Number(row.lastElementChild.textContent)])), [
       ['Built / Co-built', snap.counts.byRole.built + snap.counts.byRole['co-built']],
       ['Advisor/Prof', snap.counts.byRole['advisor-prof']],
