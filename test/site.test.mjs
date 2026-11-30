@@ -30,6 +30,12 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.goto(`${origin}/`);
     assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
+    const downloadLabels = await page.locator('[data-download]').allTextContents();
+    assert.equal(downloadLabels.length, 6);
+    assert.ok(downloadLabels.every(label => !label.includes('(PDF)')), 'download buttons omit the PDF suffix');
+    const portfolioDownload = page.locator('.download').filter({ has: page.getByRole('heading', { name: 'Full portfolio', exact: true }) });
+    assert.equal(await portfolioDownload.locator('p:not(.edition)').count(), 0, 'full portfolio has no description');
+    assert.equal(await page.locator('.download p:not(.edition)').count(), 3, 'other download descriptions remain');
     assert.deepEqual(await page.locator('.featured-item').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
       'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',
     ]);

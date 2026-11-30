@@ -16,7 +16,7 @@ const DIST = 'dist';
 const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
 const projects = [...snapshot.projects].sort((a, b) => b.contribution.date.localeCompare(a.contribution.date) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 export const DOWNLOADS = [
-  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', text: `Every published project, its credits, evidence and default picture, in the Wayfinder style. Always the whole collection, whatever filters are set.`, edition: snapshot.inventoryDate, available: projects.length > 0 },
+  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', edition: snapshot.inventoryDate, available: projects.length > 0 },
   { key: 'cv', file: 'yorke-rhodes-cv.pdf', title: 'CV', text: 'A traditional, single-column CV: profile, experience, selected work, education.', edition: career?.edition.revised, available: !!career },
   { key: 'full-bio', file: 'yorke-rhodes-full-bio.pdf', title: 'Full Bio', text: 'A one-page third-person biography.', edition: career?.edition.revised, available: !!career?.fullBio },
   { key: 'speaker-bio', file: 'yorke-rhodes-speaker-bio.pdf', title: 'Speaker Bio', text: 'A short introduction to read aloud before a talk or panel.', edition: career?.edition.revised, available: !!career?.speakerBio },
@@ -99,7 +99,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <h1 class="sr-only">${esc(site.name)} · Portfolio</h1>
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
-  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio (PDF)</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV (PDF)</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
 
@@ -145,7 +145,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 
 <section class="band" id="downloads" aria-labelledby="downloads-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">Take it with you</span><h2 id="downloads-h">Downloads</h2><p class="lede">PDFs for offline reading. Text is selectable, and pictures are embedded.</p></div>
-  <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>Download ${esc(d.title)} (PDF)</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
+  <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>Download ${esc(d.title)}</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
 </div></section>
 </main>
 ${siteFooter(snapshot)}
