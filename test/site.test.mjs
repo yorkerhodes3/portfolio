@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
-import { featuredProjects } from '../src/build/html.mjs';
+import { featuredProjects, depthRoles } from '../src/build/html.mjs';
+import { compareProjects } from '../src/site/js/project-order.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ready = existsSync(resolve(ROOT, 'dist/index.html'));
@@ -20,9 +21,40 @@ test('featured projects honor the flag and reject invalid selections', () => {
   }
 });
 
+test('project sorting keeps builders first even when advisory work is newer or alphabetically earlier', () => {
+  const projects = [
+    { id: 'advisor', title: 'Aardvark', contribution: { role: 'advisor-prof', date: '2026-11-30' } },
+    { id: 'built', title: 'Alpha', contribution: { role: 'built', date: '2026-02-01' } },
+    { id: 'co-built', title: 'Zebra', contribution: { role: 'co-built', date: '2026-03-01' } },
+    { id: 'directed', title: 'Before', contribution: { role: 'directed', date: '2026-12-01' } },
+  ];
+  assert.deepEqual([...projects].sort(compareProjects).map(p => p.id), ['co-built', 'built', 'advisor', 'directed']);
+  assert.deepEqual([...projects].sort((a, b) => compareProjects(a, b, 'title')).map(p => p.id), ['built', 'co-built', 'advisor', 'directed']);
+});
+
+test('Depth combines builder counts and omits empty roles without changing project credits', () => {
+  const roles = { built: 'Built', 'co-built': 'Co-built', directed: 'Directed', 'advisor-prof': 'Advisor/Prof' };
+  const counts = { built: 3, 'co-built': 2, 'advisor-prof': 4 };
+  assert.deepEqual(depthRoles(counts, roles), [['Built / Co-built', 5], ['Advisor/Prof', 4]]);
+  assert.equal(counts.built, 3);
+  assert.deepEqual(depthRoles({ 'co-built': 2, directed: 1 }, roles), [['Built / Co-built', 2], ['Directed', 1]]);
+});
+
 test('dashboard filters, groups and project gallery work in a browser', { skip: !ready && 'run npm run build first' }, async () => {
   process.chdir(ROOT);
   const snap = JSON.parse(readFileSync('catalog/snapshot.json', 'utf8'));
+  const byId = new Map(snap.projects.map(p => [p.id, p]));
+  const assertOrder = (ids, sort = 'newest') => {
+    const rank = p => ['built', 'co-built'].includes(p.contribution.role) ? 0 : p.contribution.role === 'advisor-prof' ? 1 : 2;
+    const projects = ids.map(id => byId.get(id));
+    for (let i = 1; i < projects.length; i++) {
+      const [a, b] = [projects[i - 1], projects[i]];
+      assert.ok(rank(a) <= rank(b), 'builders precede advisors in every list');
+      if (rank(a) !== rank(b)) continue;
+      if (sort === 'title') assert.ok(a.title.localeCompare(b.title) <= 0, 'titles ascend within each role group');
+      else assert.ok(a.contribution.date >= b.contribution.date, 'dates descend within each role group');
+    }
+  };
   const server = await startServer('dist', 0);
   const browser = await chromium.launch({ executablePath: chromePath() });
   try {
@@ -30,6 +62,17 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.goto(`${origin}/`);
     assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
+    assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Open Source Portfolio · work since Jan 2026');
+    assert.match(await page.locator('.hero').textContent(), /Private and proprietary work is not included/);
+    assert.doesNotMatch(await page.locator('body').textContent(), /NYU Center for Global Affairs|No expertise scores/);
+    const volume = page.locator('.lens').nth(0);
+    assert.equal(await volume.locator('.months').count(), 0, 'misleading monthly contribution graph is removed');
+    assert.deepEqual(await volume.locator('.stat b').allTextContents(), [snap.counts.projects, snap.counts.withDemo, ...Object.values(snap.counts.byOwner)].map(String));
+    const depth = page.locator('.lens').nth(1);
+    assert.deepEqual(await depth.locator('.bar').evaluateAll(rows => rows.map(row => [row.firstElementChild.textContent, Number(row.lastElementChild.textContent)])), [
+      ['Built / Co-built', snap.counts.byRole.built + snap.counts.byRole['co-built']],
+      ['Advisor/Prof', snap.counts.byRole['advisor-prof']],
+    ]);
     const downloadLabels = await page.locator('[data-download]').allTextContents();
     assert.equal(downloadLabels.length, 6);
     assert.ok(downloadLabels.every(label => !label.includes('(PDF)')), 'download buttons omit the PDF suffix');
@@ -62,6 +105,19 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const visible = () => page.locator('#cards li.card').count();
     assert.equal(await visible(), snap.projects.length);
     assert.equal(await page.locator('#clear').isVisible(), false, 'no Clear filters button without filters');
+    assertOrder(await page.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id)));
+    const staticPage = await browser.newPage({ javaScriptEnabled: false });
+    await staticPage.goto(`${origin}/`);
+    assertOrder(await staticPage.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id)));
+    await staticPage.close();
+    await page.selectOption('#sort', 'title');
+    assertOrder(await page.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id)), 'title');
+    for (const group of ['method', 'domain', 'kind']) {
+      await page.selectOption('#group', group);
+      const lists = await page.locator('#cards ul.cards').evaluateAll(lists => lists.map(list => [...list.children].map(card => card.dataset.id)));
+      for (const ids of lists) assertOrder(ids, 'title');
+    }
+    await page.goto(`${origin}/`);
 
     // Pick a method and a domain that co-occur, then expect exactly their intersection.
     const p0 = snap.projects[0];
@@ -70,6 +126,7 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     await page.click(`[data-facet="m"][data-tag="${m}"]`);
     await page.click(`[data-facet="d"][data-tag="${d}"]`);
     assert.equal(await visible(), expected);
+    assertOrder(await page.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id)));
     assert.match(await page.locator('#status-text').innerText(), new RegExp(`Showing ${expected} of ${snap.projects.length}`));
     assert.match(page.url(), new RegExp(`m=${m}`));
 
@@ -112,6 +169,10 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
 
     await page.goto(`${origin}/print/portfolio.html`);
     assert.deepEqual(await page.locator('.framework .lens h3').allTextContents(), ['01 · Volume', '02 · Depth', '03 · Domains', '04 · Methods', '05 · Type']);
+    assert.match(await page.locator('.cover').textContent(), /Open Source Portfolio|Private and proprietary work is not included/);
+    assert.match(await page.locator('.framework .lens').nth(1).textContent(), new RegExp(`Built / Co-built ${snap.counts.byRole.built + snap.counts.byRole['co-built']}`));
+    assert.doesNotMatch(await page.locator('.framework .lens').nth(1).textContent(), /Directed/);
+    assertOrder(await page.locator('.sheet.project').evaluateAll(sheets => sheets.map(sheet => sheet.dataset.project)));
 
     // Narrow screen: no horizontal page scroll.
     await page.setViewportSize({ width: 320, height: 800 });

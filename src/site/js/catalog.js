@@ -1,5 +1,7 @@
 // Catalog filtering (SPECIFICATION FR-03): any selected tag within a facet, all facets together.
 // Cards are pre-rendered; this script only shows, orders and groups them. State lives in the URL.
+import { compareProjects } from './project-order.js';
+
 const data = JSON.parse(document.getElementById('catalog-data').textContent);
 const FACETS = { m: 'methods', d: 'domains', k: 'kinds' };
 const LABEL = { m: data.labels.method, d: data.labels.domain, k: data.labels.kind };
@@ -30,8 +32,7 @@ function writeUrl() {
   try { sessionStorage.setItem('portfolio:catalog', search); } catch { /* storage disabled */ }
 }
 const matches = p => Object.entries(FACETS).every(([f, key]) => !state[f].size || p[key].some(t => state[f].has(t)));
-const order = (a, b) => state.sort === 'title' ? a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
-  : b.date.localeCompare(a.date) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+const order = (a, b) => compareProjects(a, b, state.sort);
 
 function render() {
   const shown = data.projects.filter(matches).sort(order);

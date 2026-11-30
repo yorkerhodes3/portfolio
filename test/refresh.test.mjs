@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync, statSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -44,13 +44,14 @@ test('roles follow commit history: only others → Advisor/Prof, ≥80% Yorke �
 });
 
 // Offline refresh fixtures: drafts with local pictures, run in a temporary working directory.
-async function fixture() {
+async function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'refresh-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const d of ['catalog/projects', 'src']) mkdirSync(join(dir, d), { recursive: true });
   cpSync(join(ROOT, 'src'), join(dir, 'src'), { recursive: true });
   cpSync(join(ROOT, 'catalog/schema'), join(dir, 'catalog/schema'), { recursive: true });
   cpSync(join(ROOT, 'catalog/tags.json'), join(dir, 'catalog/tags.json'));
-  try { execFileSync('ln', ['-s', join(ROOT, 'node_modules'), join(dir, 'node_modules')]); } catch { /* exists */ }
+  symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   const hidden = 'yorkerhodes3/secret-thing';
   writeFileSync(join(dir, 'catalog/exclusions.json'), JSON.stringify({ sha256: [createHash('sha256').update(hidden).digest('hex')] }));
   writeFileSync(join(dir, 'catalog/dispositions.json'), JSON.stringify({ excluded: { 'yorkerhodes3/portfolio': 'This portfolio.' }, duplicates: {}, withdrawn: {} }));
@@ -61,13 +62,13 @@ async function fixture() {
     for (const n of [1, 2, 3]) await sharp({ create: { width: 800, height: 450, channels: 3, background: { r: 20 * n, g: 12, b: 26 } } }).png().toFile(join(d, `i${n}.png`));
     writeFileSync(join(dir, 'catalog/projects', id, 'portfolio.json'), JSON.stringify(record({ id, title: id, repo: `yorkerhodes3/${id}`, methodTags: tags, links: { source: `https://github.com/yorkerhodes3/${id}` } })));
   }
-  const run = () => execFileSync(process.execPath, ['src/refresh/refresh.mjs', '--offline'], { cwd: dir, encoding: 'utf8' });
+  const run = (args = ['--offline']) => execFileSync(process.execPath, ['src/refresh/refresh.mjs', ...args], { cwd: dir, encoding: 'utf8' });
   const snap = () => JSON.parse(readFileSync(join(dir, 'catalog/snapshot.json'), 'utf8'));
   return { dir, run, snap };
 }
 
-test('refresh: distinct counts, exclusions, and an unchanged rerun produces identical content', async () => {
-  const f = await fixture();
+test('refresh: distinct counts, exclusions, and an unchanged rerun produces identical content', async t => {
+  const f = await fixture(t);
   f.run();
   const first = readFileSync(join(f.dir, 'catalog/snapshot.json'), 'utf8');
   const s = JSON.parse(first);
@@ -82,8 +83,46 @@ test('refresh: distinct counts, exclusions, and an unchanged rerun produces iden
   assert.equal(readFileSync(join(f.dir, 'catalog/snapshot.json'), 'utf8'), first, 'rerun without input changes');
 });
 
-test('refresh: a malformed revision keeps the last approved record; a withdrawal removes it', async () => {
-  const f = await fixture();
+test('refresh: inventory date advances on a successful online listing, not offline or incomplete runs', async t => {
+  const f = await fixture(t);
+  writeFileSync(join(f.dir, 'src/lib/github.mjs'), `
+    import { existsSync } from 'node:fs';
+    export async function listOwnerRepos(owner) {
+      if (owner === 'Ethical-Tech-CoLab') {
+        if (existsSync('listing-failed')) throw new Error('fixture listing failure');
+        return [];
+      }
+      return ['alpha', 'beta'].map(id => ({
+        full_name: 'yorkerhodes3/' + id, default_branch: 'main',
+        created_at: '2026-03-01', pushed_at: '2026-03-01',
+      }));
+    }
+    export async function fileOrNull() { return null; }
+    export async function gh() { throw new Error('unexpected GitHub call in fixture'); }
+    export function pagesUrl(repo) { return 'https://yorkerhodes3.github.io/' + repo.split('/')[1] + '/'; }
+  `);
+  f.run();
+  const before = f.snap();
+  const oldDate = '2026-03-01';
+  const resetDate = () => writeFileSync(join(f.dir, 'catalog/snapshot.json'), JSON.stringify({ ...f.snap(), inventoryDate: oldDate }));
+  resetDate();
+  f.run(['--no-links']);
+  assert.equal(f.snap().inventoryDate, new Date().toISOString().slice(0, 10), 'successful unchanged inventory gets the refresh date');
+  assert.equal(f.snap().complete, true);
+  assert.deepEqual(f.snap().projects, before.projects);
+  assert.deepEqual(f.snap().counts, before.counts);
+  resetDate();
+  f.run();
+  assert.equal(f.snap().inventoryDate, oldDate, 'offline rebuild does not claim a newer inventory');
+  assert.equal(f.snap().complete, false);
+  writeFileSync(join(f.dir, 'listing-failed'), '');
+  f.run(['--no-links']);
+  assert.equal(f.snap().inventoryDate, oldDate, 'partial listing does not claim a newer inventory');
+  assert.equal(f.snap().complete, false);
+});
+
+test('refresh: a malformed revision keeps the last approved record; a withdrawal removes it', async t => {
+  const f = await fixture(t);
   f.run();
   writeFileSync(join(f.dir, 'catalog/projects/alpha/portfolio.json'), JSON.stringify(record({ methodTags: ['not-a-tag'] })));
   f.run();
@@ -96,8 +135,8 @@ test('refresh: a malformed revision keeps the last approved record; a withdrawal
   assert.equal(f.snap().counts.projects, 1);
 });
 
-test('refresh: an unreadable draft or a stolen id never removes or replaces an approved project', async () => {
-  const f = await fixture();
+test('refresh: an unreadable draft or a stolen id never removes or replaces an approved project', async t => {
+  const f = await fixture(t);
   f.run();
   const before = f.snap().projects.find(p => p.id === 'alpha');
   writeFileSync(join(f.dir, 'catalog/projects/alpha/portfolio.json'), '{ "not": json');

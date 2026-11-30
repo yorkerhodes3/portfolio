@@ -4,6 +4,14 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const monthLabel = ym => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const longDate = d => { const [y, m, day] = d.split('-'); return `${MONTHS[Number(m) - 1]} ${Number(day)}, ${y}`; };
 
+export function depthRoles(counts, roles) {
+  return [
+    ['Built / Co-built', (counts.built || 0) + (counts['co-built'] || 0)],
+    ...Object.entries(roles).filter(([key]) => !['built', 'co-built'].includes(key))
+      .map(([key, label]) => [label, counts[key] || 0]),
+  ].filter(([, count]) => count > 0);
+}
+
 export function featuredProjects(config, projects) {
   const ids = config?.enabled ? config.projects : [];
   if (!Array.isArray(ids) || ids.length > 3 || new Set(ids).size !== ids.length) throw new Error('Featured projects must be a list of at most three distinct IDs');
@@ -51,7 +59,7 @@ export function siteHeader(prefix, current) {
 
 export function siteFooter(snapshot) {
   return `<footer class="site-foot"><div class="wrap">
-  <p>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong>: public work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}.${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
+  <p>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong>: publicly visible open-source work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}. Private and proprietary work is not included.${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
   <p>Each project is described by its own <code>portfolio.json</code>; roles and credits come from repository history and the project's own documentation. Student work is credited to the students, with Yorke as Advisor/Prof. Screenshots were captured from the projects' own sites. <a href="https://github.com/yorkerhodes3/portfolio">Source, refresh function and corrections</a>.</p>
 </div></footer>`;
 }

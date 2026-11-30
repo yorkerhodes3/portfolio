@@ -1,6 +1,8 @@
 // Renders the portfolio's own favicon and share image into src/site/brand/ (committed).
 // Usage: node src/build/brand-assets.mjs
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 import { chromePath } from './capture.mjs';
@@ -37,7 +39,7 @@ export async function renderShareImage({ eyebrow, title, line, foot, out, brand 
   await sharp(png).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(out);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  await renderShareImage({ eyebrow: 'Portfolio · work since January 2026', title: site.name, line: site.bioLine, foot: 'AI · agentic workloads · commerce · blockchain · decision models · edge hardware', out: 'src/site/brand/og.png' });
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  await renderShareImage({ eyebrow: 'Open Source Portfolio · work since January 2026', title: site.name, line: site.bioLine, foot: 'AI · agentic workloads · commerce · blockchain · decision models · edge hardware', out: 'src/site/brand/og.png' });
   console.log('brand assets written to src/site/brand/');
 }

@@ -2,7 +2,7 @@
 
 > I make complex decisions testable, from what an AI agent can share to where a model helps predict outcomes, to where a 3rd party risk can break a company.
 
-**Live site:** <https://yorkerhodes3.github.io/portfolio/> · Work since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab), filterable by method, domain and type, with four PDF downloads: the full illustrated portfolio, a traditional CV, a Full Bio and a Speaker Bio.
+**Live site:** <https://yorkerhodes3.github.io/portfolio/> · Publicly visible open-source work since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab), filterable by method, domain and type, with four PDF downloads: the full illustrated portfolio, a traditional CV, a Full Bio and a Speaker Bio. Private and proprietary work is not included in the project catalog.
 
 The project follows the Ethical Tech CoLab [project-startup-guide](https://github.com/Ethical-Tech-CoLab/project-startup-guide): [CONCEPT-IDEA](CONCEPT-IDEA.md) → [SPECIFICATION](SPECIFICATION.md) → [PLAN](PLAN.md) → [BACKLOG](BACKLOG.md), each reviewed before building. The visual style is [Wayfinder](https://yorkerhodes3.github.io/agentic-ontology/style-guide.html)'s default CoLab theme.
 
@@ -19,6 +19,9 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 - **Nothing publishes without review.** The refresh writes `catalog/snapshot.json` and [catalog/refresh-report.md](catalog/refresh-report.md); merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
 - Visitors read the approved snapshot; the site makes no GitHub calls, uses no tracking and needs no account.
 - The framework reads Volume, Depth, Domains, Methods, then Type on the dashboard and in the full portfolio PDF. Featured projects use 16:9 previews that show the whole screenshot without cropping.
+- Volume shows distinct projects, demo links and owner totals. There is no monthly graph: records date the latest contribution, not the project's start. Depth combines Built and Co-built and omits roles with zero projects; individual project credits retain the original role.
+- Project lists put Built/Co-built work first, then Advisor/Prof work, in both the site and exports. Date or title sorting applies within these role groups, including filtered and grouped results.
+- **Inventory date:** `catalog/snapshot.json` supplies `inventoryDate` everywhere the portfolio says “inventory as of,” and for the full portfolio PDF's edition. `npm run refresh` sets it to the current UTC date after successfully listing both public source accounts, even if project content is unchanged. Offline and incomplete runs retain the previous date and mark coverage incomplete. Rebuilding alone does not advance it; CV and bio edition dates remain tied to the approved career record.
 
 ## Common tasks
 

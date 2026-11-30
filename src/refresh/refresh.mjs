@@ -202,8 +202,8 @@ const counts = {
   byKind: count(p => p.kind), byRole: count(p => p.contribution.role), byEvidence: count(p => p.evidence.level),
   byMethod: count(p => p.methodTags), byDomain: count(p => p.domainTags),
 };
-const contentChanged = report.new.length || report.changed.length || report.withdrawn.length || kept.length !== previous.projects.length;
-const snapshot = { schemaVersion: 1, inventoryDate: contentChanged || !previous.inventoryDate ? today : previous.inventoryDate, cutoff: CUTOFF, owners: OWNERS, complete: !warnings.some(w => w.startsWith('Incomplete')), counts, projects: kept };
+const complete = !OFFLINE && failedOwners.size === 0;
+const snapshot = { schemaVersion: 1, inventoryDate: complete || !previous.inventoryDate ? today : previous.inventoryDate, cutoff: CUTOFF, owners: OWNERS, complete, counts, projects: kept };
 
 writeJson('catalog/snapshot.json', snapshot);
 writeJson('catalog/inventory.json', { $comment: 'Every candidate and its disposition. Public: reasons are neutral.', privateExclusions: hiddenCount, candidates: inventory });

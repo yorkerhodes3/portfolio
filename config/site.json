@@ -7,7 +7,7 @@
     "projects": ["agentic-language-development", "agentic-ontology", "neocloud-supply-os"]
   },
   "bioLine": "I make complex decisions testable, from what an AI agent can share to where a model helps predict outcomes, to where a 3rd party risk can break a company.",
-  "headline": "Director, Digital Transformation, Traceability at Microsoft · Cofounder, Blockchain at Microsoft · Adjunct Professor, NYU Center for Global Affairs · Founder, Ethical Tech CoLab",
+  "headline": "Director, Digital Transformation, Traceability at Microsoft · Cofounder, Blockchain at Microsoft · Adjunct Professor, NYU · Founder, Ethical Tech CoLab",
   "siteUrl": "https://yorkerhodes3.github.io/portfolio/",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yorkerhodes" },
@@ -17,6 +17,6 @@
   "location": "New York City Metropolitan Area",
   "accounts": {
     "yorkerhodes3": "Personal projects",
-    "Ethical-Tech-CoLab": "Ethical Tech CoLab (NYU Center for Global Affairs)"
+    "Ethical-Tech-CoLab": "Ethical Tech CoLab"
   }
 }

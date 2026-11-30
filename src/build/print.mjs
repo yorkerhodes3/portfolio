@@ -1,4 +1,4 @@
-import { esc, longDate, plural } from './html.mjs';
+import { esc, longDate, plural, depthRoles } from './html.mjs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const ym = v => v == null ? 'Present' : /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`;
@@ -37,10 +37,11 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   return `${pageHead(`${site.name} · Full portfolio · ${snapshot.inventoryDate}`, 'print-portfolio.css')}<body>
 <section class="sheet cover">
   <div class="grid-bg"></div>
-  <span class="eyebrow">Portfolio · work since ${esc(longDate(snapshot.cutoff))}</span>
+  <span class="eyebrow">Open Source Portfolio · work since ${esc(longDate(snapshot.cutoff))}</span>
   <h1>${esc(site.name)}</h1>
   <p class="bio">${esc(site.bioLine)}</p>
   <p class="headline">${esc(site.headline)}</p>
+  <p class="dim">Publicly visible open-source work only. Private and proprietary work is not included.</p>
   <div class="cover-stats"><div><b>${c.projects}</b><span>projects</span></div><div><b>${c.withDemo}</b><span>demo links</span></div><div><b>${Object.keys(c.byDomain).length}</b><span>domains</span></div><div><b>${Object.keys(c.byMethod).length}</b><span>methods</span></div></div>
   <p class="edition">Edition ${esc(longDate(snapshot.inventoryDate))} · ${esc(site.siteUrl)}</p>
 </section>
@@ -48,14 +49,15 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   <span class="eyebrow">How to read this body of work</span><h2>Five lenses on one catalog</h2>
   <div class="lens-grid">
     <div class="lens"><h3>01 · Volume</h3><p class="big">${c.projects} <span>distinct projects</span></p><p>${Object.entries(c.byOwner).map(([o, n]) => `${n} in ${esc(site.accounts[o] || o)}`).join(' · ')}. ${plural(c.withDemo, 'project')} with a demo link. Inventory of public work in yorkerhodes3 and Ethical-Tech-CoLab as of ${esc(longDate(snapshot.inventoryDate))}; a mirror counts once.</p></div>
-    <div class="lens"><h3>02 · Depth</h3><p>Evidence: ${Object.entries(EVIDENCE).map(([k, l]) => `${l} <b>${c.byEvidence[k] || 0}</b>`).join(' · ')}.</p><p>Yorke's role: ${Object.entries(ROLE).map(([k, l]) => `${l} <b>${c.byRole[k] || 0}</b>`).join(' · ')}. Student work is credited to the students.</p><p>Each project states its problem, a consequential decision and trade-off, dated evidence and a known limitation.</p></div>
+    <div class="lens"><h3>02 · Depth</h3><p>Evidence: ${Object.entries(EVIDENCE).map(([k, l]) => `${l} <b>${c.byEvidence[k] || 0}</b>`).join(' · ')}.</p><p>Yorke's role: ${depthRoles(c.byRole, ROLE).map(([label, count]) => `${esc(label)} <b>${count}</b>`).join(' · ')}. Student work is credited to the students.</p><p>Each project states its problem, a consequential decision and trade-off, dated evidence and a known limitation.</p></div>
     <div class="lens"><h3>03 · Domains</h3>${bars(rank(c.byDomain), DOMAIN)}<p class="dim">Projects carry several tags; counts overlap.</p></div>
     <div class="lens"><h3>04 · Methods</h3>${bars(rank(c.byMethod), METHOD)}</div>
     <div class="lens wide"><h3>05 · Type</h3>${bars(rank(c.byKind), KIND)}</div>
   </div>
 </section>
 <section class="sheet contents">
-  <span class="eyebrow">Contents</span><h2>${c.projects} projects, newest first</h2>
+  <span class="eyebrow">Contents</span><h2>${c.projects} projects, builders first</h2>
+  <p>Built and co-built projects first, then Advisor/Prof work; newest contribution first within each group.</p>
   <table><thead><tr><th>Project</th><th>Type</th><th>Yorke's role</th><th>Evidence</th><th>Updated</th></tr></thead><tbody>
   ${projects.map(p => `<tr><td>${esc(p.title)}</td><td>${esc(KIND[p.kind])}</td><td>${esc(ROLE[p.contribution.role])}</td><td>${esc(EVIDENCE[p.evidence.level])}</td><td>${esc(p.contribution.date)}</td></tr>`).join('')}
   </tbody></table>

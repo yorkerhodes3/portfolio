@@ -2,7 +2,8 @@
 // the career record (career/career.json) and config/site.json. Output: dist/.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects } from './html.mjs';
+import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles } from './html.mjs';
+import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
 
@@ -14,7 +15,7 @@ const checks = existsSync('catalog/checks.json') ? read('catalog/checks.json') :
 const career = existsSync('career/career.json') ? read('career/career.json') : null;
 const DIST = 'dist';
 const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
-const projects = [...snapshot.projects].sort((a, b) => b.contribution.date.localeCompare(a.contribution.date) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+const projects = [...snapshot.projects].sort(compareProjects);
 export const DOWNLOADS = [
   { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', text: 'Every published project, its credits, evidence and default picture.', edition: snapshot.inventoryDate, available: projects.length > 0 },
   { key: 'cv', file: 'yorke-rhodes-cv.pdf', title: 'CV', text: 'A traditional, single-column CV: profile, experience, selected work, education.', edition: career?.edition.revised, available: !!career },
@@ -74,16 +75,13 @@ const sorted = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1] || a[
 
 function dashboard() {
   const c = snapshot.counts;
-  const months = [];
-  for (let m = 1; m <= 12; m++) { const ym = `${snapshot.cutoff.slice(0, 4)}-${String(m).padStart(2, '0')}`; if (ym <= snapshot.inventoryDate.slice(0, 7)) months.push([ym, c.byMonth[ym] || 0]); }
-  const maxMonth = Math.max(1, ...months.map(m => m[1]));
   const liveDemos = projects.filter(p => demoState(p)?.live).length;
   const featured = featuredProjects(site.featured, projects);
   const chips = (facet, labels, counts) => Object.keys(labels).filter(k => counts[k]).map(k => `<button type="button" class="chip" data-facet="${facet}" data-tag="${esc(k)}" aria-pressed="false">${esc(labels[k])} <span class="n">${counts[k]}</span></button>`).join('');
-  const catalogData = { projects: projects.map(p => ({ id: p.id, title: p.title, date: p.contribution.date, methods: p.methodTags, domains: p.domainTags, kinds: [p.kind] })), labels: { method: METHOD, domain: DOMAIN, kind: KIND } };
-  const description = `${site.name}: ${c.projects} projects since ${longDate(snapshot.cutoff)} across AI, agentic systems, commerce, blockchain, decision models and edge hardware. ${site.bioLine}`;
+  const catalogData = { projects: projects.map(p => ({ id: p.id, title: p.title, contribution: { role: p.contribution.role, date: p.contribution.date }, methods: p.methodTags, domains: p.domainTags, kinds: [p.kind] })), labels: { method: METHOD, domain: DOMAIN, kind: KIND } };
+  const description = `${site.name}: ${c.projects} open-source projects since ${longDate(snapshot.cutoff)} across AI, agentic systems, commerce, blockchain, decision models and edge hardware. ${site.bioLine}`;
   return `<!doctype html><html lang="en"><head>
-${head({ title: `${site.name} · Portfolio`, description, canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: `${site.name} portfolio: ${site.bioLine}`, prefix: '' })}
+${head({ title: `${site.name} · Open Source Portfolio`, description, canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: `${site.name} open-source portfolio: ${site.bioLine}`, prefix: '' })}
 </head><body>
 ${siteHeader('', 'home')}
 <main id="main">
@@ -95,10 +93,11 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   }).join('')}</div>
 </div></section>` : ''}
 <section class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
-  <span class="eyebrow">Portfolio · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
-  <h1 class="sr-only">${esc(site.name)} · Portfolio</h1>
+  <span class="eyebrow">Open Source Portfolio · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
+  <h1 class="sr-only">${esc(site.name)} · Open Source Portfolio</h1>
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
+  <p class="note">Publicly visible open-source work only. Private and proprietary work is not included.</p>
   <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
@@ -107,13 +106,12 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <div class="section-head"><span class="eyebrow">How to read this body of work</span><h2 id="framework-h">Five lenses on <span class="display-em">one catalog</span></h2>
   <p class="lede">Volume, depth, domains, methods and type all read from the same reviewed records. Select any bar to filter the work below.</p></div>
   <div class="lenses">
-    <article class="panel lens"><h3><span class="k">01</span>Volume</h3><p class="q">How much, when, and where it lives.</p>
+    <article class="panel lens"><h3><span class="k">01</span>Volume</h3><p class="q">How much, and where it lives.</p>
       <div class="stat-row"><div class="stat"><b>${c.projects}</b><span>distinct projects</span></div><div class="stat"><b>${c.withDemo}</b><span>with a demo link${liveDemos ? ` (${liveDemos} verified live)` : ''}</span></div>${Object.entries(c.byOwner).map(([o, n]) => `<div class="stat"><b>${n}</b><span>${esc(site.accounts[o] || o)}</span></div>`).join('')}</div>
-      <div class="months" role="img" aria-label="Projects by month of latest contribution: ${months.map(([m, n]) => `${monthLabel(m)} ${n}`).join(', ')}">${months.map(([m, n]) => `<div class="m"><i style="height:${Math.max(3, 80 * n / maxMonth)}px"></i>${monthLabel(m).slice(0, 3)}</div>`).join('')}</div>
-      <p class="note">By month of each project's latest contribution. A mirror or second copy of a repository counts once.</p></article>
-    <article class="panel lens"><h3><span class="k">02</span>Depth</h3><p class="q">What the evidence shows, and who did the work. No expertise scores.</p>
+      <p class="note">A mirror or second copy of a repository counts once.</p></article>
+    <article class="panel lens"><h3><span class="k">02</span>Depth</h3><p class="q">What the evidence shows, and who did the work.</p>
       <div class="ladder">${Object.entries(EVIDENCE).map(([k, l]) => `<div><b>${c.byEvidence[k] || 0}</b><span>${esc(l)}</span></div>`).join('')}</div>
-      <div class="bars">${Object.entries(ROLE).map(([k, l]) => `<div class="bar"><span>${esc(l)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * (c.byRole[k] || 0) / c.projects).toFixed(1)}%"></div></div><span class="v">${c.byRole[k] || 0}</span></div>`).join('')}</div>
+      <div class="bars">${depthRoles(c.byRole, ROLE).map(([label, count]) => `<div class="bar"><span>${esc(label)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * count / c.projects).toFixed(1)}%"></div></div><span class="v">${count}</span></div>`).join('')}</div>
       <p class="note">Every project page states the problem, a consequential decision and its trade-off, dated evidence and a known limitation.</p></article>
     <article class="panel lens"><h3><span class="k">03</span>Domains</h3><p class="q">The domain problems the work serves.</p>
       ${bars(sorted(c.byDomain), 'd', DOMAIN)}
@@ -127,13 +125,13 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 
 <section class="band" id="work" aria-labelledby="work-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">The work</span><h2 id="work-h">Filter by <span class="display-em">method, domain or type</span></h2>
-  <p class="lede">Choose any tags: projects match any selected tag within a group and every group you use.</p></div>
+  <p class="lede">Built and co-built projects appear first, then Advisor/Prof work. Choose any tags: projects match any selected tag within a group and every group you use.</p></div>
   <div id="filters" class="filters panel" hidden>
     <fieldset class="facet"><legend>Methods</legend><div class="chips">${chips('m', METHOD, c.byMethod)}</div></fieldset>
     <fieldset class="facet"><legend>Domains</legend><div class="chips">${chips('d', DOMAIN, c.byDomain)}</div></fieldset>
     <fieldset class="facet"><legend>Type</legend><div class="chips">${chips('k', KIND, c.byKind)}</div></fieldset>
     <div class="controls">
-      <label>Sort<select id="sort"><option value="newest">Newest contribution first</option><option value="title">Title A–Z</option></select></label>
+      <label>Sort within roles<select id="sort"><option value="newest">Newest contribution first</option><option value="title">Title A–Z</option></select></label>
       <label>Group<select id="group"><option value="none">No grouping</option><option value="method">By method</option><option value="domain">By domain</option><option value="kind">By type</option></select></label>
     </div>
   </div>
@@ -224,7 +222,7 @@ for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p));
 out('404.html', notFound());
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));
 if (career) {
-  const selected = career.selectedProjects.map(id => projects.find(p => p.id === id)).filter(Boolean);
+  const selected = career.selectedProjects.map(id => projects.find(p => p.id === id)).filter(Boolean).sort(compareProjects);
   out('print/cv.html', renderCv({ site, career, selected, vocab }));
   out('print/full-bio.html', renderFullBio({ site, career }));
   out('print/speaker-bio.html', renderSpeakerBio({ site, career }));
