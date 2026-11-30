@@ -67,7 +67,7 @@ a.tag:hover { color: var(--fg); }
 .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .featured-item { position: relative; display: block; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--card); text-decoration: none; }
 .featured-item:hover { border-color: var(--border-strong); }
-.featured-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.featured-item img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: top; }
 .featured-item > span:not(.sr-only) { display: block; padding: 8px 12px; color: var(--fg); font: 400 22px/1 var(--font-display); text-transform: uppercase; }
 .hero { position: relative; padding: 32px 0 48px; overflow: hidden; }
 .hero .bio-line { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.02; letter-spacing: 0.02em; max-width: 36ch; margin: 22px 0 18px; color: var(--fg); }

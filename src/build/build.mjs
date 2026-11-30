@@ -105,7 +105,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 
 <section class="band" id="framework" aria-labelledby="framework-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">How to read this body of work</span><h2 id="framework-h">Five lenses on <span class="display-em">one catalog</span></h2>
-  <p class="lede">Volume, depth, type, methods and domains all read from the same reviewed records. Select any bar to filter the work below.</p></div>
+  <p class="lede">Volume, depth, domains, methods and type all read from the same reviewed records. Select any bar to filter the work below.</p></div>
   <div class="lenses">
     <article class="panel lens"><h3><span class="k">01</span>Volume</h3><p class="q">How much, when, and where it lives.</p>
       <div class="stat-row"><div class="stat"><b>${c.projects}</b><span>distinct projects</span></div><div class="stat"><b>${c.withDemo}</b><span>with a demo link${liveDemos ? ` (${liveDemos} verified live)` : ''}</span></div>${Object.entries(c.byOwner).map(([o, n]) => `<div class="stat"><b>${n}</b><span>${esc(site.accounts[o] || o)}</span></div>`).join('')}</div>
@@ -115,13 +115,13 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
       <div class="ladder">${Object.entries(EVIDENCE).map(([k, l]) => `<div><b>${c.byEvidence[k] || 0}</b><span>${esc(l)}</span></div>`).join('')}</div>
       <div class="bars">${Object.entries(ROLE).map(([k, l]) => `<div class="bar"><span>${esc(l)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * (c.byRole[k] || 0) / c.projects).toFixed(1)}%"></div></div><span class="v">${c.byRole[k] || 0}</span></div>`).join('')}</div>
       <p class="note">Every project page states the problem, a consequential decision and its trade-off, dated evidence and a known limitation.</p></article>
-    <article class="panel lens"><h3><span class="k">03</span>Type</h3><p class="q">Research, models, tools, infrastructure and applications.</p>${bars(sorted(c.byKind), 'k', KIND)}</article>
+    <article class="panel lens"><h3><span class="k">03</span>Domains</h3><p class="q">The domain problems the work serves.</p>
+      ${bars(sorted(c.byDomain), 'd', DOMAIN)}
+      <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
     <article class="panel lens"><h3><span class="k">04</span>Methods</h3><p class="q">Methods used across the work.</p>
       ${bars(sorted(c.byMethod), 'm', METHOD)}
       <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
-    <article class="panel lens"><h3><span class="k">05</span>Domains</h3><p class="q">The domain problems the work serves.</p>
-      ${bars(sorted(c.byDomain), 'd', DOMAIN)}
-      <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
+    <article class="panel lens"><h3><span class="k">05</span>Type</h3><p class="q">Research, models, tools, infrastructure and applications.</p>${bars(sorted(c.byKind), 'k', KIND)}</article>
   </div>
 </div></section>
 

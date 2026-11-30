@@ -34,9 +34,21 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
       'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',
     ]);
     assert.ok(await page.locator('.featured-item img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0)));
-    assert.deepEqual(await page.locator('.lens h3').allTextContents(), ['01Volume', '02Depth', '03Type', '04Methods', '05Domains']);
+    assert.deepEqual(await page.locator('.lens h3').allTextContents(), ['01Volume', '02Depth', '03Domains', '04Methods', '05Type']);
     assert.equal(await page.locator('.lens .decision').count(), 0);
     assert.ok(await page.locator('.featured-item').last().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'featured projects appear above the fold at desktop size');
+    for (const width of [1280, 768, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const previews = await page.locator('.featured-item img').evaluateAll(imgs => imgs.map(img => {
+        const { width, height } = img.getBoundingClientRect();
+        return { ratio: width / height, fit: getComputedStyle(img).objectFit };
+      }));
+      for (const preview of previews) {
+        assert.ok(Math.abs(preview.ratio - 16 / 9) < 0.01, `16:9 featured preview at ${width}px`);
+        assert.equal(preview.fit, 'contain', `uncropped featured screenshot at ${width}px`);
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${origin}/p/3d-agentic-evacuation-simulation/`);
     assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /3d-agentic-evacuation-simulation\/console\.webp$/);
     assert.match(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /simulation in progress/);
@@ -91,6 +103,9 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
       const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
       assert.deepEqual(r.violations.map(v => `${v.id}: ${v.nodes[0].target}`), [], `axe on ${path}`);
     }
+
+    await page.goto(`${origin}/print/portfolio.html`);
+    assert.deepEqual(await page.locator('.framework .lens h3').allTextContents(), ['01 · Volume', '02 · Depth', '03 · Domains', '04 · Methods', '05 · Type']);
 
     // Narrow screen: no horizontal page scroll.
     await page.setViewportSize({ width: 320, height: 800 });

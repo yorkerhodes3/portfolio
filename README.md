@@ -18,6 +18,7 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 - Until a repository adopts its record, the refresh reads the draft in `catalog/projects/<id>/` and reports it as *pending upstream*.
 - **Nothing publishes without review.** The refresh writes `catalog/snapshot.json` and [catalog/refresh-report.md](catalog/refresh-report.md); merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
 - Visitors read the approved snapshot; the site makes no GitHub calls, uses no tracking and needs no account.
+- The framework reads Volume, Depth, Domains, Methods, then Type on the dashboard and in the full portfolio PDF. Featured projects use 16:9 previews that show the whole screenshot without cropping.
 
 ## Common tasks
 
