@@ -6,9 +6,19 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
+import { featuredProjects } from '../src/build/html.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ready = existsSync(resolve(ROOT, 'dist/index.html'));
+
+test('featured projects honor the flag and reject invalid selections', () => {
+  const projects = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  assert.deepEqual(featuredProjects({ enabled: false, projects: ['missing'] }, projects), []);
+  assert.deepEqual(featuredProjects({ enabled: true, projects: ['b', 'a'] }, projects), [projects[1], projects[0]]);
+  for (const ids of [['a', 'a'], ['missing'], ['a', 'b', 'c', 'd']]) {
+    assert.throws(() => featuredProjects({ enabled: true, projects: ids }, projects));
+  }
+});
 
 test('dashboard filters, groups and project gallery work in a browser', { skip: !ready && 'run npm run build first' }, async () => {
   process.chdir(ROOT);
@@ -18,6 +28,18 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const origin = `http://127.0.0.1:${server.address().port}`;
+    await page.goto(`${origin}/`);
+    assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
+    assert.deepEqual(await page.locator('.featured-item').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
+      'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',
+    ]);
+    assert.ok(await page.locator('.featured-item img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0)));
+    assert.deepEqual(await page.locator('.lens h3').allTextContents(), ['01Volume', '02Depth', '03Type', '04Methods', '05Domains']);
+    assert.equal(await page.locator('.lens .decision').count(), 0);
+    assert.ok(await page.locator('.featured-item').last().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'featured projects appear above the fold at desktop size');
+    await page.goto(`${origin}/p/3d-agentic-evacuation-simulation/`);
+    assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /3d-agentic-evacuation-simulation\/console\.webp$/);
+    assert.match(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /simulation in progress/);
     await page.goto(`${origin}/`);
     const visible = () => page.locator('#cards li.card').count();
     assert.equal(await visible(), snap.projects.length);

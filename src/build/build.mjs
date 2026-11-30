@@ -2,7 +2,7 @@
 // the career record (career/career.json) and config/site.json. Output: dist/.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter } from './html.mjs';
+import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects } from './html.mjs';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
 
@@ -70,7 +70,6 @@ function bars(entries, facet, labels) {
   const max = Math.max(1, ...entries.map(e => e[1]));
   return `<div class="bars">${entries.map(([k, v]) => `<div class="bar"><a href="./?${facet}=${esc(k)}#work" data-apply="${esc(k)}" data-apply-facet="${facet}">${esc(labels[k])}</a><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * v / max).toFixed(1)}%"></div></div><span class="v">${v}</span></div>`).join('')}</div>`;
 }
-const firstSentence = s => { const m = s.match(/^.{40,220}?[.;](?=\s|$)/); return m ? m[0] : s.length > 220 ? `${s.slice(0, 217).replace(/\s+\S*$/, '')}…` : s; };
 const sorted = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
 function dashboard() {
@@ -79,7 +78,7 @@ function dashboard() {
   for (let m = 1; m <= 12; m++) { const ym = `${snapshot.cutoff.slice(0, 4)}-${String(m).padStart(2, '0')}`; if (ym <= snapshot.inventoryDate.slice(0, 7)) months.push([ym, c.byMonth[ym] || 0]); }
   const maxMonth = Math.max(1, ...months.map(m => m[1]));
   const liveDemos = projects.filter(p => demoState(p)?.live).length;
-  const featured = (career?.selectedProjects || []).map(id => projects.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+  const featured = featuredProjects(site.featured, projects);
   const chips = (facet, labels, counts) => Object.keys(labels).filter(k => counts[k]).map(k => `<button type="button" class="chip" data-facet="${facet}" data-tag="${esc(k)}" aria-pressed="false">${esc(labels[k])} <span class="n">${counts[k]}</span></button>`).join('');
   const catalogData = { projects: projects.map(p => ({ id: p.id, title: p.title, date: p.contribution.date, methods: p.methodTags, domains: p.domainTags, kinds: [p.kind] })), labels: { method: METHOD, domain: DOMAIN, kind: KIND } };
   const description = `${site.name}: ${c.projects} projects since ${longDate(snapshot.cutoff)} across AI, agentic systems, commerce, blockchain, decision models and edge hardware. ${site.bioLine}`;
@@ -88,9 +87,16 @@ ${head({ title: `${site.name} · Portfolio`, description, canonical: site.siteUr
 </head><body>
 ${siteHeader('', 'home')}
 <main id="main">
+${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div class="wrap">
+  <h2 id="featured-h" class="sr-only">Featured projects</h2>
+  <div class="featured-grid">${featured.map(p => {
+    const m = defaultMedia(p), img = defaultImage(p);
+    return `<a class="featured-item" href="p/${esc(p.id)}/"><img src="${esc(m.thumb)}" alt="" width="640" height="${Math.round(640 * m.height / m.width)}"><span>${esc(p.title)}</span><span class="sr-only">: ${esc(img.alt)}</span></a>`;
+  }).join('')}</div>
+</div></section>` : ''}
 <section class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
   <span class="eyebrow">Portfolio · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
-  <h1>${esc(site.name)}</h1>
+  <h1 class="sr-only">${esc(site.name)} · Portfolio</h1>
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
   <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio (PDF)</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV (PDF)</a></div>
@@ -98,8 +104,8 @@ ${siteHeader('', 'home')}
 </div></section>
 
 <section class="band" id="framework" aria-labelledby="framework-h"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">How to read this body of work</span><h2 id="framework-h">Four lenses on <span class="display-em">one catalog</span></h2>
-  <p class="lede">Volume, depth, type and focus all read from the same reviewed records. Select any bar to filter the work below.</p></div>
+  <div class="section-head"><span class="eyebrow">How to read this body of work</span><h2 id="framework-h">Five lenses on <span class="display-em">one catalog</span></h2>
+  <p class="lede">Volume, depth, type, methods and domains all read from the same reviewed records. Select any bar to filter the work below.</p></div>
   <div class="lenses">
     <article class="panel lens"><h3><span class="k">01</span>Volume</h3><p class="q">How much, when, and where it lives.</p>
       <div class="stat-row"><div class="stat"><b>${c.projects}</b><span>distinct projects</span></div><div class="stat"><b>${c.withDemo}</b><span>with a demo link${liveDemos ? ` (${liveDemos} verified live)` : ''}</span></div>${Object.entries(c.byOwner).map(([o, n]) => `<div class="stat"><b>${n}</b><span>${esc(site.accounts[o] || o)}</span></div>`).join('')}</div>
@@ -108,12 +114,13 @@ ${siteHeader('', 'home')}
     <article class="panel lens"><h3><span class="k">02</span>Depth</h3><p class="q">What the evidence shows, and who did the work. No expertise scores.</p>
       <div class="ladder">${Object.entries(EVIDENCE).map(([k, l]) => `<div><b>${c.byEvidence[k] || 0}</b><span>${esc(l)}</span></div>`).join('')}</div>
       <div class="bars">${Object.entries(ROLE).map(([k, l]) => `<div class="bar"><span>${esc(l)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * (c.byRole[k] || 0) / c.projects).toFixed(1)}%"></div></div><span class="v">${c.byRole[k] || 0}</span></div>`).join('')}</div>
-      ${featured.length ? `<div class="decisions">${featured.map(p => `<p class="decision"><a href="p/${esc(p.id)}/">${esc(p.title)}</a>: ${esc(firstSentence(p.narrative.decision))}</p>`).join('')}</div>` : ''}
       <p class="note">Every project page states the problem, a consequential decision and its trade-off, dated evidence and a known limitation.</p></article>
     <article class="panel lens"><h3><span class="k">03</span>Type</h3><p class="q">Research, models, tools, infrastructure and applications.</p>${bars(sorted(c.byKind), 'k', KIND)}</article>
-    <article class="panel lens"><h3><span class="k">04</span>Focus</h3><p class="q">Methods used, and the domain problems they serve.</p>
-      <h4 class="eyebrow" style="margin:4px 0 10px">Methods</h4>${bars(sorted(c.byMethod), 'm', METHOD)}
-      <h4 class="eyebrow" style="margin:18px 0 10px">Domains</h4>${bars(sorted(c.byDomain), 'd', DOMAIN)}
+    <article class="panel lens"><h3><span class="k">04</span>Methods</h3><p class="q">Methods used across the work.</p>
+      ${bars(sorted(c.byMethod), 'm', METHOD)}
+      <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
+    <article class="panel lens"><h3><span class="k">05</span>Domains</h3><p class="q">The domain problems the work serves.</p>
+      ${bars(sorted(c.byDomain), 'd', DOMAIN)}
       <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
   </div>
 </div></section>

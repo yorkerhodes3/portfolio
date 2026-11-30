@@ -25,6 +25,7 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | --- | --- |
 | **Refresh the catalog** | GitHub → Actions → **Refresh catalog** → Run workflow. It opens a PR with the report; review and merge. Locally: `npm run refresh` (add `--no-links` where `*.github.io` is unreachable). |
 | Change the bio line | Edit `bioLine` in [config/site.json](config/site.json). It feeds the dashboard, share images, CV and bios. Rerun `node src/build/brand-assets.mjs` to update the site's share image. |
+| Change featured projects | Edit `featured.projects` in [config/site.json](config/site.json) with up to three distinct approved project IDs, or set `featured.enabled` to `false` to hide the strip. |
 | Change a project's tags or text | Edit its `portfolio.json` (in the project repo once adopted, otherwise `catalog/projects/<id>/`), then refresh. `npm run validate` checks drafts. |
 | Correct a role or credit | Same as above; [catalog/REVIEW.md](catalog/REVIEW.md) lists every claim in one table. |
 | Exclude or withdraw a project | Add it to `excluded` or `withdrawn` in [catalog/dispositions.json](catalog/dispositions.json) with a neutral reason, then refresh. A repository that must not be named goes in [catalog/exclusions.json](catalog/exclusions.json) as the SHA-256 of `owner/repo` in lowercase. |

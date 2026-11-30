@@ -76,8 +76,8 @@
     {
       "id": "console",
       "src": ".portfolio/console.webp",
-      "alt": "Mariupol 3D console with Run, Reset and Link buttons, sliders for 6,000 agents, information quality, warning spread and seed, population-mix tabs and variability sliders for walking speed, information, risk tolerance and timing; the map area is dark.",
-      "caption": "The control console: population size, information quality, warning spread and individual variability are all adjustable, and a configured run can be shared as a link.",
+      "alt": "A Mariupol evacuation simulation in progress, with coloured household agents moving along routes on a dark city map, a lifecycle dashboard on the left and population and simulation controls on the right.",
+      "caption": "A simulated Mariupol evacuation in progress: coloured household agents follow routes while the dashboard tracks their status and the controls expose the model's assumptions.",
       "credit": "Screenshot of the 3D Agentic Evacuation Simulation site",
       "source": "screenshot of index.html"
     },

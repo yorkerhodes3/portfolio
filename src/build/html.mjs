@@ -4,6 +4,16 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const monthLabel = ym => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 export const longDate = d => { const [y, m, day] = d.split('-'); return `${MONTHS[Number(m) - 1]} ${Number(day)}, ${y}`; };
 
+export function featuredProjects(config, projects) {
+  const ids = config?.enabled ? config.projects : [];
+  if (!Array.isArray(ids) || ids.length > 3 || new Set(ids).size !== ids.length) throw new Error('Featured projects must be a list of at most three distinct IDs');
+  return ids.map(id => {
+    const project = projects.find(p => p.id === id);
+    if (!project) throw new Error(`Featured project not found: ${id}`);
+    return project;
+  });
+}
+
 export function head({ title, description, canonical, image, imageAlt, prefix, extra = '' }) {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,7 +44,7 @@ export function siteHeader(prefix, current) {
   const link = (href, label, key) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="${prefix}./">Yorke <span>Rhodes</span></a>
+  <a class="brand" href="${prefix}./">Yorke E. <span>Rhodes III</span></a>
   <nav class="nav" aria-label="Site">${link('./#framework', 'Framework', 'framework')}${link('./#work', 'Work', 'work')}${link('./#downloads', 'Downloads', 'downloads')}<a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a><a href="https://github.com/yorkerhodes3">GitHub</a></nav>
 </div></header>`;
 }
