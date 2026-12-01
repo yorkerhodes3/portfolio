@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
-import { featuredProjects, depthRoles } from '../src/build/html.mjs';
+import { featuredProjects, depthRoles, frameworkSummaries } from '../src/build/html.mjs';
 import { compareProjects } from '../src/site/js/project-order.js';
 import sharp from 'sharp';
 
@@ -39,6 +39,40 @@ test('Depth combines builder counts and omits empty roles without changing proje
   assert.deepEqual(depthRoles(counts, roles), [['Built / Co-built', 5], ['Advisor/Prof', 4]]);
   assert.equal(counts.built, 3);
   assert.deepEqual(depthRoles({ 'co-built': 2, directed: 1 }, roles), [['Built / Co-built', 2], ['Directed', 1]]);
+});
+
+test('framework summaries merge Blockchain/Ethereum as a union and hide only the requested domain rows', () => {
+  const projects = [
+    { methodTags: ['blockchain'] }, { methodTags: ['ethereum'] },
+    { methodTags: ['blockchain', 'ethereum'] }, { methodTags: ['open-source'] },
+  ];
+  const counts = { byMethod: { blockchain: 2, ethereum: 2, 'open-source': 1 }, byDomain: { collaboration: 2, 'creative-media': 1, commerce: 3 } };
+  const vocab = { facets: { method: { tags: { blockchain: 'Blockchain', ethereum: 'Ethereum', 'open-source': 'Open source' } }, domain: { tags: { collaboration: 'Teams & collaboration', 'creative-media': 'Creative media & games', commerce: 'Commerce & payments' } } } };
+  const summaries = frameworkSummaries(projects, counts, vocab);
+  assert.deepEqual(summaries.methods.counts, { 'open-source': 1, 'blockchain,ethereum': 3 });
+  assert.equal(summaries.methods.labels['blockchain,ethereum'], 'Blockchain & Ethereum');
+  assert.deepEqual(summaries.domains.counts, { commerce: 3 });
+  assert.equal(counts.byMethod.blockchain, 2, 'original tag counts remain intact');
+  assert.equal(counts.byDomain.collaboration, 2, 'domain tags remain available outside the summary');
+  assert.ok(!('blockchain,ethereum' in frameworkSummaries([], { byMethod: {}, byDomain: {} }, vocab).methods.counts), 'no empty merged row');
+});
+
+test('withdrawn projects are absent from pages, media, downloads data and the sitemap', { skip: !ready && 'run npm run build first' }, () => {
+  const snap = JSON.parse(readFileSync(resolve(ROOT, 'catalog/snapshot.json'), 'utf8'));
+  const inventory = JSON.parse(readFileSync(resolve(ROOT, 'catalog/inventory.json'), 'utf8'));
+  const checks = JSON.parse(readFileSync(resolve(ROOT, 'catalog/checks.json'), 'utf8'));
+  const sitemap = readFileSync(resolve(ROOT, 'dist/sitemap.xml'), 'utf8');
+  const print = readFileSync(resolve(ROOT, 'dist/print/portfolio.html'), 'utf8');
+  for (const id of ['dropboard', 'website', 'colab-board', 'webpage-note']) {
+    assert.ok(!snap.projects.some(p => p.id === id));
+    assert.equal(inventory.candidates.find(p => p.id === id).disposition, 'withdrawn');
+    assert.equal(checks.demos[id], undefined);
+    assert.ok(!existsSync(resolve(ROOT, 'dist/p', id, 'index.html')));
+    assert.ok(!existsSync(resolve(ROOT, 'dist/media', id)));
+    assert.ok(!sitemap.includes(`/p/${id}/`));
+    assert.ok(!print.includes(`data-project="${id}"`));
+    assert.ok(existsSync(resolve(ROOT, 'catalog/projects', id, 'portfolio.json')), 'source record retained for audit');
+  }
 });
 
 test('DTSF publishes approved case-study media without a private source button or unreviewed originals', { skip: !ready && 'run npm run build first' }, async () => {
@@ -91,7 +125,9 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.goto(`${origin}/`);
     assert.equal(await page.locator('.brand').innerText(), 'YORKE E. RHODES III');
-    assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Open Source & Case Study Portfolio · work since Jan 2026');
+    assert.equal(await page.locator('.site-head .site-subtitle').textContent(), 'Open Source & Case Study Portfolio · work since Jan 2026');
+    assert.equal(await page.locator('.hero .eyebrow').count(), 0, 'portfolio line is moved, not duplicated');
+    assert.deepEqual(await page.locator('.site-foot .footer-heading').allTextContents(), ['Navigate', 'Connect']);
     assert.match(await page.locator('.hero').textContent(), /explicitly approved case studies with private source/);
     assert.doesNotMatch(await page.locator('.hero').textContent(), /NYU Center for Global Affairs/);
     const volume = page.locator('.lens').nth(0);
@@ -115,10 +151,18 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     ]);
     assert.ok(await page.locator('.featured-item img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0)));
     assert.deepEqual(await page.locator('.lens h3').allTextContents(), ['01Volume', '02Depth', '03Domains', '04Methods', '05Type']);
+    const blockchainProjects = snap.projects.filter(p => p.methodTags.some(tag => ['blockchain', 'ethereum'].includes(tag)));
+    const combinedBar = page.locator('.lens').nth(3).locator('[data-apply="blockchain,ethereum"]');
+    assert.equal(await combinedBar.textContent(), 'Blockchain & Ethereum');
+    assert.equal(Number(await combinedBar.locator('..').locator('.v').textContent()), blockchainProjects.length);
+    assert.equal(await page.locator('.lens').nth(3).locator('[data-apply="blockchain"], [data-apply="ethereum"]').count(), 0);
+    assert.equal(await page.locator('.lens').nth(2).locator('[data-apply="collaboration"], [data-apply="creative-media"]').count(), 0);
     assert.equal(await page.locator('.lens .decision').count(), 0);
     assert.ok(await page.locator('.featured-item').last().evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'featured projects appear above the fold at desktop size');
     for (const width of [1280, 768, 320]) {
       await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.locator('.site-subtitle').evaluate(el => el.getBoundingClientRect().top >= el.previousElementSibling.getBoundingClientRect().bottom), `portfolio line sits below the name at ${width}px`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `no horizontal page scroll at ${width}px`);
       const previews = await page.locator('.featured-item img').evaluateAll(imgs => imgs.map(img => {
         const { width, height } = img.getBoundingClientRect();
         return { ratio: width / height, fit: getComputedStyle(img).objectFit };
@@ -136,6 +180,12 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const visible = () => page.locator('#cards li.card').count();
     assert.equal(await visible(), snap.projects.length);
     assert.equal(await page.locator('#clear').isVisible(), false, 'no Clear filters button without filters');
+    await page.click('[data-apply="blockchain,ethereum"]');
+    assert.deepEqual((await page.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id))).sort(), blockchainProjects.map(p => p.id).sort());
+    assert.equal(new URL(page.url()).searchParams.get('m'), 'blockchain,ethereum');
+    await page.reload();
+    assert.equal(await visible(), blockchainProjects.length, 'combined method selection survives reload');
+    await page.click('#clear');
     assertOrder(await page.locator('#cards li.card').evaluateAll(cards => cards.map(card => card.dataset.id)));
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await staticPage.goto(`${origin}/`);
@@ -183,6 +233,8 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const p = snap.projects.find(x => x.images[0].id !== x.defaultImageId) || snap.projects[0];
     await page.goto(`${origin}/p/${p.id}/`);
     const idx = p.images.findIndex(i => i.id === p.defaultImageId);
+    const footerWork = page.locator('.site-foot a').filter({ hasText: /^Work$/ });
+    assert.equal(new URL(await footerWork.getAttribute('href'), page.url()).pathname, '/', 'footer navigation works on nested project pages');
     assert.equal(await page.locator('.gallery .pos').innerText(), `${idx + 1} / 3`);
     await page.focus('.gallery .stage');
     await page.keyboard.press('ArrowRight');
@@ -203,6 +255,8 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     assert.match(await page.locator('.cover').textContent(), /Open Source & Case Study Portfolio/);
     assert.match(await page.locator('.framework .lens').nth(1).textContent(), new RegExp(`Built / Co-built ${snap.counts.byRole.built + snap.counts.byRole['co-built']}`));
     assert.doesNotMatch(await page.locator('.framework .lens').nth(1).textContent(), /Directed/);
+    assert.doesNotMatch(await page.locator('.framework .lens').nth(2).textContent(), /Teams & collaboration|Creative media & games/);
+    assert.ok((await page.locator('.framework .lens').nth(3).textContent()).includes(`Blockchain & Ethereum${blockchainProjects.length}`));
     assertOrder(await page.locator('.sheet.project').evaluateAll(sheets => sheets.map(sheet => sheet.dataset.project)));
 
     // Narrow screen: no horizontal page scroll.

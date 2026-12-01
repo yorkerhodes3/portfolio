@@ -2,7 +2,7 @@
 // the career record (career/career.json) and config/site.json. Output: dist/.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, plural, monthLabel, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
+import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, frameworkSummaries, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
 import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
@@ -81,6 +81,7 @@ const sorted = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1] || a[
 
 function dashboard() {
   const c = snapshot.counts;
+  const summaries = frameworkSummaries(projects, c, vocab);
   const liveDemos = projects.filter(p => demoState(p)?.live).length;
   const featured = featuredProjects(site.featured, projects);
   const chips = (facet, labels, counts) => Object.keys(labels).filter(k => counts[k]).map(k => `<button type="button" class="chip" data-facet="${facet}" data-tag="${esc(k)}" aria-pressed="false">${esc(labels[k])} <span class="n">${counts[k]}</span></button>`).join('');
@@ -89,7 +90,7 @@ function dashboard() {
   return `<!doctype html><html lang="en"><head>
 ${head({ title: `${site.name} · ${PORTFOLIO_TITLE}`, description, canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: `${site.name}: open-source work and approved case studies. ${site.bioLine}`, prefix: '' })}
 </head><body>
-${siteHeader('', 'home')}
+${siteHeader('', 'home', snapshot.cutoff)}
 <main id="main">
 ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div class="wrap">
   <h2 id="featured-h" class="sr-only">Featured projects</h2>
@@ -99,7 +100,6 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   }).join('')}</div>
 </div></section>` : ''}
 <section class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
-  <span class="eyebrow">${esc(PORTFOLIO_TITLE)} · work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</span>
   <h1 class="sr-only">${esc(site.name)} · ${esc(PORTFOLIO_TITLE)}</h1>
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
@@ -120,10 +120,10 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
       <div class="bars">${depthRoles(c.byRole, ROLE).map(([label, count]) => `<div class="bar"><span>${esc(label)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * count / c.projects).toFixed(1)}%"></div></div><span class="v">${count}</span></div>`).join('')}</div>
       <p class="note">Every project page states the problem, a consequential decision and its trade-off, dated evidence and a known limitation.</p></article>
     <article class="panel lens"><h3><span class="k">03</span>Domains</h3><p class="q">The domain problems the work serves.</p>
-      ${bars(sorted(c.byDomain), 'd', DOMAIN)}
+      ${bars(sorted(summaries.domains.counts), 'd', summaries.domains.labels)}
       <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
     <article class="panel lens"><h3><span class="k">04</span>Methods</h3><p class="q">Methods used across the work.</p>
-      ${bars(sorted(c.byMethod), 'm', METHOD)}
+      ${bars(sorted(summaries.methods.counts), 'm', summaries.methods.labels)}
       <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
     <article class="panel lens"><h3><span class="k">05</span>Type</h3><p class="q">Research, models, tools, infrastructure and applications.</p>${bars(sorted(c.byKind), 'k', KIND)}</article>
   </div>
@@ -171,7 +171,7 @@ function projectPage(p) {
   return `<!doctype html><html lang="en"><head>
 ${head({ title: `${p.title}${p.sourceVisibility === 'private' ? ' · Case study' : ''} · ${site.name}`, description: `${p.sourceVisibility === 'private' ? 'Source not yet public. ' : ''}${p.summary}`, canonical, image: abs(p.socialImage?.full || m.full), imageAlt: img.alt, prefix })}
 </head><body>
-${siteHeader(prefix, 'work')}
+${siteHeader(prefix, 'work', snapshot.cutoff)}
 <main id="main"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${prefix}#work" data-back>← Back to the work</a></nav>
   <header class="project-head">
@@ -210,7 +210,7 @@ ${siteHeader(prefix, 'work')}
     <article class="panel"><h2>Known limitation</h2><p>${esc(p.narrative.limitation)}</p></article>
   </section>
 </div></main>
-${siteFooter(snapshot)}
+${siteFooter(snapshot, prefix)}
 <script type="module" src="${prefix}assets/js/project.js"></script>
 </body></html>`;
 }
@@ -220,7 +220,7 @@ function notFound() {
   return `<!doctype html><html lang="en"><head>
 ${head({ title: `Not found · ${site.name}`, description: 'This page does not exist or the project was withdrawn.', canonical: site.siteUrl, image: abs('assets/brand/og.png'), imageAlt: site.name, prefix })}
 <meta name="robots" content="noindex">
-</head><body>${siteHeader(prefix, '')}<main id="main"><section class="hero"><div class="wrap"><span class="eyebrow">404</span><h1>Not here</h1><p class="lede">This page does not exist, or the project is no longer listed.</p><a class="btn primary" href="${prefix}#work">Browse the work</a></div></section></main></body></html>`;
+</head><body>${siteHeader(prefix, '', snapshot.cutoff)}<main id="main"><section class="hero"><div class="wrap"><span class="eyebrow">404</span><h1>Not here</h1><p class="lede">This page does not exist, or the project is no longer listed.</p><a class="btn primary" href="${prefix}#work">Browse the work</a></div></section></main></body></html>`;
 }
 
 const out = (path, html) => { mkdirSync(join(DIST, path, '..'), { recursive: true }); writeFileSync(join(DIST, path), html); };

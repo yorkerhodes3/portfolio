@@ -63,7 +63,7 @@ let candidates = [];
 let hiddenCount = CASE_STUDIES ? priorInventory.privateExclusions || 0 : 0;
 const failedOwners = new Set();
 if (CASE_STUDIES) {
-  warnings.push('Case-study-only run: public projects, their last inventory date and coverage status are preserved without rereading their repositories.');
+  warnings.push('Case-study-only run: public records, their last inventory date and coverage status are reused without rereading repositories; explicit withdrawals still apply.');
 } else if (OFFLINE) {
   candidates = priorInventory.candidates.map(c => ({ full_name: c.repo, offline: true, default_branch: c.branch || 'main', has_pages: !!c.pages, homepage: c.homepage || '' }));
   warnings.push('Offline run: repository listings and upstream records were not reread.');
@@ -188,6 +188,11 @@ function stripVolatile(p) { const { sourceCommit, ...rest } = p; return rest; }
 for (const [key] of Object.entries(withdrawn)) {
   const gone = previous.projects.find(p => p.repo.toLowerCase() === key || p.id === key);
   if (gone && !report.withdrawn.includes(gone.id)) report.withdrawn.push(gone.id);
+  for (const entry of inventory) {
+    if (entry.repo.toLowerCase() !== key && entry.id !== key && (!gone || entry.id !== gone.id)) continue;
+    entry.disposition = 'withdrawn';
+    entry.reason = 'Withdrawn by the owner.';
+  }
 }
 // A failed owner listing keeps that owner's approved projects unchanged.
 for (const p of previous.projects) {

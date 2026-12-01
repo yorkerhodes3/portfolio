@@ -198,6 +198,26 @@ test('refresh: a malformed revision keeps the last approved record; a withdrawal
   assert.equal(f.snap().counts.projects, 1);
 });
 
+test('case-study-only refresh withdraws preserved public projects from inventory, counts and checks', async t => {
+  const f = await fixture(t);
+  f.run();
+  const before = f.snap();
+  writeFileSync(join(f.dir, 'catalog/checks.json'), JSON.stringify({ demos: { alpha: { status: 'ok' }, beta: { status: 'ok' } } }));
+  writeFileSync(join(f.dir, 'catalog/dispositions.json'), JSON.stringify({ excluded: {}, duplicates: {}, withdrawn: { 'yorkerhodes3/alpha': 'owner request' } }));
+  f.run(['--case-studies']);
+  const after = f.snap();
+  assert.deepEqual(after.projects.map(p => p.id), ['beta']);
+  assert.equal(after.counts.projects, 1);
+  assert.equal(after.inventoryDate, before.inventoryDate);
+  assert.equal(after.complete, before.complete);
+  assert.deepEqual(after.projects[0], before.projects.find(p => p.id === 'beta'));
+  const inventory = JSON.parse(readFileSync(join(f.dir, 'catalog/inventory.json'), 'utf8'));
+  assert.equal(inventory.candidates.find(p => p.id === 'alpha').disposition, 'withdrawn');
+  assert.deepEqual(JSON.parse(readFileSync(join(f.dir, 'catalog/checks.json'), 'utf8')).demos, { beta: { status: 'ok' } });
+  f.run(['--case-studies']);
+  assert.deepEqual(f.snap().projects.map(p => p.id), ['beta'], 'withdrawals stay applied on subsequent targeted runs');
+});
+
 test('refresh: an unreadable draft or a stolen id never removes or replaces an approved project', async t => {
   const f = await fixture(t);
   f.run();

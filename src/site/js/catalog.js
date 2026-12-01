@@ -72,7 +72,7 @@ document.addEventListener('click', e => {
   if (apply) {
     e.preventDefault();
     for (const f of Object.keys(FACETS)) state[f].clear();
-    state[apply.dataset.applyFacet].add(apply.dataset.apply);
+    for (const tag of apply.dataset.apply.split(',')) state[apply.dataset.applyFacet].add(tag);
     render();
     document.getElementById('work').scrollIntoView();
     document.getElementById('status-text').focus({ preventScroll: true });

@@ -108,11 +108,12 @@
     {
       "repo": "Ethical-Tech-CoLab/colab-board",
       "id": "colab-board",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
       "pages": true,
       "homepage": "https://ethical-tech-colab.github.io/colab-board/",
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "Ethical-Tech-CoLab/commons-collective",
@@ -173,10 +174,11 @@
     {
       "repo": "Ethical-Tech-CoLab/dropboard",
       "id": "dropboard",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
       "pages": true,
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "Ethical-Tech-CoLab/dumbo-district-3d",
@@ -411,10 +413,11 @@
     {
       "repo": "Ethical-Tech-CoLab/website",
       "id": "website",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
       "pages": true,
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "Ethical-Tech-CoLab/what-is-ethical-ai",
@@ -539,9 +542,10 @@
     {
       "repo": "yorkerhodes3/webpage-note",
       "id": "webpage-note",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "yorkerhodes3/dtsf",

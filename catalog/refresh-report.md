@@ -1,14 +1,14 @@
 # Refresh report
 
-Run 2026-11-30 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
+Run 2026-12-01 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 62 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 58 | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 1 |
 
 ## Warnings
 
-- Case-study-only run: public projects, their last inventory date and coverage status are preserved without rereading their repositories.
+- Case-study-only run: public records, their last inventory date and coverage status are reused without rereading repositories; explicit withdrawals still apply.
 
 ## New
 
@@ -24,7 +24,10 @@ Run 2026-11-30 (approved local case studies only). Review this with the snapshot
 
 ## Withdrawn
 
-- none
+- dropboard
+- website
+- colab-board
+- webpage-note
 
 ## Awaiting a record
 
@@ -52,7 +55,6 @@ Run 2026-11-30 (approved local case studies only). Review this with the snapshot
 | bare-metal-jacket | not checked | — |  |
 | brooklyn-bridge-3d | not checked | — |  |
 | cerai-ar | not checked | — |  |
-| colab-board | not checked | — |  |
 | commons-collective | not checked | — |  |
 | crowddeck | not checked | — |  |
 | cyber-dictionary | not checked | — |  |
@@ -60,7 +62,6 @@ Run 2026-11-30 (approved local case studies only). Review this with the snapshot
 | diplomacy-table-live | not checked | — |  |
 | diplomatic-simulator | not checked | — |  |
 | dpa | not checked | — |  |
-| dropboard | not checked | — |  |
 | dumbo-district-3d | not checked | — |  |
 | energy-cyber-society | not checked | — |  |
 | ercf | not checked | — |  |
@@ -91,6 +92,5 @@ Run 2026-11-30 (approved local case studies only). Review this with the snapshot
 | turnstone | not checked | — |  |
 | vango | not checked | — |  |
 | war-games | not checked | — |  |
-| website | not checked | — |  |
 | what-is-ethical-ai | not checked | — |  |
 | williamsburg-bridge-3d | not checked | — |  |

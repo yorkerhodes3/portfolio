@@ -6,6 +6,19 @@ export const longDate = d => { const [y, m, day] = d.split('-'); return `${MONTH
 export const PORTFOLIO_TITLE = 'Open Source & Case Study Portfolio';
 export const PORTFOLIO_SCOPE = 'Publicly visible open-source work and explicitly approved case studies with private source. Private code and unapproved proprietary work are not published.';
 
+export function frameworkSummaries(projects, counts, vocab) {
+  const methods = { ...counts.byMethod };
+  delete methods.blockchain;
+  delete methods.ethereum;
+  const blockchain = projects.filter(p => p.methodTags.some(tag => tag === 'blockchain' || tag === 'ethereum')).length;
+  if (blockchain) methods['blockchain,ethereum'] = blockchain;
+  const domains = Object.fromEntries(Object.entries(counts.byDomain).filter(([tag]) => !['collaboration', 'creative-media'].includes(tag)));
+  return {
+    methods: { counts: methods, labels: { ...vocab.facets.method.tags, 'blockchain,ethereum': 'Blockchain & Ethereum' } },
+    domains: { counts: domains, labels: vocab.facets.domain.tags },
+  };
+}
+
 export function depthRoles(counts, roles) {
   return [
     ['Built / Co-built', (counts.built || 0) + (counts['co-built'] || 0)],
@@ -50,18 +63,51 @@ export function head({ title, description, canonical, image, imageAlt, prefix, e
 ${extra}`;
 }
 
-export function siteHeader(prefix, current) {
+export function siteHeader(prefix, current, cutoff) {
   const link = (href, label, key) => `<a href="${prefix}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="${prefix}./">Yorke E. <span>Rhodes III</span></a>
+  <div class="site-identity">
+    <a class="brand" href="${prefix}./">Yorke E. <span>Rhodes III</span></a>
+    <p class="site-subtitle">${esc(PORTFOLIO_TITLE)} · work since ${esc(monthLabel(cutoff.slice(0, 7)))}</p>
+  </div>
   <nav class="nav" aria-label="Site">${link('./#framework', 'Framework', 'framework')}${link('./#work', 'Work', 'work')}${link('./#downloads', 'Downloads', 'downloads')}<a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a><a href="https://github.com/yorkerhodes3">GitHub</a></nav>
 </div></header>`;
 }
 
-export function siteFooter(snapshot) {
+export function siteFooter(snapshot, prefix = '') {
   return `<footer class="site-foot"><div class="wrap">
-  <p>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong>: work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}. ${esc(PORTFOLIO_SCOPE)}${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
-  <p>Each project is described by its own <code>portfolio.json</code>; roles and credits come from repository history, project documentation, or explicit owner confirmation for curated case studies. Student work is credited to the students, with Yorke as Advisor/Prof. Screenshots were captured from the projects' own sites or provided by the owner. <a href="https://github.com/yorkerhodes3/portfolio">Source, refresh function and corrections</a>.</p>
+  <div class="footer-grid">
+    <div class="footer-identity">
+      <p class="footer-name">Yorke E. <span>Rhodes III</span></p>
+      <p>Making complex decisions testable through open-source work and approved case studies.</p>
+      <p class="footer-period">Work since ${esc(monthLabel(snapshot.cutoff.slice(0, 7)))}</p>
+    </div>
+    <nav aria-labelledby="footer-navigate-h">
+      <p class="footer-heading" id="footer-navigate-h">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="${prefix}./#framework">Framework</a></li>
+        <li><a href="${prefix}./#work">Work</a></li>
+        <li><a href="${prefix}./#downloads">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-connect-h">
+      <p class="footer-heading" id="footer-connect-h">Connect</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a></li>
+        <li><a href="https://github.com/yorkerhodes3">GitHub</a></li>
+        <li><a href="https://ethical-tech-colab.github.io/website/">Ethical Tech CoLab</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-meta">
+    <span>© ${new Date().getUTCFullYear()} Yorke E. Rhodes III</span>
+    <span>Inventory as of <strong>${esc(longDate(snapshot.inventoryDate))}</strong></span>
+    <a href="https://github.com/yorkerhodes3/portfolio">Source & corrections</a>
+  </div>
+  <div class="footer-notes">
+    <p>${esc(PORTFOLIO_SCOPE)} The catalog covers work in <a href="https://github.com/yorkerhodes3">yorkerhodes3</a> and <a href="https://github.com/Ethical-Tech-CoLab">Ethical-Tech-CoLab</a> created or substantively advanced since ${esc(longDate(snapshot.cutoff))}.${snapshot.complete ? '' : ' <strong>The last refresh could not list every repository; coverage is incomplete.</strong>'}</p>
+    <p>Each project's <code>portfolio.json</code> records its evidence, role and credits, drawn from repository history, project documentation, or explicit owner confirmation for curated case studies. Student work is credited to the students, with Yorke as Advisor/Prof. Screenshots come from the projects' own sites or the owner.</p>
+  </div>
 </div></footer>`;
 }

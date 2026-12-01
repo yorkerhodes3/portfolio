@@ -8,34 +8,34 @@
   ],
   "complete": true,
   "counts": {
-    "projects": 62,
-    "withDemo": 56,
+    "projects": 58,
+    "withDemo": 53,
     "byOwner": {
-      "Ethical-Tech-CoLab": 49,
-      "yorkerhodes3": 13
+      "Ethical-Tech-CoLab": 46,
+      "yorkerhodes3": 12
     },
     "byMonth": {
       "2026-11": 11,
-      "2026-10": 16,
+      "2026-10": 14,
       "2026-09": 6,
-      "2026-07": 12,
-      "2026-08": 16,
+      "2026-07": 11,
+      "2026-08": 15,
       "2026-02": 1
     },
     "byKind": {
       "decision-model": 13,
       "research": 14,
-      "tool": 11,
-      "application": 19,
+      "tool": 10,
+      "application": 16,
       "infrastructure": 5
     },
     "byRole": {
-      "co-built": 9,
-      "advisor-prof": 25,
-      "built": 28
+      "co-built": 8,
+      "advisor-prof": 24,
+      "built": 26
     },
     "byEvidence": {
-      "working-demo": 38,
+      "working-demo": 34,
       "design": 5,
       "evaluated-result": 18,
       "field-use": 1
@@ -45,28 +45,27 @@
       "digital-twins": 14,
       "data-visualization": 12,
       "open-source": 25,
-      "applied-ai": 20,
+      "applied-ai": 19,
       "agentic-workloads": 10,
-      "provenance": 17,
+      "provenance": 16,
       "frontier-models": 11,
       "blockchain": 4,
       "ethereum": 4,
       "edge-hardware": 4,
-      "collaboration-tools": 7
+      "collaboration-tools": 3
     },
     "byDomain": {
       "humanitarian-response": 12,
       "civic-infrastructure": 9,
-      "human-rights": 5,
-      "ai-governance": 13,
-      "education": 22,
+      "human-rights": 4,
+      "ai-governance": 12,
+      "education": 19,
       "climate-energy": 3,
       "cultural-heritage": 9,
       "commerce": 4,
       "creative-media": 4,
       "cybersecurity": 5,
       "global-affairs": 11,
-      "collaboration": 3,
       "supply-chain-resilience": 5
     }
   },
@@ -1788,100 +1787,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "colab-board",
-      "title": "Ethical Tech CoLab Board",
-      "repo": "Ethical-Tech-CoLab/colab-board",
-      "summary": "A local-first spatial whiteboard for touch displays, classrooms, studios and workshops that runs in the browser and can replay how a session's ideas evolved.",
-      "kind": "application",
-      "methodTags": [
-        "collaboration-tools",
-        "provenance"
-      ],
-      "domainTags": [
-        "education",
-        "collaboration"
-      ],
-      "contribution": {
-        "date": "2026-08-18",
-        "role": "built",
-        "credits": []
-      },
-      "narrative": {
-        "problem": "Classrooms, studios and workshops on touch displays need a shared thinking surface that runs without a server, keeps board content on the device, and can replay how ideas evolved.",
-        "decision": "Live boards use a host-ordered star topology over encrypted WebRTC: edits to different objects merge in host order and, for the same object, the latest host-ordered change wins, intentionally avoiding CRDT and account/server complexity.",
-        "tradeoff": "Concurrent changes to the same object are resolved by the last host-ordered edit rather than merged, and host traffic grows with both active artists and recipients, so the host needs a desktop or unmetered connection.",
-        "limitation": "Seven participants are the validated working size; larger sessions should be benchmarked on their real network first. QR handoff and live boards depend on the public PeerJS signaling service, and VPNs or restrictive networks can block WebRTC."
-      },
-      "evidence": {
-        "level": "working-demo",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/colab-board/commit/60e99a0bf42198c276188480b8b359aaa6299b24",
-            "date": "2026-08-18"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/colab-board#readme",
-            "date": "2026-08-18"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/colab-board",
-        "demo": "https://ethical-tech-colab.github.io/colab-board/"
-      },
-      "images": [
-        {
-          "id": "board-canvas",
-          "src": ".portfolio/board-canvas.webp",
-          "alt": "CoLab Board with a dark grid canvas, a left tool rail, a pen colour bar, Canvas and Spatial 3D toggles, a Replay button and a welcome panel reading \"Make ideas visible.\"",
-          "caption": "The empty board: pen, highlighter, eraser, notes and images on an infinite canvas, saved on the device, with replay and a 3D spatial view.",
-          "credit": "Screenshot of the CoLab Board site",
-          "source": "screenshot of dist/index.html"
-        },
-        {
-          "id": "live-session-test",
-          "src": ".portfolio/live-session-test.webp",
-          "alt": "Document-excerpt card titled \"Live-session scale\" quoting the README's acceptance-test result for one host and six participants.",
-          "caption": "The README's acceptance-test result for live peer boards, which sets seven participants as the validated working size.",
-          "credit": "Excerpt from the CoLab Board README",
-          "source": "README excerpt"
-        },
-        {
-          "id": "local-first",
-          "src": ".portfolio/local-first.webp",
-          "alt": "Document-excerpt card titled \"A local-first thinking surface\" quoting the README on running in the browser and keeping content on the device.",
-          "caption": "The core design choice: no server, with board content kept on the device unless the user exports it.",
-          "credit": "Excerpt from the CoLab Board README",
-          "source": "README excerpt"
-        }
-      ],
-      "defaultImageId": "board-canvas",
-      "source": "draft",
-      "media": {
-        "board-canvas": {
-          "full": "media/colab-board/board-canvas.webp",
-          "thumb": "media/colab-board/board-canvas-640.webp",
-          "width": 1440,
-          "height": 900
-        },
-        "live-session-test": {
-          "full": "media/colab-board/live-session-test.webp",
-          "thumb": "media/colab-board/live-session-test-640.webp",
-          "width": 1600,
-          "height": 900
-        },
-        "local-first": {
-          "full": "media/colab-board/local-first.webp",
-          "thumb": "media/colab-board/local-first-640.webp",
-          "width": 1600,
-          "height": 900
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "commons-collective",
       "title": "Commons Collective",
       "repo": "Ethical-Tech-CoLab/commons-collective",
@@ -2790,127 +2695,6 @@
         "what-is-real": {
           "full": "media/dpa/what-is-real.webp",
           "thumb": "media/dpa/what-is-real-640.webp",
-          "width": 1600,
-          "height": 900
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "dropboard",
-      "title": "DropBoard",
-      "repo": "Ethical-Tech-CoLab/dropboard",
-      "summary": "A shared drop-space in the browser where people in a meeting, or one person across devices, exchange files, links and text using a short access code, with no accounts or installs.",
-      "kind": "application",
-      "methodTags": [
-        "collaboration-tools"
-      ],
-      "domainTags": [
-        "collaboration",
-        "education"
-      ],
-      "contribution": {
-        "date": "2026-07-24",
-        "role": "advisor-prof",
-        "roleNote": "Fork of alx-du/dropboard by Alex Du; the repository includes a build log and executive report written as a teaching deliverable on building with AI coding tools.",
-        "credits": [
-          {
-            "name": "Alex Du",
-            "github": "alx-du",
-            "role": "Original author"
-          }
-        ]
-      },
-      "narrative": {
-        "problem": "Moving things between people mid-meeting is still awkward: links shared in a video call chat disappear when the call ends, teammates send files across several messaging apps, AirDrop only works Apple-to-Apple, and tools like Slack, Drive or Miro assume everyone shares a workspace and accounts.",
-        "decision": "Boards are ephemeral sessions joined with a short human-readable access code and no user accounts; the deployed backend is Cloudflare Workers with Durable Objects for WebSocket sync and expiry, plus R2 for files, behind a backend-agnostic frontend switch.",
-        "tradeoff": "Skipping accounts keeps a board usable within seconds on any device, but the access code becomes the only barrier, so it has to be treated like a meeting link rather than a password, and nothing is kept once a session expires.",
-        "limitation": "It is a working demo under a working name: AI features are deferred, the Supabase backend is only a scaffolded alternative, and open questions remain about default expiry, sustainable file-size caps, host powers and abuse reporting.",
-        "caveat": "Access codes are the only barrier to a board — treat them like a meeting link, not a password. Boards are ephemeral and their content is deleted when the session expires."
-      },
-      "evidence": {
-        "level": "working-demo",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard/commit/d950445cc3a1cfbd8a516c8d032f18a64d2350f5",
-            "date": "2026-07-24"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard#readme",
-            "date": "2026-07-24"
-          },
-          {
-            "label": "Product design",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard/blob/main/docs/PRODUCT_DESIGN.md",
-            "date": "2026-07-24"
-          },
-          {
-            "label": "Backend options analysis",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard/blob/main/docs/BACKEND_OPTIONS.md",
-            "date": "2026-07-24"
-          },
-          {
-            "label": "Build log (teaching write-up)",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard/blob/main/docs/teaching/BUILD_LOG.md",
-            "date": "2026-07-24"
-          },
-          {
-            "label": "Executive report",
-            "url": "https://github.com/Ethical-Tech-CoLab/dropboard/blob/main/docs/teaching/EXECUTIVE_REPORT.md",
-            "date": "2026-07-24"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/dropboard",
-        "demo": "https://ethical-tech-colab.github.io/dropboard/"
-      },
-      "images": [
-        {
-          "id": "start-board",
-          "src": ".portfolio/start-board.webp",
-          "alt": "DropBoard landing page with the tagline 'A shared drop-space in your browser. No accounts, no installs.', a Start a board button and a field to join with a code such as TIGER-4821.",
-          "caption": "The whole entry flow: start a board or join one with a short code, with no sign-up.",
-          "credit": "Screenshot of the DropBoard site",
-          "source": "screenshot of web/index.html"
-        },
-        {
-          "id": "how-it-works",
-          "src": ".portfolio/how-it-works.webp",
-          "alt": "Document excerpt card headed 'How It Works' quoting the README: drag files onto the board, paste links or type quick text notes, and items appear for everyone in real time.",
-          "caption": "Once joined, anyone in the session can drop and grab files, links and notes live.",
-          "credit": "Excerpt from the DropBoard README",
-          "source": "README excerpt"
-        },
-        {
-          "id": "access-codes",
-          "src": ".portfolio/access-codes.webp",
-          "alt": "Document excerpt card headed 'Security & Privacy' quoting the README: access codes are the only barrier and should be treated like a meeting link, not a password.",
-          "caption": "The design states its own security boundary plainly: the code is a meeting link, not a password.",
-          "credit": "Excerpt from the DropBoard README",
-          "source": "README excerpt"
-        }
-      ],
-      "defaultImageId": "start-board",
-      "source": "draft",
-      "media": {
-        "start-board": {
-          "full": "media/dropboard/start-board.webp",
-          "thumb": "media/dropboard/start-board-640.webp",
-          "width": 1440,
-          "height": 900
-        },
-        "how-it-works": {
-          "full": "media/dropboard/how-it-works.webp",
-          "thumb": "media/dropboard/how-it-works-640.webp",
-          "width": 1600,
-          "height": 900
-        },
-        "access-codes": {
-          "full": "media/dropboard/access-codes.webp",
-          "thumb": "media/dropboard/access-codes-640.webp",
           "width": 1600,
           "height": 900
         }
@@ -6803,228 +6587,6 @@
         "design-system": {
           "full": "media/war-games/design-system.webp",
           "thumb": "media/war-games/design-system-640.webp",
-          "width": 1440,
-          "height": 900
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "webpage-note",
-      "title": "webpage-note",
-      "repo": "yorkerhodes3/webpage-note",
-      "summary": "A small opt-in JavaScript widget that lets website owners and reviewers attach notes to page elements and turn them into prefilled GitHub issues for follow-up.",
-      "kind": "tool",
-      "methodTags": [
-        "collaboration-tools",
-        "applied-ai"
-      ],
-      "domainTags": [
-        "collaboration"
-      ],
-      "contribution": {
-        "date": "2026-10-31",
-        "role": "built",
-        "credits": []
-      },
-      "narrative": {
-        "problem": "Website owners and reviewers lack a common way to leave feedback tied to the exact element they mean: a feedback issue form can ask for a URL and a screenshot, but it cannot attach a comment to an individual part of the page.",
-        "decision": "Ships as one dependency-free script, off unless configured, that keeps notes locally and opens a prefilled GitHub issue with the comment, page URL, CSS selector and captured text, with no GitHub token and no automatic submission.",
-        "tradeoff": "Reviewers must review and submit each issue themselves and need permission to create issues; submitted issues are not synced back onto the page, and selectors can go stale when the page structure changes.",
-        "limitation": "There is no test runner or build tooling, so validation is a syntax check plus manual browser testing; notes inside iframes or shadow DOM are not supported, and saves from multiple tabs overwrite each other."
-      },
-      "evidence": {
-        "level": "working-demo",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/yorkerhodes3/webpage-note/commit/cc00f0167ad3f8b0ec4d5ffa676e19c1d96f64f8",
-            "date": "2026-10-31"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/yorkerhodes3/webpage-note#readme",
-            "date": "2026-10-31"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/yorkerhodes3/webpage-note"
-      },
-      "images": [
-        {
-          "id": "right-click-note",
-          "src": ".portfolio/right-click-note.webp",
-          "alt": "Document excerpt card titled Reviewing and publishing, quoting the README: right-click an element to write a comment, optionally selecting text first to capture it.",
-          "caption": "The core interaction: a note is pinned to the element or text a reviewer right-clicks.",
-          "credit": "Excerpt from the webpage-note README",
-          "source": "README excerpt"
-        },
-        {
-          "id": "opt-in-widget",
-          "src": ".portfolio/opt-in-widget.webp",
-          "alt": "Document excerpt card titled An opt-in page widget, quoting the README: copy webpage-note.js into your website repository and include it in your HTML, with no dependencies or build step.",
-          "caption": "Adoption is a single script tag, and the widget stays off unless a site enables it.",
-          "credit": "Excerpt from the webpage-note README",
-          "source": "README excerpt"
-        },
-        {
-          "id": "local-overlays",
-          "src": ".portfolio/local-overlays.webp",
-          "alt": "Document excerpt card titled webpage-note, quoting the README: annotations are local overlays, not edits to the deployed HTML, and only submitted GitHub issues are shared with other reviewers or Copilot.",
-          "caption": "Nothing is published until a reviewer submits the issue, which Copilot can then turn into a pull request.",
-          "credit": "Excerpt from the webpage-note README",
-          "source": "README excerpt"
-        }
-      ],
-      "defaultImageId": "right-click-note",
-      "source": "draft",
-      "media": {
-        "right-click-note": {
-          "full": "media/webpage-note/right-click-note.webp",
-          "thumb": "media/webpage-note/right-click-note-640.webp",
-          "width": 1600,
-          "height": 900
-        },
-        "opt-in-widget": {
-          "full": "media/webpage-note/opt-in-widget.webp",
-          "thumb": "media/webpage-note/opt-in-widget-640.webp",
-          "width": 1600,
-          "height": 900
-        },
-        "local-overlays": {
-          "full": "media/webpage-note/local-overlays.webp",
-          "thumb": "media/webpage-note/local-overlays-640.webp",
-          "width": 1600,
-          "height": 900
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "website",
-      "title": "Ethical Tech CoLab Website",
-      "repo": "Ethical-Tech-CoLab/website",
-      "summary": "The public website of the NYU Center for Global Affairs × Microsoft Research Ethical Tech CoLab, presenting its cohorts, research projects, live demos, publications, team and newsletter.",
-      "kind": "application",
-      "methodTags": [
-        "collaboration-tools"
-      ],
-      "domainTags": [
-        "ai-governance",
-        "human-rights",
-        "education"
-      ],
-      "contribution": {
-        "date": "2026-10-13",
-        "role": "co-built",
-        "credits": [
-          {
-            "name": "Carolina Moron",
-            "github": "carolina-moron",
-            "role": "Student researcher"
-          },
-          {
-            "name": "Alex Du",
-            "github": "alx-du",
-            "role": "Contributor"
-          },
-          {
-            "name": "India Clarke",
-            "github": "indiaclarke03-ops",
-            "role": "Student researcher"
-          }
-        ]
-      },
-      "narrative": {
-        "problem": "The CoLab's projects move from research question to fielded prototype within a semester-long cohort, leaving many separate repositories, demos and reports. Visitors need one public place to find the cohorts, research projects, live demos, publications, newsletter and team.",
-        "decision": "A Next.js App Router site keeps most general site data in one content module (src/content/site.ts), with publication reports and newsletter metadata in their own modules, so content is edited at its source rather than in presentation components; a generated static-site snapshot is committed alongside the source.",
-        "tradeoff": "Typed content modules keep names, projects and links consistent across pages, but every content change is a code edit and rebuild rather than a CMS entry, which is why the repository carries a content guide, a contribution workflow and recommended repository controls.",
-        "limitation": "The About route is hidden and returns 404, team headshots are added by hand, and open content work is tracked in BACKLOG.md and UPDATES-NEEDED.md; the README documents no automated content or accessibility evaluation."
-      },
-      "evidence": {
-        "level": "working-demo",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/website/commit/c859606b4fb3758cb7f4eb8afe31591835e20e05",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/website#readme",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Design system specification",
-            "url": "https://github.com/Ethical-Tech-CoLab/website/blob/main/docs/DESIGN-SYSTEM.md",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Content guide",
-            "url": "https://github.com/Ethical-Tech-CoLab/website/blob/main/docs/CONTENT-GUIDE.md",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Contribution workflow",
-            "url": "https://github.com/Ethical-Tech-CoLab/website/blob/main/CONTRIBUTING.md",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Static site vs Next.js",
-            "url": "https://github.com/Ethical-Tech-CoLab/website/blob/main/docs/static-site-vs-nextjs.md",
-            "date": "2026-10-13"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/website",
-        "demo": "https://ethical-tech-colab.github.io/website/"
-      },
-      "images": [
-        {
-          "id": "portfolio-projects",
-          "src": ".portfolio/portfolio-projects.webp",
-          "alt": "Portfolio page of the Ethical Tech CoLab website with an Evacuation row of project cards marked LIVE, such as Exodus, Evacuation Inform Index and Mariupol 2022, and a Cultural Heritage row including Digital Art Passport (VANGO) and Arts Provenance Agent.",
-          "caption": "The portfolio groups cohort projects by theme, with live-demo badges, language and cohort term on each card.",
-          "credit": "Screenshot of the Ethical Tech CoLab website",
-          "source": "screenshot of static-site/portfolio/index.html (scrolled)"
-        },
-        {
-          "id": "home-hero",
-          "src": ".portfolio/home-hero.webp",
-          "alt": "Home page hero reading 'NYU CGA × Microsoft — Ethical Tech CoLab — Exploring technology to improve the human condition.' over a purple background, with navigation for Home, Portfolio, Team, Newsletter and Contact.",
-          "caption": "The home page introduces the CoLab as a research collaboration between NYU's Center for Global Affairs and Microsoft.",
-          "credit": "Screenshot of the Ethical Tech CoLab website",
-          "source": "screenshot of static-site/index.html"
-        },
-        {
-          "id": "publications",
-          "src": ".portfolio/publications.webp",
-          "alt": "Publications page with an Artificial Intelligence row of report cards marked BOOK and PUBLISHED, including What Is Ethical AI? and Agentic Language Development, above a Guidelines row with cards such as Project Startup Guide and GitHub 101.",
-          "caption": "Publications are catalogued by theme, with page-turn book editions and CoLab-only guidelines marked.",
-          "credit": "Screenshot of the Ethical Tech CoLab website",
-          "source": "screenshot of static-site/publications/index.html (scrolled)"
-        }
-      ],
-      "defaultImageId": "portfolio-projects",
-      "source": "draft",
-      "media": {
-        "portfolio-projects": {
-          "full": "media/website/portfolio-projects.webp",
-          "thumb": "media/website/portfolio-projects-640.webp",
-          "width": 1440,
-          "height": 900
-        },
-        "home-hero": {
-          "full": "media/website/home-hero.webp",
-          "thumb": "media/website/home-hero-640.webp",
-          "width": 1440,
-          "height": 900
-        },
-        "publications": {
-          "full": "media/website/publications.webp",
-          "thumb": "media/website/publications-640.webp",
           "width": 1440,
           "height": 900
         }

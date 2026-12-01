@@ -1,4 +1,4 @@
-import { esc, longDate, plural, depthRoles, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
+import { esc, longDate, plural, depthRoles, frameworkSummaries, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const ym = v => v == null ? 'Present' : /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`;
@@ -9,6 +9,7 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   const { method: { tags: METHOD }, domain: { tags: DOMAIN } } = vocab.facets;
   const KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
   const c = snapshot.counts;
+  const summaries = frameworkSummaries(projects, c, vocab);
   const rank = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const bars = (entries, labels, max = Math.max(1, ...entries.map(e => e[1]))) => entries.map(([k, v]) => `<div class="pbar"><span>${esc(labels[k])}</span><i style="width:${(100 * v / max).toFixed(1)}%"></i><b>${v}</b></div>`).join('');
   const share = p => new URL(`p/${p.id}/`, site.siteUrl).href;
@@ -50,8 +51,8 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   <div class="lens-grid">
     <div class="lens"><h3>01 · Volume</h3><p class="big">${c.projects} <span>distinct projects</span></p><p>${Object.entries(c.byOwner).map(([o, n]) => `${n} in ${esc(site.accounts[o] || o)}`).join(' · ')}. ${plural(c.withDemo, 'project')} with a demo link. Inventory of public work in yorkerhodes3 and Ethical-Tech-CoLab as of ${esc(longDate(snapshot.inventoryDate))}; a mirror counts once.</p></div>
     <div class="lens"><h3>02 · Depth</h3><p>Evidence: ${Object.entries(EVIDENCE).map(([k, l]) => `${l} <b>${c.byEvidence[k] || 0}</b>`).join(' · ')}.</p><p>Yorke's role: ${depthRoles(c.byRole, ROLE).map(([label, count]) => `${esc(label)} <b>${count}</b>`).join(' · ')}. Student work is credited to the students.</p><p>Each project states its problem, a consequential decision and trade-off, dated evidence and a known limitation.</p></div>
-    <div class="lens"><h3>03 · Domains</h3>${bars(rank(c.byDomain), DOMAIN)}<p class="dim">Projects carry several tags; counts overlap.</p></div>
-    <div class="lens"><h3>04 · Methods</h3>${bars(rank(c.byMethod), METHOD)}</div>
+    <div class="lens"><h3>03 · Domains</h3>${bars(rank(summaries.domains.counts), summaries.domains.labels)}<p class="dim">Projects carry several tags; counts overlap.</p></div>
+    <div class="lens"><h3>04 · Methods</h3>${bars(rank(summaries.methods.counts), summaries.methods.labels)}</div>
     <div class="lens wide"><h3>05 · Type</h3>${bars(rank(c.byKind), KIND)}</div>
   </div>
 </section>
