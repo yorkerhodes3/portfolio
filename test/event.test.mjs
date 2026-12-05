@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 import { pictureVersions } from '../src/lib/picture.mjs';
-import { renderShowcase } from '../src/build/showcase.mjs';
+import { buildEpics, renderShowcase } from '../src/build/showcase.mjs';
 import { selectLineup } from '../src/site/js/lineup.js';
 import { chromePath } from '../src/build/capture.mjs';
 
@@ -43,6 +43,22 @@ test('event selectors use approved IDs or inclusive one-based ranges in requeste
   assert.throws(() => selectLineup(ids, '?reels=first&reels=last'));
   assert.throws(() => selectLineup([], '?reels=all'));
   assert.throws(() => selectLineup([{ id: 'gallery-only' }], '?reels=films'));
+  const epic = { id: 'first', format: 'epic', video: 'epic.mp4' }, collection = [...ids, epic];
+  assert.deepEqual(selectLineup(collection, '?reels=epic:first,first'), [epic, ids[0]]);
+  assert.deepEqual(selectLineup(collection, '?reels=all'), ids);
+  assert.deepEqual(selectLineup(collection, '?reels=films'), [ids[0], ids[2]]);
+  assert.throws(() => selectLineup(collection, '?reels=4'));
+  assert.throws(() => selectLineup(collection, '?reels=epic:missing'));
+});
+
+test('a multi-project epic is withheld if a source is withdrawn or becomes private', t => {
+  const dist = temp(t), epic = { id: 'example', title: 'Example', seconds: 180, projects: ['a', 'b'] };
+  const warnings = t.mock.method(console, 'warn', () => {});
+  for (const projects of [[{ id: 'a' }], [{ id: 'a' }, { id: 'b', sourceVisibility: 'private' }]]) {
+    assert.deepEqual(buildEpics([epic], projects, dist), []);
+    assert.ok(!existsSync(join(dist, 'media')), 'no epic media copied');
+  }
+  assert.equal(warnings.mock.callCount(), 2);
 });
 
 test('adoption and mirroring keep GIF timing and different frames, while print and thumbnail remain stills', async t => {
@@ -87,19 +103,38 @@ test('adoption and mirroring keep GIF timing and different frames, while print a
 
 test('event page packages only selected, extant public-output files and defaults to the approved project order', browserBranch, () => {
   const html = readFileSync(rootFile('dist/showcase/index.html'), 'utf8');
-  const items = JSON.parse(html.match(/id="lineup" type="application\/json">([^<]*)</)[1]);
+  const entries = JSON.parse(html.match(/id="lineup" type="application\/json">([^<]*)</)[1]);
+  const items = selectLineup(entries, '?reels=all');
   const home = readFileSync(rootFile('dist/index.html'), 'utf8');
   const projects = JSON.parse(home.match(/id="catalog-data">([^<]*)</)[1]).projects;
   assert.deepEqual(items.map(p => p.id), projects.map(p => p.id));
   const configured = read(rootFile('config/showcase.json')).reels;
   assert.deepEqual(items.filter(p => p.video).map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
-  for (const p of items) for (const path of [p.video, p.captions, ...p.pictures.flatMap(i => [i.still, i.motion])].filter(Boolean)) {
+  for (const p of entries) for (const path of [p.video, p.captions, p.credits, ...(p.pictures || []).flatMap(i => [i.still, i.motion])].filter(Boolean)) {
     assert.ok(existsSync(resolve(rootFile('dist/showcase'), path)), `Missing published asset: ${path}`);
   }
   assert.ok(!html.includes('https://github.com/yorkerhodes3/dtsf'));
   const priv = items.find(p => p.id === 'dtsf');
   assert.ok(priv.privateSource && !priv.video);
   assert.ok(!readdirSync(rootFile('dist/media/dtsf')).some(f => f.endsWith('.png')));
+});
+
+test('the portfolio home plays the full three-minute epic in one click, with optional full-length captions', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true });
+  await page.goto(pathToFileURL(rootFile('dist/index.html')).href);
+  await page.getByRole('link', { name: 'Play epic: The Missing Line (3:00)' }).click();
+  assert.equal(new URL(page.url()).searchParams.get('reels'), 'epic:the-missing-line');
+  await page.waitForFunction(() => document.querySelector('#stage video')?.currentTime > .05);
+  assert.equal(await page.locator('#intro').isVisible(), false);
+  const film = page.locator('#stage video');
+  assert.deepEqual(await film.evaluate(v => [v.duration, v.videoWidth, v.videoHeight, v.muted, v.textTracks[0].mode]), [180, 1920, 1080, true, 'disabled']);
+  await page.mouse.move(30, 40);
+  await page.getByRole('button', { name: 'Captions off' }).click();
+  await page.waitForFunction(() => {
+    const track = document.querySelector('video').textTracks[0];
+    return track.mode === 'showing' && Array.from(track.cues || []).some(c => c.endTime > 160);
+  });
 });
 
 test('reduced-motion gallery starts on the still and can play, stop, and navigate an approved animation', async t => {
@@ -228,6 +263,7 @@ test('the offline program form accepts a range and can autoplay one gallery thro
   assert.equal(new URL(page.url()).searchParams.get('autoplay'), '1');
   await page.locator('#slate.is-visible').waitFor();
   const project = await page.locator('#lineup').evaluate(el => JSON.parse(el.textContent).find(p => p.id === 'dtsf'));
+  const record = read(rootFile('catalog/snapshot.json')).projects.find(p => p.id === project.id);
   assert.equal(await page.locator('#slate-title').textContent(), project.title);
   await page.clock.fastForward(2200);
   for (const [shot, copy] of [project.summary, project.decision, project.limit].entries()) {
@@ -235,10 +271,21 @@ test('the offline program form accepts a range and can autoplay one gallery thro
       const img = document.querySelector('.highlight img');
       return img?.naturalWidth && !img.onload && document.querySelector('.highlight-copy').textContent === expected;
     }, copy);
-    assert.ok((await page.locator('.highlight figcaption').textContent()).includes(project.pictures[shot].credit));
+    const slide = page.locator('.highlight');
+    assert.equal(await slide.locator('img').getAttribute('alt'), project.pictures[shot].alt);
+    assert.equal(await slide.locator('figcaption').count(), 0);
+    const visible = await slide.innerText();
+    assert.doesNotMatch(visible, /Yorke:/);
+    const im = record.images.find(im => im.alt === project.pictures[shot].alt);
+    assert.ok(!visible.includes(im.caption) && !visible.includes(im.credit));
     await page.clock.fastForward(Math.max(6500, project.pictures[shot].motionMs || 0) + 1);
   }
   await page.locator('#slate.is-visible').waitFor();
   assert.equal(await page.locator('#position').textContent(), '01 / 01');
   assert.equal(await page.locator('#slate-title').textContent(), project.title);
+  await page.mouse.move(30, 40);
+  await page.getByRole('link', { name: 'Choose program' }).click();
+  await page.getByText('Gallery credits', { exact: true }).click();
+  const credits = await page.locator('#gallery-credits').innerText();
+  for (const im of record.images) assert.ok(credits.includes(im.caption) && credits.includes(im.credit));
 });

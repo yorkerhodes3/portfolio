@@ -4,7 +4,7 @@ For a new subject, start with the [Field Notes style guide and project brief](..
 
 Two documentary edits from **the same three public projects**: a 90-second sizzle and a three-minute extended film. The editorial spine is a theory of change, not a claim of measured social impact: **notice the gap → build something testable → invite a challenge → return to the field**. The final question belongs to a person, not the model.
 
-This is optional local tooling. GitHub Pages serves only the reviewed excerpts selected for the [event showcase](../../README.md#event-showcase); it does not run a film build or ship models, encoders or full masters. No image generation, stock music, cloud speech service or voice cloning is involved. Narration is a stock, free Kitten TTS voice; the instrumental score is synthesized in code. The FFmpeg and model binaries are tools, not redistributable assets of this portfolio.
+This is optional local tooling. The website serves the reviewed 180-second epic and the shorter excerpts selected for the [event showcase](../../README.md#event-showcase); it does not run a film build or ship models, encoders, stems or an edit kit. No image generation, stock music, cloud speech service or voice cloning is involved. Narration is a stock, free Kitten TTS voice; the instrumental score is synthesized in code. The FFmpeg and model binaries are tools, not redistributable assets of this portfolio.
 
 ## Watch or edit
 
@@ -92,6 +92,8 @@ For visual-only edits keep the cached segments and the previously verified `foot
    `--plan` lists cache misses for both the sizzle and the epic without starting Chromium or encoding. Add `sizzle` or `epic` to select one. Each scene declares `pictures` and/or `clip` in [edit.mjs](./edit.mjs); its cache key includes the bytes it actually draws, visual timing, speaker credit and shared stage/font settings. An undeclared picture is a render error. For example, replacing the passport highlight changes **premise** in the sizzle and **premise + passport-intro** in the epic; replacing its recorded take changes **passport-demo** in each. Shared art/font changes invalidate all affected cuts. The final container still has to be reassembled and the audio muxed, but unchanged pictures aren't re-encoded.
 
 4. The event player needs no combined video render when you reorder a program. To refresh just one event film, run `node tools\reel\event-excerpts.mjs "<delivery directory>" media vango` after verifying the revised master. This replaces only VANGO's excerpt and captions, and updates the shared credits. List more project IDs if needed, or omit them to export all three. Review the result before the site build. Each excerpt keeps the consecutive demo and proof chapters, with captions retimed to zero. Gallery-only highlights update with the snapshot and approved images instead. Keep the original project's credits and the [source ledger](./sources.json) with the program.
+
+For the homepage **epic**, start with the verified epic master, not the sizzle or its excerpts. Remux without re-encoding: `ffmpeg -i the-missing-line-180s.mp4 -map 0:v:0 -map 0:a:0 -c copy -map_chapters 0 -movflags +faststart epic.mp4`. Use the epic's matching VTT rather than embedding a default subtitle track; the player's Captions control decides when it is shown. Ship those two files and their reviewed credits as described in the [site's epic registration instructions](../../README.md#event-showcase). The opening and closing interview beds remain part of the three minutes.
 
 ### References
 

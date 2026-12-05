@@ -118,12 +118,10 @@ function playItem() {
     phase = 'gallery';
     const pic = p.pictures[shot], layout = document.createElement('article'), still = document.createElement('img');
     layout.className = 'highlight'; image = still; still.alt = pic.alt;
-    const copy = document.createElement('div'), figure = document.createElement('figure');
-    figure.append(still, text('figcaption', `${pic.caption} — ${pic.credit}`, 'highlight-attribution'));
+    const copy = document.createElement('div');
     copy.append(text('p', `${label(p)}   /   ${shot + 1} of ${p.pictures.length}`, 'eyebrow'), text('h2', p.title),
-      text('p', [p.summary, p.decision, p.limit][shot], 'highlight-copy'),
-      text('p', `Yorke: ${p.role} · ${p.evidence}${p.credit ? ' · With ' + p.credit : ''}`, 'highlight-attribution'));
-    layout.append(figure, copy); stage.append(layout);
+      text('p', [p.summary, p.decision, p.limit][shot], 'highlight-copy'));
+    layout.append(still, copy); stage.append(layout);
     still.onerror = () => unavailable(`Skipped unavailable gallery image: ${p.title}.`, token);
     still.onload = () => {
       if (token !== generation) return;

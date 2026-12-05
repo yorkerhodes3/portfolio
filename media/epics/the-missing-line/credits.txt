@@ -1,0 +1,19 @@
+THE MISSING LINE | FIELD NOTES
+Full-length epic, 3:00 | Ethical Tech CoLab
+
+Silencing the Span
+Yorke E. Rhodes III, Ethical Tech CoLab. Exhibit adapted under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); interface recorded, framed, and time-condensed. Archival photograph: Jack E. Boucher / National Park Service, HAER NY-127-7, Library of Congress (https://www.loc.gov/item/ny0980/). Map: OpenStreetMap contributors (ODbL); building footprints: NYC OpenData 5zhs-2jue. Noise measurements: MTA document 138061. The walk is modeled, not a recorded pedestrian route or a new field survey.
+Research: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/8f773706699643382299444db2245b20e6697119/IDEA-CONCEPT.md
+Exhibit: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/8f773706699643382299444db2245b20e6697119/visual-review/noise-canyon.html
+
+VANGO / Art Passport
+Student researchers: Melanie MacKew and Carolina Moron. Advisor: Yorke E. Rhodes III. Recorded interface and illustrations from the student prototype; the film does not relicense them. Redeeming a sample code demonstrates a passport entry, not physical attendance or ownership.
+Paper: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/VANGO-Paper.md
+Prototype: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/vango-passport.html
+
+Forced Labor Structural Risk Index
+Carolina Moron; contributor: aml1045. Advisor: Yorke E. Rhodes III. Recorded research prototype. The changing score illustrates a model assumption, not measured forced-labor prevalence or a finding about a supplier.
+Paper: https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e/FLSRI-Paper.md
+Prototype: https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e/public/bundle.html
+
+Narration: Kitten TTS Nano 0.8 int8, stock voice 3. Original instrumental score synthesized in code. Opening and closing interview slots contain no recorded or invented participant quotes. Typefaces: Bebas Neue, Space Mono and Inter (SIL Open Font License).

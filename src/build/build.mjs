@@ -6,7 +6,7 @@ import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, 
 import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
-import { renderShowcase, showcaseScript } from './showcase.mjs';
+import { buildEpics, epicLink, renderShowcase, showcaseScript } from './showcase.mjs';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('config/site.json');
@@ -83,7 +83,7 @@ function bars(entries, facet, labels) {
 }
 const sorted = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-function dashboard() {
+function dashboard(epics) {
   const c = snapshot.counts;
   const summaries = frameworkSummaries(projects, c, vocab);
   const liveDemos = projects.filter(p => demoState(p)?.live).length;
@@ -108,7 +108,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
   <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
-  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${epics.map(e => epicLink(e, 'showcase/index.html')).join('')}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
 
@@ -231,8 +231,10 @@ ${head({ title: `Not found · ${site.name}`, description: 'This page does not ex
 }
 
 const out = (path, html) => { mkdirSync(join(DIST, path, '..'), { recursive: true }); writeFileSync(join(DIST, path), html); };
-out('index.html', dashboard());
-out('showcase/index.html', renderShowcase({ site, projects, vocab, films: read('config/showcase.json').reels, dist: DIST }));
+const showcase = read('config/showcase.json');
+const epics = buildEpics(showcase.epics, projects, DIST);
+out('index.html', dashboard(epics));
+out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showcase.reels, epics, dist: DIST }));
 out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p));
 out('404.html', notFound());

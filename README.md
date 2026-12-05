@@ -47,7 +47,7 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 
 ## Event showcase
 
-Use **Event showcase** on the home page to choose a program, or **Event view** on a project. A program link that opens on a film goes straight to the film. Films fill the viewport without cropping: no portfolio header, placeholder image or title slide, including between films and on repeat. Only gallery highlights use the dark portfolio title slide. For a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. The player, media, fonts and English captions are local. It also works at `/portfolio/showcase/` when the site is served.
+Use **Play epic: The Missing Line (3:00)** on the portfolio home page to play the full-length film in one click. **Event showcase** opens the program chooser; **Event view** opens an individual project. Films fill the viewport without cropping: no portfolio header, placeholder image or title slide, including between films and on repeat. Only gallery highlights use the dark portfolio title slide. For a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. The chooser also has the epic, its credits and optional English captions. It works at `/portfolio/showcase/` when the site is served.
 
 For a smaller handoff, run `npm run showcase:pack` after building (uses the bundled `tar` on Windows/macOS, or `bsdtar` on Linux). It writes `.work/portfolio-event.zip` with just the player, its assets and credits. Extract it before opening the page; **Build a program link** on the setup screen creates the same URL selections below.
 
@@ -55,15 +55,18 @@ For a smaller handoff, run `npm run showcase:pack` after building (uses the bund
 | --- | --- |
 | `?reels=all` (or no query) | Every approved project in current portfolio order. |
 | `?reels=films` | Only projects with an edited event film. |
+| `?reels=epic:the-missing-line` | The full 3:00 epic, not an excerpt. Epics are separate from the project count, positions and short-film loop. |
 | `?reels=2-5` | Positions 2 through 5 inclusive, numbered from 1. Use IDs if the selection needs to survive catalog reordering. |
 | `?reels=vango` | Start VANGO's film directly and repeat it without a title slide. |
 | `?reels=vango,manhattan-bridge-noise-dumbo,forced-labor-structural-risk-index&autoplay=1` | A curated film loop in this order; starts muted without the setup screen. IDs, positions and ranges can be mixed. Repeats are deduplicated at their first occurrence. |
 
-There are three 20-second captioned excerpts from *The Missing Line*: bridge, passport, and labor index. Both the actual action and its caveat are included. Every other approved project gets a labeled **Gallery highlight**, not a fabricated demo: three captioned, credited views pair the pictures with the summary, decision and limitation. Each view holds for at least 6.5 seconds, or one complete animation cycle if longer. Private-source galleries retain their disclosure. The setup screen lists available IDs. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
+There are three 20-second captioned excerpts from *The Missing Line*: bridge, passport, and labor index. Both the actual action and its caveat are included. Other projects use a **Gallery highlight** placeholder: three uncropped pictures paired with the project's summary, decision and limitation in muted blue monospace. Each holds for at least 6.5 seconds, or a full animation cycle if longer. The slides keep alt text and the private-source disclosure, without displaying a caption or attribution line. Image captions and contributor credits remain on the project pages and under **Gallery credits** in the chooser, including offline. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
 
 For the event: open the program link, or use **Start showcase** from the chooser. Sound and English captions start **off**. Move the pointer, tap, or use the keyboard to reveal the lower menu; **Sound** and **Captions** are independent and their settings carry across films and loops until you start a new program. **Full screen** hides the browser chrome (browsers require a gesture); if the browser blocks playback, use **Resume**. Use Previous/Next or the arrow keys to navigate, Pause/Resume to hold, and Escape to exit fullscreen. Reduced motion removes gallery fades and uses still gallery images. A missing or stalled item is reported and skipped for this run. If none can play, the player stops and offers Retry. Turn off the display computer's sleep timer before leaving it unattended.
 
 To add a reviewed event film, put `reel.mp4` (H.264/AAC) and UTF-8 `captions.vtt` in `media/<project-id>/` and list that public project in [config/showcase.json](config/showcase.json). The build packages only those two named files for projects in the approved snapshot; a listed project with missing files fails the build. Withdrawn/unlisted projects aren't shown. See [animated assets](docs/DRAFTING.md#animated-highlights) and [incremental film refresh](tools/reel/README.md#refreshing-visuals-without-rebuilding-every-scene).
+
+For a full-length epic, put the reviewed `epic.mp4`, its own `captions.vtt` and `credits.txt` in `media/epics/<id>/`. Add its ID, title, runtime in seconds and **all contributing public project IDs** to `epics` in the same config. This creates the two Play links and includes the film in the offline kit. If any source is withdrawn or becomes private, the site build omits the epic's links and files.
 
 ## Local development
 

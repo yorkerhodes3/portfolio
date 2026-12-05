@@ -5,6 +5,7 @@
 .screen-intro details { margin: 2rem 0; }
 .screen-intro summary { cursor: pointer; }
 .screen-intro li { padding: .25rem; }
+#gallery-credits h2 { margin: 1.25rem 0 .25rem; font: 700 1rem/1.4 var(--font-mono); text-transform: none; }
 .screen-intro form { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; }
 .screen-intro input[name="reels"] { max-width: 100%; width: 22ch; padding: .4rem; font: inherit; }
 .screen-intro code { color: var(--muted); overflow-wrap: anywhere; }
@@ -15,16 +16,15 @@
 .screen.is-film .screen-top, .screen.is-film .slate { display: none; }
 .screen.is-film #stage { height: 100%; }
 #stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-.highlight { display: grid; grid-template-columns: 3fr 2fr; gap: 4vw; align-items: center; padding: 3vh 4vw 8vh; height: 100%; }
-.highlight img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.highlight figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1vh; height: 100%; min-height: 0; min-width: 0; margin: 0; }
-.highlight h2, .slate h2 { font-size: clamp(2rem, 4.4vw, 6rem); overflow-wrap: anywhere; }
-.highlight-copy { font: 400 clamp(1rem,1.7vw,2.3rem)/1.4 var(--font-text); margin: .9em 0; }
-.highlight-attribution { color: var(--muted); font-size: clamp(.8rem,1.18vw,1.55rem); }
+.highlight { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: minmax(0, 1fr); gap: 4vw; align-items: center; padding: 3vh 4vw 8vh; height: 100%; }
+.highlight img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+.highlight h2, .highlight-copy { color: var(--muted); font-family: var(--font-body); overflow-wrap: anywhere; }
+.highlight h2 { font-size: clamp(1.35rem, 2.35vw, 3.25rem); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; }
+.highlight-copy { font-size: clamp(1rem, 1.45vw, 2rem); line-height: 1.45; margin: .85em 0 0; }
 .highlight .eyebrow, .slate .eyebrow { font-size: clamp(.75rem,1.12vw,1.5rem); }
 .slate { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 5vh 8vw; background: #11151a; opacity: 0; pointer-events: none; transition: opacity .42s ease; }
 .slate.is-visible { opacity: 1; }
-.slate h2 { border-left: .08em solid var(--accent); padding-left: .25em; font-size: clamp(3rem, 7vw, 9rem); max-width: 20ch; }
+.slate h2 { border-left: .08em solid var(--accent); padding-left: .25em; font-size: clamp(3rem, 7vw, 9rem); max-width: 20ch; overflow-wrap: anywhere; }
 #slate-count, #slate-format { color: #a9b5b7; margin: .8em 0; font-size: clamp(.9rem,1.55vw,2rem); }
 .screen-controls { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: .4em; flex-wrap: wrap; justify-content: center; width: max-content; max-width: 96vw; padding: .55em; background: #11151af0; border: 1px solid #657277; border-radius: 12px; transition: opacity .25s; z-index: 2; }
 .screen-controls button, .screen-controls a { font: 400 .85rem/1.2 var(--font-mono); color: #f4efdf; background: #252d32; border: 0; border-radius: 5px; text-decoration: none; padding: .65em .85em; cursor: pointer; }
@@ -34,6 +34,15 @@
 .screen-status:not(:empty) { position: fixed; z-index: 3; bottom: 5.6rem; left: 4vw; right: 4vw; color: #f4efdf; padding: 1em; background: #252d32; border-left: 4px solid var(--warn); }
 @media (max-width: 700px), (orientation: portrait) {
   .highlight { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; gap: 2vh; padding-bottom: 10vh; }
+}
+@media (max-height: 600px) {
+  .highlight { padding: 2vh 3vw 4vh; gap: 2vh 3vw; }
+  .highlight h2 { font-size: clamp(1.125rem, 2.35vw, 2.25rem); line-height: 1.15; }
+  .highlight-copy { font-size: clamp(.875rem, 1.55vw, 1.35rem); line-height: 1.35; margin-top: .55em; }
+  .highlight .eyebrow { margin-bottom: .6em; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .highlight { grid-template: minmax(0, 1fr) / minmax(0, 1.1fr) minmax(min(60%, 20rem), 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .slate, .screen-controls { transition: none; }
