@@ -12,7 +12,9 @@
 .screen-top { height: 7%; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #47585c; font: 400 clamp(.7rem,1.25vw,1.5rem) var(--font-mono); text-transform: uppercase; }
 .screen-top b { color: var(--accent); margin: 0 .6em; }
 #stage { height: 93%; }
-#stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #11151a; }
+.screen.is-film .screen-top, .screen.is-film .slate { display: none; }
+.screen.is-film #stage { height: 100%; }
+#stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .highlight { display: grid; grid-template-columns: 3fr 2fr; gap: 4vw; align-items: center; padding: 3vh 4vw 8vh; height: 100%; }
 .highlight img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .highlight figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1vh; height: 100%; min-height: 0; min-width: 0; margin: 0; }
@@ -26,6 +28,7 @@
 #slate-count, #slate-format { color: #a9b5b7; margin: .8em 0; font-size: clamp(.9rem,1.55vw,2rem); }
 .screen-controls { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: .4em; flex-wrap: wrap; justify-content: center; width: max-content; max-width: 96vw; padding: .55em; background: #11151af0; border: 1px solid #657277; border-radius: 12px; transition: opacity .25s; z-index: 2; }
 .screen-controls button, .screen-controls a { font: 400 .85rem/1.2 var(--font-mono); color: #f4efdf; background: #252d32; border: 0; border-radius: 5px; text-decoration: none; padding: .65em .85em; cursor: pointer; }
+.screen-controls button[aria-pressed="true"] { color: var(--accent); }
 .screen-idle .screen-controls:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
 .screen-idle .screen { cursor: none; }
 .screen-status:not(:empty) { position: fixed; z-index: 3; bottom: 5.6rem; left: 4vw; right: 4vw; color: #f4efdf; padding: 1em; background: #252d32; border-left: 4px solid var(--warn); }

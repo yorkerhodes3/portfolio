@@ -123,37 +123,71 @@ test('reduced-motion gallery starts on the still and can play, stop, and navigat
   assert.equal(await page.locator('[data-motion]').isVisible(), false);
 });
 
-test('offline event playback uses the identical slate for first entry, next film and final wrap', browserBranch, async t => {
+test('films start edge to edge, cut directly to the next film and retain independent sound and caption choices', browserBranch, async t => {
   const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
-  const page = await browser.newPage({ reducedMotion: 'reduce', offline: true });
+  const viewport = { width: 1920, height: 1080 };
+  const page = await browser.newPage({ viewport, offline: true });
   await page.goto(offlinePage + '?reels=vango,forced-labor-structural-risk-index');
-  await page.getByRole('button', { name: 'Start showcase' }).click();
-  const title = page.locator('#slate-title');
-  assert.match(await title.textContent(), /VANGO/);
-  const playing = () => page.waitForFunction(() => {
+  const film = page.locator('#stage video'), menu = page.getByRole('group', { name: 'Screening controls' });
+  const options = () => film.evaluate(v => [v.muted, v.textTracks[0].mode]);
+  const playing = id => page.waitForFunction(id => {
     const v = document.querySelector('#stage video');
-    return v && !v.paused && v.currentTime > .05 && !document.querySelector('#slate').classList.contains('is-visible');
-  });
-  async function endFilm() {
-    await playing();
-    await page.locator('video').evaluate(v => { v.currentTime = v.duration - .2; });
-    await page.locator('#slate.is-visible').waitFor();
+    return v?.getAttribute('src') === `../media/${id}/reel.mp4` && !v.paused && v.currentTime > .05;
+  }, id);
+  async function cutTo(id) {
+    const nextSource = await film.evaluate(v => new Promise(resolve => {
+      v.addEventListener('ended', () => resolve(document.querySelector('#stage video')?.getAttribute('src')), { once: true });
+      v.currentTime = v.duration - .2;
+    }));
+    assert.equal(nextSource, `../media/${id}/reel.mp4`, 'no portfolio slide between the native end and the next film');
+    await playing(id);
   }
-  await endFilm();
-  assert.match(await title.textContent(), /Forced Labor/);
-  await endFilm();
-  assert.match(await title.textContent(), /VANGO/);
-  assert.equal(await page.locator('#position').textContent(), '01 / 02');
-  await playing(); await page.mouse.move(30, 40);
-  assert.equal(await page.locator('video').evaluate(v => v.muted), true);
-  await page.waitForFunction(() => document.querySelector('#stage video')?.textTracks[0]?.cues?.length > 0);
-  await page.getByRole('button', { name: 'Pause', exact: true }).click();
-  assert.equal(await page.locator('video').evaluate(v => v.paused), true);
-  await page.getByRole('button', { name: 'Resume', exact: true }).click();
-  await playing();
+  assert.equal(await page.locator('#intro').isVisible(), false);
+  await playing('vango');
+  assert.equal(await page.locator('.screen-top').isVisible(), false);
+  assert.equal(await page.locator('#slate').isVisible(), false);
+  assert.equal(await film.getAttribute('poster'), null);
+  assert.deepEqual(await film.boundingBox(), { x: 0, y: 0, ...viewport });
+  assert.deepEqual(await options(), [true, 'disabled']);
+  await page.mouse.move(30, 40);
+  await menu.getByRole('button', { name: 'Captions off', pressed: false }).click();
+  await page.waitForFunction(() => document.querySelector('video').textTracks[0].cues?.length > 0);
+  assert.deepEqual(await options(), [true, 'showing']);
+  await menu.getByRole('button', { name: 'Sound off', pressed: false }).click();
+  await cutTo('forced-labor-structural-risk-index');
+  assert.deepEqual(await options(), [false, 'showing']);
+  await menu.getByRole('button', { name: 'Captions on', pressed: true }).click();
+  assert.deepEqual(await options(), [false, 'disabled']);
+  await cutTo('vango');
+  assert.deepEqual(await options(), [false, 'disabled']);
+  await menu.getByRole('button', { name: 'Sound on', pressed: true }).click();
+  assert.deepEqual(await options(), [true, 'disabled']);
   await page.goto(offlinePage + '?reels=absent');
   assert.match(await page.locator('[role=status]').textContent(), /Cannot start showcase/);
   assert.equal(await page.locator('#start').isVisible(), false);
+});
+
+test('mixed programs keep the gallery header and slate but can move to a film while paused without starting it', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce', offline: true });
+  await page.goto(offlinePage + '?reels=dtsf,vango&autoplay=1');
+  await page.locator('#slate.is-visible').waitFor();
+  assert.equal(await page.locator('.screen-top').isVisible(), true);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  assert.equal(await page.locator('#slate').isVisible(), false);
+  assert.equal(await page.locator('.screen-top').isVisible(), false);
+  assert.equal(await page.locator('video').evaluate(v => v.paused), true);
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('video')?.currentTime > .05);
+  await page.keyboard.press('ArrowRight');
+  await page.locator('#slate.is-visible').waitFor();
+  assert.match(await page.locator('#slate-title').textContent(), /DTSF/);
+  await page.locator('#stage .highlight img').waitFor();
+  assert.equal(await page.locator('.screen-top').isVisible(), true);
+  await page.mouse.move(30, 40);
+  await page.getByRole('link', { name: 'Choose program' }).click();
+  assert.equal(await page.getByRole('button', { name: 'Start showcase' }).isVisible(), true);
 });
 
 test('missing films skip with a notice; an entirely broken program stops for the operator', browserBranch, async t => {

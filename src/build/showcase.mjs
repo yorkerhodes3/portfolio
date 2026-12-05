@@ -43,7 +43,7 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     <div id="slate" class="slate" aria-hidden="true"><span class="eyebrow">Portfolio screening</span><p id="slate-count"></p><h2 id="slate-title"></h2><p id="slate-format"></p></div>
     <span id="announce-item" class="sr-only" aria-live="polite"></span>
   </section>
-  <section id="intro" class="screen-intro">
+  <section id="intro" class="screen-intro" hidden>
     <span class="eyebrow">Field notes / Screening room</span><h1>Event showcase</h1>
     <p id="selection">Select a program and start the continuous loop.</p>
     <button id="start" class="btn primary" type="button" hidden>Start showcase</button>
@@ -51,14 +51,16 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     ${filmCount ? '<p class="small">Edited excerpts: <i>The Missing Line</i>. <a href="../media/field-notes-credits.txt">Research, image and sound credits</a>.</p>' : ''}
     <details><summary>Build a program link</summary><p>Use <code>1-3</code> for a range, or comma-separated project IDs in your preferred order. Numbers start at 1.</p>
       <form action="./index.html" method="get"><label>Reels <input id="program-input" name="reels" value="all" required></label>
-        <label><input type="checkbox" name="autoplay" value="1"> Start automatically, muted</label>
+        <label><input type="checkbox" name="autoplay" value="1"> Start automatically even if the first item is a gallery</label>
         <button type="submit" class="btn sm">Open program</button></form>
       <ol>${items.map(p => `<li><a href="?reels=${p.id}">${esc(p.title)}</a>${p.video ? ' · Film' : ''} <code>${p.id}</code></li>`).join('')}</ol>
-    </details><noscript>Enable JavaScript for continuous playback. The regular portfolio works without it.</noscript>
+    </details>
   </section>
-  <div id="controls" class="screen-controls" aria-label="Screening controls" hidden>
+  <noscript><p class="screen-intro">Enable JavaScript for continuous playback, or visit the <a href="${esc(site.siteUrl)}">portfolio website (online)</a>.</p></noscript>
+  <div id="controls" class="screen-controls" role="group" aria-label="Screening controls" hidden>
     <button type="button" id="previous">Previous</button><button type="button" id="pause">Pause</button><button type="button" id="next">Next</button>
-    <button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="fullscreen">Full screen</button>
+    <button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="captions" aria-pressed="false">Captions off</button>
+    <button type="button" id="fullscreen">Full screen</button>
     <a href="./index.html">Choose program</a>
   </div><p id="screen-status" class="screen-status" role="status" aria-live="polite"></p>
 </main><script id="lineup" type="application/json">${JSON.stringify(items).replace(/</g, '\\u003c')}</script>
