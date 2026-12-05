@@ -1,0 +1,47 @@
+{
+  "bridge": {
+    "id": "manhattan-bridge-noise-dumbo",
+    "repo": "Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo",
+    "revision": "8f773706699643382299444db2245b20e6697119",
+    "title": "Silencing the Span",
+    "credit": "Yorke E. Rhodes III · Ethical Tech CoLab",
+    "paper": "IDEA-CONCEPT.md",
+    "read": "https://ethical-tech-colab.github.io/website/publications/silencing-the-span/",
+    "demo": "https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/visual-review/noise-canyon.html",
+    "entry": "visual-review/noise-canyon.html",
+    "assets": ["assets/carousel/bridge-underside.jpg"],
+    "claim": "The Noise Canyon exhibit locates four published MTA measurement sessions along a modeled DUMBO walk. It distinguishes observations from the gaps between them.",
+    "limit": "The walk is illustrative, not a tracked pedestrian. The team did not take the calibrated noise measurements or demonstrate a quieter bridge.",
+    "attribution": "Silencing the Span: Ethical Tech CoLab, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, framed and captioned. HAER NY-127-7 photograph: Jack E. Boucher / National Park Service, Library of Congress, https://www.loc.gov/item/ny0980/. Map: © OpenStreetMap contributors (ODbL), NYC OpenData building footprints 5zhs-2jue; acoustic sessions: MTA document 138061."
+  },
+  "passport": {
+    "id": "vango",
+    "repo": "Ethical-Tech-CoLab/VANGO",
+    "revision": "de5b8a3d4a6b2cb59a308fc4b6363b60443646c6",
+    "title": "VANGO / Art Passport",
+    "credit": "Melanie MacKew · Carolina Moron · Yorke E. Rhodes III, advisor",
+    "paper": "VANGO-Paper.md",
+    "read": "https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/VANGO-Paper.md",
+    "demo": "https://ethical-tech-colab.github.io/VANGO/",
+    "entry": "vango-passport.html",
+    "assets": [],
+    "claim": "VANGO gives a visitor a personal record of an encounter with an artwork. A code can be collected in guest mode without signing in.",
+    "limit": "The stamp records that a code was collected. It does not prove physical attendance, authenticity, value or title. The prototype has not been evaluated with exhibition visitors; the recording uses a sample code, not evidence of a real visit.",
+    "attribution": "Excerpt of the CoLab student prototype for this portfolio film. Credit the researchers above; the underlying app and illustrations are not relicensed by the film tooling."
+  },
+  "labor": {
+    "id": "forced-labor-structural-risk-index",
+    "repo": "Ethical-Tech-CoLab/forced-labor-structural-risk-index",
+    "revision": "8c95b220a924a2211568ffb7a3d492fa1cf0ec1e",
+    "title": "Forced Labor Structural Risk Index",
+    "credit": "Carolina Moron · aml1045, contributor · Yorke E. Rhodes III, advisor",
+    "paper": "FLSRI-Paper.md",
+    "read": "https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e/FLSRI-Paper.md",
+    "demo": "https://ethical-tech-colab.github.io/forced-labor-structural-risk-index/pages/simulate.html",
+    "entry": "public/bundle.html",
+    "assets": [],
+    "claim": "The index combines conditions of recruitment vulnerability and unchecked exploitation. Its what-if simulator lets a reader change assumptions and compare the result to the published model.",
+    "limit": "Structural risk is not a count of people in forced labor, a finding about a supplier, or evidence that an intervention worked. The mid-table order is uncertain.",
+    "attribution": "Excerpt of the CoLab research prototype for this portfolio film. Regional or national scores are outputs of the published model, not a judgment about individuals."
+  }
+}

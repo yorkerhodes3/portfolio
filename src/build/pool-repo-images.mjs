@@ -1,5 +1,5 @@
 // Adds existing repository images (share images, screenshots, figures) to each project's picture pool,
-// converted to PNG so they can be reviewed and later optimized. Output: .work/pool/<id>/repo-<n>.png + repo-images.json
+// converted to PNG (stills) or animated WebP. Output: .work/pool/<id>/repo-<n>.* + repo-images.json
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { fileOrNull } from '../lib/github.mjs';
@@ -24,10 +24,12 @@ await Promise.all(included.map(async p => {
       const src = svg ? sharp(buf, { density: 200 }).resize({ width: 1600 }).flatten({ background: '#ffffff' }) : sharp(buf);
       const meta = await (svg ? sharp(await src.clone().png().toBuffer()) : src.clone()).metadata();
       if ((meta.width || 0) < 500 || (meta.height || 0) < 200) continue;
-      const file = `.work/pool/${p.id}/repo-${n + 1}.png`;
-      await src.resize({ width: 1440, withoutEnlargement: !svg }).png().toFile(file);
+      const motion = meta.pages > 1 && ['gif', 'webp'].includes(meta.format);
+      const file = `.work/pool/${p.id}/repo-${n + 1}.${motion ? 'webp' : 'png'}`;
+      if (motion) await sharp(buf, { animated: true }).resize({ width: 1440, withoutEnlargement: true }).webp({ quality: 80 }).toFile(file);
+      else await src.resize({ width: 1440, withoutEnlargement: !svg }).png().toFile(file);
       out[p.id].push({ file, path: img.path, width: meta.width, height: meta.height });
-    } catch { /* unreadable image */ }
+    } catch (err) { console.warn(`pool: skipping ${p.repo}/${img.path}: ${err.message}`); }
   }
 }));
 writeFileSync('.work/repo-images.json', JSON.stringify(out, null, 2));

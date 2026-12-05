@@ -3,7 +3,7 @@
 //       Converts a pool picture to WebP at catalog/projects/<id>/.portfolio/<imageId>.webp and prints its src.
 //   node src/build/draft-media.mjs excerpt <id> <imageId> "<eyebrow>" "<heading>" "<excerpt>"
 //       Renders a labeled document-excerpt card (for research without screenshots); quote the source text verbatim.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
@@ -17,7 +17,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 if (cmd === 'adopt') {
   const [pool, imageId] = rest;
-  await sharp(pool).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 80 }).toFile(join(dir, `${imageId}.webp`));
+  const source = readFileSync(pool);
+  const { format, pages } = await sharp(source).metadata();
+  const animated = pages > 1 && ['gif', 'webp'].includes(format);
+  await sharp(source, { animated }).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 80 }).toFile(join(dir, `${imageId}.webp`));
   console.log(`.portfolio/${imageId}.webp`);
 } else if (cmd === 'excerpt') {
   const [imageId, eyebrow, heading, excerpt] = rest;

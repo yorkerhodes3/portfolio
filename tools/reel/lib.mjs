@@ -1,0 +1,23 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import encoder from '@ffmpeg-installer/ffmpeg';
+import probe from '@ffprobe-installer/ffprobe';
+
+export const here = dirname(fileURLToPath(import.meta.url));
+export const root = resolve(here, '../..');
+export const cache = join(root, '.work', 'reel');
+export const out = resolve(process.env.REEL_OUTPUT || join(cache, 'delivery'));
+export const json = file => JSON.parse(readFileSync(file, 'utf8'));
+export const save = (file, data) => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(data, null, 2) + '\n'); };
+export const sources = json(join(here, 'sources.json'));
+export const ffmpeg = process.env.FFMPEG_PATH || encoder.path;
+export const ffprobe = process.env.FFPROBE_PATH || probe.path;
+export const run = (bin, args, options = {}) => execFileSync(bin, args, { windowsHide: true, maxBuffer: 32 * 1024 * 1024, ...options });
+export const encode = (args, options) => run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-nostdin', '-y', ...args], options);
+export const info = file => JSON.parse(run(ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]));
+export const digest = data => createHash('sha256').update(data).digest('hex');
+export const sourceUrl = (s, path) => `https://github.com/${s.repo}/blob/${s.revision}/${path}`;
+export const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

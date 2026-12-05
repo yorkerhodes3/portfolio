@@ -6,6 +6,7 @@ import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, 
 import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
+import { renderShowcase, showcaseScript } from './showcase.mjs';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('config/site.json');
@@ -33,7 +34,10 @@ for (const [pkg, files] of Object.entries({ 'bebas-neue': ['bebas-neue-latin-400
   cpSync(`node_modules/@fontsource/${pkg}/LICENSE`, join(DIST, 'assets/fonts', `${pkg}-OFL.txt`));
 }
 for (const p of projects) {
-  const paths = [...p.images.flatMap(img => [p.media[img.id].full, p.media[img.id].thumb]), ...(p.socialImage ? [p.socialImage.full] : [])];
+  const paths = [...p.images.flatMap(img => {
+    const { full, thumb, motion } = p.media[img.id];
+    return motion ? [full, thumb, motion] : [full, thumb];
+  }), ...(p.socialImage ? [p.socialImage.full] : [])];
   for (const path of new Set(paths)) {
     mkdirSync(join(DIST, path, '..'), { recursive: true });
     cpSync(path, join(DIST, path));
@@ -104,7 +108,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
   <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
-  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a><a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
 
@@ -165,7 +169,10 @@ function projectPage(p) {
   const prefix = '../../';
   const m = defaultMedia(p), img = defaultImage(p), d = demoState(p);
   const idx = p.images.findIndex(i => i.id === p.defaultImageId);
-  const gallery = p.images.map(i => ({ full: prefix + p.media[i.id].full, width: p.media[i.id].width, height: p.media[i.id].height, alt: i.alt, caption: i.caption, credit: i.credit }));
+  const gallery = p.images.map(i => {
+    const { full, width, height, motion } = p.media[i.id];
+    return { full: prefix + full, width, height, ...(motion ? { motion: prefix + motion } : {}), alt: i.alt, caption: i.caption, credit: i.credit };
+  });
   const canonical = abs(`p/${p.id}/`);
   const credits = p.contribution.credits;
   return `<!doctype html><html lang="en"><head>
@@ -179,14 +186,14 @@ ${siteHeader(prefix, 'work', snapshot.cutoff)}
     <h1>${esc(p.title)}</h1>
     <p class="summary">${esc(p.summary)}</p>
     ${p.sourceVisibility === 'private' ? '<p class="note">Owner-approved public case study · Source not yet public.</p>' : ''}
-    <div class="row"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge ev-${esc(p.evidence.level)}">${esc(EVIDENCE[p.evidence.level])}</span><span class="badge">Updated ${esc(longDate(p.contribution.date))}</span></div>
+    <div class="row"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge ev-${esc(p.evidence.level)}">${esc(EVIDENCE[p.evidence.level])}</span><span class="badge">Updated ${esc(longDate(p.contribution.date))}</span><a class="btn sm" href="${prefix}showcase/?reels=${esc(p.id)}">Event view</a></div>
     <div class="tags" style="margin-top:14px">${p.methodTags.map(t => `<a class="tag" href="${prefix}?m=${t}#work">${esc(METHOD[t])}</a>`).join('')}${p.domainTags.map(t => `<a class="tag" href="${prefix}?d=${t}#work">${esc(DOMAIN[t])}</a>`).join('')}</div>
   </header>
   <div class="project-grid">
     <figure class="gallery" data-gallery data-default="${idx}" aria-roledescription="gallery" aria-label="${esc(p.title)} pictures">
       <script type="application/json">${JSON.stringify(gallery).replace(/</g, '\\u003c')}</script>
       <div class="stage" tabindex="0" aria-label="Picture; use the left and right arrow keys to change"><img src="${esc(prefix + m.full)}" alt="${esc(img.alt)}" width="${m.width}" height="${m.height}"><div class="img-fallback" hidden></div></div>
-      <div class="bar-ctl"><button type="button" class="btn sm" data-prev aria-label="Previous picture">←</button><span class="pos" aria-live="polite">${idx + 1} / 3</span><button type="button" class="btn sm" data-next aria-label="Next picture">→</button>
+      <div class="bar-ctl"><button type="button" class="btn sm" data-prev aria-label="Previous picture">←</button><span class="pos" aria-live="polite">${idx + 1} / 3</span><button type="button" class="btn sm" data-next aria-label="Next picture">→</button><button type="button" class="btn sm" data-motion hidden>Play animation</button>
         <div class="thumbs">${p.images.map((i, k) => `<button type="button" aria-label="Show picture ${k + 1}: ${esc(i.caption)}" aria-current="${k === idx}"><img src="${esc(prefix + p.media[i.id].thumb)}" alt="" loading="lazy"></button>`).join('')}</div></div>
       <figcaption><span class="caption-text">${esc(img.caption)}</span><span class="credit">${esc(img.credit)}</span></figcaption>
     </figure>
@@ -225,6 +232,8 @@ ${head({ title: `Not found · ${site.name}`, description: 'This page does not ex
 
 const out = (path, html) => { mkdirSync(join(DIST, path, '..'), { recursive: true }); writeFileSync(join(DIST, path), html); };
 out('index.html', dashboard());
+out('showcase/index.html', renderShowcase({ site, projects, vocab, films: read('config/showcase.json').reels, dist: DIST }));
+out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p));
 out('404.html', notFound());
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));

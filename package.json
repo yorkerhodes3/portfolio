@@ -13,6 +13,7 @@
     "capture": "node src/build/capture.mjs",
     "assets": "node src/build/project-assets.mjs",
     "build": "node src/build/build.mjs",
+    "showcase:pack": "node src/build/event-pack.mjs",
     "pdf": "node src/build/pdf.mjs",
     "check:pdf": "node src/build/check-pdf.mjs",
     "preview": "node src/build/serve.mjs dist 4173",

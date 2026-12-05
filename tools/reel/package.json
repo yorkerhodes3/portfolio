@@ -1,0 +1,13 @@
+{
+  "name": "colab-evidence-reel",
+  "private": true,
+  "type": "module",
+  "description": "Local production tools for evidence-grounded portfolio films; not part of the Pages build.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "piper-phonemize-node": "1.6.1",
+    "sherpa-onnx-node": "2.0.3"
+  }
+}

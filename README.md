@@ -6,6 +6,8 @@
 
 The project follows the Ethical Tech CoLab [project-startup-guide](https://github.com/Ethical-Tech-CoLab/project-startup-guide): [CONCEPT-IDEA](CONCEPT-IDEA.md) → [SPECIFICATION](SPECIFICATION.md) → [PLAN](PLAN.md) → [BACKLOG](BACKLOG.md), each reviewed before building. The visual style is [Wayfinder](https://yorkerhodes3.github.io/agentic-ontology/style-guide.html)'s default CoLab theme.
 
+**Starting a new project story?** Use the [portfolio style guide](docs/STYLE-GUIDE.md) for the evidence brief, Wayfinder page conventions, Field Notes film language, reference frames and review checklist. Future agent sessions can start with the [portfolio-storytelling skill](.github/skills/portfolio-storytelling/SKILL.md).
+
 ## How it works
 
 ```text
@@ -43,7 +45,29 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | Review every claim at once | `npm run review` regenerates [catalog/REVIEW.md](catalog/REVIEW.md) from the snapshot and [catalog/review-notes.json](catalog/review-notes.json). |
 | Add pictures for a new project | `node src/refresh/gather-context.mjs owner/repo`, `npm run capture -- <id>` and `node src/build/draft-media.mjs adopt …` following [docs/DRAFTING.md](docs/DRAFTING.md). |
 
+## Event showcase
+
+Use **Event showcase** on the home page or **Event view** on a project. To run it at a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. The player, media, fonts and English captions are local. It also works at `/portfolio/showcase/` when the site is served. A film plays to its `ended` event; the same dark title slate fades in/out before every item, including the wrap back to the first.
+
+For a smaller handoff, run `npm run showcase:pack` after building (uses the bundled `tar` on Windows/macOS, or `bsdtar` on Linux). It writes `.work/portfolio-event.zip` with just the player, its assets and credits. Extract it before opening the page; **Build a program link** on the setup screen creates the same URL selections below.
+
+| Append to the showcase URL | Program |
+| --- | --- |
+| `?reels=all` (or no query) | Every approved project in current portfolio order. |
+| `?reels=films` | Only projects with an edited event film. |
+| `?reels=2-5` | Positions 2 through 5 inclusive, numbered from 1. Use IDs if the selection needs to survive catalog reordering. |
+| `?reels=vango` | A single project, with the same slate between repeats. |
+| `?reels=vango,manhattan-bridge-noise-dumbo,forced-labor-structural-risk-index&autoplay=1` | A curated film loop in this order; starts muted without the setup screen. IDs, positions and ranges can be mixed. Repeats are deduplicated at their first occurrence. |
+
+There are three 20-second captioned excerpts from *The Missing Line*: bridge, passport, and labor index. Both the actual action and its caveat are included. Every other approved project gets a labeled **Gallery highlight**, not a fabricated demo: three captioned, credited views pair the pictures with the summary, decision and limitation. Each view holds for at least 6.5 seconds, or one complete animation cycle if longer. Private-source galleries retain their disclosure. The setup screen lists available IDs. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
+
+For the event: choose a URL, click **Start showcase** and **Full screen** (browsers require a gesture for fullscreen and sometimes playback or sound). Leave it muted with captions or turn sound on. Move the pointer or use the keyboard to reveal controls; use Previous/Next or the arrow keys, Pause/Resume, and Escape to exit fullscreen. Reduced motion removes fades and uses still gallery images. A missing or stalled item is reported and skipped for this run. If none can play, the player stops and offers Retry. Turn off the display computer's sleep timer before leaving it unattended.
+
+To add a reviewed event film, put `reel.mp4` (H.264/AAC) and UTF-8 `captions.vtt` in `media/<project-id>/` and list that public project in [config/showcase.json](config/showcase.json). The build packages only those two named files for projects in the approved snapshot; a listed project with missing files fails the build. Withdrawn/unlisted projects aren't shown. See [animated assets](docs/DRAFTING.md#animated-highlights) and [incremental film refresh](tools/reel/README.md#refreshing-visuals-without-rebuilding-every-scene).
+
 ## Local development
+
+The optional [CoLab film production kit](./tools/reel/README.md) renders two evidence-grounded research films from pinned public demos. It is separate from the website build.
 
 ```bash
 nvm use                 # Node 20+

@@ -92,7 +92,10 @@ test('DTSF publishes approved case-study media without a private source button o
   const sheet = print.split('data-project="dtsf"')[1].split('</section>')[0];
   assert.match(sheet, /Source not yet public/);
   assert.ok(!sheet.includes('github.com/yorkerhodes3/dtsf'));
-  const expected = [...p.images.flatMap(img => [p.media[img.id].full, p.media[img.id].thumb]), p.socialImage.full].map(path => path.split('/').pop()).sort();
+  const expected = [...p.images.flatMap(img => {
+    const { full, thumb, motion } = p.media[img.id];
+    return motion ? [full, thumb, motion] : [full, thumb];
+  }), p.socialImage.full].map(path => path.split('/').pop()).sort();
   assert.deepEqual(readdirSync(resolve(ROOT, 'dist/media/dtsf')).sort(), expected, 'only referenced media is deployed');
   const social = await sharp(resolve(ROOT, 'dist', p.socialImage.full)).metadata();
   assert.deepEqual([social.width, social.height], [1200, 630]);

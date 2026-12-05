@@ -1,0 +1,26 @@
+THE MISSING LINE / EVENT EXCERPTS
+
+Edited and time-condensed from the 90-second film. Each excerpt includes the project action and the limit of its claim. No quotes or field outcomes are implied.
+
+Silencing the Span
+Yorke E. Rhodes III · Ethical Tech CoLab
+Research: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/8f773706699643382299444db2245b20e6697119/IDEA-CONCEPT.md
+Recorded interface: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/8f773706699643382299444db2245b20e6697119/visual-review/noise-canyon.html
+Silencing the Span: Ethical Tech CoLab, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, framed and captioned. HAER NY-127-7 photograph: Jack E. Boucher / National Park Service, Library of Congress, https://www.loc.gov/item/ny0980/. Map: © OpenStreetMap contributors (ODbL), NYC OpenData building footprints 5zhs-2jue; acoustic sessions: MTA document 138061.
+The walk is illustrative, not a tracked pedestrian. The team did not take the calibrated noise measurements or demonstrate a quieter bridge.
+
+VANGO / Art Passport
+Melanie MacKew · Carolina Moron · Yorke E. Rhodes III, advisor
+Research: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/VANGO-Paper.md
+Recorded interface: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/vango-passport.html
+Excerpt of the CoLab student prototype for this portfolio film. Credit the researchers above; the underlying app and illustrations are not relicensed by the film tooling.
+The stamp records that a code was collected. It does not prove physical attendance, authenticity, value or title. The prototype has not been evaluated with exhibition visitors; the recording uses a sample code, not evidence of a real visit.
+
+Forced Labor Structural Risk Index
+Carolina Moron · aml1045, contributor · Yorke E. Rhodes III, advisor
+Research: https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e/FLSRI-Paper.md
+Recorded interface: https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e/public/bundle.html
+Excerpt of the CoLab research prototype for this portfolio film. Regional or national scores are outputs of the published model, not a judgment about individuals.
+Structural risk is not a count of people in forced labor, a finding about a supplier, or evidence that an intervention worked. The mid-table order is uncertain.
+
+Stock synthetic narration: Kitten TTS Nano 0.8 int8. Original score synthesized in code. Typeface credits: Bebas Neue, Space Mono and Inter (SIL Open Font License).

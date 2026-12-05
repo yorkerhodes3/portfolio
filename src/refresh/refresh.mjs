@@ -13,6 +13,7 @@ import { join, dirname, normalize } from 'node:path';
 import sharp from 'sharp';
 import { gh, listOwnerRepos, fileOrNull, pagesUrl } from '../lib/github.mjs';
 import { validateRecord } from '../lib/validate.mjs';
+import { pictureVersions } from '../lib/picture.mjs';
 import { OWNERS, CUTOFF } from './config.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -89,7 +90,7 @@ async function readImage(src, { repo, sha: ref, dir, source }) {
   const rel = normalize(src).replace(/^(\.\.(\/|$))+/, '');
   if (source === 'draft' && existsSync(join(dir, rel))) return readFileSync(join(dir, rel));
   if (OFFLINE) throw new Error(`offline: cannot read ${src} from ${repo}`);
-  const buf = await fileOrNull(repo, rel, ref);
+  const buf = await fileOrNull(repo, rel.split('\\').join('/'), ref);
   if (!buf) throw new Error(`${src} not found in ${repo}`);
   return buf;
 }
@@ -101,11 +102,15 @@ async function mirror(record, ctx) {
   for (const img of record.images) {
     const buf = await readImage(img.src, ctx);
     const base = join('media', record.id, img.id);
-    const full = await sharp(buf, { animated: false }).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
-    const thumb = await sharp(buf, { animated: false }).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer();
+    const { full, thumb, width, height, motion, motionMs } = await pictureVersions(buf);
     writes.push([`${base}.webp`, full], [`${base}-640.webp`, thumb]);
-    const meta = await sharp(full).metadata();
-    media[img.id] = { full: `media/${record.id}/${img.id}.webp`, thumb: `media/${record.id}/${img.id}-640.webp`, width: meta.width, height: meta.height };
+    const url = `media/${record.id}/${img.id}`;
+    media[img.id] = { full: `${url}.webp`, thumb: `${url}-640.webp`, width, height };
+    if (motion) {
+      writes.push([`${base}.motion.webp`, motion]);
+      media[img.id].motion = `${url}.motion.webp`;
+      media[img.id].motionMs = motionMs;
+    }
   }
   if (ctx.source === 'case-study' && record.icons?.shareImage) {
     const buf = await readImage(record.icons.shareImage, ctx);

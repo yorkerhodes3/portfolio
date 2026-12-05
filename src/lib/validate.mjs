@@ -29,7 +29,7 @@ export function validateRecord(record, { repo } = {}) {
   if (record.contribution.date < '2026-01-01') problems.push('/contribution/date is before the 2026-01-01 cutoff');
   if (record.sourceVisibility === 'private') {
     if (record.methodTags.includes('open-source')) problems.push('/methodTags private-source case studies must not be tagged open-source');
-    const localImage = /^\.portfolio\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)$/;
+    const localImage = /^\.portfolio\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|gif)$/;
     for (const image of record.images) if (!localImage.test(image.src)) problems.push(`/images/${image.id}/src must be an approved local .portfolio image`);
     if (record.icons?.shareImage && !localImage.test(record.icons.shareImage)) problems.push('/icons/shareImage must be an approved local .portfolio image');
     for (const link of record.evidence.links) {

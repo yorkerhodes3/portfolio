@@ -1,0 +1,210 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
+import { chromium } from 'playwright-core';
+import { pictureVersions } from '../src/lib/picture.mjs';
+import { renderShowcase } from '../src/build/showcase.mjs';
+import { selectLineup } from '../src/site/js/lineup.js';
+import { chromePath } from '../src/build/capture.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const rootFile = path => join(root, path);
+const read = file => JSON.parse(readFileSync(file, 'utf8'));
+const built = existsSync(rootFile('dist/showcase/index.html'));
+const browserBranch = { skip: !built && 'build the site before browser tests' };
+const offlinePage = pathToFileURL(rootFile('dist/showcase/index.html')).href;
+const ids = ['first', '2nd-study', 'last'].map((id, i) => ({ id, ...(i !== 1 ? { video: `${id}.mp4` } : {}) }));
+function temp(t) {
+  const scratch = rootFile('.work');
+  mkdirSync(scratch, { recursive: true });
+  const dir = mkdtempSync(join(scratch, 'event-test-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+async function gif() {
+  const frames = await Promise.all(['#ee1720', '#153bec'].map(background => sharp({ create: { width: 16, height: 12, channels: 3, background } }).png().toBuffer()));
+  return sharp(frames, { join: { animated: true } }).gif({ delay: [170, 320], loop: 3 }).toBuffer();
+}
+
+test('event selectors use approved IDs or inclusive one-based ranges in requested order', () => {
+  for (const search of ['', '?reels=all']) assert.deepEqual(selectLineup(ids, search), ids);
+  assert.deepEqual(selectLineup(ids, '?reels=films'), [ids[0], ids[2]]);
+  assert.deepEqual(selectLineup(ids, '?reels=2-3'), ids.slice(1));
+  assert.deepEqual(selectLineup(ids, '?reels=last,1-2,last'), [ids[2], ids[0], ids[1]]);
+  assert.deepEqual(selectLineup(ids, '?reels=2nd-study'), [ids[1]]);
+  assert.deepEqual(selectLineup([{ id: '3d-agentic-evacuation-simulation' }], '?reels=3d-agentic-evacuation-simulation'), [{ id: '3d-agentic-evacuation-simulation' }]);
+  for (const bad of ['', '0', '3-2', '1-4', 'unknown', 'first,', 'all,2', 'https://unreviewed.invalid/movie.mp4']) {
+    assert.throws(() => selectLineup(ids, `?reels=${bad}`));
+  }
+  assert.throws(() => selectLineup(ids, '?reels=first&reels=last'));
+  assert.throws(() => selectLineup([], '?reels=all'));
+  assert.throws(() => selectLineup([{ id: 'gallery-only' }], '?reels=films'));
+});
+
+test('adoption and mirroring keep GIF timing and different frames, while print and thumbnail remain stills', async t => {
+  const dir = temp(t), file = join(dir, 'demo.gif');
+  writeFileSync(file, await gif());
+  execFileSync(process.execPath, [rootFile('src/build/draft-media.mjs'), 'adopt', 'example', file, 'demo'], { cwd: dir });
+  const projectDir = join(dir, 'catalog/projects/example'), assetDir = join(projectDir, '.portfolio');
+  const source = readFileSync(join(assetDir, 'demo.webp'));
+  const images = ['demo', 'first', 'second'].map(id => ({
+    id, src: `.portfolio/${id}.webp`, alt: `Test animation state: ${id}`, caption: 'Two-color test fixture', credit: 'Test fixture',
+  }));
+  for (const [page, name] of ['first', 'second'].entries()) writeFileSync(join(assetDir, `${name}.webp`), await sharp(source, { page }).webp().toBuffer());
+  const repo = 'yorkerhodes3/example';
+  writeFileSync(join(projectDir, 'portfolio.json'), JSON.stringify({
+    schemaVersion: 1, id: 'example', title: 'Animation fixture', repo, summary: 'A generated two-color fixture for the media test.',
+    kind: 'tool', methodTags: ['data-visualization'], domainTags: ['global-affairs'], contribution: { role: 'built', date: '2026-03-01', credits: [] },
+    narrative: { problem: 'Test whether a two-color animation survives refresh.', decision: 'Mirror a still separately from the animation.', tradeoff: 'Keep two published files for the same picture.', limitation: 'This is test media, not a project demonstration.' },
+    evidence: { level: 'design', links: [{ label: 'Fixture', url: 'https://example.org/', date: '2026-03-01' }] },
+    links: { source: 'https://example.org/' }, images, defaultImageId: 'demo',
+  }));
+  writeFileSync(join(dir, 'catalog/inventory.json'), JSON.stringify({ candidates: [{ repo }] }));
+  execFileSync(process.execPath, [rootFile('src/refresh/refresh.mjs'), '--offline'], { cwd: dir });
+  const { projects } = read(join(dir, 'catalog/snapshot.json'));
+  assert.equal(projects.length, 1, readFileSync(join(dir, 'catalog/refresh-report.md'), 'utf8'));
+  const { full, thumb, motion, width, height, motionMs } = projects[0].media.demo;
+  assert.deepEqual([width, height], [16, 12]);
+  assert.equal(motionMs, 490, 'the event can hold at least one complete cycle');
+  const moving = readFileSync(join(dir, motion));
+  for (const input of [readFileSync(file), source, moving]) {
+    const m = await sharp(input).metadata();
+    assert.deepEqual([m.pages, m.loop, m.delay], [2, 3, [170, 320]]);
+  }
+  const first = await sharp(moving, { page: 0 }).raw().toBuffer();
+  const second = await sharp(moving, { page: 1 }).raw().toBuffer();
+  assert.ok(first[0] > first[2] && second[2] > second[0], 'both source states survive');
+  for (const path of [full, thumb]) assert.equal((await sharp(readFileSync(join(dir, path))).metadata()).pages || 1, 1);
+  assert.ok(!projects[0].media.first.motion, 'ordinary images gain no animation asset');
+  const html = renderShowcase({ site: read(rootFile('config/site.json')), projects, vocab: read(rootFile('catalog/tags.json')), films: [], dist: dir });
+  const [item] = JSON.parse(html.match(/id="lineup" type="application\/json">([^<]*)</)[1]);
+  assert.deepEqual([item.pictures[0].still, item.pictures[0].motion, item.pictures[0].motionMs], [`../${full}`, `../${motion}`, 490]);
+});
+
+test('event page packages only selected, extant public-output files and defaults to the approved project order', browserBranch, () => {
+  const html = readFileSync(rootFile('dist/showcase/index.html'), 'utf8');
+  const items = JSON.parse(html.match(/id="lineup" type="application\/json">([^<]*)</)[1]);
+  const home = readFileSync(rootFile('dist/index.html'), 'utf8');
+  const projects = JSON.parse(home.match(/id="catalog-data">([^<]*)</)[1]).projects;
+  assert.deepEqual(items.map(p => p.id), projects.map(p => p.id));
+  const configured = read(rootFile('config/showcase.json')).reels;
+  assert.deepEqual(items.filter(p => p.video).map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
+  for (const p of items) for (const path of [p.video, p.captions, ...p.pictures.flatMap(i => [i.still, i.motion])].filter(Boolean)) {
+    assert.ok(existsSync(resolve(rootFile('dist/showcase'), path)), `Missing published asset: ${path}`);
+  }
+  assert.ok(!html.includes('https://github.com/yorkerhodes3/dtsf'));
+  const priv = items.find(p => p.id === 'dtsf');
+  assert.ok(priv.privateSource && !priv.video);
+  assert.ok(!readdirSync(rootFile('dist/media/dtsf')).some(f => f.endsWith('.png')));
+});
+
+test('reduced-motion gallery starts on the still and can play, stop, and navigate an approved animation', async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce', offline: true });
+  const { full, motion } = await pictureVersions(await gif());
+  const still = `data:image/webp;base64,${full.toString('base64')}`, animation = `data:image/webp;base64,${motion.toString('base64')}`;
+  const item = { full: still, width: 16, height: 12, alt: 'Two colored states', caption: 'Sample states', credit: 'Test' };
+  const images = [{ ...item, motion: animation }, item, item];
+  await page.setContent(`<figure data-gallery data-default="0"><script type="application/json">${JSON.stringify(images)}</script>
+    <div class="stage"><img><span class="img-fallback" hidden></span></div><span class="pos"></span><span class="caption-text"></span><span class="credit"></span>
+    <button data-prev>Previous</button><button data-next>Next</button><button data-motion hidden></button><div class="thumbs"><button></button><button></button><button></button></div></figure>`);
+  await page.addScriptTag({ path: rootFile('src/site/js/project.js') });
+  const display = page.locator('.stage img');
+  assert.equal(await display.getAttribute('src'), still);
+  await page.getByRole('button', { name: 'Play animation' }).click();
+  assert.equal(await display.getAttribute('src'), animation);
+  await page.getByRole('button', { name: 'Show still' }).click();
+  assert.equal(await display.getAttribute('src'), still);
+  await page.locator('[data-next]').click();
+  assert.equal(await page.locator('[data-motion]').isVisible(), false);
+});
+
+test('offline event playback uses the identical slate for first entry, next film and final wrap', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce', offline: true });
+  await page.goto(offlinePage + '?reels=vango,forced-labor-structural-risk-index');
+  await page.getByRole('button', { name: 'Start showcase' }).click();
+  const title = page.locator('#slate-title');
+  assert.match(await title.textContent(), /VANGO/);
+  const playing = () => page.waitForFunction(() => {
+    const v = document.querySelector('#stage video');
+    return v && !v.paused && v.currentTime > .05 && !document.querySelector('#slate').classList.contains('is-visible');
+  });
+  async function endFilm() {
+    await playing();
+    await page.locator('video').evaluate(v => { v.currentTime = v.duration - .2; });
+    await page.locator('#slate.is-visible').waitFor();
+  }
+  await endFilm();
+  assert.match(await title.textContent(), /Forced Labor/);
+  await endFilm();
+  assert.match(await title.textContent(), /VANGO/);
+  assert.equal(await page.locator('#position').textContent(), '01 / 02');
+  await playing(); await page.mouse.move(30, 40);
+  assert.equal(await page.locator('video').evaluate(v => v.muted), true);
+  await page.waitForFunction(() => document.querySelector('#stage video')?.textTracks[0]?.cues?.length > 0);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  assert.equal(await page.locator('video').evaluate(v => v.paused), true);
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await playing();
+  await page.goto(offlinePage + '?reels=absent');
+  assert.match(await page.locator('[role=status]').textContent(), /Cannot start showcase/);
+  assert.equal(await page.locator('#start').isVisible(), false);
+});
+
+test('missing films skip with a notice; an entirely broken program stops for the operator', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true });
+  // Simulate a corrupt local video without modifying the built event folder.
+  await page.addInitScript(() => {
+    const src = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', { ...src, set() { src.set.call(this, 'data:video/mp4;base64,YmFk'); } });
+  });
+  await page.goto(offlinePage + '?reels=vango,dtsf&autoplay=1');
+  await page.waitForFunction(() => document.getElementById('screen-status').textContent.includes('Skipped unavailable film'));
+  assert.match(await page.locator('#slate-title').textContent(), /DTSF/);
+  await page.locator('#stage .highlight img').waitFor();
+  assert.match(await page.locator('.highlight').textContent(), /Gallery highlight · Source not yet public/);
+  await page.goto(offlinePage + '?reels=vango&autoplay=1');
+  await page.getByRole('button', { name: 'Retry showcase' }).waitFor();
+  assert.match(await page.locator('#screen-status').textContent(), /No playable items remain/);
+});
+
+test('the offline program form accepts a range and can autoplay one gallery through its three views and back to its slate', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce', offline: true });
+  await page.clock.install();
+  await page.goto(offlinePage);
+  async function submit(reels, autoplay) {
+    await page.getByText('Build a program link', { exact: true }).click();
+    await page.getByRole('textbox', { name: 'Reels' }).fill(reels);
+    await page.getByRole('checkbox').setChecked(autoplay);
+    await Promise.all([
+      page.waitForURL(url => url.searchParams.get('reels') === reels),
+      page.getByRole('button', { name: 'Open program' }).click(),
+    ]);
+  }
+  await submit('2-3', false);
+  assert.match(await page.locator('#selection').textContent(), /^2 items/);
+  await submit('dtsf', true);
+  assert.equal(new URL(page.url()).searchParams.get('autoplay'), '1');
+  await page.locator('#slate.is-visible').waitFor();
+  const project = await page.locator('#lineup').evaluate(el => JSON.parse(el.textContent).find(p => p.id === 'dtsf'));
+  assert.equal(await page.locator('#slate-title').textContent(), project.title);
+  await page.clock.fastForward(2200);
+  for (const [shot, copy] of [project.summary, project.decision, project.limit].entries()) {
+    await page.waitForFunction(expected => {
+      const img = document.querySelector('.highlight img');
+      return img?.naturalWidth && !img.onload && document.querySelector('.highlight-copy').textContent === expected;
+    }, copy);
+    assert.ok((await page.locator('.highlight figcaption').textContent()).includes(project.pictures[shot].credit));
+    await page.clock.fastForward(Math.max(6500, project.pictures[shot].motionMs || 0) + 1);
+  }
+  await page.locator('#slate.is-visible').waitFor();
+  assert.equal(await page.locator('#position').textContent(), '01 / 01');
+  assert.equal(await page.locator('#slate-title').textContent(), project.title);
+});

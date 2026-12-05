@@ -1,5 +1,7 @@
 # Drafting portfolio.json records
 
+Use the [house style guide](./STYLE-GUIDE.md) for editorial voice, claim boundaries, visual treatment and credit examples. The field rules below are specific to the catalog record.
+
 You are drafting records for Yorke E. Rhodes III's public portfolio. Each record describes an **existing** project; you are summarizing evidence, not marketing it. Write only `catalog/projects/<id>/portfolio.json` and `catalog/projects/<id>/.portfolio/*.webp` for **your assigned ids**. Do not edit anything else, do not commit, do not touch other projects.
 
 ## Inputs per project
@@ -9,7 +11,7 @@ You are drafting records for Yorke E. Rhodes III's public portfolio. Each record
 - `.work/roles.json` → `["<Owner>/<repo>"]`: computed `role` and `credits` from commit history (Yorke's accounts are `yorkerhodes3` and `yorhodes`; commits named "Yorke Rhodes III" are his).
 - Picture pool `.work/pool/<id>/`:
   - `capture-N.png`: offline screenshots of the project site; `.work/captures.json` → `[id]` says which page (and section) each shows.
-  - `repo-N.png`: images already in the repository; `.work/repo-images.json` → `[id]` gives each one's repository `path`.
+  - `repo-N.png` (still) or `repo-N.webp` (animated): images already in the repository; `.work/repo-images.json` → `[id]` gives each one's repository `path`.
 - Schema: `catalog/schema/portfolio.schema.json`. Vocabulary: `catalog/tags.json` (only these tags, kinds, roles and evidence levels are valid).
 
 ## Fields
@@ -54,6 +56,16 @@ Never invent users, metrics, deployments, partners, awards, dates or quotes. Pre
    `node src/build/draft-media.mjs excerpt <id> <imageId> "<Owner display> · <kind label>" "<short heading from README>" "<verbatim sentence(s) from README, ≤ 220 chars>"`
    then `view` the result. Use excerpt cards only to fill gaps, and quote different passages for each.
 5. `id`: short, lowercase, descriptive (`graph`, `earth-view`, `report-cover`). `alt`: what is visible, 10–300 chars. `caption`: what it shows and why it matters, 5–300 chars. `credit`: e.g. "Screenshot of the Felementum site", "Image from the felementum repository", "Excerpt from the Felementum README". `source`: "screenshot of site/index.html", "repository file results/x.svg", "README excerpt".
+
+### Animated highlights
+
+A GIF can be **one of the three images**, including the default. Review every frame for rights, privacy, readability, and the actual change it demonstrates. Pick an informative first frame; it is the still used for print, cards, social previews (unless overridden), and reduced motion. Use the normal `src`, alt, caption, and credit fields. Put a public project's GIF at its reviewed repository-relative path, or adopt a reviewed local asset:
+
+```powershell
+node src\build\draft-media.mjs adopt <project-id> .work\approved-demo.gif <image-id>
+```
+
+Use the printed `.portfolio/<image-id>.webp` in the record. Adoption preserves motion; private-source records may also use an explicitly approved `.portfolio/<image-id>.gif`, never private runtime footage discovered automatically. Refresh and review as usual. The refresh writes a full still, a still thumbnail and, **only for an animation**, a separate `.motion.webp` with the frame delays and loop count. The gallery offers **Show still / Play animation** and honors reduced motion. Nothing animates merely because an unreferenced GIF is present on disk. No real project animation has been manufactured to populate the collection.
 
 ## Finish
 
