@@ -67,6 +67,44 @@ node src\build\draft-media.mjs adopt <project-id> .work\approved-demo.gif <image
 
 Use the printed `.portfolio/<image-id>.webp` in the record. Adoption preserves motion; private-source records may also use an explicitly approved `.portfolio/<image-id>.gif`, never private runtime footage discovered automatically. Refresh and review as usual. The refresh writes a full still, a still thumbnail and, **only for an animation**, a separate `.motion.webp` with the frame delays and loop count. The gallery offers **Show still / Play animation** and honors reduced motion. Nothing animates merely because an unreferenced GIF is present on disk. No real project animation has been manufactured to populate the collection.
 
+### Cowork in the media desk
+
+From the portfolio root run `npm run media:review`, then open **`.work/media-review/index.html`** in Chrome or Edge. No server, account or upload service is involved. Choose a project, or open the desk with `#<project-id>` to go straight to it. This local tool is not part of the published site or event kit.
+
+1. **Nominate.** Drag PNG, JPEG, GIF or WebP files into a project's tray, or have Copilot stage an explicitly chosen file:
+   ```powershell
+   npm run media:review -- suggest vango "C:\path\to\passport.gif" "Shows a sample redemption, not a real visit."
+   ```
+   Instead of the final note, use `--details "C:\path\to\metadata.json"` with optional `note`, `alt`, `caption`, `credit` and `source` strings. Rerun `suggest` with the same image to update its suggestion. Refresh the browser after Copilot changes the tray; export any unsaved work first. The desk does not scan project repositories, unreviewed originals or private screenshots. Up to 16 MiB per candidate; shorten animations over 64 million total frame pixels.
+2. **Compare.** Pick a slot, then **Try in slot** for side-by-side views. Use **Play animation / Show still** to inspect motion and its print frame. Fill in the image record and choose the default. Other slots can stay unchanged. A project with an edited film still plays its film in event mode.
+3. **Share.** Use **Save draft for Copilot** to ask for feedback, even before choosing a picture. Give Copilot the **path to the downloaded handoff**, not its base64 contents. It includes this project's browser-added candidate files (up to 48 MiB total); leave it out of Git. Until you save, choices are only in the tab. Import restores candidates, picks and private notes to `.work/media-review/`, for both people and future sessions:
+   ```powershell
+   npm run media:review -- import "C:\path\to\vango.draft.media-review.json"
+   ```
+   Reload the desk to resume. The compact, human-readable selection lives at `.work/media-review/reviews/vango.json`. Copilot can inspect the original candidate files in the project's ignored candidate folders and nominate alternatives with reasons. A stale handoff cannot overwrite a newer gallery or coworker's review.
+4. **Approve and preview.** Review every selected frame, its rights, source, caption, alt text and credit. The owner checks the confirmation and uses **Export approved selection**. Import that new file, then:
+   ```powershell
+   npm run media:review -- plan vango
+   npm run media:review -- apply vango
+   npm run build
+   ```
+   `plan` shows proposed changes without writing. `apply` requires an imported, approved handoff; it updates **only that local project**: its source record, adopted WebPs, required still/thumbnail/motion derivatives and gallery fields in the snapshot. It does not touch inventory dates, film files or unrelated projects. Originals and unselected candidates are not published. Inspect the built gallery and event placeholder before any separate commit or deployment.
+
+An upstream-maintained record can receive a review, but must be changed in its source repository. A private-source case study requires its existing owner opt-in and deliberately supplied media. If a picture URL is itself dated evidence, discuss a replacement in a draft and revise the evidence separately; the desk will not silently replace the cited artifact.
+
+### Live capture with Copilot
+
+1. Ask Copilot to queue public project IDs, or start it in the portfolio's VS Code terminal:
+   ```powershell
+   npm run media:live -- --list
+   npm run media:live -- vango manhattan-bridge-noise-dumbo
+   ```
+   Supplying IDs preserves their order. With no IDs it uses the eligible portfolio order; `--from vango` rotates that queue to start at VANGO. Only approved public HTTPS demo links are eligible. No private case-study runtime, arbitrary URL, signed-in profile, desktop or other application is attached. Use a desktop Chrome/Edge or Playwright Chromium. Set `CHROME_PATH` if the browser isn't found.
+2. In the **local control room**, choose **Open project preview**. Navigate the real project in its new guest window/tab. Use public example data; don't sign in, display confidential information or perform live writes. The program does not drive the demo for you.
+3. Focus the **project preview**, hold **Alt**, tap **G** for **Grab**, then release Alt. **F8**, the top-row function key, does the same thing (Fn+F8 on some laptops). Either shortcut takes a viewport PNG and records the following three seconds of that tab, at 10 frames/second, into a looping GIF; there is no audio. Continue clicking or scrolling during those three seconds. Wait for **Alt+G ready** in the tab title before grabbing again. Extra presses during capture or saving do not queue another take. The controls and browser chrome are not in the picture. A hidden/closed tab or navigation outside the project during the take discards the pair. For an embedded third-party frame, focus the main project page to use the shortcut.
+4. After three **successfully saved pairs** for a project, the control room comes forward. Choose **Capture more** (another group of three), **Next project**, or **Finish session**. Or tell Copilot “more” or “next”: `npm run media:live -- --status <session-id>` reads the last reported state and `npm run media:live -- --answer <session-id> more` (or `next`) answers only that waiting project/checkpoint. No command-line answer takes a picture. You can return to the control room and skip ahead earlier. Close the control room or use Ctrl+C to stop. There is no background screen recording.
+5. Completed pairs go into the project's ignored candidate tray, never into a portfolio record. Each has a local receipt with the project, capture time, page origin/path (without query or fragment), and separate still and GIF IDs. Copilot can read the session's `status.json` and pair receipts in `.work/media-review/sessions/<session>/` while you work. Reopen the media desk at a checkpoint or after finishing to compare the captures. Choose **either** member for a slot, edit descriptions/credits, and follow the regular handoff and approval steps above.
+
 ## Finish
 
 Validate every record: `node src/refresh/validate-cli.mjs catalog/projects/<id>/portfolio.json` must report it valid. Then reply with a table: id, title, role, evidence level, method tags, domain tags, default image, and any doubt a reviewer should check (credits, role, tags). Keep the reply under 400 words.

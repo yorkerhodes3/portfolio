@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Live capture · Media desk</title><style>
+*{box-sizing:border-box}body{max-width:52rem;margin:8vh auto;padding:0 5vw;background:#120c1a;color:#f3eefb;font:17px/1.55 system-ui,sans-serif}small,kbd{font:700 .8rem/1.5 ui-monospace,monospace;color:#c8f04b}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.25em 0}h2{margin:1.7em 0 .25em}#note{border-left:3px solid #c8f04b;padding-left:.8em;color:#ddd4eb}button{font:inherit;border:1px solid #8978a6;border-radius:.6rem;background:#281c3c;color:#f3eefb;padding:.55em .9em;cursor:pointer}button:first-child{background:#c8f04b;color:#141414;font-weight:700}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:.65em;flex-wrap:wrap}footer{color:#bdb1d6;font-size:.9rem;margin-top:2.5em}
+</style></head><body><main><small>PORTFOLIO / LOCAL CONTROL ROOM</small><h1>Live media capture</h1>
+<p>In the project preview, hold <kbd>Alt</kbd> and tap <kbd>G</kbd> for <strong>Grab</strong>. This saves one screenshot and a GIF of the <strong>next three seconds</strong>. Keep the preview visible and interact normally. Wait for “Alt+G ready” in the tab title before grabbing again. Nothing is recorded between presses.</p>
+<h2 id="title"></h2><small id="counter"></small><p id="note" role="status" aria-live="polite"></p>
+<div class="actions"><button id="open">Open project preview</button><button id="next">Next project</button><button id="finish">Finish session</button></div>
+<footer>After three saved pairs you choose more or next. No login, private data, or private-source demos. Only review candidates are saved; nothing changes on the portfolio. Keep this control room open. The top-row <kbd>F8</kbd> key (Fn+F8 on some laptops) also works.<p id="session"></p></footer></main>
+<script>
+const get = id => document.getElementById(id);
+window.paint = s => {
+  document.body.dataset.phase = s.phase;
+  document.title = `${s.phase === 'recording' ? '● Recording' : 'Media desk'} · ${s.count} pairs · ${s.title}`;
+  get('title').textContent = s.title;
+  get('counter').textContent = `PROJECT ${s.position} OF ${s.total} / ${s.count} SAVED PAIRS`;
+  get('note').textContent = s.note;
+  get('session').textContent = `Cowork session: ${s.session}`;
+  get('open').textContent = s.phase === 'decision' ? 'Capture more' : s.phase === 'error' ? 'Retry project' : s.phase === 'ready' ? 'Open project preview' : 'Return to preview';
+  get('open').disabled = get('next').disabled = ['opening','recording','finished'].includes(s.phase);
+  get('next').textContent = s.nextTitle ? `Next project: ${s.nextTitle}` : 'Finish queue';
+  get('finish').disabled = s.phase === 'finished';
+};
+for (const id of ['open','next','finish']) get(id).addEventListener('click', () => window.deskControl(id));
+</script></body></html>

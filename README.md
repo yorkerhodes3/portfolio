@@ -44,6 +44,8 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | Propose records, favicons and share images upstream | `npm run upstream:open` from a machine signed in with `gh auth login`. It opens (or updates) one PR per repository on branch `portfolio/metadata`. `npm run upstream` is a dry run that writes each plan to `.work/upstream/<id>/plan.json`. Sites whose Pages build can't be safely patched get the images in `.portfolio/` and a note in the PR. |
 | Review every claim at once | `npm run review` regenerates [catalog/REVIEW.md](catalog/REVIEW.md) from the snapshot and [catalog/review-notes.json](catalog/review-notes.json). |
 | Add pictures for a new project | `node src/refresh/gather-context.mjs owner/repo`, `npm run capture -- <id>` and `node src/build/draft-media.mjs adopt …` following [docs/DRAFTING.md](docs/DRAFTING.md). |
+| Select replacement screenshots and GIFs with Copilot | `npm run media:review` builds a private, offline **Media desk**. Open `.work/media-review/index.html`, compare candidates against the three current slots, set a default, and export a draft or approved handoff. See the [cowork workflow](docs/DRAFTING.md#cowork-in-the-media-desk). |
+| Capture pictures and GIFs together in real time | Run `npm run media:live -- --from vango` for a portfolio queue starting at VANGO, or supply project IDs in your desired order. In the guest demo, hold **Alt** and tap **G** for **Grab** (or press **F8**): one picture plus the **next 3 seconds** as a GIF. After three pairs the control room asks **Capture more** or **Next project**. See [live capture](docs/DRAFTING.md#live-capture-with-copilot). |
 
 ## Event showcase
 

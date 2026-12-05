@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: blob: data: 'self'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Media desk · Portfolio workshop</title>
+<style>
+/* MEDIA_DESK_STYLE */
+*{box-sizing:border-box}[hidden]{display:none!important}html{color-scheme:dark;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-text)}
+body{max-width:80rem;margin:auto;padding:1.3rem clamp(1rem,4vw,4rem) 4rem}h1,h2,h3,p{margin:0}h1{font:400 clamp(3rem,7vw,5rem)/1 var(--font-display)}h2{font:400 clamp(1.8rem,3.5vw,2.8rem)/1.15 var(--font-display)}h3{font-size:1rem}p+p{margin-top:.4rem}
+header,.panel{border-bottom:1px solid var(--border);padding:1.2rem 0}.k{font:700 .77rem/1.5 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}.hint,small{color:var(--muted)}.hint{font-size:.9rem}.warning{color:var(--warn)}
+label{display:grid;gap:.28rem;min-width:0;font-size:.92rem}button,select,input,textarea,.upload{font:inherit}button,.upload{border:1px solid var(--border-strong);border-radius:.5rem;padding:.45rem .8rem;background:var(--card);color:var(--fg);cursor:pointer}
+button:hover,.upload:hover{border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}button.primary{color:var(--accent-ink);background:var(--accent);font-weight:700}input:not([type=checkbox]),textarea,select{max-width:100%;width:100%;border:1px solid var(--border-strong);border-radius:.45rem;padding:.5rem .7rem;color:var(--fg);background:var(--surface)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}textarea{resize:vertical;min-height:4rem}.row,.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.actions{margin:.6rem 0}.projects,.compare,.fields{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.8rem 0}.projects{grid-template-columns:minmax(9rem,1fr) minmax(12rem,2fr)}
+.slots,.tray{display:grid;gap:.7rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:.7rem 0}.slots button{text-align:left;min-width:0;display:grid;align-content:start;gap:.35rem}.slots img{width:100%;height:4.4rem;object-fit:contain;background:var(--bg)}.slots [aria-pressed=true]{border:2px solid var(--accent);background:var(--card-2)}.slots small,.tray strong{overflow-wrap:anywhere}
+.frame,.candidate{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:.7rem;padding:.75rem}.frame img{background:#101418;width:100%;height:clamp(11rem,22vw,17rem);object-fit:contain;display:block;margin:.55rem 0}.frame p,.candidate p{overflow-wrap:anywhere}.frame .hint{min-height:1.4em}
+.tray{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}.candidate{display:grid;align-content:start;gap:.4rem}.candidate img{width:100%;height:7rem;object-fit:contain}.drop{border:1px dashed var(--border-strong);padding:.8rem;border-radius:.55rem;margin:.6rem 0}.drop.over{border-color:var(--accent);background:var(--card)}
+.check{display:flex;align-items:flex-start;gap:.6rem;margin:.8rem 0}.check input{width:1.2rem;height:1.2rem}#message:not(:empty){position:sticky;bottom:.5rem;padding:.6rem .9rem;background:var(--surface);border:1px solid var(--accent);border-radius:.5rem}#message.error{border-color:var(--warn);color:var(--warn)}
+@media(max-width:650px){.projects,.fields{grid-template-columns:1fr}.compare{gap:.45rem}.frame{padding:.4rem}.frame img{height:9rem}.slots{gap:.3rem}.slots button{padding:.35rem}.slots img{height:3rem}}
+</style></head><body>
+<header><p class="k">Portfolio workshop / Local only</p><h1>Media desk</h1>
+<p>Compare real screenshots and GIFs, try them in the three gallery slots, then hand your picks to Copilot. Nothing here publishes.</p></header>
+<main>
+<section class="panel" aria-labelledby="project-title"><p class="k">01 / Choose a project</p>
+<div class="projects"><label>Filter projects<input id="filter" type="search" placeholder="Title or project ID"></label>
+<label>Project<select id="project"></select></label></div>
+<h2 id="project-title"></h2><p id="summary" class="hint"></p><p id="authority" class="hint"></p><p id="stale" class="warning" hidden>The saved handoff describes an older gallery or was already applied. Start from the current slots for a new review.</p></section>
+<div id="editor" hidden>
+<details class="panel" id="live"><summary>Capture pictures and GIFs while navigating this demo</summary>
+<p>Ask Copilot to queue this project, or run the command below in the portfolio terminal. In the dedicated preview, hold <kbd>Alt</kbd> and tap <kbd>G</kbd> (or press <kbd>F8</kbd>) for one screenshot and the next three seconds of motion. After three pairs, choose more or next.</p><code id="live-command"></code></details>
+<section class="panel" aria-labelledby="slots-title"><p class="k">02 / Try a selection</p><h2 id="slots-title">Gallery slots</h2>
+<p class="hint">Choose a slot, then try a candidate below. The default picture leads the event highlight and supplies the still for cards and print.</p>
+<div class="slots" id="slots" role="group" aria-label="Select a gallery slot"></div>
+<div class="row"><label>Default picture<select id="default"></select></label><button id="reset" type="button">Reset this slot</button></div>
+<div class="compare"><article id="current" class="frame" aria-label="Current picture"></article><article id="proposed" class="frame" aria-label="Proposed picture"></article></div>
+<p class="warning" id="evidence" hidden></p>
+<h3>Candidate tray</h3><div class="drop" id="drop"><label>Add screenshots or GIFs<input id="files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp"></label>
+<small>Or drop files here. PNG, JPEG, WebP or GIF; up to 16 MiB per file. Animation previews start on a still.</small></div>
+<div class="tray" id="tray"></div></section>
+<section class="panel" aria-labelledby="record-title"><p class="k">03 / Describe this slot</p><h2 id="record-title">Picture record</h2>
+<div class="fields"><label>Alt text · what is visible<textarea id="alt" maxlength="300"></textarea></label><label>Caption · why it matters<textarea id="caption" maxlength="300"></textarea></label>
+<label>Credit · creator or owner<input id="credit" maxlength="200"></label><label>Source · page, paper, or recording<input id="source" maxlength="200"></label></div>
+<p class="hint">These fields go on the project record. The event placeholder itself stays uncluttered.</p></section>
+<section class="panel" aria-labelledby="handoff-title"><p class="k">04 / Cowork</p><h2 id="handoff-title">Review handoff</h2>
+<label>Private note for your collaborator<textarea id="note" maxlength="1500" placeholder="Which shot works best? What should we check before using it?"></textarea></label>
+<label class="check"><input id="rights" type="checkbox">I reviewed the selected pictures, including all GIF frames, and approve their descriptions, credits, rights and privacy for this portfolio.</label>
+<div class="actions"><button type="button" id="draft">Save draft for Copilot</button><button type="button" id="approve" class="primary">Export approved selection</button></div>
+<p id="progress" class="hint"></p><p class="hint">Save a separate handoff per project and give Copilot its file path. It includes this project's browser-added files. Keep it private; do not commit it. A download never changes the catalog.</p></section>
+</div></main><p id="message" role="status" aria-live="polite"></p>
+<script id="model" type="application/json">/* MEDIA_DESK_DATA */</script><script>/* MEDIA_DESK_APP */</script>
+</body></html>

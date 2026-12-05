@@ -20,7 +20,9 @@
     "upstream": "node src/refresh/upstream-prs.mjs",
     "test": "node --test test/",
     "upstream:open": "node src/refresh/gather-context.mjs && node src/build/project-assets.mjs && node src/refresh/upstream-prs.mjs --open",
-    "review": "node src/build/review-table.mjs"
+    "review": "node src/build/review-table.mjs",
+    "media:review": "node tools/media-review/review.mjs",
+    "media:live": "node tools/media-review/live.mjs"
   },
   "license": "Apache-2.0",
   "dependencies": {

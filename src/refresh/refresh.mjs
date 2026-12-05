@@ -13,7 +13,7 @@ import { join, dirname, normalize } from 'node:path';
 import sharp from 'sharp';
 import { gh, listOwnerRepos, fileOrNull, pagesUrl } from '../lib/github.mjs';
 import { validateRecord } from '../lib/validate.mjs';
-import { pictureVersions } from '../lib/picture.mjs';
+import { mirrorPicture } from '../lib/picture.mjs';
 import { OWNERS, CUTOFF } from './config.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -101,16 +101,9 @@ async function mirror(record, ctx) {
   let socialImage;
   for (const img of record.images) {
     const buf = await readImage(img.src, ctx);
-    const base = join('media', record.id, img.id);
-    const { full, thumb, width, height, motion, motionMs } = await pictureVersions(buf);
-    writes.push([`${base}.webp`, full], [`${base}-640.webp`, thumb]);
-    const url = `media/${record.id}/${img.id}`;
-    media[img.id] = { full: `${url}.webp`, thumb: `${url}-640.webp`, width, height };
-    if (motion) {
-      writes.push([`${base}.motion.webp`, motion]);
-      media[img.id].motion = `${url}.motion.webp`;
-      media[img.id].motionMs = motionMs;
-    }
+    const picture = await mirrorPicture(record.id, img.id, buf);
+    media[img.id] = picture.media;
+    writes.push(...picture.files);
   }
   if (ctx.source === 'case-study' && record.icons?.shareImage) {
     const buf = await readImage(record.icons.shareImage, ctx);
