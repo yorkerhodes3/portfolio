@@ -2,11 +2,36 @@
 
 > I make complex decisions testable, from what an AI agent can share to where a model helps predict outcomes, to where a 3rd party risk can break a company.
 
-**Live site:** <https://yorkerhodes3.github.io/portfolio/> · Publicly visible open-source work and explicitly approved public case studies since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab), filterable by method, domain and type, with four PDF downloads: the full illustrated portfolio, a traditional CV, a Full Bio and a Speaker Bio. Private source code and unapproved proprietary material are not published.
+**Live site:** [https://yorkerhodes3.github.io/portfolio/][home] · [Browse the work][work] by method, domain or type. The portfolio covers publicly visible open-source work and explicitly approved case studies since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab). Private source code and unapproved proprietary material are not published.
+
+**[PDF downloads][downloads]:** [Full illustrated portfolio][portfolio-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf].
 
 The project follows the Ethical Tech CoLab [project-startup-guide](https://github.com/Ethical-Tech-CoLab/project-startup-guide): [CONCEPT-IDEA](CONCEPT-IDEA.md) → [SPECIFICATION](SPECIFICATION.md) → [PLAN](PLAN.md) → [BACKLOG](BACKLOG.md), each reviewed before building. The visual style is [Wayfinder](https://yorkerhodes3.github.io/agentic-ontology/style-guide.html)'s default CoLab theme.
 
-**Starting a new project story?** Use the [portfolio style guide](docs/STYLE-GUIDE.md) for the evidence brief, Wayfinder page conventions, Field Notes film language, reference frames and review checklist. Future agent sessions can start with the [portfolio-storytelling skill](.github/skills/portfolio-storytelling/SKILL.md).
+**Starting a new project story?** Use the [portfolio style guide][style-guide] for the evidence brief, Wayfinder page conventions, Field Notes film language, reference frames and review checklist. Future agent sessions can start with the [portfolio-storytelling skill](.github/skills/portfolio-storytelling/SKILL.md).
+
+## Feature directory: public URLs
+
+The portfolio and showcase links open the live site. **Alt+G capture and the candidate review page run locally:** their public links open instructions, not a hosted app. Unapproved captures, picks and review notes stay off the public site.
+
+| Feature / capability | Public URL(s) | How to use it |
+| --- | --- | --- |
+| Portfolio home | [https://yorkerhodes3.github.io/portfolio/][home] | Start here for featured projects, films and downloads. |
+| Framework and project finder | [Five lenses][framework] · [Browse all work][work] · [Digital twins filter][digital-twins] | Filter by method, domain or type; share the resulting URL with its sort and grouping. |
+| Project galleries and case studies | [Williamsburg Bridge gallery][bridge-gallery] · [DTSF case study][dtsf] | Browse approved pictures, credits and evidence. The DTSF page is public; its source code is not. |
+| Event showcase | [https://yorkerhodes3.github.io/portfolio/showcase/][chooser] · [Start the full portfolio loop][all-loop] | Open **Build a program link** to choose a lineup, or use the loop link for an event screen. |
+| Single, range or custom showcase | [One gallery][single-gallery] · [Items 2–5][range-loop] · [VANGO then Williamsburg Bridge][mixed-loop] | Ranges are one-based and inclusive. Use project IDs to keep a lineup stable if the catalog order changes. |
+| Short project reels | [Films-only loop][films-loop] · [Silencing the Span][span-reel] · [VANGO][vango-reel] · [Labor risk index][labor-reel] | Play the 20-second excerpts. Sound and English captions start off; toggle either in the lower menu. |
+| Full-length epic | [Play *The Missing Line* (3:00)][epic] · [MP4][epic-mp4] · [English captions (VTT)][epic-vtt] | Watch the complete film rather than the short-reel loop. |
+| Showcase credits | [Gallery credits][gallery-credits] · [Short-reel credits][reel-credits] · [Epic credits][epic-credits] | Expand **Gallery credits** in the chooser, or open the film credit sheets directly. |
+| PDF downloads | [Downloads section][downloads] · [Full portfolio][portfolio-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf] | Open or save any of the four PDFs. |
+| Live capture (**Alt+G** or **F8**) | [Capture instructions][capture-guide] · [Control room source][capture-source] | **Local only.** Run `npm run media:live -- --from vango`. Each grab saves a full-resolution PNG and three seconds of animated WebP, up to 1,600 px on the long side. |
+| Candidate review page (**Media desk**) | [Review and approval instructions][desk-guide] · [Page template][desk-template] | **Local only.** Run `npm run media:review`, then open `.work/media-review/index.html` to compare candidates, pick the default and export a review. |
+| Offline event kit | [Packing and playback instructions][offline-kit] | **Local export.** Run `npm run build`, then `npm run showcase:pack`. Extract the ZIP and open `showcase/index.html` without Wi-Fi. |
+| Film production and incremental refresh | [Production kit][production-kit] | **Local tools.** Create the 90-second sizzle and three-minute epic, or re-render just the scenes affected by a changed picture or take. |
+| Storytelling and share previews | [House style guide][style-guide] · [Portfolio social preview][social-preview] | Use the evidence brief and visual references when preparing project pages, previews, PDFs and films. |
+| Approved catalog and evidence review | [Approved snapshot][snapshot] · [Project review table][catalog-review] · [Refresh report][refresh-report] | Inspect published roles, credits and inventory decisions. This is separate from the private candidate review page. |
+| Maintainer workflows | [Refresh catalog][refresh-action] · [Build and deploy][deploy-action] · [Upstream metadata PR tool][upstream-tool] | Anyone can read the runs. Dispatching a workflow or pushing a proposal branch requires write access. |
 
 ## How it works
 
@@ -16,53 +41,60 @@ each project repo: portfolio.json ──┐
 career/career.json, config/site.json ┘     (validate, mirror pictures, check links, report)
 ```
 
-- **Each project describes itself** in a `portfolio.json` at its repository root: summary, type, method and domain tags, Yorke's role and the credits, a decision and its trade-off, a known limitation, dated evidence, and three pictures with a default. The contract is [catalog/schema/portfolio.schema.json](catalog/schema/portfolio.schema.json); valid tags are in [catalog/tags.json](catalog/tags.json).
+- **Each project describes itself** in a `portfolio.json` at its repository root: summary, type, method and domain tags, Yorke's role and the credits, a decision and its trade-off, a known limitation, dated evidence, and three pictures with a default. See the [Williamsburg Bridge project gallery][bridge-gallery] for an example. The contract is [catalog/schema/portfolio.schema.json](catalog/schema/portfolio.schema.json); valid tags are in [catalog/tags.json](catalog/tags.json).
 - Until a repository adopts its record, the refresh reads the draft in `catalog/projects/<id>/` and reports it as *pending upstream*.
 - **Private-source case studies are explicit exceptions, not private-repository discovery.** An owner-approved `caseStudies` entry in [catalog/dispositions.json](catalog/dispositions.json) opts in a curated record with `sourceVisibility: "private"`. Refresh reads only that local record and its approved `.portfolio/` images, never the private repository. It does not infer a demo, publish private evidence links, tag the implementation as open source, or propose metadata upstream. Hidden exclusions and withdrawals still take precedence; removing the opt-in removes the private-source case study.
-- DTSF is such a case study: Built, contribution dated July 15, 2026, with owner-confirmed attribution and three approved screenshots. Its Efficacy Lab capture compares twin against twin, not a live service; its AI Fix capture has no configured agent. Source buttons are replaced with **Source not yet public** in the site and PDF.
-- **Nothing publishes without review.** The refresh writes `catalog/snapshot.json` and [catalog/refresh-report.md](catalog/refresh-report.md); merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
+- The [DTSF case study][dtsf] is one such exception: Built, contribution dated July 15, 2026, with owner-confirmed attribution and three approved screenshots. Its Efficacy Lab capture compares twin against twin, not a live service; its AI Fix capture has no configured agent. Source buttons are replaced with **Source not yet public** in the site and PDF.
+- **Nothing publishes without review.** The refresh proposes changes to the [catalog snapshot][snapshot] and writes a [refresh report][refresh-report]; merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
 - Visitors read the approved snapshot; the site makes no GitHub calls, uses no tracking and needs no account.
-- The framework reads Volume, Depth, Domains, Methods, then Type on the dashboard and in the full portfolio PDF. Featured projects use 16:9 previews that show the whole screenshot without cropping.
+- The [five-lens dashboard][framework] and the [full portfolio PDF][portfolio-pdf] read Volume, Depth, Domains, Methods, then Type. Featured projects use 16:9 previews that show the whole screenshot without cropping.
 - The header places the portfolio title and cutoff beneath the name. The footer follows the CoLab site's identity / Navigate / Connect structure, with a separate copyright/inventory strip and provenance notes.
 - Framework summaries combine Blockchain and Ethereum using distinct projects matching either tag, not the sum of overlapping counts. The combined bar selects both method tags. Teams & collaboration and Creative media & games are omitted from the Domains summary. Project tags and detailed filters remain intact; the PDF uses the same summary rules.
 - Volume shows distinct projects, demo links and owner totals. There is no monthly graph: records date the latest contribution, not the project's start. Depth combines Built and Co-built and omits roles with zero projects; individual project credits retain the original role.
-- Project lists put Built/Co-built work first, then Advisor/Prof work, in both the site and exports. Date or title sorting applies within these role groups, including filtered and grouped results.
+- Project lists put Built/Co-built work first, then Advisor/Prof work, in both the site and exports. Date or title sorting applies within these role groups, including filtered and grouped results. Try the [Digital twins filter][digital-twins] for a shareable example.
 - **Inventory date:** `catalog/snapshot.json` supplies `inventoryDate` everywhere the portfolio says “inventory as of,” and for the full portfolio PDF's edition. `npm run refresh` sets it to the current UTC date after successfully listing both public source accounts, even if project content is unchanged. Offline and incomplete runs retain the previous date and mark coverage incomplete. Rebuilding alone does not advance it; CV and bio edition dates remain tied to the approved career record.
 
 ## Common tasks
 
 | Task | How |
 | --- | --- |
-| **Refresh the catalog** | GitHub → Actions → **Refresh catalog** → Run workflow. It opens a PR with the report; review and merge. Locally: `npm run refresh` (add `--no-links` where `*.github.io` is unreachable). |
+| **Refresh the catalog** | Open the [Refresh catalog workflow][refresh-action] and choose **Run workflow**. It opens a PR with the report; review and merge. Locally: `npm run refresh` (add `--no-links` where `*.github.io` is unreachable). |
 | Update approved case studies and apply withdrawals | `node src/refresh/refresh.mjs --case-studies` rereads approved local case studies and applies explicit withdrawals to the snapshot, inventory, counts and demo checks, preserving other public records, their inventory date, and coverage status without repository fetches. Review and publish the resulting diff. Original DTSF PNGs stay local and ignored; only referenced WebP derivatives are built. |
-| Change the bio line | Edit `bioLine` in [config/site.json](config/site.json). It feeds the dashboard, share images, CV and bios. Rerun `node src/build/brand-assets.mjs` to update the site's share image. |
+| Change the bio line | Edit `bioLine` in [config/site.json](config/site.json). It feeds the dashboard, share images, CV and bios. Rerun `node src/build/brand-assets.mjs` to update the [portfolio social preview][social-preview]. |
 | Change featured projects | Edit `featured.projects` in [config/site.json](config/site.json) with up to three distinct approved project IDs, or set `featured.enabled` to `false` to hide the strip. |
 | Change a project's tags or text | Edit its `portfolio.json` (in the project repo once adopted, otherwise `catalog/projects/<id>/`), then refresh. `npm run validate` checks drafts. |
-| Correct a role or credit | Same as above; [catalog/REVIEW.md](catalog/REVIEW.md) lists every claim in one table. |
+| Correct a role or credit | Same as above; the [project review table][catalog-review] lists every claim. |
 | Exclude or withdraw a project | Add it to `excluded` or `withdrawn` in [catalog/dispositions.json](catalog/dispositions.json) with a neutral reason, then refresh. A repository that must not be named goes in [catalog/exclusions.json](catalog/exclusions.json) as the SHA-256 of `owner/repo` in lowercase. |
 | Update the CV or bios | Edit [career/career.json](career/career.json). The originals behind it stay in the Git-ignored `private/` folder and are never committed. |
-| Propose records, favicons and share images upstream | `npm run upstream:open` from a machine signed in with `gh auth login`. It opens (or updates) one PR per repository on branch `portfolio/metadata`. `npm run upstream` is a dry run that writes each plan to `.work/upstream/<id>/plan.json`. Sites whose Pages build can't be safely patched get the images in `.portfolio/` and a note in the PR. |
-| Review every claim at once | `npm run review` regenerates [catalog/REVIEW.md](catalog/REVIEW.md) from the snapshot and [catalog/review-notes.json](catalog/review-notes.json). |
+| Propose records, favicons and share images upstream | Run the [upstream metadata PR tool][upstream-tool] with `npm run upstream:open` from a machine signed in with `gh auth login`. It opens (or updates) one PR per repository on branch `portfolio/metadata`. `npm run upstream` is a dry run that writes each plan to `.work/upstream/<id>/plan.json`. Sites whose Pages build can't be safely patched get the images in `.portfolio/` and a note in the PR. |
+| Review every claim at once | `npm run review` regenerates the [project review table][catalog-review] from the [approved snapshot][snapshot] and [catalog/review-notes.json](catalog/review-notes.json). |
 | Add pictures for a new project | `node src/refresh/gather-context.mjs owner/repo`, `npm run capture -- <id>` and `node src/build/draft-media.mjs adopt …` following [docs/DRAFTING.md](docs/DRAFTING.md). |
-| Select replacement screenshots and GIFs with Copilot | `npm run media:review` builds a private, offline **Media desk**. Open `.work/media-review/index.html`, compare candidates against the three current slots, set a default, and export a draft or approved handoff. See the [cowork workflow](docs/DRAFTING.md#cowork-in-the-media-desk). |
-| Capture screenshots and motion together in real time | Run `npm run media:live -- --from vango` for a portfolio queue starting at VANGO, or supply project IDs in your desired order. In the guest demo, press **Alt+G** or **F8**: one full-resolution PNG plus the **next 3 seconds** as a looping animated WebP, up to 1,600 px on the long side. After three pairs choose **Capture more** or **Next project**. See [live capture](docs/DRAFTING.md#live-capture-with-copilot). |
+| Select replacement screenshots and GIFs with Copilot | Follow the [Media desk review and approval guide][desk-guide]. Run `npm run media:review` locally, then open `.work/media-review/index.html` to compare candidates, choose a default and export a handoff. The [page template][desk-template] is public; your review page is not. |
+| Capture screenshots and motion together in real time | Follow the [live capture guide][capture-guide] to launch the local control room with `npm run media:live -- --from vango`. In the guest demo, press **Alt+G** or **F8** for a full-resolution PNG plus the **next 3 seconds** as animated WebP, up to 1,600 px on the long side. After three pairs choose **Capture more** or **Next project**. [View the control room source][capture-source]. |
 
 ## Event showcase
 
-Use **Play epic: The Missing Line (3:00)** on the portfolio home page to play the full-length film in one click. **Event showcase** opens the program chooser; **Event view** opens an individual project. Films fill the viewport without cropping: no portfolio header, placeholder image or title slide, including between films and on repeat. Only gallery highlights use the dark portfolio title slide. For a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. The chooser also has the epic, its credits and optional English captions. It works at `/portfolio/showcase/` when the site is served.
+On the [portfolio home page][home], choose [Play epic: *The Missing Line* (3:00)][epic] for the full film. The [MP4][epic-mp4], [English captions (VTT)][epic-vtt] and [epic credits][epic-credits] are also available separately.
 
-For a smaller handoff, run `npm run showcase:pack` after building (uses the bundled `tar` on Windows/macOS, or `bsdtar` on Linux). It writes `.work/portfolio-event.zip` with just the player, its assets and credits. Extract it before opening the page; **Build a program link** on the setup screen creates the same URL selections below.
+Open the [event showcase][chooser] to choose a program. **Event view** on a project page opens a single-project loop, like the [Williamsburg Bridge gallery highlight][single-gallery]. Films fill the viewport without cropping: no portfolio header, placeholder image or title slide, including between films and on repeat. Only gallery highlights use the dark portfolio title slide.
 
-| Append to the showcase URL | Program |
+For a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. For a smaller handoff, run `npm run showcase:pack` after building (uses the bundled `tar` on Windows/macOS, or `bsdtar` on Linux). Extract `.work/portfolio-event.zip` before opening the page. Both versions include the player, its referenced media, credits and captions.
+
+Use **Build a program link** in the [chooser][chooser], or open one of these examples directly:
+
+| Showcase URL query (click to play) | Program |
 | --- | --- |
-| `?reels=all` (or no query) | Every approved project in current portfolio order. |
-| `?reels=films` | Only projects with an edited event film. |
-| `?reels=epic:the-missing-line` | The full 3:00 epic, not an excerpt. Epics are separate from the project count, positions and short-film loop. |
-| `?reels=2-5` | Positions 2 through 5 inclusive, numbered from 1. Use IDs if the selection needs to survive catalog reordering. |
-| `?reels=vango` | Start VANGO's film directly and repeat it without a title slide. |
-| `?reels=vango,manhattan-bridge-noise-dumbo,forced-labor-structural-risk-index&autoplay=1` | A curated film loop in this order; starts muted without the setup screen. IDs, positions and ranges can be mixed. Repeats are deduplicated at their first occurrence. |
+| [`?reels=all&autoplay=1`][all-loop] | Start every approved project in current portfolio order. Without a query, the chooser offers the same lineup. |
+| [`?reels=films`][films-loop] | Only projects with an edited event film. |
+| [`?reels=epic:the-missing-line`][epic] | The full 3:00 epic, not an excerpt. Epics are separate from the project count, positions and short-film loop. |
+| [`?reels=2-5&autoplay=1`][range-loop] | Positions 2 through 5 inclusive, numbered from 1. Use IDs if the selection needs to survive catalog reordering. |
+| [`?reels=vango`][vango-reel] | Start VANGO's film directly and repeat it without a title slide. |
+| [`?reels=vango,williamsburg-bridge-3d&autoplay=1`][mixed-loop] | Play VANGO's film, then the Williamsburg Bridge gallery, and repeat. IDs, positions and ranges can be mixed. Repeats are deduplicated at their first occurrence. |
+| [`?reels=vango,manhattan-bridge-noise-dumbo,forced-labor-structural-risk-index&autoplay=1`](https://yorkerhodes3.github.io/portfolio/showcase/?reels=vango,manhattan-bridge-noise-dumbo,forced-labor-structural-risk-index&autoplay=1) | A curated film loop in this order; starts muted without the setup screen. |
 
-There are three 20-second captioned excerpts from *The Missing Line*: bridge, passport, and labor index. Both the actual action and its caveat are included. Other projects use a **Gallery highlight** placeholder: three uncropped pictures paired with the project's summary, decision and limitation in muted blue monospace. Each holds for at least 6.5 seconds, or a full animation cycle if longer. The slides keep alt text and the private-source disclosure, without displaying a caption or attribution line. Image captions and contributor credits remain on the project pages and under **Gallery credits** in the chooser, including offline. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
+The three 20-second excerpts from *The Missing Line* are [Silencing the Span][span-reel], [VANGO / Art Passport][vango-reel] and the [Forced Labor Structural Risk Index][labor-reel]. Each includes the action and its caveat; the [short-reel credits][reel-credits] identify the research, images and sound.
+
+Other projects use a **Gallery highlight** placeholder: three uncropped pictures paired with the project's summary, decision and limitation in muted blue monospace. Each holds for at least 6.5 seconds, or a full animation cycle if longer. The slides keep alt text and the private-source disclosure, without displaying a caption or attribution line. Image captions and contributor credits remain on the project pages and under [Gallery credits][gallery-credits] in the chooser, including offline. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
 
 For the event: open the program link, or use **Start showcase** from the chooser. Sound and English captions start **off**. Move the pointer, tap, or use the keyboard to reveal the lower menu; **Sound** and **Captions** are independent and their settings carry across films and loops until you start a new program. **Full screen** hides the browser chrome (browsers require a gesture); if the browser blocks playback, use **Resume**. Use Previous/Next or the arrow keys to navigate, Pause/Resume to hold, and Escape to exit fullscreen. Reduced motion removes gallery fades and uses still gallery images. A missing or stalled item is reported and skipped for this run. If none can play, the player stops and offers Retry. Turn off the display computer's sleep timer before leaving it unattended.
 
@@ -72,7 +104,7 @@ For a full-length epic, put the reviewed `epic.mp4`, its own `captions.vtt` and 
 
 ## Local development
 
-The optional [CoLab film production kit](./tools/reel/README.md) renders two evidence-grounded research films from pinned public demos. It is separate from the website build.
+The optional [CoLab film production kit][production-kit] renders the 90-second sizzle and three-minute epic from pinned public demos. It is separate from the website build. To take the finished player to a venue, use the [offline event kit instructions][offline-kit].
 
 ```bash
 nvm use                 # Node 20+
@@ -86,10 +118,51 @@ npm run preview         # http://127.0.0.1:4173/
 
 ## Notes for the owner
 
-- **Actions approval.** Runs triggered by agent pushes show *Action required* until approved in the Actions tab. Runs from your own merges start normally.
+- **Deployment status.** Check [Build and deploy][deploy-action] after pushing to `main`. If a run shows *Action required*, approve it in the Actions tab.
 - **Refresh PRs** need *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. Add a `PORTFOLIO_READ_TOKEN` secret only if the default token's rate limit is reached.
 - **GitHub social previews** have no API; upload a project's `og-image.png` under its *Settings → General → Social preview*.
 
 ## Credits and licenses
 
 Code: Apache-2.0. Fonts: Bebas Neue, Space Mono and Inter under the SIL Open Font License (license files ship in `dist/assets/fonts/`). Project pictures belong to their projects and are credited on each page; student work is credited to the students.
+
+[home]: https://yorkerhodes3.github.io/portfolio/
+[framework]: https://yorkerhodes3.github.io/portfolio/#framework
+[work]: https://yorkerhodes3.github.io/portfolio/#work
+[digital-twins]: https://yorkerhodes3.github.io/portfolio/?m=digital-twins#work
+[bridge-gallery]: https://yorkerhodes3.github.io/portfolio/p/williamsburg-bridge-3d/
+[dtsf]: https://yorkerhodes3.github.io/portfolio/p/dtsf/
+[chooser]: https://yorkerhodes3.github.io/portfolio/showcase/
+[all-loop]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=all&autoplay=1
+[single-gallery]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=williamsburg-bridge-3d&autoplay=1
+[range-loop]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=2-5&autoplay=1
+[mixed-loop]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=vango,williamsburg-bridge-3d&autoplay=1
+[films-loop]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=films
+[span-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=manhattan-bridge-noise-dumbo
+[vango-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=vango
+[labor-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=forced-labor-structural-risk-index
+[epic]: https://yorkerhodes3.github.io/portfolio/showcase/index.html?reels=epic:the-missing-line
+[epic-mp4]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/epic.mp4
+[epic-vtt]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/captions.vtt
+[gallery-credits]: https://yorkerhodes3.github.io/portfolio/showcase/#gallery-credits
+[reel-credits]: https://yorkerhodes3.github.io/portfolio/media/field-notes-credits.txt
+[epic-credits]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/credits.txt
+[downloads]: https://yorkerhodes3.github.io/portfolio/#downloads
+[portfolio-pdf]: https://yorkerhodes3.github.io/portfolio/downloads/yorke-rhodes-portfolio.pdf
+[cv-pdf]: https://yorkerhodes3.github.io/portfolio/downloads/yorke-rhodes-cv.pdf
+[full-bio-pdf]: https://yorkerhodes3.github.io/portfolio/downloads/yorke-rhodes-full-bio.pdf
+[speaker-bio-pdf]: https://yorkerhodes3.github.io/portfolio/downloads/yorke-rhodes-speaker-bio.pdf
+[capture-guide]: https://github.com/yorkerhodes3/portfolio/blob/main/docs/DRAFTING.md#live-capture-with-copilot
+[capture-source]: https://github.com/yorkerhodes3/portfolio/blob/main/tools/media-review/live.mjs
+[desk-guide]: https://github.com/yorkerhodes3/portfolio/blob/main/docs/DRAFTING.md#cowork-in-the-media-desk
+[desk-template]: https://github.com/yorkerhodes3/portfolio/blob/main/tools/media-review/desk.html
+[offline-kit]: https://github.com/yorkerhodes3/portfolio/blob/main/README.md#event-showcase
+[production-kit]: https://github.com/yorkerhodes3/portfolio/blob/main/tools/reel/README.md
+[style-guide]: https://github.com/yorkerhodes3/portfolio/blob/main/docs/STYLE-GUIDE.md
+[social-preview]: https://yorkerhodes3.github.io/portfolio/assets/brand/og.png
+[snapshot]: https://github.com/yorkerhodes3/portfolio/blob/main/catalog/snapshot.json
+[catalog-review]: https://github.com/yorkerhodes3/portfolio/blob/main/catalog/REVIEW.md
+[refresh-report]: https://github.com/yorkerhodes3/portfolio/blob/main/catalog/refresh-report.md
+[refresh-action]: https://github.com/yorkerhodes3/portfolio/actions/workflows/refresh.yml
+[deploy-action]: https://github.com/yorkerhodes3/portfolio/actions/workflows/deploy.yml
+[upstream-tool]: https://github.com/yorkerhodes3/portfolio/blob/main/src/refresh/upstream-prs.mjs
