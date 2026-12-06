@@ -10,6 +10,7 @@ import { inlineFontFaces } from '../../src/lib/fonts.mjs';
 
 const work = join('.work', 'media-review'), snapshotFile = 'catalog/snapshot.json';
 const maxFile = 16 * 1024 ** 2, maxUploads = 48 * 1024 ** 2;
+export const captureMotion = { maxEdge: 1600, fps: 10, durationMs: 3000 };
 const formats = ['png', 'jpeg', 'gif', 'webp'], keyPattern = /^[a-f0-9]{64}$/;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -95,7 +96,9 @@ async function inspectPicture(bytes) {
   insist(bytes.length > 0 && bytes.length <= maxFile, 'Each candidate must be between 1 byte and 16 MiB.');
   const meta = await sharp(bytes).metadata(), pages = meta.pages || 1, height = meta.pageHeight || meta.height;
   insist(formats.includes(meta.format) && (pages === 1 || ['webp', 'gif'].includes(meta.format)), 'Choose a PNG, JPEG, GIF or WebP image.');
-  insist(meta.width * height * pages <= 64_000_000, 'Image is too large to review safely. Resize or shorten it (64 million pixels across frames).');
+  const captureSized = meta.format === 'webp' && Math.max(meta.width, height) <= captureMotion.maxEdge &&
+    pages <= captureMotion.fps * captureMotion.durationMs / 1000;
+  insist(meta.width * height * pages <= 64_000_000 || captureSized, 'Image is too large to review safely. Shorten it or resize it (64 million total pixels, or WebP up to 1600 × 1600 and 30 frames).');
   return { format: meta.format, width: meta.width, height, pages };
 }
 async function candidateWrites(id, bytes, name, details, preserve = false) {
@@ -124,17 +127,17 @@ export function publicDemo(p) {
   const url = new URL(p.links.demo);
   return url.protocol === 'https:' && !url.username && !url.password ? url : null;
 }
-export async function stageCapturePair(session, p, number, source, png, gif, stillAllowed) {
+export async function stageCapturePair(session, p, number, source, png, webp, stillAllowed) {
   insist(/^[a-f0-9-]{36}$/.test(session) && Number.isSafeInteger(number) && number > 0, 'Invalid capture session or pair number.');
   const pair = `pair-${String(number).padStart(2, '0')}`, note = `Live capture · ${pair} · ${session.slice(0, 8)}. Review before choosing either file.`;
   const details = { note, source: source.length <= 200 ? source : '' };
   const [pic, motion] = await Promise.all([
     candidateWrites(p.id, png, `${p.id}-${pair}.png`, details, true),
-    candidateWrites(p.id, gif, `${p.id}-${pair}.gif`, details, true),
+    candidateWrites(p.id, webp, `${p.id}-${pair}.webp`, details, true),
   ]);
   const currentDemo = publicDemo(project(p.id));
   insist(currentDemo && currentDemo.href === publicDemo(p)?.href && stillAllowed(), 'Capture canceled: project or preview changed.');
-  const receipt = { project: p.id, session, pair: number, at: new Date().toISOString(), source, durationMs: 3000, screenshot: pic.key, gif: motion.key };
+  const receipt = { project: p.id, session, pair: number, at: new Date().toISOString(), source, durationMs: captureMotion.durationMs, screenshot: pic.key, webp: motion.key };
   const file = join(work, 'sessions', session, p.id, pair + '.json');
   insist(!existsSync(file), 'Capture pair already exists.');
   writeBatch([...pic.files, ...motion.files, [file, encode(receipt)]]);

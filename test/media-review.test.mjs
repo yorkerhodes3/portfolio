@@ -73,7 +73,7 @@ test('owner and Copilot can exchange a draft, approve just one GIF and see it in
     assert.equal(await page.getByRole('combobox', { name: 'Project', exact: true }).inputValue(), 'example');
     assert.ok(await page.getByText('Consider this still as an alternative.', { exact: true }).isVisible());
     await page.getByRole('button', { name: /Slot 2 .*choice/i }).click();
-    await page.getByLabel('Add screenshots or GIFs').setInputFiles({ name: 'changing.gif', mimeType: 'image/gif', buffer: f.gif });
+    await page.getByLabel('Add screenshots or animations').setInputFiles({ name: 'changing.gif', mimeType: 'image/gif', buffer: f.gif });
     const tile = page.locator('.candidate').filter({ hasText: 'changing.gif' });
     await tile.getByRole('button', { name: 'Try in slot 2' }).click();
     assert.equal(await page.getByLabel('Credit · creator or owner').inputValue(), '', 'do not misattribute a replacement');

@@ -15,4 +15,4 @@ Start with the [house style guide](../../../docs/STYLE-GUIDE.md). It contains th
 
 For a collaborative picture selection, use the [local media desk](../../../docs/DRAFTING.md#cowork-in-the-media-desk). Nominate real files with a reason and proposed credit; read the owner's imported handoff rather than inferring approval. Draft choices and private notes stay out of the public record.
 
-For a hands-on demo session, [queue the live capture room](../../../docs/DRAFTING.md#live-capture-with-copilot). The operator drives the guest page and presses Alt+G (or F8) for each still/GIF pair. Read the current checkpoint before relaying a “more” or “next” answer; a successful capture is a nomination, not approval to use it.
+For a hands-on demo session, [queue the live capture room](../../../docs/DRAFTING.md#live-capture-with-copilot). The operator drives the guest page and presses Alt+G (or F8) for each PNG / animated WebP pair. Read the current checkpoint before relaying a “more” or “next” answer; a successful capture is a nomination, not approval to use it.

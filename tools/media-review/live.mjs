@@ -8,9 +8,11 @@ import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { compareProjects } from '../../src/site/js/project-order.js';
 import { chromePath } from '../../src/build/capture.mjs';
-import { approvedProjects, buildDesk, publicDemo, stageCapturePair } from './review.mjs';
+import { animatedWebp } from '../../src/lib/picture.mjs';
+import { approvedProjects, buildDesk, captureMotion, publicDemo, stageCapturePair } from './review.mjs';
 
-const duration = 3000, step = 100, readyLabel = 'Alt+G ready';
+const { maxEdge, fps, durationMs: duration } = captureMotion;
+const step = 1000 / fps, readyLabel = 'Alt+G ready';
 const sessionDir = id => {
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)) throw new Error('Use the session ID from the control room or terminal.');
   return resolve('.work', 'media-review', 'sessions', id);
@@ -97,29 +99,33 @@ async function installShortcut(page, scope, signal) {
 async function capturePair(page, valid) {
   const view = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, visible: document.visibilityState === 'visible' && document.hasFocus() }));
   if (!view.visible || !valid()) throw new Error('Focus the queued project tab before pressing Alt+G or F8.');
-  const scale = Math.min(1, 720 / view.width, 720 / view.height);
-  const size = { width: Math.max(2, Math.round(view.width * scale)), height: Math.max(2, Math.round(view.height * scale)) };
-  const png = await page.screenshot({ type: 'png', timeout: 6000 }), frames = [{ at: 0, data: png }];
+  const scale = Math.min(1, maxEdge / Math.max(view.width, view.height));
+  const size = { width: Math.max(1, Math.round(view.width * scale)), height: Math.max(1, Math.round(view.height * scale)) };
+  const png = await page.screenshot({ type: 'png', timeout: 6000 });
+  const ticks = Array(duration / step); ticks[0] = png;
   if (!valid()) throw new Error('The project changed before recording began.');
   const start = performance.now();
-  await page.screencast.start({ size, fps: 10, quality: 86, onFrame: ({ data }) => {
-    const at = performance.now() - start;
-    if (at < duration && valid()) frames.push({ at, data });
+  await page.screencast.start({ size, fps, quality: 96, onFrame: ({ data }) => {
+    // Only the latest real frame before each playback tick is needed.
+    const tick = Math.ceil((performance.now() - start) / step);
+    if (tick > 0 && tick < ticks.length && valid()) ticks[tick] = data;
   } });
   try { await sleep(Math.max(0, duration - (performance.now() - start))); }
   finally { if (!page.isClosed()) await page.screencast.stop(); }
   if (!valid() || !await page.evaluate(() => document.visibilityState === 'visible')) throw new Error('Tab hidden, closed, or outside the project. Pair discarded.');
-  const samples = [], decoded = new Map(); let n = 0;
-  for (let at = 0; at < duration; at += step) {
-    while (n + 1 < frames.length && frames[n + 1].at <= at) n++;
-    // Real pages can be stationary. Hold the last actual frame instead of inventing motion.
-    if (!decoded.has(n)) decoded.set(n, await sharp(frames[n].data).resize(size.width, size.height, { fit: 'contain' }).png().toBuffer());
-    samples.push(decoded.get(n));
+  const samples = [], delay = [];
+  let previous;
+  for (const data of ticks) {
+    if (!data || previous?.equals(data)) { delay[delay.length - 1] += step; continue; }
+    previous = data;
+    samples.push(await sharp(data).resize(size.width, size.height, { fit: 'contain' }).png({ compressionLevel: 1 }).toBuffer());
+    delay.push(step);
   }
-  const gif = await sharp(samples, { join: { animated: true } }).gif({ delay: samples.map(() => step), loop: 0, keepDuplicateFrames: true }).toBuffer();
-  const meta = await sharp(gif).metadata();
-  if (meta.pages !== samples.length || meta.delay.reduce((sum, ms) => sum + ms, 0) !== duration) throw new Error('Incomplete three-second GIF. No pair saved.');
-  return { png, gif };
+  const webp = await animatedWebp(sharp(samples, { join: { animated: true } }), { quality: 92, smartSubsample: true, effort: 3, delay, loop: 0 });
+  const meta = await sharp(webp).metadata();
+  if (meta.format !== 'webp' || !(meta.pages > 1) || meta.loop !== 0 || meta.width !== size.width || (meta.pageHeight || meta.height) !== size.height ||
+      meta.delay?.reduce((sum, ms) => sum + ms, 0) !== duration) throw new Error('Incomplete three-second WebP. No pair saved.');
+  return { png, webp };
 }
 
 export async function startSession(context, queue, save, report = () => {}, sessionId = randomUUID()) {
@@ -158,7 +164,7 @@ export async function startSession(context, queue, save, report = () => {}, sess
       const drawing = display('recording', `Recording pair ${count + 1}: keep navigating for three seconds.`);
       const [pair] = await Promise.all([capturePair(page, valid), drawing, markTab(page, 'Recording 3s')]);
       if (!valid()) throw new Error('Preview changed. No pair saved.');
-      await save(p, count + 1, url.origin + url.pathname, pair.png, pair.gif, valid);
+      await save(p, count + 1, url.origin + url.pathname, pair.png, pair.webp, valid);
       count++;
       if (count === checkpoint) {
         await markTab(page, `Paused · ${count} saved`);
@@ -257,14 +263,14 @@ async function main() {
     join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
     join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
   ].find(existsSync) : undefined);
-  console.log(`Live media session: ${dir}\nGuest preview only. Alt+G or F8 = picture + next 3 seconds. Close the control room to finish.`);
+  console.log(`Live media session: ${dir}\nGuest preview only. Alt+G or F8 = full PNG + 3-second animated WebP (up to ${maxEdge}px). Close the control room to finish.`);
   const browser = await chromium.launch({ executablePath: chrome, headless: false });
   let studio;
   try {
     const context = await browser.newContext({ viewport: null, acceptDownloads: false });
     studio = await startSession(context, queue, async (...a) => {
       const receipt = await stageCapturePair(session, ...a);
-      console.log(`Saved ${receipt.project} pair ${receipt.pair}: screenshot ${receipt.screenshot.slice(0, 12)}, GIF ${receipt.gif.slice(0, 12)}.`);
+      console.log(`Saved ${receipt.project} pair ${receipt.pair}: screenshot ${receipt.screenshot.slice(0, 12)}, animated WebP ${receipt.webp.slice(0, 12)}.`);
     }, state => {
       writeFileSync(join(dir, 'status.tmp'), JSON.stringify(state, null, 2) + '\n');
       renameSync(join(dir, 'status.tmp'), join(dir, 'status.json'));

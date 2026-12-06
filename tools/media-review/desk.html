@@ -17,22 +17,22 @@ button:hover,.upload:hover{border-color:var(--accent)}button:disabled{opacity:.5
 @media(max-width:650px){.projects,.fields{grid-template-columns:1fr}.compare{gap:.45rem}.frame{padding:.4rem}.frame img{height:9rem}.slots{gap:.3rem}.slots button{padding:.35rem}.slots img{height:3rem}}
 </style></head><body>
 <header><p class="k">Portfolio workshop / Local only</p><h1>Media desk</h1>
-<p>Compare real screenshots and GIFs, try them in the three gallery slots, then hand your picks to Copilot. Nothing here publishes.</p></header>
+<p>Compare screenshots, animated WebP and GIFs, try them in the three gallery slots, then hand your picks to Copilot. Nothing here publishes.</p></header>
 <main>
 <section class="panel" aria-labelledby="project-title"><p class="k">01 / Choose a project</p>
 <div class="projects"><label>Filter projects<input id="filter" type="search" placeholder="Title or project ID"></label>
 <label>Project<select id="project"></select></label></div>
 <h2 id="project-title"></h2><p id="summary" class="hint"></p><p id="authority" class="hint"></p><p id="stale" class="warning" hidden>The saved handoff describes an older gallery or was already applied. Start from the current slots for a new review.</p></section>
 <div id="editor" hidden>
-<details class="panel" id="live"><summary>Capture pictures and GIFs while navigating this demo</summary>
-<p>Ask Copilot to queue this project, or run the command below in the portfolio terminal. In the dedicated preview, hold <kbd>Alt</kbd> and tap <kbd>G</kbd> (or press <kbd>F8</kbd>) for one screenshot and the next three seconds of motion. After three pairs, choose more or next.</p><code id="live-command"></code></details>
+<details class="panel" id="live"><summary>Capture screenshots and animated WebP while navigating this demo</summary>
+<p>Ask Copilot to queue this project, or run the command below in the portfolio terminal. In the dedicated preview, press <kbd>Alt+G</kbd> or <kbd>F8</kbd> for a full-resolution PNG and the next three seconds as animated WebP (up to 1,600 px). After three pairs, choose more or next.</p><code id="live-command"></code></details>
 <section class="panel" aria-labelledby="slots-title"><p class="k">02 / Try a selection</p><h2 id="slots-title">Gallery slots</h2>
 <p class="hint">Choose a slot, then try a candidate below. The default picture leads the event highlight and supplies the still for cards and print.</p>
 <div class="slots" id="slots" role="group" aria-label="Select a gallery slot"></div>
 <div class="row"><label>Default picture<select id="default"></select></label><button id="reset" type="button">Reset this slot</button></div>
 <div class="compare"><article id="current" class="frame" aria-label="Current picture"></article><article id="proposed" class="frame" aria-label="Proposed picture"></article></div>
 <p class="warning" id="evidence" hidden></p>
-<h3>Candidate tray</h3><div class="drop" id="drop"><label>Add screenshots or GIFs<input id="files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp"></label>
+<h3>Candidate tray</h3><div class="drop" id="drop"><label>Add screenshots or animations<input id="files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp"></label>
 <small>Or drop files here. PNG, JPEG, WebP or GIF; up to 16 MiB per file. Animation previews start on a still.</small></div>
 <div class="tray" id="tray"></div></section>
 <section class="panel" aria-labelledby="record-title"><p class="k">03 / Describe this slot</p><h2 id="record-title">Picture record</h2>
