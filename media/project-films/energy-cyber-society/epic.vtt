@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.091
+How can a reader trace an energy
+news briefing back to its sources?
+
+00:00:24.650 --> 00:00:30.919
+A simulated newsroom separates its town
+view, source desk and incident summaries.
+
+00:00:43.650 --> 00:00:46.717
+The town gives the
+project's simulated news
+
+00:00:46.717 --> 00:00:49.853
+roles distinct places
+in a shared interface.
+
+00:01:05.650 --> 00:01:08.748
+The reader can inspect
+the source list rather
+
+00:01:08.748 --> 00:01:11.643
+than relying only on
+a generated briefing.
+
+00:01:27.650 --> 00:01:31.974
+The desk view shows how a news
+item is presented for review.
+
+00:01:49.650 --> 00:01:53.131
+Coverage is limited to
+an allowlist of RSS feeds
+
+00:01:53.131 --> 00:01:56.541
+and a keyword energy filter,
+so outlets without
+
+00:01:56.541 --> 00:02:00.236
+working public feeds (NERC,
+Reuters, ENISA, Dragos)
+
+00:02:00.236 --> 00:02:04.001
+are missed and occasional
+off-topic stories slip in.
+
+00:02:09.650 --> 00:02:12.722
+An agent-written briefing
+is not independent
+
+00:02:12.722 --> 00:02:15.452
+confirmation that an incident occurred.
+
+00:02:27.650 --> 00:02:32.821
+Choose a reported item and compare its
+wording and date with the named source.

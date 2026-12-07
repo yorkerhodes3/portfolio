@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:10.886
+How can two independently built
+
+00:00:10.886 --> 00:00:14.241
+three-dimensional models
+occupy the same scene?
+
+00:00:24.650 --> 00:00:29.214
+The shared contracts fix a
+coordinate frame and level-of-detail
+
+00:00:29.214 --> 00:00:32.852
+rules without taking
+ownership of module geometry.
+
+00:00:43.650 --> 00:00:48.463
+The repository's scope rule:
+it publishes agreements, not geometry,
+
+00:00:48.463 --> 00:00:53.206
+so modules depend on contracts
+rather than on each other's source.
+
+00:01:05.650 --> 00:01:08.920
+A shared, frozen scene
+frame with named vertical
+
+00:01:08.920 --> 00:01:12.524
+datums is what lets separately
+built modules line up.
+
+00:01:27.650 --> 00:01:32.064
+One level-of-detail axis
+lets the same viewer act as a
+
+00:01:32.064 --> 00:01:36.639
+CAD inspector or a district
+walkthrough without forking.
+
+00:01:49.650 --> 00:01:52.641
+The project record
+cites Coordinate system.
+
+00:01:52.641 --> 00:01:55.973
+Compare its scope with
+the trade-off shown here.
+
+00:02:09.650 --> 00:02:13.113
+The published fixtures are
+small and synthetic. The
+
+00:02:13.113 --> 00:02:16.576
+film shows document evidence,
+not a running viewer.
+
+00:02:27.650 --> 00:02:31.098
+Place a point from each
+module in the shared frame
+
+00:02:31.098 --> 00:02:34.343
+and check that units and
+vertical datums agree.

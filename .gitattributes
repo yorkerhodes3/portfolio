@@ -1,0 +1,4 @@
+media/project-films/**/*.mp4 binary
+media/project-films/**/*.vtt text eol=lf
+media/project-films/**/credits.txt text eol=lf
+media/project-films/**/film.json text eol=lf

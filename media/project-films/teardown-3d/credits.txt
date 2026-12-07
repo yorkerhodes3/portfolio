@@ -1,0 +1,35 @@
+teardown
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+elvarofficial: Original author
+
+whaleyxbt: Original author
+
+Barty-Bart: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/teardown-3d/
+
+Reviewed revision: https://github.com/yorkerhodes3/teardown-3D/commit/9169d94cd3500bd7609b4b18a90ca6d6a4547440
+
+lenovo-rack: Screen recording: Lenovo AI Rack Teardown
+https://yorkerhodes3.github.io/teardown-3D/
+Approved screen recording, played once at recorded speed and then held.
+
+bee: Screen recording: Lenovo AI Rack Teardown
+https://yorkerhodes3.github.io/teardown-3D/
+Approved screen recording, played once at recorded speed and then held.
+
+scorpion: Screen recording: Lenovo AI Rack Teardown
+https://yorkerhodes3.github.io/teardown-3D/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-11): https://github.com/yorkerhodes3/teardown-3D/commit/9169d94cd3500bd7609b4b18a90ca6d6a4547440
+
+README (2026-11-11): https://github.com/yorkerhodes3/teardown-3D#readme
+
+Limit: This is an explanatory digital model, not an inspection of installed equipment.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

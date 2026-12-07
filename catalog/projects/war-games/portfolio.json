@@ -71,27 +71,27 @@
   "images": [
     {
       "id": "start-menu",
-      "src": ".portfolio/start-menu.webp",
-      "alt": "Green-on-black CRT terminal start menu titled Shall we play a game?, with an identity set dropdown on Film homage, an experience mode dropdown on Scripted, a Connect button, an intro checkbox and a second-screen room code field.",
-      "caption": "Players pick an identity set and choose Scripted or Live AI mode, the contrast between deterministic and model-driven behavior that the game teaches.",
-      "credit": "Screenshot of the War-Games site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-b34c956dd2c64796f089.webp",
+      "alt": "Green terminal text appears beneath a row of status indicators on a simulated CRT display.",
+      "caption": "The opening establishes the fictional terminal through which the player experiences the story.",
+      "credit": "Screen recording: Shall We Play a Game?",
+      "source": "https://ethical-tech-colab.github.io/War-Games/"
     },
     {
       "id": "site-map",
-      "src": ".portfolio/site-map.webp",
-      "alt": "Site map page showing a visual flow of thumbnails from the opening menu to a witness intro and the bedroom terminal hub, branching to the NORAD big board, a chess panel and field briefings.",
-      "caption": "The scene guide maps the game's flow: a terminal hub that branches to the NORAD board, chess, and briefings on real command-and-control concepts.",
-      "credit": "Screenshot of the War-Games site",
-      "source": "screenshot of site-map.html"
+      "src": ".portfolio/pick-3880be8ecb4d38b0f47f.webp",
+      "alt": "Dialogue and a small two-part diagram appear in the green-on-black game interface.",
+      "caption": "The story uses a diagram and dialogue to stage a choice rather than a conventional menu.",
+      "credit": "Screen recording: Shall We Play a Game?",
+      "source": "https://ethical-tech-colab.github.io/War-Games/"
     },
     {
       "id": "design-system",
-      "src": ".portfolio/design-system.webp",
-      "alt": "Design System Inspector page with colour token cards for background, phosphor greens, amber, warn, red and echo, each with a swatch and hex value, and a consistency note about hardcoded glows.",
-      "caption": "A live design-system workbench keeps the CRT look consistent and documents its own known inconsistencies.",
-      "credit": "Screenshot of the War-Games site",
-      "source": "screenshot of design-system.html"
+      "src": ".portfolio/pick-b047c909909c104efeb2.webp",
+      "alt": "A connection message gives way to a login prompt on the simulated green terminal.",
+      "caption": "The prompt is part of the scripted game world, not a connection to a real system.",
+      "credit": "Screen recording: Shall We Play a Game?",
+      "source": "https://ethical-tech-colab.github.io/War-Games/"
     }
   ],
   "defaultImageId": "start-menu"

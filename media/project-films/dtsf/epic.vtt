@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:11.328
+What can three public
+screenshots establish
+
+00:00:11.328 --> 00:00:13.884
+about a private-source testing framework?
+
+00:00:24.650 --> 00:00:29.042
+The public case study separates
+fleet control, a twin-to-twin
+
+00:00:29.042 --> 00:00:32.655
+comparison and unconfigured
+intervention controls.
+
+00:00:43.650 --> 00:00:48.618
+Mission Control gives a fleet-level view
+of the local twins and their lifecycle
+
+00:00:48.618 --> 00:00:53.276
+controls; the displayed status and
+counts belong to this captured session.
+
+00:01:05.650 --> 00:01:09.416
+A recorded twin-versus-twin
+comparison distinguishes
+
+00:01:09.416 --> 00:01:12.330
+matches, expected variance, and cases to
+
+00:01:12.330 --> 00:01:15.670
+investigate. Its displayed
+confidence is not a
+
+00:01:15.670 --> 00:01:19.081
+measure of fidelity to
+a live external service.
+
+00:01:27.650 --> 00:01:31.079
+The console exposes
+snapshot restoration and
+
+00:01:31.079 --> 00:01:34.280
+intervention tiers. This capture shows an
+
+00:01:34.280 --> 00:01:37.405
+unconfigured agent and no actions, not a
+
+00:01:37.405 --> 00:01:40.987
+demonstration of successful
+autonomous repair.
+
+00:01:49.650 --> 00:01:53.458
+A behavioral twin can make
+experiments more repeatable,
+
+00:01:53.458 --> 00:01:56.859
+but it must be maintained
+as the service changes.
+
+00:01:56.859 --> 00:02:00.667
+Results establish behavior
+within the modeled boundary,
+
+00:02:00.667 --> 00:02:04.000
+not equivalence to every
+real-world interaction.
+
+00:02:09.650 --> 00:02:13.867
+Source not yet public. These
+owner-provided stills do not
+
+00:02:13.867 --> 00:02:18.011
+show autonomous repair or
+equivalence to a live service.
+
+00:02:27.650 --> 00:02:31.697
+Read the comparison boundary
+and the zero-action indicator
+
+00:02:31.697 --> 00:02:35.265
+before interpreting any
+displayed confidence value.

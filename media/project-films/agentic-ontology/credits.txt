@@ -1,0 +1,35 @@
+Wayfinder — Agentic Ontology
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/agentic-ontology/
+
+Reviewed revision: https://github.com/yorkerhodes3/agentic-ontology/commit/b6d7f5c4923f274c113ba415710ad1d5e8b152a9
+
+ontology-home: Screen recording of the Wayfinder site
+https://yorkerhodes3.github.io/agentic-ontology/simulate.html
+Approved screen recording, played once at recorded speed and then held.
+
+simulation-dashboard: Screen recording of the Wayfinder site
+https://yorkerhodes3.github.io/agentic-ontology/simulate.html
+Approved screen recording, played once at recorded speed and then held.
+
+two-sides-negotiation: Screen recording of the Wayfinder site
+https://yorkerhodes3.github.io/agentic-ontology/negotiate.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-26): https://github.com/yorkerhodes3/agentic-ontology/commit/b6d7f5c4923f274c113ba415710ad1d5e8b152a9
+
+README (2026-11-26): https://github.com/yorkerhodes3/agentic-ontology#readme
+
+Concept (CONCEPT-IDEA.md) (2026-11-26): https://github.com/yorkerhodes3/agentic-ontology/blob/main/CONCEPT-IDEA.md
+
+Specification (2026-11-26): https://github.com/yorkerhodes3/agentic-ontology/blob/main/SPECIFICATION.md
+
+Plan (2026-11-26): https://github.com/yorkerhodes3/agentic-ontology/blob/main/PLAN.md
+
+Limit: A synthetic lease negotiation does not establish that the agent can act for a real tenant.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

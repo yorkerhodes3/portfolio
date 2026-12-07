@@ -1,0 +1,37 @@
+Plumb
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/plumb/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/plumb/commit/6ec6d48092b2bc1d45f029ee4b0241fddaf5f9ca
+
+capture-app: Screen recording: Plumb
+https://ethical-tech-colab.github.io/plumb/
+Approved screen recording, played once at recorded speed and then held.
+
+calibration-target: Screen recording: Plumb
+https://ethical-tech-colab.github.io/plumb/
+Approved screen recording, played once at recorded speed and then held.
+
+off-plane-trap: Screen recording: Plumb
+https://ethical-tech-colab.github.io/plumb/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb/commit/6ec6d48092b2bc1d45f029ee4b0241fddaf5f9ca
+
+README (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb#readme
+
+Research findings (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb/blob/main/docs/01-research-findings.md
+
+Calibration methodology (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb/blob/main/docs/02-calibration-methodology.md
+
+Server and provenance design (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb/blob/main/docs/05-server-and-provenance.md
+
+Field guide (HOW-TO-PLUMB.md) (2026-08-19): https://github.com/Ethical-Tech-CoLab/plumb/blob/main/HOW-TO-PLUMB.md
+
+Limit: An empty viewfinder or a configured scale is not evidence that a building has been measured accurately.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

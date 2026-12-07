@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:12.738
+What can a model say when the source
+for a bridge surface is uncertain?
+
+00:00:24.650 --> 00:00:28.255
+The viewer attaches provenance
+and confidence to parts
+
+00:00:28.255 --> 00:00:31.730
+instead of rendering every
+surface as equally known.
+
+00:00:43.650 --> 00:00:49.319
+A HAER NY-128 photograph (Library of
+Congress, public domain) that the viewer
+
+00:00:49.319 --> 00:00:55.134
+shows beside the model; with no known
+camera pose, it never grades a dimension.
+
+00:01:05.650 --> 00:01:08.808
+The wireframe makes
+it easier to locate an
+
+00:01:08.808 --> 00:01:11.820
+individual part within the modeled span.
+
+00:01:27.650 --> 00:01:32.779
+Selecting a part connects its geometry
+to the evidence used to model it.
+
+00:01:49.650 --> 00:01:52.734
+Almost everything is
+inferred, so turning off
+
+00:01:52.734 --> 00:01:56.422
+INFERRED in the viewer makes
+the bridge disappear, and
+
+00:01:56.422 --> 00:02:00.177
+unknowns such as the side-span
+length stay deliberately
+
+00:02:00.177 --> 00:02:03.462
+round placeholders instead
+of plausible guesses.
+
+00:02:09.650 --> 00:02:15.147
+Visual detail is not evidence of
+survey accuracy or bridge condition.
+
+00:02:27.650 --> 00:02:30.324
+Select a part with a
+lower confidence grade
+
+00:02:30.324 --> 00:02:33.180
+and identify the source
+that could improve it.

@@ -1,0 +1,39 @@
+Evacuation Readiness & Uncertainty Simulator
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+India Clarke: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/india-evacsimulation/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/India-EvacSimulation/commit/b6e99d8d4d3e54ede2483503d6f299059096b75e
+
+simulator: Screen recording: Evacuation Readiness and Uncertainty Simulator
+https://ethical-tech-colab.github.io/India-EvacSimulation/
+Approved screen recording, played once at recorded speed and then held.
+
+sensitivity-chart: Screen recording: Evacuation Readiness and Uncertainty Simulator
+https://ethical-tech-colab.github.io/India-EvacSimulation/explainer.html
+Approved screen recording, played once at recorded speed and then held.
+
+info-value: Screen recording: Evacuation Readiness and Uncertainty Simulator
+https://ethical-tech-colab.github.io/India-EvacSimulation/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-28): https://github.com/Ethical-Tech-CoLab/India-EvacSimulation/commit/b6e99d8d4d3e54ede2483503d6f299059096b75e
+
+README (2026-07-28): https://github.com/Ethical-Tech-CoLab/India-EvacSimulation#readme
+
+Research report (ERUS) (2026-07-28): https://github.com/Ethical-Tech-CoLab/India-EvacSimulation/blob/main/ERUS-Paper.md
+
+Peer review (2026-07-28): https://github.com/Ethical-Tech-CoLab/India-EvacSimulation/blob/main/PEER-REVIEW.md
+
+Methodology (2026-07-28): https://github.com/Ethical-Tech-CoLab/India-EvacSimulation/blob/main/METHODOLOGY.md
+
+Limit: The assignments are simulated, not directions for real people or validation in the field.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

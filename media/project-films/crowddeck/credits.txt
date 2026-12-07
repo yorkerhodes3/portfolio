@@ -1,0 +1,39 @@
+CrowdDeck
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/crowddeck/
+
+Reviewed revision: https://github.com/yorkerhodes3/crowddeck/commit/68e207d77f6a7b73a366b9967e36ea1f8e02a91a
+
+dashboard: Screen recording: CrowdDeck
+https://yorkerhodes3.github.io/crowddeck/
+Approved screen recording, played once at recorded speed and then held.
+
+live-deck: Screen recording: CrowdDeck
+https://yorkerhodes3.github.io/crowddeck/
+Approved screen recording, played once at recorded speed and then held.
+
+staging-lane: Screen recording: CrowdDeck
+https://yorkerhodes3.github.io/crowddeck/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-30): https://github.com/yorkerhodes3/crowddeck/commit/68e207d77f6a7b73a366b9967e36ea1f8e02a91a
+
+README (2026-08-30): https://github.com/yorkerhodes3/crowddeck#readme
+
+Specification (2026-08-30): https://github.com/yorkerhodes3/crowddeck/blob/main/SPECIFICATION.md
+
+Ratified decisions (2026-08-30): https://github.com/yorkerhodes3/crowddeck/blob/main/DECISIONS.md
+
+Day-in-the-life acceptance test (2026-08-30): https://github.com/yorkerhodes3/crowddeck/blob/main/core/test/day-in-the-life.test.js
+
+SPIKE-1 report (2026-08-30): https://github.com/yorkerhodes3/crowddeck/blob/main/spike/SPIKE-1-REPORT.md
+
+SPIKE-2 latency findings (2026-08-30): https://github.com/yorkerhodes3/crowddeck/blob/main/spike/spike-2/FINDINGS.md
+
+Limit: The design and comparison screens are not a record of a full night of venue operation.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

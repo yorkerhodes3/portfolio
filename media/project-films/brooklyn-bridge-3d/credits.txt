@@ -1,0 +1,35 @@
+Brooklyn Bridge Digital Twin
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/brooklyn-bridge-3d/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d/commit/4bff90c164124df2506c094076b832f3fc1855e0
+
+haer-drawing: Screen recording: Brooklyn Bridge Digital Twin
+https://ethical-tech-colab.github.io/brooklyn-bridge-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+tower-photo: Image from the brooklyn-bridge-3d repository
+repository file sources/photos/loc-570579c.jpg
+Approved still, not a recording of an interaction.
+
+source-rule: Screen recording: Brooklyn Bridge Digital Twin
+https://ethical-tech-colab.github.io/brooklyn-bridge-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-10): https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d/commit/4bff90c164124df2506c094076b832f3fc1855e0
+
+README (2026-08-10): https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d#readme
+
+Validation report (2026-08-10): https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d/blob/main/tests/validation_report.json
+
+Source register (2026-08-10): https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d/blob/main/SOURCE-REGISTER.md
+
+Open problems (2026-08-10): https://github.com/Ethical-Tech-CoLab/brooklyn-bridge-3d/blob/main/OPEN-PROBLEMS.md
+
+Limit: This is a research and scale-study model, not a structural assessment.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

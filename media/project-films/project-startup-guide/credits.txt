@@ -1,0 +1,35 @@
+Project Startup Guide
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/project-startup-guide/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/project-startup-guide/commit/bebbb08d23ee22c6bf7099a165024c955cb7156b
+
+start-here: Screen recording: Project Startup Guide
+https://ethical-tech-colab.github.io/project-startup-guide/
+Approved screen recording, played once at recorded speed and then held.
+
+five-phases: Screen recording: Project Startup Guide
+https://ethical-tech-colab.github.io/project-startup-guide/
+Approved screen recording, played once at recorded speed and then held.
+
+chat-first: Screenshot: Project Startup Guide
+https://ethical-tech-colab.github.io/project-startup-guide/
+Approved still, not a recording of an interaction.
+
+Latest commit (2026-10-04): https://github.com/Ethical-Tech-CoLab/project-startup-guide/commit/bebbb08d23ee22c6bf7099a165024c955cb7156b
+
+README (2026-10-04): https://github.com/Ethical-Tech-CoLab/project-startup-guide#readme
+
+Start here (2026-10-04): https://github.com/Ethical-Tech-CoLab/project-startup-guide/blob/main/guide/00-START-HERE.md
+
+Prompt pack (2026-10-04): https://github.com/Ethical-Tech-CoLab/project-startup-guide/blob/main/prompts/PROMPT-PACK.md
+
+Reviewer's checklist (2026-10-04): https://github.com/Ethical-Tech-CoLab/project-startup-guide/blob/main/templates/REVIEW-CHECKLIST.md
+
+Limit: Completing the checklist does not establish that a project solves its intended problem.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

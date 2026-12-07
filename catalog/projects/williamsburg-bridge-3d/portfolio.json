@@ -74,19 +74,19 @@
     },
     {
       "id": "one-rule",
-      "src": ".portfolio/one-rule.webp",
-      "alt": "Document excerpt card headed The one rule, quoting that no dimension may exist in the model without tracing to a registered source with an explicit confidence grade.",
-      "caption": "The rule the whole model is built around: anything unsourced is graded D, labelled a placeholder and tied to an open question.",
-      "credit": "Excerpt from the Williamsburg Bridge digital twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-e397acd8c348320591e7.webp",
+      "alt": "A pale wireframe bridge appears on a dark canvas beside a navigable component tree.",
+      "caption": "The wireframe makes it easier to locate an individual part within the modeled span.",
+      "credit": "Screen recording: Williamsburg Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/williamsburg-bridge-3d/"
     },
     {
       "id": "bridge-disappears",
-      "src": ".portfolio/bridge-disappears.webp",
-      "alt": "Document excerpt card headed What the sources actually support, quoting that turning off INFERRED in the viewer makes the bridge disappear, leaving only the reference frame.",
-      "caption": "The honest state of the model: with inferred geometry hidden, only the centreline, station markers and mean-high-water plane remain.",
-      "credit": "Excerpt from the Williamsburg Bridge digital twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-0270e34a923d28772517.webp",
+      "alt": "A side view highlights a tower while the right panel lists the selected part and its source information.",
+      "caption": "Selecting a part connects its geometry to the evidence used to model it.",
+      "credit": "Screen recording: Williamsburg Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/williamsburg-bridge-3d/"
     }
   ],
   "defaultImageId": "haer-aerial"

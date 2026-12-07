@@ -78,27 +78,27 @@
   "images": [
     {
       "id": "severity-timeline",
-      "src": ".portfolio/severity-timeline.webp",
-      "alt": "Severity module page with corridor-regime buttons, the date 16 March 2022 (Drama theatre struck) selected, and a line chart of daily composite severity from 5 March to 20 May across failed, self, human and no-corridor periods.",
-      "caption": "Daily composite severity across the siege, shaded by corridor regime; picking a date generates the situation assessment for that day.",
-      "credit": "Screenshot of the Mariupol 2022 corridor severity model site",
-      "source": "screenshot of severity-standalone.html"
+      "src": ".portfolio/pick-091dee441df287f5cba3.webp",
+      "alt": "A dark report page introduces the daily severity model beneath the historical Mariupol title.",
+      "caption": "The opening identifies this as a retrospective model of the 2022 siege.",
+      "credit": "Screen recording: Humanitarian Corridors Under Siege: Mariupol 2022",
+      "source": "https://ethical-tech-colab.github.io/mariupol-evacuation-model/"
     },
     {
       "id": "decision-matrix",
-      "src": ".portfolio/decision-matrix.webp",
-      "alt": "Main page titled Humanitarian corridors under siege: Mariupol 2022, describing a two-axis decision matrix of Severity and Feasibility, with the Axis 1 Severity section beginning below.",
-      "caption": "The two-axis decision matrix: daily severity from hostilities and deprivation, and feasibility from satellite-verified damage and night-light loss.",
-      "credit": "Screenshot of the Mariupol 2022 corridor severity model site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-adcb9873854fa2fb6f36.webp",
+      "alt": "A dated corridor diagram shows labeled towns, a highlighted route and a modeled severity indicator.",
+      "caption": "The diagram belongs to a historical case study; it is not present-day travel guidance.",
+      "credit": "Screen recording: Humanitarian Corridors Under Siege: Mariupol 2022",
+      "source": "https://ethical-tech-colab.github.io/mariupol-evacuation-model/"
     },
     {
       "id": "sensitivity",
-      "src": ".portfolio/sensitivity.webp",
-      "alt": "Document excerpt card headed Peer Review, quoting that the deprivation clock leads on 42–56 of 77 days under every variant and that the mid-March timing is robust.",
-      "caption": "What survives the sensitivity analysis run after peer review: the deprivation clock dominates and the mid-March timing holds.",
-      "credit": "Excerpt from the Mariupol 2022 model README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-0b128dd0e543f55111a6.webp",
+      "alt": "A satellite map with colored markers sits beside the legend for a dated UNOSAT damage assessment.",
+      "caption": "The research page distinguishes the historical damage assessment from its simulated nighttime-lights illustration.",
+      "credit": "Screen recording: Mariupol 2022 research project; damage assessment credited on screen to UNOSAT",
+      "source": "https://ethical-tech-colab.github.io/mariupol-evacuation-model/"
     }
   ],
   "defaultImageId": "severity-timeline"

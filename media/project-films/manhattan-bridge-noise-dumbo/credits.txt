@@ -1,0 +1,39 @@
+Silencing the Span
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/manhattan-bridge-noise-dumbo/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/commit/8f773706699643382299444db2245b20e6697119
+
+span-overview: Screen recording: Silencing the Span, Ethical Tech CoLab (CC BY 4.0); archival bridge photograph: Jack E. Boucher / National Park Service, Library of Congress
+https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/
+Approved screen recording, played once at recorded speed and then held.
+
+field-visit: Image from the manhattan-bridge-noise-dumbo repository
+repository file pedestrian-site-visits/web/20260803_190152.jpg
+Approved still, not a recording of an interaction.
+
+procurement-comparison: Screen recording: Silencing the Span, Ethical Tech CoLab (CC BY 4.0)
+https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/visual-review/model-3d.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/commit/8f773706699643382299444db2245b20e6697119
+
+README (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo#readme
+
+Problem definition (IDEA-CONCEPT.md) (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/main/IDEA-CONCEPT.md
+
+Community evidence audit (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/main/COMMUNITY-EVIDENCE-AUDIT.md
+
+Visual model framework (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/main/VISUAL-MODEL-FRAMEWORK.md
+
+Data collection results (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/main/data-collection/README.md
+
+Procurement comparison (2026-08-11): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-noise-dumbo/blob/main/procurement/README.md
+
+Limit: The researchers did not collect the cited calibrated readings or demonstrate a reduction in noise.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

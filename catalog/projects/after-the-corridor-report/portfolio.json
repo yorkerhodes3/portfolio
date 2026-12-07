@@ -94,27 +94,27 @@
   "images": [
     {
       "id": "report-cover",
-      "src": ".portfolio/report-cover.webp",
-      "alt": "Title page of the After the Corridor report site with the subtitle, author list, faculty directors and buttons to download the PDF, open the repository and visit the Ethical Tech CoLab.",
-      "caption": "The report's title page: who wrote it, who directed it, and where to read the PDF.",
-      "credit": "Screenshot of the After the Corridor report site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-15b8dc487a6cb5290a06.webp",
+      "alt": "The report title and author block appear above download and repository links on a pale cover page.",
+      "caption": "The cover introduces the connection between evacuation and longer-term economic inclusion.",
+      "credit": "Screen recording: After the Corridor research report",
+      "source": "https://ethical-tech-colab.github.io/after-the-corridor-report/"
     },
     {
       "id": "financial-model",
-      "src": ".portfolio/financial-model.webp",
-      "alt": "Report text ending a section with Limitations (no official validation yet) and Future research bullets, followed by the heading 5. The financial model: from evacuation break-even to inclusion break-even.",
-      "caption": "Section 5 re-points the validated evacuation cost engine to inclusion break-even, and flags the new parameters as unvalidated.",
-      "credit": "Screenshot of the After the Corridor report site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-379e377cae8ca0775496.webp",
+      "alt": "A linked table of contents leads into the report's executive summary.",
+      "caption": "The contents lets readers trace the report from its research question to proposals and limitations.",
+      "credit": "Screen recording: After the Corridor research report",
+      "source": "https://ethical-tech-colab.github.io/after-the-corridor-report/"
     },
     {
       "id": "accountability",
-      "src": ".portfolio/accountability.webp",
-      "alt": "Report section 10.4 Failure and accountability, listing failure conditions and commitments to a pre-registered analysis plan, followed by the heading for section 11 on funder alignment.",
-      "caption": "The report states in advance what would count as failure and commits to a pre-registered validation plan and a public do-no-harm review.",
-      "credit": "Screenshot of the After the Corridor report site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-478426445fa65fdf66c2.webp",
+      "alt": "A report chapter on digital public goods introduces a livelihoods information and access index below the text.",
+      "caption": "This section describes proposed tools for inclusion after displacement, not measured program outcomes.",
+      "credit": "Screen recording: After the Corridor research report",
+      "source": "https://ethical-tech-colab.github.io/after-the-corridor-report/"
     }
   ],
   "defaultImageId": "report-cover"

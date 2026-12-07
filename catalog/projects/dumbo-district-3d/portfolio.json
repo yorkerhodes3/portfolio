@@ -55,27 +55,27 @@
   "images": [
     {
       "id": "twin-overview",
-      "src": ".portfolio/twin-overview.webp",
-      "alt": "Document-excerpt card titled \"DUMBO District Digital Twin\" quoting the README's description of a walkable twin built from NYC open data with traceable assets.",
-      "caption": "What the twin is: a walkable browser model of DUMBO in which every asset traces back to a registered source.",
-      "credit": "Excerpt from the DUMBO District Digital Twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-c5eb9399f9a96fa09efe.webp",
+      "alt": "A street-level scene looks past a brick building and waterfront railing toward the Manhattan Bridge.",
+      "caption": "The model places the bridge within the district rather than showing it in isolation.",
+      "credit": "Screen recording: DUMBO District Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/dumbo-district-3d/"
     },
     {
       "id": "tree-fixtures",
-      "src": ".portfolio/tree-fixtures.webp",
-      "alt": "Table of DUMBO tree fixtures showing London plane, honey locust and oak prototypes at three maturities across spring, summer, autumn and winter.",
-      "caption": "Tree prototypes from the NYC Forestry census across four seasons; position, species and trunk diameter are grade A, canopy form is graded C.",
-      "credit": "Screenshot of the DUMBO District Digital Twin site",
-      "source": "screenshot of viewer/public/trees/index.html"
+      "src": ".portfolio/pick-49db610c3800436cbc0a.webp",
+      "alt": "Small trees line the modeled street beside a dark building with the bridge in the background.",
+      "caption": "Street fixtures and buildings give the district view a pedestrian-scale reference.",
+      "credit": "Screen recording: DUMBO District Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/dumbo-district-3d/"
     },
     {
       "id": "control-document",
-      "src": ".portfolio/control-document.webp",
-      "alt": "Document-excerpt card titled \"The control document is the source of truth\" quoting the README on scripts carrying no dimensional constants of their own.",
-      "caption": "The build method: a machine-parsed control document holds every coordinate and dimension, so the model changes only when the document does.",
-      "credit": "Excerpt from the DUMBO District Digital Twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-9dd6fe5f0c540e55c641.webp",
+      "alt": "A mapped view of the East River crossings appears beside an inspection panel and a ferry-landing prompt.",
+      "caption": "The map connects the walkable scene to its geographic setting.",
+      "credit": "Screen recording: DUMBO District Digital Twin; map © OpenStreetMap contributors",
+      "source": "https://ethical-tech-colab.github.io/dumbo-district-3d/"
     }
   ],
   "defaultImageId": "twin-overview"

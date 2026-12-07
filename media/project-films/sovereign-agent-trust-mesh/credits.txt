@@ -1,0 +1,37 @@
+Sovereign Agent Trust Mesh (SATM)
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/sovereign-agent-trust-mesh/
+
+Reviewed revision: https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/commit/d5ca1487a9862e9b01d4b960f82cdeeec043332b
+
+missing-joint: Screen recording: Sovereign Agent Trust Mesh
+https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+binding: Screen recording: Sovereign Agent Trust Mesh
+https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/evidence.html
+Approved screen recording, played once at recorded speed and then held.
+
+revocation: Screen recording: Sovereign Agent Trust Mesh
+https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/architecture.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/commit/d5ca1487a9862e9b01d4b960f82cdeeec043332b
+
+README (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh#readme
+
+Specification (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/blob/main/SPECIFICATION.md
+
+Phase 1 spike findings (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/blob/main/docs/SPIKE-FINDINGS.md
+
+Demo scenario and negative controls (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/blob/main/docs/DEMO.md
+
+Backlog: built and not built (2026-08-28): https://github.com/yorkerhodes3/sovereign-agent-trust-mesh/blob/main/BACKLOG.md
+
+Limit: Passing the project's tests is not proof of trust across every real organization.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

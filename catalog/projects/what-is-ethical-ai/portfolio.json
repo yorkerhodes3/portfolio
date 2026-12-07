@@ -67,27 +67,27 @@
   "images": [
     {
       "id": "paper-cover",
-      "src": ".portfolio/paper-cover.webp",
-      "alt": "Paper web page headed \"What Is Ethical AI?\" with its subtitle, NYU Center for Global Affairs and Microsoft attribution, and buttons to download the PDF, view the repository or read on the CoLab site.",
-      "caption": "The published paper: the Ethical Tech CoLab's foundational account of ethics, ethical technology and ethical international relations.",
-      "credit": "Screenshot of the What Is Ethical AI? site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-1058fedd54a1e5c44839.webp",
+      "alt": "The paper title and academic attribution appear above a PDF button on a pale cover page.",
+      "caption": "The introduction places the paper at the intersection of ethics, technology and international relations.",
+      "credit": "Screen recording: What Is Ethical AI? research paper",
+      "source": "https://ethical-tech-colab.github.io/what-is-ethical-ai/"
     },
     {
       "id": "responsible-ai-section",
-      "src": ".portfolio/responsible-ai-section.webp",
-      "alt": "Body text on the operationalization and safety turn in responsible AI, followed by the heading \"10. The Historical Evolution of AI in Humanitarian Work\".",
-      "caption": "Two of the paper's sections: the rise of responsible AI from critique to standards, then the turn to AI in humanitarian work.",
-      "credit": "Screenshot of the What Is Ethical AI? site",
-      "source": "screenshot of docs/index.html (sections 9 and 10)"
+      "src": ".portfolio/pick-e7e1c736c2003dcd6aeb.webp",
+      "alt": "A numbered contents list links chapters on ethics, technology, international relations and AI.",
+      "caption": "The chapter sequence shows how the argument reaches responsible AI from earlier ethical traditions.",
+      "credit": "Screen recording: What Is Ethical AI? research paper",
+      "source": "https://ethical-tech-colab.github.io/what-is-ethical-ai/"
     },
     {
       "id": "references",
-      "src": ".portfolio/references.webp",
-      "alt": "Alphabetical reference list including Gebru et al. on datasheets for datasets, UN, EU High-Level Expert Group, IEEE, IASC, ICRC, ILO and ISO/IEC 42001 sources.",
-      "caption": "Part of the reference list, which draws on UN, ICRC, ILO, standards bodies and academic work on AI ethics.",
-      "credit": "Screenshot of the What Is Ethical AI? site",
-      "source": "screenshot of docs/index.html (references)"
+      "src": ".portfolio/pick-71c7855933ca8d615b2f.webp",
+      "alt": "The Rise of Responsible AI chapter lists initiatives and guidelines below its introduction.",
+      "caption": "The section lets a reader inspect the institutional examples discussed in the paper.",
+      "credit": "Screen recording: What Is Ethical AI? research paper",
+      "source": "https://ethical-tech-colab.github.io/what-is-ethical-ai/"
     }
   ],
   "defaultImageId": "paper-cover"

@@ -1,0 +1,43 @@
+Forced Labor Structural Risk Index (FLSRI)
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+aml1045: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/forced-labor-structural-risk-index/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/commit/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e
+
+risk-map: Screenshot of the FLSRI site
+screenshot of public/bundle.html
+Approved still, not a recording of an interaction.
+
+simulation: Screenshot of the FLSRI site
+screenshot of public/pages/simulate.html
+Approved still, not a recording of an interaction.
+
+uncertainty-excerpt: Screen recording: Forced Labor Structural Risk Index
+https://ethical-tech-colab.github.io/forced-labor-structural-risk-index/pages/about.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/commit/8c95b220a924a2211568ffb7a3d492fa1cf0ec1e
+
+README (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index#readme
+
+Research report (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/main/FLSRI-Paper.md
+
+Methods (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/main/docs/METHODS.md
+
+Scoring rules (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/main/docs/scoring-rules.md
+
+Data provenance (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/main/docs/data-provenance.md
+
+Independent peer review (2026-11-05): https://github.com/Ethical-Tech-CoLab/forced-labor-structural-risk-index/blob/main/PEER-REVIEW.md
+
+Limit: Structural risk is not prevalence or evidence against a particular supplier or person.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

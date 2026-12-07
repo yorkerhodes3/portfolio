@@ -1,0 +1,35 @@
+Bare Metal Jacket
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/bare-metal-jacket/
+
+Reviewed revision: https://github.com/yorkerhodes3/bare-metal-jacket/commit/8ac98575b8fa7ff17a926b361ff9ead678fabbe3
+
+release-flow: Screen recording: Bare Metal Jacket
+https://yorkerhodes3.github.io/bare-metal-jacket/
+Approved screen recording, played once at recorded speed and then held.
+
+student-backends: Screen recording: Bare Metal Jacket
+https://yorkerhodes3.github.io/bare-metal-jacket/
+Approved screen recording, played once at recorded speed and then held.
+
+favicon-lab: Screen recording: Bare Metal Jacket
+https://yorkerhodes3.github.io/bare-metal-jacket/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-01): https://github.com/yorkerhodes3/bare-metal-jacket/commit/8ac98575b8fa7ff17a926b361ff9ead678fabbe3
+
+README (2026-09-01): https://github.com/yorkerhodes3/bare-metal-jacket#readme
+
+Threat model (2026-09-01): https://github.com/yorkerhodes3/bare-metal-jacket/blob/main/docs/security/threat-model.md
+
+Control-plane API contract (2026-09-01): https://github.com/yorkerhodes3/bare-metal-jacket/blob/main/openapi/control-plane.yaml
+
+Competitive landscape research (2026-09-01): https://github.com/yorkerhodes3/bare-metal-jacket/blob/main/docs/research/competitive-landscape.md
+
+Limit: The architecture and release-path illustrations are not evidence of production reliability.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.559
+What happens when a DJ booth and a
+crowd-request jukebox share a venue?
+
+00:00:24.650 --> 00:00:28.671
+CrowdDeck proposes one
+scheduler and library while
+
+00:00:28.671 --> 00:00:32.456
+keeping the two operating
+experiences distinct.
+
+00:00:43.650 --> 00:00:47.093
+The overview introduces
+the two venue workflows
+
+00:00:47.093 --> 00:00:50.177
+that the project
+proposes to run together.
+
+00:01:05.650 --> 00:01:10.372
+The table shows where the two
+interfaces would share infrastructure.
+
+00:01:27.650 --> 00:01:33.714
+The design notes identify which existing
+venue behaviors are worth preserving.
+
+00:01:49.650 --> 00:01:53.886
+The project ships as two separate
+downloads and every engine
+
+00:01:53.886 --> 00:01:58.053
+call crosses an IPC boundary,
+so its latency budgets depend
+
+00:01:58.053 --> 00:02:02.359
+on measurements still outstanding;
+the split-licence position
+
+00:02:02.359 --> 00:02:06.526
+is accepted risk, with no legal
+review obtained or planned.
+
+00:02:09.650 --> 00:02:12.851
+The design and comparison
+screens are not a
+
+00:02:12.851 --> 00:02:15.980
+record of a full night
+of venue operation.
+
+00:02:27.650 --> 00:02:30.621
+Walk a request through
+a change of venue mode
+
+00:02:30.621 --> 00:02:33.657
+and check who controls
+the queue at each step.

@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.108
+How can a researcher tell what a
+repository score actually measures?
+
+00:00:24.650 --> 00:00:28.830
+The observatory combines
+definitions, per-axis scores and
+
+00:00:28.830 --> 00:00:33.731
+file-level evidence rather than
+offering a single unexplained rank.
+
+00:00:43.650 --> 00:00:46.523
+The overview connects a repository search
+
+00:00:46.523 --> 00:00:49.533
+to the collection
+available for comparison.
+
+00:01:05.650 --> 00:01:11.381
+The glossary specifies what a label
+means before a reader interprets a score.
+
+00:01:27.650 --> 00:01:30.694
+The cards expose the individual scoring
+
+00:01:30.694 --> 00:01:33.967
+dimensions behind a
+repository comparison.
+
+00:01:49.650 --> 00:01:53.056
+Regular expressions match
+vocabulary, not meaning:
+
+00:01:53.056 --> 00:01:57.130
+a repository that discusses a
+technique without implementing
+
+00:01:57.130 --> 00:02:00.335
+it still fires the signal,
+and a score measures
+
+00:02:00.335 --> 00:02:04.142
+coverage of the taxonomy
+rather than scientific quality.
+
+00:02:09.650 --> 00:02:13.521
+The scores describe the
+observable repository evidence,
+
+00:02:13.521 --> 00:02:16.632
+not the real-world
+behavior of every system.
+
+00:02:27.650 --> 00:02:33.369
+Pick a scored axis and inspect the cited
+file before comparing two projects.

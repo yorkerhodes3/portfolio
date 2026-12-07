@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:12.745
+Can different readers see different
+parts of the same provenance record?
+
+00:00:24.650 --> 00:00:29.046
+DPA places role-based disclosure
+in the record and uses
+
+00:00:29.046 --> 00:00:33.207
+an object exhibit to explain
+what each view exposes.
+
+00:00:43.650 --> 00:00:48.857
+The demo lets a reader choose whose
+view of a provenance record to inspect.
+
+00:01:05.650 --> 00:01:08.923
+The design attaches
+disclosure rules to the record
+
+00:01:08.923 --> 00:01:12.454
+rather than relying solely
+on what an interface hides.
+
+00:01:27.650 --> 00:01:30.782
+Selecting a part of
+the exhibit connects an
+
+00:01:30.782 --> 00:01:33.842
+object detail to its
+recorded description.
+
+00:01:49.650 --> 00:01:52.336
+Readers must interpret a score together
+
+00:01:52.336 --> 00:01:55.290
+with its coverage class
+instead of a single
+
+00:01:55.290 --> 00:01:58.312
+ranking, and every demo
+case routes to human
+
+00:01:58.312 --> 00:02:01.266
+review rather than
+auto-issuing a passport.
+
+00:02:09.650 --> 00:02:13.123
+The prototype does not
+independently establish
+
+00:02:13.123 --> 00:02:16.448
+ownership or authenticate
+a physical object.
+
+00:02:27.650 --> 00:02:30.823
+Compare two approved
+roles on the same example
+
+00:02:30.823 --> 00:02:34.063
+record and inspect exactly
+which fields change.

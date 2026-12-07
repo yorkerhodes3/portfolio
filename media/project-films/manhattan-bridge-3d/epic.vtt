@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:11.228
+How does a viewer know
+which bridge part they
+
+00:00:11.228 --> 00:00:13.974
+are looking at and where
+its geometry came from?
+
+00:00:24.650 --> 00:00:28.011
+The Manhattan Bridge control
+model connects a visible
+
+00:00:28.011 --> 00:00:31.434
+component tree with source
+and confidence information.
+
+00:00:43.650 --> 00:00:46.668
+The deck-level view
+shows the relationship
+
+00:00:46.668 --> 00:00:50.247
+between the roadway,
+towers and suspension cables.
+
+00:01:05.650 --> 00:01:10.973
+The overview gives the reader a reference
+for locating individual modeled parts.
+
+00:01:27.650 --> 00:01:32.330
+The control model separates parts
+that overlap in the exterior view.
+
+00:01:49.650 --> 00:01:53.256
+The project record cites
+Geometry control (source of
+
+00:01:53.256 --> 00:01:57.135
+truth). Compare its scope
+with the trade-off shown here.
+
+00:02:09.650 --> 00:02:13.130
+The model is for review
+and study, not a substitute
+
+00:02:13.130 --> 00:02:16.543
+for an engineering survey
+or condition inspection.
+
+00:02:27.650 --> 00:02:30.619
+Select the same component
+from two views and
+
+00:02:30.619 --> 00:02:33.983
+compare its source record
+with the geometry shown.

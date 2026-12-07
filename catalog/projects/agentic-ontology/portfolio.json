@@ -62,27 +62,27 @@
   "images": [
     {
       "id": "ontology-home",
-      "src": ".portfolio/ontology-home.webp",
-      "alt": "Wayfinder home page with the headline \"Your agent. Your rules.\" beside a diagram linking a Person node to Event, Lease, Claim, ConsentRule, Passport, Mandate and Gate nodes.",
-      "caption": "The landing page shows the small ontology around one synthetic person, with a gate that writes to the ledger before any action.",
-      "credit": "Screenshot of the Wayfinder site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-8bde55b45668e6231d85.webp",
+      "alt": "Wayfinder lease-renewal simulation with a tenant agent, gate and ledger on a live map beside task, decision and approval panels.",
+      "caption": "The lease-renewal view shows the actors, mandate and decision gate for one synthetic tenant-agent run.",
+      "credit": "Screen recording of the Wayfinder site",
+      "source": "https://yorkerhodes3.github.io/agentic-ontology/simulate.html"
     },
     {
       "id": "simulation-dashboard",
-      "src": ".portfolio/simulation-dashboard.webp",
-      "alt": "Simulation dashboard page headed \"Agentic work, in progress\" with buttons to see the workload or follow one run, and a notice that runs are simulated, synthetic and deterministic.",
-      "caption": "The simulation dashboard follows agent runs lane by lane, from the first request to the sealed ledger.",
-      "credit": "Screenshot of the Wayfinder site",
-      "source": "screenshot of docs/simulate.html"
+      "src": ".portfolio/pick-a7be30e0c8cc8c39db00.webp",
+      "alt": "Wayfinder workload dashboard with counters for active, waiting and completed runs and cards for individual travel and lease scenarios.",
+      "caption": "The workload board separates simulated runs in progress from those waiting for a person to decide.",
+      "credit": "Screen recording of the Wayfinder site",
+      "source": "https://yorkerhodes3.github.io/agentic-ontology/simulate.html"
     },
     {
       "id": "two-sides-negotiation",
-      "src": ".portfolio/two-sides-negotiation.webp",
-      "alt": "Negotiation page headed \"Two agents. Two private simulations.\" describing a tenant agent and a landlord agent, with a note that offers are computed by the vendored Neocloud engine.",
-      "caption": "The two-sides screen puts a tenant's and a landlord's agent at one table, each with its own private model of the negotiation.",
-      "credit": "Screenshot of the Wayfinder site",
-      "source": "screenshot of docs/negotiate.html"
+      "src": ".portfolio/pick-6e9ea60f0cf91515a6a1.webp",
+      "alt": "Wayfinder negotiation screen with tenant and landlord briefs and charts on either side of a table of offers.",
+      "caption": "In this simulated lease negotiation, each side has its own priorities while exchanged offers appear at the shared table.",
+      "credit": "Screen recording of the Wayfinder site",
+      "source": "https://yorkerhodes3.github.io/agentic-ontology/negotiate.html"
     }
   ],
   "defaultImageId": "ontology-home"

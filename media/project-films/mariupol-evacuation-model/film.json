@@ -1,0 +1,114 @@
+{
+  "id": "mariupol-evacuation-model",
+  "key": "1bbef220f307d5a982003bf562ea36ff5855727bc223e81b8a5affcb6d217b81",
+  "evidence": "19a73ef9eeb01428512aeaa0d0c6ca34c8bbc0a4bd983a621b2bdc16963ea2eb",
+  "caseStudy": false,
+  "cuts": {
+    "reel": {
+      "seconds": 90,
+      "decodedFrames": 33,
+      "captions": 9,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "id": "question",
+          "start": 5,
+          "end": 19
+        },
+        {
+          "id": "view-1",
+          "start": 19,
+          "end": 34
+        },
+        {
+          "id": "view-2",
+          "start": 34,
+          "end": 49
+        },
+        {
+          "id": "view-3",
+          "start": 49,
+          "end": 64
+        },
+        {
+          "id": "limit",
+          "start": 64,
+          "end": 82
+        },
+        {
+          "id": "credits",
+          "start": 82,
+          "end": 90
+        }
+      ]
+    },
+    "epic": {
+      "seconds": 180,
+      "decodedFrames": 36,
+      "captions": 17,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "id": "question",
+          "start": 8,
+          "end": 24
+        },
+        {
+          "id": "decision",
+          "start": 24,
+          "end": 43
+        },
+        {
+          "id": "view-1",
+          "start": 43,
+          "end": 65
+        },
+        {
+          "id": "view-2",
+          "start": 65,
+          "end": 87
+        },
+        {
+          "id": "view-3",
+          "start": 87,
+          "end": 109
+        },
+        {
+          "id": "evidence",
+          "start": 109,
+          "end": 129
+        },
+        {
+          "id": "limit",
+          "start": 129,
+          "end": 147
+        },
+        {
+          "id": "next",
+          "start": 147,
+          "end": 167
+        },
+        {
+          "id": "credits",
+          "start": 167,
+          "end": 180
+        }
+      ]
+    }
+  },
+  "files": {
+    "reel.mp4": "9f50d7e74ebc5465df60e374184c08f012be3eba52b3e83129298f41cde16dd7",
+    "reel.vtt": "2edda9500760262a7c35ee72286d7574658a6ff8207967e86e209ded6f1a8498",
+    "epic.mp4": "fc09472613402d2d7085862ecb780fa58ea7e36ebdce6f8da068244eaedbf87e",
+    "epic.vtt": "425584ce7d4f99160eb1df97a09b934ca842533b080f94b977cd7d983903bccc",
+    "credits.txt": "1ad75b3218e972aa290d5d7384d1b07e1a8387081ce6ccef2271805d245f16bb"
+  }
+}

@@ -2,39 +2,67 @@ import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { head, esc } from './html.mjs';
 import { selectLineup } from '../site/js/lineup.js';
+import { filmEvidence, projectCuts, sha256 } from '../lib/project-film.mjs';
 
 const distinctIds = ids => Array.isArray(ids) && ids.every(id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) && new Set(ids).size === ids.length;
 
-function copyFilm(dir, filename, dist) {
+function copyFilm(dir, filename, dist, captions = 'captions.vtt') {
   mkdirSync(join(dist, dir), { recursive: true });
-  for (const file of [filename, 'captions.vtt']) copyFileSync(join(dir, file), join(dist, dir, file));
+  for (const file of [filename, captions]) copyFileSync(join(dir, file), join(dist, dir, file));
   // File-to-file text tracks are restricted in browsers; carry the approved cues for offline playback.
-  return { video: `../${dir}/${filename}`, captions: `../${dir}/captions.vtt`,
-    offlineCaptions: `data:text/vtt;base64,${readFileSync(join(dir, 'captions.vtt')).toString('base64')}` };
+  return { video: `../${dir}/${filename}`, captions: `../${dir}/${captions}`,
+    offlineCaptions: `data:text/vtt;base64,${readFileSync(join(dir, captions)).toString('base64')}` };
 }
 
-export function buildEpics(definitions, projects, dist) {
+export function buildFeatureCuts(definitions, projects, dist) {
   if (!Array.isArray(definitions) || !distinctIds(definitions.map(e => e?.id))) throw new Error('config/showcase.json: epics require distinct IDs');
-  return definitions.flatMap(({ id, title, seconds, projects: sources }) => {
+  return definitions.flatMap(({ id, title, seconds, reelSeconds, projects: sources }) => {
     if (typeof title !== 'string' || !title.trim() || !Number.isSafeInteger(seconds) || seconds <= 0 || !distinctIds(sources) || !sources.length) {
       throw new Error(`showcase: ${id} needs a title, runtime in seconds and public source project IDs`);
     }
+    if (reelSeconds !== undefined && (!Number.isSafeInteger(reelSeconds) || reelSeconds <= 0 || reelSeconds >= seconds)) {
+      throw new Error(`showcase: ${id} needs a shorter positive runtime for its companion reel`);
+    }
     if (!sources.every(source => projects.some(p => p.id === source && p.sourceVisibility !== 'private'))) {
-      console.warn(`showcase: withholding epic ${id}; not all source projects are in the approved public portfolio`);
+      console.warn(`showcase: withholding ${id}; not all source projects are in the approved public portfolio`);
       return [];
     }
-    const dir = `media/epics/${id}`, media = copyFilm(dir, 'epic.mp4', dist);
+    const dir = `media/epics/${id}`, credits = `../${dir}/credits.txt`;
+    const epic = copyFilm(dir, 'epic.mp4', dist);
     copyFileSync(join(dir, 'credits.txt'), join(dist, dir, 'credits.txt'));
-    return [{ format: 'epic', id, title, seconds, ...media, credits: `../${dir}/credits.txt` }];
+    return [{ format: 'epic', id, title, seconds, credits, ...epic },
+      ...(reelSeconds ? [{ format: 'reel', id, title, seconds: reelSeconds, credits, ...copyFilm(dir, 'reel.mp4', dist, 'reel.vtt') }] : [])];
   });
 }
 
-export function epicLink(epic, player) {
-  const runtime = `${Math.floor(epic.seconds / 60)}:${String(epic.seconds % 60).padStart(2, '0')}`;
-  return `<a class="btn" href="${player}?reels=epic:${epic.id}">Play epic: ${esc(epic.title)} (${runtime})</a>`;
+export function featureLink(cut, player) {
+  const runtime = `${Math.floor(cut.seconds / 60)}:${String(cut.seconds % 60).padStart(2, '0')}`;
+  return `<a class="btn" href="${player}?reels=${cut.format}:${cut.id}">Play ${cut.format}: ${esc(cut.title)} (${runtime})</a>`;
 }
 
-export function renderShowcase({ site, projects, vocab, films, epics = [], dist }) {
+export function buildProjectCuts(briefs, projects, siteUrl, dist) {
+  const cuts = [];
+  for (const p of projects.filter(p => Object.hasOwn(briefs, p.id))) {
+    const evidence = filmEvidence(p, siteUrl);
+    if (!evidence) { console.warn(`showcase: withholding ${p.id} project films: evidence not cleared`); continue; }
+    const dir = `media/project-films/${p.id}`, receipt = JSON.parse(readFileSync(join(dir, 'film.json'), 'utf8'));
+    if (receipt.id !== p.id || receipt.evidence !== sha256(JSON.stringify(evidence)) || receipt.caseStudy !== evidence.isCase) {
+      console.warn(`showcase: withholding stale project films for ${p.id}; re-render against its current public record`); continue;
+    }
+    for (const [format, seconds] of Object.entries(projectCuts)) {
+      if (receipt.cuts[format]?.seconds !== seconds) throw new Error(`Wrong ${format} runtime for ${p.id}`);
+      for (const file of [`${format}.mp4`, `${format}.vtt`, 'credits.txt']) {
+        if (sha256(readFileSync(join(dir, file))) !== receipt.files[file]) throw new Error(`Unverified film asset: ${dir}/${file}`);
+      }
+      cuts.push({ format, projectCut: true, id: p.id, title: p.title, seconds, privateSource: evidence.isCase, credits: `../${dir}/credits.txt`,
+        ...copyFilm(dir, format+'.mp4', dist, format+'.vtt') });
+    }
+    copyFileSync(join(dir,'credits.txt'),join(dist,dir,'credits.txt'));
+  }
+  return cuts;
+}
+
+export function renderShowcase({ site, projects, vocab, films, features = [], projectFilms = [], dist }) {
   if (!distinctIds(films)) throw new Error('config/showcase.json: reels must be a list of distinct project IDs');
   for (const id of films) if (!projects.some(p => p.id === id)) console.warn(`showcase: not screening ${id} (not in the approved snapshot)`);
   const items = projects.map(p => {
@@ -55,6 +83,7 @@ export function renderShowcase({ site, projects, vocab, films, epics = [], dist 
     return item;
   });
   const filmCount = items.filter(item => item.video).length;
+  const pairs = new Map(projectFilms.filter(c => c.format === 'reel').map(c => [c.id, c]));
   const galleries = projects.filter(p => !films.includes(p.id));
   if (filmCount) copyFileSync('media/field-notes-credits.txt', join(dist, 'media/field-notes-credits.txt'));
   return `<!doctype html><html lang="en"><head>
@@ -70,14 +99,15 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     <span class="eyebrow">Field notes / Screening room</span><h1>Event showcase</h1>
     <p id="selection">Select a program and start the continuous loop.</p>
     <button id="start" class="btn primary" type="button" hidden>Start showcase</button>
-    <p><a href="?reels=all">Entire portfolio (${items.length})</a>${filmCount ? ` · <a href="?reels=films">Edited films only (${filmCount})</a>` : ''} · <a href="${esc(site.siteUrl)}">Portfolio website (online)</a></p>
-    ${epics.map(e => `<p>${epicLink(e, './index.html')} · <a href="${esc(e.credits)}">${esc(e.title)} credits</a></p>`).join('')}
+    <p><a href="?reels=all">Entire portfolio (${items.length})</a>${filmCount ? ` · <a href="?reels=films">20-second excerpts (${filmCount})</a>` : ''} · <a href="${esc(site.siteUrl)}">Portfolio website (online)</a></p>
+    ${pairs.size ? `<p><a href="?reels=project-reels">Project reels (${pairs.size}, 1:30 each)</a> · <a href="?reels=project-epics">Project epics (${pairs.size}, 3:00 each)</a></p>` : ''}
+    ${features.map(cut => `<p>${featureLink(cut, './index.html')} · <a href="${esc(cut.credits)}">${esc(cut.title)} credits</a></p>`).join('')}
     ${filmCount ? '<p class="small">Edited excerpts: <i>The Missing Line</i>. <a href="../media/field-notes-credits.txt">Research, image and sound credits</a>.</p>' : ''}
     <details><summary>Build a program link</summary><p>Use <code>1-3</code> for a range, or comma-separated project IDs in your preferred order. Numbers start at 1.</p>
       <form action="./index.html" method="get"><label>Reels <input id="program-input" name="reels" value="all" required></label>
         <label><input type="checkbox" name="autoplay" value="1"> Start automatically even if the first item is a gallery</label>
         <button type="submit" class="btn sm">Open program</button></form>
-      <ol>${items.map(p => `<li><a href="?reels=${p.id}">${esc(p.title)}</a>${p.video ? ' · Film' : ''} <code>${p.id}</code></li>`).join('')}</ol>
+      <ol>${items.map(p => `<li><a href="?reels=${pairs.has(p.id)?'reel:':''}${p.id}">${esc(p.title)}</a>${pairs.has(p.id)?` · Reel (1:30) · <a href="?reels=epic:${p.id}">Epic (3:00)</a> · <a href="${esc(pairs.get(p.id).credits)}">Film credits</a>`:p.video?' · Film':''} <code>${p.id}</code></li>`).join('')}</ol>
     </details>
     ${galleries.length ? `<details id="gallery-credits"><summary>Gallery credits</summary>${galleries.map(p => {
       const people = p.contribution.credits.map(c => c.name).join(', ');
@@ -92,7 +122,7 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     <button type="button" id="fullscreen">Full screen</button>
     <a href="./index.html">Choose program</a>
   </div><p id="screen-status" class="screen-status" role="status" aria-live="polite"></p>
-</main><script id="lineup" type="application/json">${JSON.stringify([...items, ...epics]).replace(/</g, '\\u003c')}</script>
+</main><script id="lineup" type="application/json">${JSON.stringify([...items, ...features, ...projectFilms]).replace(/</g, '\\u003c')}</script>
 <script defer src="../assets/js/showcase.js"></script></body></html>`;
 }
 

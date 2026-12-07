@@ -65,27 +65,27 @@
   "images": [
     {
       "id": "dictionary-shelves",
-      "src": ".portfolio/dictionary-shelves.webp",
-      "alt": "Dictionary tab headed Technology and cybersecurity, defined plainly, with a search box and bookshelf-style domain groups such as Networking & Protocols, Cryptography, Identity & Access and Cloud & Infrastructure.",
-      "caption": "The dictionary browses terms by domain as books on shelves, with search that forgives typos and answers to synonyms.",
-      "credit": "Screenshot of the Cyber Dictionary site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-ec1735e79d03ffcdafb6.webp",
+      "alt": "A search field and illustrated book spines sit under the dictionary's plain-language introduction.",
+      "caption": "The library layout offers a visual entry point as well as direct term lookup.",
+      "credit": "Screen recording: Cyber Dictionary",
+      "source": "https://ethical-tech-colab.github.io/cyber-dictionary/"
     },
     {
       "id": "library-page",
-      "src": "book/library/pages/p03.webp",
-      "alt": "Page 2 of the printed Database Library volume, Satellite & Earth Observation, with entries for AWS Open Data Registry, Copernicus, Google Earth Engine, NASA Earthdata and others, each with Connect and Access notes.",
-      "caption": "A page of the generated Database Library edition: each source records what it is, how to connect and what it costs.",
-      "credit": "Image from the cyber-dictionary repository",
-      "source": "repository file book/library/pages/p03.webp"
+      "src": ".portfolio/pick-0d6191660caa09caee9c.webp",
+      "alt": "Purple glossary cards define terms including AES and asymmetric encryption.",
+      "caption": "The entries pair familiar abbreviations with short explanations in one place.",
+      "credit": "Screen recording: Cyber Dictionary",
+      "source": "https://ethical-tech-colab.github.io/cyber-dictionary/"
     },
     {
       "id": "case-studies",
-      "src": ".portfolio/case-studies.webp",
-      "alt": "Document excerpt card titled The case studies, quoting the README that every case cites four public references and cross-references the dictionary terms it turns on.",
-      "caption": "Case studies are tied to the dictionary, and the build refuses a case that points at a missing term.",
-      "credit": "Excerpt from the Cyber Dictionary README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-8ed22d82088c9b193bac.webp",
+      "alt": "The glossary shows cards for forward secrecy, hash functions and related terms.",
+      "caption": "Related terms can be read side by side without leaving the dictionary.",
+      "credit": "Screen recording: Cyber Dictionary",
+      "source": "https://ethical-tech-colab.github.io/cyber-dictionary/"
     }
   ],
   "defaultImageId": "dictionary-shelves"

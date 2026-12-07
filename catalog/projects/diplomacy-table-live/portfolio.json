@@ -53,27 +53,27 @@
   "images": [
     {
       "id": "recordings",
-      "src": ".portfolio/recordings.webp",
-      "alt": "Gallery titled Recorded negotiations with cards for Strait of Hormuz, Aurora-Borealis supply and Iran-US nuclear runs, each tagged operator view or a delegation view with counts of rounds, moves, tactics and ticks.",
-      "caption": "The replay gallery: each recording is a complete run, labelled by whose perspective it shows and how much was withheld.",
-      "credit": "Screenshot of the Diplomacy Table site",
-      "source": "screenshot of app.html"
+      "src": ".portfolio/pick-36f8639470ea28b1f4ff.webp",
+      "alt": "The teaching console shows a backend address field, connection controls and a description of the resolution order.",
+      "caption": "The connection view makes the source of session data explicit.",
+      "credit": "Screen recording: Diplomacy Table",
+      "source": "https://ethical-tech-colab.github.io/diplomacy-table-live/"
     },
     {
       "id": "teaching-console",
-      "src": ".portfolio/teaching-console.webp",
-      "alt": "Diplomacy Table Configuration & Teaching Console with tabs for Architecture, Knobs, Models, Tactics & Goals, Scenario, ZOPA and Runbook, showing the Connect tab's backend URL field and resolution order.",
-      "caption": "The teaching console works offline as reference material; connecting it to a DTSF backend enables live probes.",
-      "credit": "Screenshot of the Diplomacy Table site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-e19970f79b6b1c25e11d.webp",
+      "alt": "A panel titled What is actually running separates live behavior from example data, with a play map below.",
+      "caption": "The console tells an instructor which parts are operating and which parts are explanatory.",
+      "credit": "Screen recording: Diplomacy Table",
+      "source": "https://ethical-tech-colab.github.io/diplomacy-table-live/"
     },
     {
       "id": "honest-recording",
-      "src": ".portfolio/honest-recording.webp",
-      "alt": "Document excerpt card headed Reading a recording honestly, quoting that tick numbers are not renumbered when material is withheld.",
-      "caption": "Redaction is visible: gaps in the tick sequence show that something was said without revealing what.",
-      "credit": "Excerpt from the Diplomacy Table README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-bcdce2d9283718d0eea8.webp",
+      "alt": "The Which model for which job panel compares simulation roles and gives a second table of model-class budgets.",
+      "caption": "The reference lets an instructor examine proposed role assignments separately from a session replay.",
+      "credit": "Screen recording: Diplomacy Table",
+      "source": "https://ethical-tech-colab.github.io/diplomacy-table-live/"
     }
   ],
   "defaultImageId": "recordings"

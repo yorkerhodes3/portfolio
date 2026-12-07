@@ -1,0 +1,36 @@
+WEBVTT
+
+00:00:05.650 --> 00:00:09.540
+What changes when the same household
+model is placed in another city?
+
+00:00:19.650 --> 00:00:23.164
+The teaching model shows
+synthetic household movement,
+
+00:00:23.164 --> 00:00:26.167
+not the tracked movements
+of actual residents.
+
+00:00:34.650 --> 00:00:37.329
+Switching the setting changes the road
+
+00:00:37.329 --> 00:00:40.282
+network that simulated
+households can use.
+
+00:00:49.650 --> 00:00:55.103
+Agents are weighted households,
+so the agent count sets resolution rather
+
+00:00:55.103 --> 00:01:00.114
+than population size; the tests
+assert results do not depend on it.
+
+00:01:04.650 --> 00:01:08.220
+The colored paths are
+model outputs, not field
+
+00:01:08.220 --> 00:01:12.017
+observations or directions
+for a real evacuation.

@@ -7,8 +7,9 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 import { pictureVersions } from '../src/lib/picture.mjs';
-import { buildEpics, renderShowcase } from '../src/build/showcase.mjs';
+import { buildFeatureCuts, renderShowcase } from '../src/build/showcase.mjs';
 import { selectLineup } from '../src/site/js/lineup.js';
+import { caseStudyStills, filmEvidence } from '../src/lib/project-film.mjs';
 import { chromePath } from '../src/build/capture.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -43,22 +44,50 @@ test('event selectors use approved IDs or inclusive one-based ranges in requeste
   assert.throws(() => selectLineup(ids, '?reels=first&reels=last'));
   assert.throws(() => selectLineup([], '?reels=all'));
   assert.throws(() => selectLineup([{ id: 'gallery-only' }], '?reels=films'));
-  const epic = { id: 'first', format: 'epic', video: 'epic.mp4' }, collection = [...ids, epic];
+  const epic = { id: 'first', format: 'epic', video: 'epic.mp4' }, reel = { id: 'first', format: 'reel', video: 'reel.mp4' }, collection = [...ids, epic, reel];
   assert.deepEqual(selectLineup(collection, '?reels=epic:first,first'), [epic, ids[0]]);
+  assert.deepEqual(selectLineup(collection, '?reels=reel:first,epic:first,first'), [reel, epic, ids[0]]);
   assert.deepEqual(selectLineup(collection, '?reels=all'), ids);
   assert.deepEqual(selectLineup(collection, '?reels=films'), [ids[0], ids[2]]);
   assert.throws(() => selectLineup(collection, '?reels=4'));
   assert.throws(() => selectLineup(collection, '?reels=epic:missing'));
+  const pair = [reel, epic].map(e => ({ ...e, projectCut: true }));
+  const edition = [...ids, ...pair];
+  assert.deepEqual(selectLineup(edition, '?reels=all'), [pair[0], ...ids.slice(1)]);
+  assert.deepEqual(selectLineup(edition, '?reels=1-2'), [pair[0], ids[1]]);
+  assert.deepEqual(selectLineup(edition, '?reels=project-epics'), [pair[1]]);
+  assert.deepEqual(selectLineup(edition, '?reels=first'), [ids[0]], 'pre-existing single-project links keep their original exhibit');
+});
+
+test('a case-study cut accepts only the three pinned, separately cleared public evidence images', () => {
+  const p = read(rootFile('catalog/snapshot.json')).projects.find(p => p.id === 'dtsf'), url = read(rootFile('config/site.json')).siteUrl;
+  assert.equal(filmEvidence(p, url, {}), null);
+  const approved = filmEvidence(p, url);
+  assert.equal(approved.isCase, true); assert.equal(approved.revision, null);
+  assert.ok(!JSON.stringify(approved).includes('github.com/yorkerhodes3/dtsf'));
+  assert.equal(filmEvidence(p, url, { dtsf: { ...caseStudyStills.dtsf, 'mission-control':'0'.repeat(64) } }), null);
+  assert.equal(filmEvidence({ ...p, media: { ...p.media, 'mission-control': { ...p.media['mission-control'], motion:'media/dtsf/mission-control.motion.webp' } } },url),null);
 });
 
 test('a multi-project epic is withheld if a source is withdrawn or becomes private', t => {
-  const dist = temp(t), epic = { id: 'example', title: 'Example', seconds: 180, projects: ['a', 'b'] };
+  const dist = temp(t), epic = { id: 'example', title: 'Example', seconds: 180, reelSeconds: 90, projects: ['a', 'b'] };
   const warnings = t.mock.method(console, 'warn', () => {});
   for (const projects of [[{ id: 'a' }], [{ id: 'a' }, { id: 'b', sourceVisibility: 'private' }]]) {
-    assert.deepEqual(buildEpics([epic], projects, dist), []);
+    assert.deepEqual(buildFeatureCuts([epic], projects, dist), []);
     assert.ok(!existsSync(join(dist, 'media')), 'no epic media copied');
   }
   assert.equal(warnings.mock.callCount(), 2);
+});
+
+test('a blank opening frame stays in motion but does not become the print or card picture', async () => {
+  const blank = await sharp({ create: { width: 64, height: 32, channels: 3, background: 'white' } }).png().toBuffer();
+  const content = await sharp(blank).composite([{ input: { create: { width: 24, height: 20, channels: 3, background: 'black' } } }]).png().toBuffer();
+  const capture = await sharp([blank, content], { join: { animated: true } }).gif({ delay: [300, 2700] }).toBuffer();
+  const { full, thumb, motion, motionMs } = await pictureVersions(capture);
+  for (const still of [full, thumb]) assert.ok((await sharp(still).stats()).channels[0].stdev > 50);
+  assert.ok((await sharp(motion, { page: 0 }).stats()).channels[0].stdev < 1);
+  assert.deepEqual((await sharp(motion).metadata()).delay, [300, 2700]);
+  assert.equal(motionMs, 3000);
 });
 
 test('adoption and mirroring keep GIF timing and different frames, while print and thumbnail remain stills', async t => {
@@ -109,12 +138,19 @@ test('event page packages only selected, extant public-output files and defaults
   const projects = JSON.parse(home.match(/id="catalog-data">([^<]*)</)[1]).projects;
   assert.deepEqual(items.map(p => p.id), projects.map(p => p.id));
   const configured = read(rootFile('config/showcase.json')).reels;
-  assert.deepEqual(items.filter(p => p.video).map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
+  assert.deepEqual(selectLineup(entries,'?reels=films').map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
+  const commissioned = Object.keys(read(rootFile('config/project-film-edits.json'))).filter(id=>items.some(p=>p.id===id)).sort();
+  for (const [selector,seconds] of [['project-reels',90],['project-epics',180]]) {
+    const cuts=selectLineup(entries,`?reels=${selector}`);
+    assert.deepEqual(cuts.map(c=>c.id).sort(),commissioned);
+    assert.ok(cuts.every(c=>c.seconds===seconds && c.video.includes('/project-films/')));
+    for (const c of cuts) assert.ok(readFileSync(rootFile(`dist/p/${c.id}/index.html`),'utf8').includes(`?reels=${c.format}:${c.id}`));
+  }
   for (const p of entries) for (const path of [p.video, p.captions, p.credits, ...(p.pictures || []).flatMap(i => [i.still, i.motion])].filter(Boolean)) {
     assert.ok(existsSync(resolve(rootFile('dist/showcase'), path)), `Missing published asset: ${path}`);
   }
   assert.ok(!html.includes('https://github.com/yorkerhodes3/dtsf'));
-  const priv = items.find(p => p.id === 'dtsf');
+  const [priv] = selectLineup(entries,'?reels=dtsf');
   assert.ok(priv.privateSource && !priv.video);
   assert.ok(!readdirSync(rootFile('dist/media/dtsf')).some(f => f.endsWith('.png')));
 });
@@ -134,6 +170,20 @@ test('the portfolio home plays the full three-minute epic in one click, with opt
   await page.waitForFunction(() => {
     const track = document.querySelector('video').textTracks[0];
     return track.mode === 'showing' && Array.from(track.cues || []).some(c => c.endTime > 160);
+  });
+});
+
+test('the home reel plays the separate 90-second cut with its own captions', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true });
+  await page.goto(pathToFileURL(rootFile('dist/index.html')).href);
+  await page.getByRole('link', { name: 'Play reel: The Missing Line (1:30)' }).click();
+  await page.waitForFunction(() => document.querySelector('#stage video')?.currentTime > .05);
+  assert.equal(await page.locator('video').evaluate(v => v.duration), 90);
+  await page.getByRole('button', { name: 'Captions off' }).click();
+  await page.waitForFunction(() => {
+    const cues = Array.from(document.querySelector('video').textTracks[0].cues || []);
+    return cues.length && cues.at(-1).endTime > 75 && cues.at(-1).endTime <= 90;
   });
 });
 
@@ -259,6 +309,7 @@ test('the offline program form accepts a range and can autoplay one gallery thro
   }
   await submit('2-3', false);
   assert.match(await page.locator('#selection').textContent(), /^2 items/);
+  if (await page.locator('#scene').isVisible()) await page.getByRole('link', { name: 'Choose program' }).click();
   await submit('dtsf', true);
   assert.equal(new URL(page.url()).searchParams.get('autoplay'), '1');
   await page.locator('#slate.is-visible').waitFor();

@@ -59,27 +59,27 @@
   "images": [
     {
       "id": "start-here",
-      "src": ".portfolio/start-here.webp",
-      "alt": "Project Startup Guide dashboard on the Start here tab, showing the method as five boxes from CONCEPT-IDEA.md through SPECIFICATION.md and PLAN + BACKLOG to Human review and Build & ship, above four summary figures.",
-      "caption": "The whole method on one line: each document answers one question, and each arrow is a checkpoint where a person signs off.",
-      "credit": "Screenshot of the Project Startup Guide dashboard",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-0d909f88744bcbfb89d4.webp",
+      "alt": "A horizontal row of document and review cards leads from a concept to a build on the Start here page.",
+      "caption": "The guide puts a human review between a written plan and building the project.",
+      "credit": "Screen recording: Project Startup Guide",
+      "source": "https://ethical-tech-colab.github.io/project-startup-guide/"
     },
     {
       "id": "five-phases",
-      "src": ".portfolio/five-phases.webp",
-      "alt": "Dashboard section listing who the guide is for, how to use the dashboard, and five phase cards with time estimates from accounts and tools to build and ship, plus a templates card.",
-      "caption": "The five phases with time estimates; progress ticks are stored only in the visitor's browser.",
-      "credit": "Screenshot of the Project Startup Guide dashboard",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-010e99caa0c6f50d2b13.webp",
+      "alt": "The Human review page lists things a reviewer can catch, followed by a section for choosing reviewers.",
+      "caption": "This step asks someone other than the author to examine the plan before work proceeds.",
+      "credit": "Screen recording: Project Startup Guide",
+      "source": "https://ethical-tech-colab.github.io/project-startup-guide/"
     },
     {
       "id": "chat-first",
-      "src": ".portfolio/chat-first.webp",
-      "alt": "Dashboard panel headed Chat first. The terminal is the fallback, not the default, with a copyable Agent-mode prompt pattern and a note on the two things that still need the student's hands.",
-      "caption": "Every step leads with a prompt to paste into Copilot Chat in Agent mode, with terminal commands as the fallback.",
-      "credit": "Screenshot of the Project Startup Guide dashboard",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-32ce8ebf6c32dab486a6.webp",
+      "alt": "Two columns of unchecked review prompts sit above a section on giving feedback and a verdict.",
+      "caption": "The checklist turns a general request for feedback into specific checks and a decision.",
+      "credit": "Screenshot: Project Startup Guide",
+      "source": "https://ethical-tech-colab.github.io/project-startup-guide/"
     }
   ],
   "defaultImageId": "start-here"

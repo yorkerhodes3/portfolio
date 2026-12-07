@@ -1,0 +1,37 @@
+Digital 3D — Shared Contracts
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/digital-3d-shared-contracts/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/commit/5cbff0d5cf5419affe93f80690290582406412b8
+
+no-module-data: Excerpt from the Digital 3D Shared Contracts README
+README excerpt
+Approved still, not a recording of an interaction.
+
+one-frame: Excerpt from the Digital 3D Shared Contracts README
+README excerpt
+Approved still, not a recording of an interaction.
+
+one-lod-axis: Excerpt from the Digital 3D Shared Contracts README
+README excerpt
+Approved still, not a recording of an interaction.
+
+Latest commit (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/commit/5cbff0d5cf5419affe93f80690290582406412b8
+
+README (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts#readme
+
+Coordinate system (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/blob/main/COORDINATE-SYSTEM.md
+
+Viewer API (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/blob/main/VIEWER-API.md
+
+Viewer modes (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/blob/main/VIEWER-MODES.md
+
+Governance (2026-08-15): https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts/blob/main/GOVERNANCE.md
+
+Limit: The published fixtures are small and synthetic. The film shows document evidence, not a running viewer.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

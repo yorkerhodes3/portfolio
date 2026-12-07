@@ -66,27 +66,27 @@
   "images": [
     {
       "id": "dashboard",
-      "src": ".portfolio/dashboard.webp",
-      "alt": "Field guide dashboard titled The Human Choice with a section menu, an executive thesis on nine anchor sources and the five DAPPR lenses, counts for sources, lenses, course weeks and demos, and a read-before-you-rely notice.",
-      "caption": "The executive thesis, with its notice that claims are labeled and scenario milestones are never presented as fact.",
-      "credit": "Screenshot of The Human Choice field guide site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-1ebd132f5f02205e2708.webp",
+      "alt": "The Human Choice title, introductory text and three entry buttons appear beside a chapter navigation rail.",
+      "caption": "The opening lets a reader enter the course, a project lens or a demo.",
+      "credit": "Screen recording: The Human Choice field guide",
+      "source": "https://yorkerhodes3.github.io/ethical-ai-field-guide/"
     },
     {
       "id": "dignity-audit",
-      "src": ".portfolio/dignity-audit.webp",
-      "alt": "Dignity & Agency Audit demo with a notice stating what the checklist is and is not, a system name field, reset, print and export buttons, and five 0/4 score tiles for dignity, agency, plurality, power and reversibility.",
-      "caption": "One of three portable demos: a DAPPR self-assessment checklist that states it is not a legal or compliance audit.",
-      "credit": "Screenshot of The Human Choice field guide site",
-      "source": "screenshot of docs/demos/dignity-agency-audit/index.html"
+      "src": ".portfolio/pick-45db7e1ddc31c4c75cc4.webp",
+      "alt": "Cards for Scenario Sterility Canvas, Plural Voice Lab and Dignity and Agency Audit sit above a row of example perspectives.",
+      "caption": "The activity chooser connects abstract questions of dignity to exercises a class can inspect.",
+      "credit": "Screen recording: The Human Choice field guide",
+      "source": "https://yorkerhodes3.github.io/ethical-ai-field-guide/"
     },
     {
       "id": "favicon-study",
-      "src": ".portfolio/favicon-study.webp",
-      "alt": "Visual identity lab page titled Plurality + human favicon study, describing five candidates built from existing assets and two original ones, with the deployed Open Arms icon shown beside its rationale.",
-      "caption": "A documented design study for the guide's icon, recording which candidates reuse the CC0 Plurality logo geometry.",
-      "credit": "Screenshot of The Human Choice field guide site",
-      "source": "screenshot of docs/favicon-lab/index.html"
+      "src": ".portfolio/pick-a72a0d4017c6058850ba.webp",
+      "alt": "A weekly study map appears above a reading library with source links and review controls.",
+      "caption": "The guide ties its sequence of class topics to readings instead of leaving the syllabus as a list.",
+      "credit": "Screen recording: The Human Choice field guide",
+      "source": "https://yorkerhodes3.github.io/ethical-ai-field-guide/"
     }
   ],
   "defaultImageId": "dashboard"

@@ -67,11 +67,11 @@
   "images": [
     {
       "id": "workshop-brief",
-      "src": "site/assets/workshop/original.png",
-      "alt": "Photo of a whiteboard holding a printed brief titled Collective Bargaining & Institutions, surrounded by six printed cards attributed to named researchers.",
-      "caption": "The workshop brief and six attributed source cards the research was developed from; printed attributions are not verified quotations or endorsements.",
-      "credit": "Image from the commons-collective repository",
-      "source": "repository file site/assets/workshop/original.png"
+      "src": ".portfolio/pick-ae2e289e863b401da7cd.webp",
+      "alt": "The Commons Collective title and an opening question fill a purple panel next to a QR code.",
+      "caption": "The discussion starts by asking how people might negotiate collectively with AI institutions.",
+      "credit": "Screen recording: Commons Collective",
+      "source": "https://ethical-tech-colab.github.io/commons-collective/index.html"
     },
     {
       "id": "proposed-club",
@@ -83,11 +83,11 @@
     },
     {
       "id": "funding-trials",
-      "src": ".portfolio/funding-trials.webp",
-      "alt": "Document excerpt card headed Investor-funded startup planning, quoting a 10,000-trial design comparison and 4,000 independent-seed validation trials.",
-      "caption": "The startup-finance plan is tested with seeded trials and an independent holdout, reported as conditional results under explicit assumptions.",
-      "credit": "Excerpt from the Commons Collective README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-881373674480364fb89f.webp",
+      "alt": "A research chapter on ethical commitments shows a contents rail, headings and highlighted passages.",
+      "caption": "The research text identifies the discussion and its attribution before presenting proposals.",
+      "credit": "Screen recording: Commons Collective",
+      "source": "https://ethical-tech-colab.github.io/commons-collective/index.html"
     }
   ],
   "defaultImageId": "workshop-brief"

@@ -1,0 +1,39 @@
+PageTurn Book V3
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/pageturn-book/
+
+Reviewed revision: https://github.com/yorkerhodes3/pageturn-book/commit/9b0b94052e57caff72647bb496b254d4eaff5f4f
+
+semantic-reader: Screen recording: PageTurn Book V3
+https://yorkerhodes3.github.io/pageturn-book/
+Approved screen recording, played once at recorded speed and then held.
+
+build-publication: Screen recording: PageTurn Book V3
+https://yorkerhodes3.github.io/pageturn-book/shelf/
+Approved screen recording, played once at recorded speed and then held.
+
+publication-figure: Screen recording: PageTurn Book V3
+https://yorkerhodes3.github.io/pageturn-book/v3/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/commit/9b0b94052e57caff72647bb496b254d4eaff5f4f
+
+README (2026-09-08): https://github.com/yorkerhodes3/pageturn-book#readme
+
+V3 SDK guide (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/blob/main/packages/page-turn-v3/README.md
+
+Specification and migration record (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/blob/main/SPECIFICATION.md
+
+Architecture review (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/blob/main/ARCHITECTURE-REVIEW.md
+
+V3 mobile performance (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/blob/main/V3-MOBILE-PERFORMANCE.md
+
+V3 local-data privacy review (2026-09-08): https://github.com/yorkerhodes3/pageturn-book/blob/main/V3-LOCAL-DATA-PRIVACY-REVIEW.md
+
+Limit: The captured page turn shows the interaction, not that every reader or assistive device can use it.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

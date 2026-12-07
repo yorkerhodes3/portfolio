@@ -1,0 +1,39 @@
+ERCF — Evacuation Risk and Cost Framework
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Yago Rocha: Original author
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/ercf/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/ercf/commit/ff2cb5ebee3eabaee3200a9df13241bcd2972802
+
+scenario-builder: Screen recording: Evacuation Risk and Cost Framework
+https://ethical-tech-colab.github.io/ercf/
+Approved screen recording, played once at recorded speed and then held.
+
+risk-dimensions: Screen recording: Evacuation Risk and Cost Framework
+https://ethical-tech-colab.github.io/ercf/
+Approved screen recording, played once at recorded speed and then held.
+
+break-even: Screen recording: Evacuation Risk and Cost Framework
+https://ethical-tech-colab.github.io/ercf/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-15): https://github.com/Ethical-Tech-CoLab/ercf/commit/ff2cb5ebee3eabaee3200a9df13241bcd2972802
+
+README (2026-10-15): https://github.com/Ethical-Tech-CoLab/ercf#readme
+
+Research report (2026-10-15): https://github.com/Ethical-Tech-CoLab/ercf/blob/main/ERCF-Paper.md
+
+Peer review (2026-10-15): https://github.com/Ethical-Tech-CoLab/ercf/blob/main/PEER-REVIEW.md
+
+v7 statistical validation script (2026-10-15): https://github.com/Ethical-Tech-CoLab/ercf/blob/main/calibration/validate_v7.py
+
+Limit: The estimates are model outputs, not field measurements, budgets or operational instructions.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

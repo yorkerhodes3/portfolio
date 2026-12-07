@@ -1,0 +1,39 @@
+CERAI — Civilian Evacuation Risk Anticipation Index
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Teresa Cantero: Developer
+
+Alana Robertson: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/cerai-ar/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/CERAI_AR/commit/3f6051506cca4b3a82e6b26c6b8b41e5340a57e7
+
+endangerment-gauge: Screen recording: CERAI civilian evacuation risk prototype
+https://ethical-tech-colab.github.io/CERAI_AR/
+Approved screen recording, played once at recorded speed and then held.
+
+risk-inputs: Screen recording: CERAI civilian evacuation risk prototype
+https://ethical-tech-colab.github.io/CERAI_AR/
+Approved screen recording, played once at recorded speed and then held.
+
+evaluation-excerpt: Screen recording: CERAI civilian evacuation risk prototype
+https://ethical-tech-colab.github.io/CERAI_AR/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-04): https://github.com/Ethical-Tech-CoLab/CERAI_AR/commit/3f6051506cca4b3a82e6b26c6b8b41e5340a57e7
+
+README (2026-08-04): https://github.com/Ethical-Tech-CoLab/CERAI_AR#readme
+
+Research report (2026-08-04): https://github.com/Ethical-Tech-CoLab/CERAI_AR/blob/main/CERAI-Paper.md
+
+Independent peer review (2026-08-04): https://github.com/Ethical-Tech-CoLab/CERAI_AR/blob/main/PEER-REVIEW.md
+
+Limit: The score is an output of a research model, not individual safety advice or a validated field prediction.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

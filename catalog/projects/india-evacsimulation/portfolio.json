@@ -73,27 +73,27 @@
   "images": [
     {
       "id": "simulator",
-      "src": ".portfolio/simulator.webp",
-      "alt": "Simulator set to seed 42, eight destinations, three evacuee groups and 30% field uncertainty, with destination cards showing gatekeeper badges, an assignment matrix of composite scores and Monte Carlo success rates, and an outcome summary.",
-      "caption": "The seed-42 worked example: composite scores, 500-trial Monte Carlo success rates and assignments for three groups at 30% uncertainty.",
-      "credit": "Screenshot of the Evacuation Readiness & Uncertainty Simulator site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-90c9545b67b78a68d5f8.webp",
+      "alt": "Destination cards and a green assignment matrix sit above an outcome summary for a generated scenario.",
+      "caption": "The simulator lets a researcher compare modeled assignments under uncertain information.",
+      "credit": "Screen recording: Evacuation Readiness and Uncertainty Simulator",
+      "source": "https://ethical-tech-colab.github.io/India-EvacSimulation/"
     },
     {
       "id": "sensitivity-chart",
-      "src": "paper-figures/sensitivity-chart.png",
-      "alt": "Line chart of Monte Carlo success rate against field uncertainty from 0 to 100% for mixed general population, unaccompanied minors and elderly groups, with a dashed 40% minimum line.",
-      "caption": "Predicted success falls as field uncertainty rises; the report notes this follows from the scoring rule and that the 40% line is an internal assumption.",
-      "credit": "Image from the India-EvacSimulation repository",
-      "source": "repository file paper-figures/sensitivity-chart.png"
+      "src": ".portfolio/pick-76defa09ec1f044243be.webp",
+      "alt": "The explainer opens with panels headed What is this tool? and The core problem.",
+      "caption": "The guide distinguishes a research demonstration from operational evacuation advice.",
+      "credit": "Screen recording: Evacuation Readiness and Uncertainty Simulator",
+      "source": "https://ethical-tech-colab.github.io/India-EvacSimulation/explainer.html"
     },
     {
       "id": "info-value",
-      "src": "paper-figures/info-value-panel.png",
-      "alt": "Factor Information Value panel ranking Food & water and Medical capacity at +0.8pp, Capacity at +0.4pp, and Willingness and Security slightly negative.",
-      "caption": "Where better intelligence would help most; the report warns this ranking is not statistically resolvable at the default run count.",
-      "credit": "Image from the India-EvacSimulation repository",
-      "source": "repository file paper-figures/info-value-panel.png"
+      "src": ".portfolio/pick-23553fbbbc2c22a96866.webp",
+      "alt": "Four method panels describe the Monte Carlo simulation, assignment algorithm, synthetic data and source groups.",
+      "caption": "The methods view identifies which inputs and outcomes belong to the model.",
+      "credit": "Screen recording: Evacuation Readiness and Uncertainty Simulator",
+      "source": "https://ethical-tech-colab.github.io/India-EvacSimulation/index.html"
     }
   ],
   "defaultImageId": "simulator"

@@ -69,27 +69,27 @@
   "images": [
     {
       "id": "contract-to-capacity",
-      "src": ".portfolio/contract-to-capacity.webp",
-      "alt": "Neocloud Supply OS concept demo hero reading Contract to capacity, run by agents, with buttons for the agentic simulation and negotiation room, a network of agent nodes around a central ledger, and counts of 80 functions and 36 agent desks.",
-      "caption": "The concept: one graph, one ledger and a fleet of mandated agents in place of a 140-application portfolio.",
-      "credit": "Screenshot of the Neocloud Supply OS site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-c97c263b2d8d88cfde40.webp",
+      "alt": "The heading Contract to Capacity sits beside a network of colored points on the Neocloud landing page.",
+      "caption": "Start with the question the simulator asks: how does a signed contract become usable computing capacity?",
+      "credit": "Screen recording: Neocloud Supply OS",
+      "source": "https://yorkerhodes3.github.io/neocloud-supply-os/"
     },
     {
       "id": "simulation",
-      "src": ".portfolio/simulation.webp",
-      "alt": "Agentic simulation page with impact cards comparing agent-native and legacy operations on projected days to live, revenue gap, human admin toil and cost of capital, a needs-a-human escalation, a scenario picker, a globe with site labels and a scoreboard.",
-      "caption": "The agentic simulation runs an agent-native and a legacy operation side by side on the same seeded world; all figures are synthetic.",
-      "credit": "Screenshot of the Neocloud Supply OS site",
-      "source": "screenshot of docs/simulate.html"
+      "src": ".portfolio/pick-a6cda06c77e51a6ff236.webp",
+      "alt": "A model of two data-center blocks sits between scenario controls and a column of simulation charts.",
+      "caption": "The baseline view lets a reader follow modeled capacity over time rather than treating a contract as delivered equipment.",
+      "credit": "Screen recording: Neocloud Supply OS",
+      "source": "https://yorkerhodes3.github.io/neocloud-supply-os/simulate.html"
     },
     {
       "id": "brand-kit",
-      "src": ".portfolio/brand-kit.webp",
-      "alt": "Brand kit page headed One design system, any brand, explaining that every colour, typeface, radius and glow is a CSS variable and that the theme engine enforces WCAG contrast, with Pick a preset and Build your own buttons.",
-      "caption": "The brand kit re-dresses the demo for different audiences from a few core tokens while enforcing contrast.",
-      "credit": "Screenshot of the Neocloud Supply OS site",
-      "source": "screenshot of docs/brand.html"
+      "src": ".portfolio/pick-830966e9dbef937e699a.webp",
+      "alt": "A selected deal, a negotiation transcript and a plot sit side by side under Four live deals and one recording.",
+      "caption": "The negotiation desk puts the offers and their trade-offs in the same view.",
+      "credit": "Screen recording: Neocloud Supply OS",
+      "source": "https://yorkerhodes3.github.io/neocloud-supply-os/negotiate.html"
     }
   ],
   "defaultImageId": "contract-to-capacity"

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sherpa from 'sherpa-onnx-node';
 import phonemizer from 'piper-phonemize-node';
 import { cache, out, digest, json, encode, save } from './lib.mjs';
@@ -162,7 +163,9 @@ function score(edit, length, bpm) {
   return [left,right];
 }
 
-for (const cut of (process.argv.slice(2).length ? process.argv.slice(2) : ['sizzle','epic'])) {
+export { rate, writeWav, synth, stretch, level, timecode, captionSegments, score };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) for (const cut of (process.argv.slice(2).length ? process.argv.slice(2) : ['sizzle','epic'])) {
   const edit = timeline(cut), duration = edit.at(-1).end, dir = join(out, cut);
   mkdirSync(dir, { recursive: true });
   const voice = new Float32Array(duration * rate), subs = [], events = [];

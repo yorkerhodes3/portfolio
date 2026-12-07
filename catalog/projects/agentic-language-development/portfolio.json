@@ -73,27 +73,27 @@
   "images": [
     {
       "id": "concept-site",
-      "src": ".portfolio/concept-site.webp",
-      "alt": "Project site headline 'Can agents invent a language?' beside a diagram of a BabySitter/Nursery box above Baby A and Baby B, a dashed Symbol Gateway labelled the only permitted route, and an Immutable evidence box.",
-      "caption": "The study design at a glance: two isolated learners with independent ledgers, one permitted symbol channel, and a monitor that preserves evidence without teaching.",
-      "credit": "Screenshot of the Agentic Language Development site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-41b8785f6f64be1b238a.webp",
+      "alt": "The opening question about inventing a language appears beside a Babylonian Nursery panel with two agent roles.",
+      "caption": "The concept asks how shared experience might let two isolated agents establish meaning.",
+      "credit": "Screen recording: Agentic Language Development",
+      "source": "https://ethical-tech-colab.github.io/agentic-language-development/"
     },
     {
       "id": "research-book",
-      "src": ".portfolio/research-book.webp",
-      "alt": "Page-turn edition landing page showing a manuscript cover titled 'Auditable Emergent Communication Between isolated artificial agents' with Read as book and Download PDF buttons and '49 pages available'.",
-      "caption": "The full research manuscript is published as a 49-page page-turn book with a PDF download.",
-      "credit": "Screenshot of the Agentic Language Development site",
-      "source": "screenshot of research-book.html"
+      "src": ".portfolio/pick-504ecff2a2bb69d4648f.webp",
+      "alt": "A dark research panel offers a page-turn edition, concept document, ledger design and experiment notebook.",
+      "caption": "The links separate the study proposal from the materials needed to examine how it would be tested.",
+      "credit": "Screen recording: Agentic Language Development",
+      "source": "https://ethical-tech-colab.github.io/agentic-language-development/"
     },
     {
       "id": "manuscript",
-      "src": ".portfolio/manuscript.webp",
-      "alt": "Print edition of the manuscript 'Auditable Emergent Communication Between Isolated Artificial Agents' with a metadata block stating it is a working pre-results study protocol, followed by the abstract and keywords.",
-      "caption": "The print edition states its empirical status up front: no Nursery Lab experiment is reported as completed.",
-      "credit": "Screenshot of the Agentic Language Development site",
-      "source": "screenshot of book/research-print.html"
+      "src": ".portfolio/pick-fbadb69506d5d538a60e.webp",
+      "alt": "A two-column research spread displays a Related Work section on two facing pages.",
+      "caption": "The manuscript places the proposed study in context rather than presenting a completed experiment.",
+      "credit": "Screen recording: Agentic Language Development",
+      "source": "https://ethical-tech-colab.github.io/agentic-language-development/research-book.html"
     }
   ],
   "defaultImageId": "concept-site"

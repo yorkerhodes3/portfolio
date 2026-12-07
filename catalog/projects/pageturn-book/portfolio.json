@@ -68,27 +68,27 @@
   "images": [
     {
       "id": "semantic-reader",
-      "src": ".portfolio/semantic-reader.webp",
-      "alt": "Document excerpt card headed 'PageTurn Book V3' quoting the README: it keeps text as native HTML, loads only a bounded chapter window and projects page-turn geometry onto accessible semantic page faces.",
-      "caption": "The core idea: book-like page turns without giving up native, accessible text.",
-      "credit": "Excerpt from the PageTurn Book README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-ce94feb761568ebf5eb5.webp",
+      "alt": "Three cards on a cream PageTurn Book V3 page link to the reader, publication shelf and earlier versions.",
+      "caption": "The entry page separates reading a book from browsing the library or comparing versions.",
+      "credit": "Screen recording: PageTurn Book V3",
+      "source": "https://yorkerhodes3.github.io/pageturn-book/"
     },
     {
       "id": "build-publication",
-      "src": ".portfolio/build-publication.webp",
-      "alt": "Document excerpt card headed 'Build a publication' quoting the README: publications are compiled from metadata and Markdown into immutable manifests and directly readable chapter HTML.",
-      "caption": "Books are built ahead of time into immutable editions, which is what makes durable chapter and passage links possible.",
-      "credit": "Excerpt from the PageTurn Book README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-2d970dfc30a1f8b89c63.webp",
+      "alt": "Books stand on a wooden shelf beside a panel for the selected What Is Ethical AI? volume.",
+      "caption": "The shelf connects a publication choice to the edition a reader can open.",
+      "credit": "Screen recording: PageTurn Book V3",
+      "source": "https://yorkerhodes3.github.io/pageturn-book/shelf/"
     },
     {
       "id": "publication-figure",
-      "src": "apps/demo/media/what-is-ethical-ai/ai-ethics-frameworks.webp",
-      "alt": "Figure titled 'Figure 4. Ten landmark resources for building an AI ethics framework': a dark central circle ringed by ten numbered nodes linked to labels such as IEEE Ethically Aligned Design, OECD AI Principles and Toronto Declaration.",
-      "caption": "A figure from the demo 'What is Ethical AI?' publication: optional media the reader shows from validated publication manifests, with attribution and hash-verified local bytes.",
-      "credit": "Image from the pageturn-book repository",
-      "source": "repository file apps/demo/media/what-is-ethical-ai/ai-ethics-frameworks.webp"
+      "src": ".portfolio/pick-4c7e0cf4eab5768b832a.webp",
+      "alt": "A light-colored page curls across a two-page text spread in the dark book reader.",
+      "caption": "The page turn shows how the reader presents a long document as facing pages.",
+      "credit": "Screen recording: PageTurn Book V3",
+      "source": "https://yorkerhodes3.github.io/pageturn-book/v3/"
     }
   ],
   "defaultImageId": "semantic-reader"

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:11.233
+What can a city-scale crowd simulation
+
+00:00:11.233 --> 00:00:14.147
+demonstrate without
+observing a real crowd?
+
+00:00:24.650 --> 00:00:28.938
+The prototype puts a scenario
+plan beside a street model
+
+00:00:28.938 --> 00:00:33.075
+and exposes the transition
+from plan to simulated run.
+
+00:00:43.650 --> 00:00:49.342
+The plan is visible before the model
+starts, providing a baseline for the run.
+
+00:01:05.650 --> 00:01:08.689
+The running view shows a simulated event
+
+00:01:08.689 --> 00:01:12.469
+unfolding rather than a
+record of an actual crowd.
+
+00:01:27.650 --> 00:01:32.157
+The transition connects the
+plan to its simulated execution.
+
+00:01:49.650 --> 00:01:53.297
+The project record cites
+Design record (RFC).
+
+00:01:53.297 --> 00:01:57.181
+Compare its scope with
+the trade-off shown here.
+
+00:02:09.650 --> 00:02:12.973
+Moving markers represent
+simulated agents,
+
+00:02:12.973 --> 00:02:16.374
+not measured crowd
+behavior or safe routes.
+
+00:02:27.650 --> 00:02:31.137
+Compare two runs of the
+same example and document
+
+00:02:31.137 --> 00:02:34.275
+which differences come
+from its assumptions.

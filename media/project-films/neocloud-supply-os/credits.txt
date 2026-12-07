@@ -1,0 +1,37 @@
+Neocloud Supply OS
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+Isis: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/neocloud-supply-os/
+
+Reviewed revision: https://github.com/yorkerhodes3/neocloud-supply-os/commit/96a6161c6d2b5e70b86c354cf1f164e67d74fec2
+
+contract-to-capacity: Screen recording: Neocloud Supply OS
+https://yorkerhodes3.github.io/neocloud-supply-os/
+Approved screen recording, played once at recorded speed and then held.
+
+simulation: Screen recording: Neocloud Supply OS
+https://yorkerhodes3.github.io/neocloud-supply-os/simulate.html
+Approved screen recording, played once at recorded speed and then held.
+
+brand-kit: Screen recording: Neocloud Supply OS
+https://yorkerhodes3.github.io/neocloud-supply-os/negotiate.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-25): https://github.com/yorkerhodes3/neocloud-supply-os/commit/96a6161c6d2b5e70b86c354cf1f164e67d74fec2
+
+README (2026-11-25): https://github.com/yorkerhodes3/neocloud-supply-os#readme
+
+Concept (CONCEPT-IDEA.md) (2026-11-25): https://github.com/yorkerhodes3/neocloud-supply-os/blob/main/CONCEPT-IDEA.md
+
+Specification (draft) (2026-11-25): https://github.com/yorkerhodes3/neocloud-supply-os/blob/main/SPECIFICATION.md
+
+Supermicro DCBBS research note (2026-11-25): https://github.com/yorkerhodes3/neocloud-supply-os/blob/main/research/supermicro-dcbbs.md
+
+Limit: The counterparties and risk signals are simulated. No live provider is called.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

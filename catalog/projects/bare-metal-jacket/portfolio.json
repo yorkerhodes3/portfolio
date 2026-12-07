@@ -60,27 +60,27 @@
   "images": [
     {
       "id": "release-flow",
-      "src": ".portfolio/release-flow.webp",
-      "alt": "Bare Metal Jacket dashboard hero marked Phase 0, contract and threat definition, beside a release-flow log moving from verified Git webhook through BuildKit build, OCI digest and readiness check to an active HTTPS release.",
-      "caption": "The intended deployment path: a Docker-native route from Git push to a healthy HTTPS service, with the previous release kept for rollback.",
-      "credit": "Screenshot of the Bare Metal Jacket site",
-      "source": "screenshot of site/index.html"
+      "src": ".portfolio/pick-638a631b09ffdc02388a.webp",
+      "alt": "A deployment panel sits beside a headline about the developer experience on infrastructure you control.",
+      "caption": "The project frames self-hosting as a developer workflow, not just a collection of servers.",
+      "credit": "Screen recording: Bare Metal Jacket",
+      "source": "https://yorkerhodes3.github.io/bare-metal-jacket/"
     },
     {
       "id": "student-backends",
-      "src": ".portfolio/student-backends.webp",
-      "alt": "Document excerpt card headed For Ethical Tech CoLab students, quoting the README on a shared lab gateway by default and reviewed dedicated containers for projects needing more.",
-      "caption": "How the platform serves student projects: one shared lab gateway for narrow capabilities, dedicated containers only after review.",
-      "credit": "Excerpt from the Bare Metal Jacket README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-d15a1083a92fdc4102df.webp",
+      "alt": "An architecture diagram names a console, control plane, build adapter and registry beneath a control-loop heading.",
+      "caption": "The diagram separates responsibilities along the proposed release path.",
+      "credit": "Screen recording: Bare Metal Jacket",
+      "source": "https://yorkerhodes3.github.io/bare-metal-jacket/"
     },
     {
       "id": "favicon-lab",
-      "src": ".portfolio/favicon-lab.webp",
-      "alt": "Favicon lab page, an identity study of five directions on a shared palette and 64-pixel grid, with the Armor Plates direction marked Selected next to Jacket Lapels.",
-      "caption": "The favicon lab compares five identity concepts at the 16-pixel size people see in a browser tab; Armor Plates was selected.",
-      "credit": "Screenshot of the Bare Metal Jacket site",
-      "source": "screenshot of site/favicon-lab.html"
+      "src": ".portfolio/pick-706bd15f4b3a290255eb.webp",
+      "alt": "A centered statement about one Dockerfile, one node and one release path sits above repository links.",
+      "caption": "The closing page names the smallest release path the platform sets out to support.",
+      "credit": "Screen recording: Bare Metal Jacket",
+      "source": "https://yorkerhodes3.github.io/bare-metal-jacket/"
     }
   ],
   "defaultImageId": "release-flow"

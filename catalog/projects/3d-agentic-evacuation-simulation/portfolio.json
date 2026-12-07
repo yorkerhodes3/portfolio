@@ -75,19 +75,19 @@
   "images": [
     {
       "id": "console",
-      "src": ".portfolio/console.webp",
-      "alt": "A Mariupol evacuation simulation in progress, with coloured household agents moving along routes on a dark city map, a lifecycle dashboard on the left and population and simulation controls on the right.",
-      "caption": "A simulated Mariupol evacuation in progress: coloured household agents follow routes while the dashboard tracks their status and the controls expose the model's assumptions.",
-      "credit": "Screenshot of the 3D Agentic Evacuation Simulation site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-6ea04d4c4edadcd53b4f.webp",
+      "alt": "Colored paths cross a dark Mariupol street model between household indicators and simulation controls.",
+      "caption": "The teaching model shows synthetic household movement, not the tracked movements of actual residents.",
+      "credit": "Screen recording: 3D Agentic Evacuation Simulation",
+      "source": "https://ethical-tech-colab.github.io/3d-agentic-evacuation-simulation/"
     },
     {
       "id": "transit-result",
-      "src": ".portfolio/transit-result.webp",
-      "alt": "Document excerpt card headed Transit — a door the weather can shut, quoting that a transit shutdown two hours in is worse than having no transit at all.",
-      "caption": "An emergent result reported in the README: in Lower Manhattan, stopping transit two hours in leaves people walking to shut stations and lengthens 90th-percentile clearance.",
-      "credit": "Excerpt from the 3D Agentic Evacuation Simulation README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-07ae2337b56c49972387.webp",
+      "alt": "The Lower Manhattan view shows a street grid, colored paths and model controls along both edges.",
+      "caption": "Switching the setting changes the road network that simulated households can use.",
+      "credit": "Screen recording: 3D Agentic Evacuation Simulation",
+      "source": "https://ethical-tech-colab.github.io/3d-agentic-evacuation-simulation/"
     },
     {
       "id": "households",

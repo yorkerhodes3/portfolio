@@ -6,7 +6,7 @@ import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, 
 import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
-import { buildEpics, epicLink, renderShowcase, showcaseScript } from './showcase.mjs';
+import { buildFeatureCuts, buildProjectCuts, featureLink, renderShowcase, showcaseScript } from './showcase.mjs';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('config/site.json');
@@ -83,7 +83,7 @@ function bars(entries, facet, labels) {
 }
 const sorted = obj => Object.entries(obj || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-function dashboard(epics) {
+function dashboard(features, hasProjectFilms) {
   const c = snapshot.counts;
   const summaries = frameworkSummaries(projects, c, vocab);
   const liveDemos = projects.filter(p => demoState(p)?.live).length;
@@ -108,7 +108,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
   <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
-  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${epics.map(e => epicLink(e, 'showcase/index.html')).join('')}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${features.map(cut => featureLink(cut, 'showcase/index.html')).join('')}${hasProjectFilms ? '<a class="btn" href="showcase/?reels=project-reels">Play project reels</a><a class="btn" href="showcase/?reels=project-epics">Play project epics</a>' : ''}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
 
@@ -165,7 +165,7 @@ for (const a of document.querySelectorAll('[data-download]')) fetch(a.href, { me
 </body></html>`;
 }
 
-function projectPage(p) {
+function projectPage(p, cuts) {
   const prefix = '../../';
   const m = defaultMedia(p), img = defaultImage(p), d = demoState(p);
   const idx = p.images.findIndex(i => i.id === p.defaultImageId);
@@ -186,7 +186,7 @@ ${siteHeader(prefix, 'work', snapshot.cutoff)}
     <h1>${esc(p.title)}</h1>
     <p class="summary">${esc(p.summary)}</p>
     ${p.sourceVisibility === 'private' ? '<p class="note">Owner-approved public case study · Source not yet public.</p>' : ''}
-    <div class="row"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge ev-${esc(p.evidence.level)}">${esc(EVIDENCE[p.evidence.level])}</span><span class="badge">Updated ${esc(longDate(p.contribution.date))}</span><a class="btn sm" href="${prefix}showcase/?reels=${esc(p.id)}">Event view</a></div>
+    <div class="row"><span class="badge role">Yorke's role: ${esc(ROLE[p.contribution.role])}</span><span class="badge ev-${esc(p.evidence.level)}">${esc(EVIDENCE[p.evidence.level])}</span><span class="badge">Updated ${esc(longDate(p.contribution.date))}</span><a class="btn sm" href="${prefix}showcase/?reels=${esc(p.id)}">Event view</a>${cuts.map(c => featureLink(c, prefix+'showcase/index.html')).join('')}</div>
     <div class="tags" style="margin-top:14px">${p.methodTags.map(t => `<a class="tag" href="${prefix}?m=${t}#work">${esc(METHOD[t])}</a>`).join('')}${p.domainTags.map(t => `<a class="tag" href="${prefix}?d=${t}#work">${esc(DOMAIN[t])}</a>`).join('')}</div>
   </header>
   <div class="project-grid">
@@ -232,11 +232,12 @@ ${head({ title: `Not found · ${site.name}`, description: 'This page does not ex
 
 const out = (path, html) => { mkdirSync(join(DIST, path, '..'), { recursive: true }); writeFileSync(join(DIST, path), html); };
 const showcase = read('config/showcase.json');
-const epics = buildEpics(showcase.epics, projects, DIST);
-out('index.html', dashboard(epics));
-out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showcase.reels, epics, dist: DIST }));
+const features = buildFeatureCuts(showcase.epics, projects, DIST);
+const projectFilms = buildProjectCuts(read('config/project-film-edits.json'), projects, site.siteUrl, DIST);
+out('index.html', dashboard(features, projectFilms.length > 0));
+out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showcase.reels, features, projectFilms, dist: DIST }));
 out('assets/js/showcase.js', showcaseScript());
-for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p));
+for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p, projectFilms.filter(c => c.id === p.id)));
 out('404.html', notFound());
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));
 if (career) {

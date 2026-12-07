@@ -66,27 +66,27 @@
   "images": [
     {
       "id": "start-screen",
-      "src": ".portfolio/start-screen.webp",
-      "alt": "Dark start screen titled Many Voices, describing a wall of stories about trafficking, forced and child labour and violence, with a Begin button and a How this was made link.",
-      "caption": "The kiosk's start screen warns about the content and links to how the stories were made before anything plays.",
-      "credit": "Screenshot of the Avatar Impact Stories site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-7e6c15850e98d1d34a38.webp",
+      "alt": "A grid of vertical portrait cards fills the Many Voices story wall.",
+      "caption": "A visitor chooses among avatar-mediated accounts without treating the portraits as photographs of survivors.",
+      "credit": "Screen recording: Avatar Impact Stories: Many Voices",
+      "source": "https://ethical-tech-colab.github.io/Avatar-Impact-Stories/index.html"
     },
     {
       "id": "how-it-was-made",
-      "src": ".portfolio/how-it-was-made.webp",
-      "alt": "How this was made page stating every presenter is synthetic and every account is not, with a section titled Why synthetic presenters and a quotation from Generative AI for Good.",
-      "caption": "The visitor-facing provenance page: why synthetic presenters are used, where the stories came from, and where the ethical lines were drawn.",
-      "credit": "Screenshot of the Avatar Impact Stories site",
-      "source": "screenshot of about.html"
+      "src": ".portfolio/pick-1234938a3ed937d2466b.webp",
+      "alt": "A selected avatar portrait marked AI is enlarged above the dimmed gallery of other cards.",
+      "caption": "The focused view distinguishes the presented avatar from the wider collection.",
+      "credit": "Screen recording: Avatar Impact Stories: Many Voices",
+      "source": "https://ethical-tech-colab.github.io/Avatar-Impact-Stories/index.html"
     },
     {
       "id": "crowd-backdrop",
-      "src": "Crowd.png",
-      "alt": "Purple-tinted photograph of a crowded subway platform with a New York University tile sign, titled The Ethical Tech Summit, with logos including Ethical Tech CoLab, Generative AI for Good and D-ID.",
-      "caption": "The default crowd backdrop behind the wall of phone tiles, carrying the argument that these accounts are everywhere and mostly unheard.",
-      "credit": "Image from the Avatar-Impact-Stories repository",
-      "source": "repository file Crowd.png"
+      "src": ".portfolio/pick-4c93db961cc006ae1812.webp",
+      "alt": "The Many Voices opening screen shows a short introduction and a Begin button on a dark background.",
+      "caption": "The introduction lets a visitor decide whether to enter the story wall.",
+      "credit": "Screen recording: Avatar Impact Stories: Many Voices",
+      "source": "https://ethical-tech-colab.github.io/Avatar-Impact-Stories/"
     }
   ],
   "defaultImageId": "start-screen"

@@ -1,0 +1,29 @@
+Violet / Lab
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/nyu-violet-lab-preview/
+
+Reviewed revision: https://github.com/yorkerhodes3/nyu-violet-lab-preview/commit/905cdd34ad3ad3176d5d2337e0657c0eb8bc6bb2
+
+editorial: Screen recording: Violet / Lab concept preview
+https://yorkerhodes3.github.io/nyu-violet-lab-preview/
+Approved screen recording, played once at recorded speed and then held.
+
+portal: Screen recording: Violet / Lab concept preview
+https://yorkerhodes3.github.io/nyu-violet-lab-preview/
+Approved screen recording, played once at recorded speed and then held.
+
+data-dignity-art: Screen recording: Violet / Lab concept preview
+https://yorkerhodes3.github.io/nyu-violet-lab-preview/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-04): https://github.com/yorkerhodes3/nyu-violet-lab-preview/commit/905cdd34ad3ad3176d5d2337e0657c0eb8bc6bb2
+
+README (2026-09-04): https://github.com/yorkerhodes3/nyu-violet-lab-preview#readme
+
+Limit: The content is synthetic. This is an unofficial concept, not an NYU event roster or registration system.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

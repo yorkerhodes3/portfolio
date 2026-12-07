@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:11.766
+What could produce a loss
+the system cannot afford?
+
+00:00:24.650 --> 00:00:28.675
+Resilience Atlas reverses the
+usual stress-test question
+
+00:00:28.675 --> 00:00:32.135
+and works backward from
+an unacceptable outcome.
+
+00:00:43.650 --> 00:00:46.550
+The guide introduces
+reverse stress testing
+
+00:00:46.550 --> 00:00:49.252
+through the outcome a system must avoid.
+
+00:01:05.650 --> 00:01:09.228
+The teaching brief helps
+a facilitator explain the
+
+00:01:09.228 --> 00:01:12.667
+method without relying
+on specialist vocabulary.
+
+00:01:27.650 --> 00:01:30.598
+Changing the starting
+question distinguishes
+
+00:01:30.598 --> 00:01:33.742
+reverse stress testing
+from a forward scenario.
+
+00:01:49.650 --> 00:01:53.203
+The reverse stress lab is
+a synthetic single-layer
+
+00:01:53.203 --> 00:01:56.827
+normal-model example,
+so its outputs illustrate the
+
+00:01:56.827 --> 00:02:00.310
+method rather than giving
+calibrated risk scores,
+
+00:02:00.310 --> 00:02:04.143
+and learner notes stay in
+one browser without syncing.
+
+00:02:09.650 --> 00:02:13.138
+The teaching examples use
+synthetic assumptions;
+
+00:02:13.138 --> 00:02:16.341
+they do not predict a
+particular disruption.
+
+00:02:27.650 --> 00:02:32.644
+Try changing the loss threshold and
+compare the conditions that lead to it.

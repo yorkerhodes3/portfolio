@@ -1,0 +1,33 @@
+Digital Passport for Artworks
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Christine Lumen: Original author
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/digital-passport-artworks/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/digital-passport-artworks/commit/cdda2bb64ed30f625d0d2778b4b1f31aacf24805
+
+pipeline-overview: Screen recording: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/digital-passport-artworks/
+Approved screen recording, played once at recorded speed and then held.
+
+forensic-signals: Screen recording: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/digital-passport-artworks/
+Approved screen recording, played once at recorded speed and then held.
+
+issue-revoke: Screen recording: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/digital-passport-artworks/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-23): https://github.com/Ethical-Tech-CoLab/digital-passport-artworks/commit/cdda2bb64ed30f625d0d2778b4b1f31aacf24805
+
+README (2026-07-23): https://github.com/Ethical-Tech-CoLab/digital-passport-artworks#readme
+
+Limit: A match or certificate in the example does not independently establish authenticity or ownership.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -66,27 +66,27 @@
   "images": [
     {
       "id": "passport-cover",
-      "src": ".portfolio/passport-cover.webp",
-      "alt": "Phone-shaped VANGO app showing a burgundy passport cover with an Ars Pro Mundo laurel emblem, the word PASSPORT, the line Art · Worlds visited and Tap to open.",
-      "caption": "The passport cover: the app is designed as a small illustrated passport book on a phone.",
-      "credit": "Screenshot of the VANGO site",
-      "source": "screenshot of vango-passport.html"
+      "src": ".portfolio/pick-08c697da21671624d5a6.webp",
+      "alt": "A closed burgundy passport with a gold emblem sits at the center of the VANGO screen.",
+      "caption": "The cover gives visitors a recognizable starting point for their personal art passport.",
+      "credit": "Screen recording: VANGO student prototype",
+      "source": "https://ethical-tech-colab.github.io/VANGO/"
     },
     {
       "id": "stamp-page",
-      "src": ".portfolio/stamp-page.webp",
-      "alt": "Printable stamp page with a QR code, the code BURA01, the artwork Bura Ceramics from Niger at AABC, and a Collect this stamp button.",
-      "caption": "A stamp page for display beside an artwork: scanning its QR code adds the stamp to the visitor's passport.",
-      "credit": "Screenshot of the VANGO site",
-      "source": "screenshot of public/stamps/BURA01.html"
+      "src": ".portfolio/pick-2e2450dfdeb5c78bc43a.webp",
+      "alt": "An open cream passport page shows an emblem and metadata above a page-navigation arrow.",
+      "caption": "The visitor can inspect an entry in the prototype; a displayed stamp is not proof of physical attendance.",
+      "credit": "Screen recording: VANGO student prototype",
+      "source": "https://ethical-tech-colab.github.io/VANGO/"
     },
     {
       "id": "how-it-works",
-      "src": ".portfolio/how-it-works.webp",
-      "alt": "Document excerpt card headed VANGO — Art Passport, quoting that each artwork has a unique code and scanning or entering it earns a stamp saved to the passport.",
-      "caption": "How collection works in one sentence: one code per artwork, one stamp per visit.",
-      "credit": "Excerpt from the VANGO README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-5a58193e7c934958b981.webp",
+      "alt": "A mostly empty passport page offers a button to scan or enter a code.",
+      "caption": "The empty page shows how a visitor begins adding an encounter to the guest passport.",
+      "credit": "Screen recording: VANGO student prototype",
+      "source": "https://ethical-tech-colab.github.io/VANGO/"
     }
   ],
   "defaultImageId": "passport-cover"

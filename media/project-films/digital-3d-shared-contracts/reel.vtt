@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:05.650 --> 00:00:07.886
+How can two independently built
+
+00:00:07.886 --> 00:00:11.241
+three-dimensional models
+occupy the same scene?
+
+00:00:19.650 --> 00:00:24.463
+The repository's scope rule:
+it publishes agreements, not geometry,
+
+00:00:24.463 --> 00:00:29.206
+so modules depend on contracts
+rather than on each other's source.
+
+00:00:34.650 --> 00:00:37.920
+A shared, frozen scene
+frame with named vertical
+
+00:00:37.920 --> 00:00:41.524
+datums is what lets separately
+built modules line up.
+
+00:00:49.650 --> 00:00:54.064
+One level-of-detail axis
+lets the same viewer act as a
+
+00:00:54.064 --> 00:00:58.639
+CAD inspector or a district
+walkthrough without forking.
+
+00:01:04.650 --> 00:01:08.113
+The published fixtures are
+small and synthetic. The
+
+00:01:08.113 --> 00:01:11.576
+film shows document evidence,
+not a running viewer.

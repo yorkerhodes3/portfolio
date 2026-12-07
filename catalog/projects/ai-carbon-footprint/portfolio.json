@@ -94,27 +94,27 @@
   "images": [
     {
       "id": "report-cover",
-      "src": ".portfolio/report-cover.webp",
-      "alt": "Report title page reading AI's Carbon Footprint: The Environmental Impact of Artificial Intelligence, with the advisor, author names and four headline figures including 1,287 MWh to train GPT-3.",
-      "caption": "The report's title page: who wrote and advised it, and the headline figures on training energy, grid emissions and data-center demand.",
-      "credit": "Screenshot of the AI's Carbon Footprint site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-20dc584f75d6e1ff2531.webp",
+      "alt": "The report title sits above four boxed figures on energy use and the environmental impact of AI.",
+      "caption": "The cover introduces the quantities the report goes on to source and interpret.",
+      "credit": "Screen recording: AI's Carbon Footprint research report",
+      "source": "https://ethical-tech-colab.github.io/ai-carbon-footprint/"
     },
     {
       "id": "cooling",
-      "src": ".portfolio/cooling.webp",
-      "alt": "Report text describing liquid, immersion, free, evaporative and hybrid data-center cooling, followed by a paragraph on water usage effectiveness (WUE).",
-      "caption": "The data-center cooling taxonomy, which the peer review singled out as clear and correct.",
-      "credit": "Screenshot of the AI's Carbon Footprint site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-5e4cc405aed20b472cd8.webp",
+      "alt": "The report contents sits above its introductory discussion of the AI model lifecycle.",
+      "caption": "The chapter links let a reader distinguish energy consumption from hardware and policy questions.",
+      "credit": "Screen recording: AI's Carbon Footprint research report",
+      "source": "https://ethical-tech-colab.github.io/ai-carbon-footprint/"
     },
     {
       "id": "policy-conclusion",
-      "src": ".portfolio/policy-conclusion.webp",
-      "alt": "Report text on international agreements and policy for sustainable AI, followed by section 07, Conclusion & Future Directions.",
-      "caption": "The regulatory and policy discussion leading into the report's conclusion and future directions.",
-      "credit": "Screenshot of the AI's Carbon Footprint site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-45ebd15d6eeaff638fc0.webp",
+      "alt": "A section headed AI's Energy Consumption shows several paragraphs of the report's analysis.",
+      "caption": "The text gives context for the energy figures that appear on the cover.",
+      "credit": "Screen recording: AI's Carbon Footprint research report",
+      "source": "https://ethical-tech-colab.github.io/ai-carbon-footprint/"
     }
   ],
   "defaultImageId": "report-cover"

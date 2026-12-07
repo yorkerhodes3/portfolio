@@ -1,0 +1,39 @@
+Turnstone
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/turnstone/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/turnstone/commit/6355964f89dd1fa6d242ae9b7876baf650cec09e
+
+capture-client: Screenshot: Turnstone
+https://ethical-tech-colab.github.io/turnstone/
+Approved still, not a recording of an interaction.
+
+quality-demo: Screen recording: Turnstone
+https://ethical-tech-colab.github.io/turnstone/
+Approved screen recording, played once at recorded speed and then held.
+
+capture-mat: Image from the turnstone repository
+repository file docs/assets/target-a4.svg
+Approved still, not a recording of an interaction.
+
+Latest commit (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/commit/6355964f89dd1fa6d242ae9b7876baf650cec09e
+
+README (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone#readme
+
+Photogrammetry specification (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/blob/main/PHOTOGRAMMETRY-SPEC.md
+
+Photogrammetry concept and decisions (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/blob/main/PHOTOGRAMMETRY-CONCEPT.md
+
+Heritage rubric (heritage-v1) (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/blob/main/rubric/heritage-v1.json
+
+Research decisions (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/blob/main/research/decisions.md
+
+Reconstruction server (2026-08-23): https://github.com/Ethical-Tech-CoLab/turnstone/blob/main/server/README.md
+
+Limit: A partial coverage indicator does not establish the accuracy of a finished three-dimensional record.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

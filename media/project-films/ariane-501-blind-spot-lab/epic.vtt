@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.070
+When can many passing tests still
+miss the important assumption?
+
+00:00:24.650 --> 00:00:28.404
+The lab separates a historical
+conversion failure from
+
+00:00:28.404 --> 00:00:32.021
+a controlled experiment
+about what tests can detect.
+
+00:00:43.650 --> 00:00:46.817
+The example lets a
+learner inspect a failed
+
+00:00:46.817 --> 00:00:50.633
+assumption separately from
+the size of a test suite.
+
+00:01:05.650 --> 00:01:11.018
+The opening identifies the conversion at
+the center of the historical case study.
+
+00:01:27.650 --> 00:01:31.045
+The percentage belongs to
+a chosen model of testing,
+
+00:01:31.045 --> 00:01:34.311
+not a guarantee that a
+real failure will be found.
+
+00:01:49.650 --> 00:01:53.109
+The project record cites
+Generated results summary.
+
+00:01:53.109 --> 00:01:56.369
+Compare its scope with
+the trade-off shown here.
+
+00:02:09.650 --> 00:02:12.834
+Detection probabilities
+apply to the chosen
+
+00:02:12.834 --> 00:02:15.946
+sampling model, not
+to all future systems.
+
+00:02:27.650 --> 00:02:30.982
+Change the test distribution
+while holding the
+
+00:02:30.982 --> 00:02:34.739
+failure condition fixed and
+compare detection rates.

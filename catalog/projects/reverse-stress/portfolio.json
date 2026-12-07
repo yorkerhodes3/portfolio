@@ -49,27 +49,27 @@
   "images": [
     {
       "id": "overview",
-      "src": ".portfolio/overview.webp",
-      "alt": "Resilience Atlas overview headed Make sense of the system. Not just the next disruption, with a role-label note and a panel reading Start with what cannot fail. Work backward, beside a diagram tracing suppliers to a 25% supply shortfall.",
-      "caption": "The central idea: begin with an unacceptable loss and trace which upstream combinations could produce it.",
-      "credit": "Screenshot of the Resilience Atlas site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-48bb9690e23287422e31.webp",
+      "alt": "The Resilience Atlas start page pairs its navigation with a dark panel about working backward from failure.",
+      "caption": "The guide introduces reverse stress testing through the outcome a system must avoid.",
+      "credit": "Screenshot: Resilience Atlas",
+      "source": "https://ethical-tech-colab.github.io/reverse-stress/"
     },
     {
       "id": "three-ideas",
-      "src": ".portfolio/three-ideas.webp",
-      "alt": "Section titled Three ideas to take into the room with three cards: A safer node isn't a resilient network, The hidden risk may be in the combination, and Discovery is not decision validation, each citing sources.",
-      "caption": "The one-minute version for a class, with each claim linked to its source and a note on keeping study versions apart.",
-      "credit": "Screenshot of the Resilience Atlas site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-aceedf4b391df21e746c.webp",
+      "alt": "A teaching page puts a large quotation panel above cards titled The essentials and Words to avoid.",
+      "caption": "The teaching brief helps a facilitator explain the method without relying on specialist vocabulary.",
+      "credit": "Screen recording: Resilience Atlas",
+      "source": "https://ethical-tech-colab.github.io/reverse-stress/"
     },
     {
       "id": "mission-to-decision",
-      "src": ".portfolio/mission-to-decision.webp",
-      "alt": "Section titled From the mission to a better decision with five steps from Define the function to Choose recovery actions, followed by a starting collection of five research works.",
-      "caption": "The connecting thread from defining a function to choosing recovery actions, and the starting reading collection behind it.",
-      "credit": "Screenshot of the Resilience Atlas site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-2d61c348013779d34806.webp",
+      "alt": "Two question cards compare what happens if something fails with what could produce a loss.",
+      "caption": "Changing the starting question distinguishes reverse stress testing from a forward scenario.",
+      "credit": "Screenshot: Resilience Atlas",
+      "source": "https://ethical-tech-colab.github.io/reverse-stress/"
     }
   ],
   "defaultImageId": "overview"

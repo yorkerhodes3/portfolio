@@ -1,0 +1,39 @@
+The 37-Second Blind Spot: A Million Green Tests, One Missing Assumption
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/ariane-501-blind-spot-lab/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/commit/3e0d206576ca7c6b235a9257689de6442ad95432
+
+monte-carlo: Screen recording: The 37-Second Blind Spot
+https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/demo.html
+Approved screen recording, played once at recorded speed and then held.
+
+detection-readiness: Screen recording: The 37-Second Blind Spot
+https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+detection-probability: Screen recording: The 37-Second Blind Spot
+https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/demo.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/commit/3e0d206576ca7c6b235a9257689de6442ad95432
+
+README (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab#readme
+
+Generated results summary (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/blob/main/results/summary.md
+
+Detailed research and hypothesis assessment (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/blob/main/docs/STUDY.md
+
+Methods and statistical limitations (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/blob/main/docs/METHODS.md
+
+BLIND-SPOT teaching and evaluation framework (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/blob/main/docs/FRAMEWORK.md
+
+Mariupol evidence and methods review (2026-10-04): https://github.com/Ethical-Tech-CoLab/ariane-501-blind-spot-lab/blob/main/docs/MARIUPOL_REVIEW.md
+
+Limit: Detection probabilities apply to the chosen sampling model, not to all future systems.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

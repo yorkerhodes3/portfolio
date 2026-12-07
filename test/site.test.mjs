@@ -178,7 +178,8 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${origin}/p/3d-agentic-evacuation-simulation/`);
     assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /3d-agentic-evacuation-simulation\/console\.webp$/);
-    assert.match(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /simulation in progress/);
+    const evacuation = byId.get('3d-agentic-evacuation-simulation');
+    assert.equal(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), evacuation.images.find(im => im.id === evacuation.defaultImageId).alt);
     await page.goto(`${origin}/`);
     const visible = () => page.locator('#cards li.card').count();
     assert.equal(await visible(), snap.projects.length);

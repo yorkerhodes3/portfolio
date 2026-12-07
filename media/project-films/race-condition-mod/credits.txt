@@ -1,0 +1,41 @@
+Race Condition — Evacuation Twin
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Casey West: Original author
+
+https://yorkerhodes3.github.io/portfolio/p/race-condition-mod/
+
+Reviewed revision: https://github.com/yorkerhodes3/race-condition-mod/commit/4c8d01fd709d1492bd6f5875290633d7900a390a
+
+city-banner: Screenshot: Race Condition: Evacuation Twin
+https://yorkerhodes3.github.io/race-condition-mod/
+Approved still, not a recording of an interaction.
+
+why-fork: Screen recording: Race Condition: Evacuation Twin
+https://yorkerhodes3.github.io/race-condition-mod/
+Approved screen recording, played once at recorded speed and then held.
+
+fidelity: Screen recording: Race Condition: Evacuation Twin
+https://yorkerhodes3.github.io/race-condition-mod/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/commit/4c8d01fd709d1492bd6f5875290633d7900a390a
+
+README (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod#readme
+
+Design record (RFC) (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/blob/main/docs/DESIGN-CHANGES-SITE-Purpose.md
+
+DTSF twin pack (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/blob/main/dtsf/packs/race-condition/README.md
+
+Mariupol preparation and boundaries (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/blob/main/docs/P7-MARIUPOL-PREP.md
+
+Backlog (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/blob/main/docs/BACKLOG.md
+
+Upstream README (2026-07-31): https://github.com/yorkerhodes3/race-condition-mod/blob/main/README.upstream.md
+
+Limit: Moving markers represent simulated agents, not measured crowd behavior or safe routes.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

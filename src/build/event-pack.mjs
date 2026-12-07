@@ -11,16 +11,16 @@ if (!data) throw new Error('Missing showcase lineup. Run the site build before p
 const files = new Set([entry, 'assets/fonts']);
 for (const [, asset] of html.matchAll(/(?:href|src)="\.\.\/(assets\/(?:brand|css|js)\/[a-z0-9-]+\.[a-z0-9]+)"/g)) files.add(asset);
 for (const item of JSON.parse(data[1])) {
-  const epic = item.format === 'epic';
-  const media = epic ? [item.credits] : item.pictures.flatMap(p => [p.still, ...(p.motion ? [p.motion] : [])]);
+  const feature = item.format === 'epic' || item.format === 'reel';
+  const media = feature ? [item.credits] : item.pictures.flatMap(p => [p.still, ...(p.motion ? [p.motion] : [])]);
   if (item.video) {
     media.push(item.video, item.captions);
-    if (!epic) files.add('media/field-notes-credits.txt');
+    if (!feature) files.add('media/field-notes-credits.txt');
   }
   for (const url of media) {
-    const prefix = `../media/${epic ? 'epics/' : ''}${item.id}/`;
+    const prefix = `../media/${item.projectCut ? 'project-films/' : feature ? 'epics/' : ''}${item.id}/`;
     const name = url.slice(prefix.length);
-    const allowed = epic ? ['epic.mp4', 'captions.vtt', 'credits.txt'].includes(name) : /^[a-z0-9-]+(?:\.motion)?\.(?:webp|mp4|vtt)$/.test(name);
+    const allowed = feature ? [`${item.format}.mp4`, item.projectCut ? `${item.format}.vtt` : item.format === 'reel' ? 'reel.vtt' : 'captions.vtt', 'credits.txt'].includes(name) : /^[a-z0-9-]+(?:\.motion)?\.(?:webp|mp4|vtt)$/.test(name);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || !url.startsWith(prefix) || !allowed) throw new Error(`Unexpected published media path: ${url}`);
     files.add(url.slice(3));
   }

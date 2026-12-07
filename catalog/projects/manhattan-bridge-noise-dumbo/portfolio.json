@@ -73,11 +73,11 @@
   "images": [
     {
       "id": "span-overview",
-      "src": ".portfolio/span-overview.webp",
-      "alt": "Opening page titled \"Silencing the Span\" with the figure 98.9 dB(A) average maximum measured at the dog run, over a black-and-white bridge photograph with a wireframe overlay.",
-      "caption": "The opening page states the problem with the MTA's own measurement and links to the interactive demonstrations and the research underneath.",
-      "credit": "Screenshot of the Silencing the Span site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-4dd892f017c200041f75.webp",
+      "alt": "The Silencing the Span introduction overlays a black-and-white bridge image and a large trains-per-hour figure.",
+      "caption": "The project opens with train frequency before asking what a rail-noise intervention would need to measure.",
+      "credit": "Screen recording: Silencing the Span, Ethical Tech CoLab (CC BY 4.0); archival bridge photograph: Jack E. Boucher / National Park Service, Library of Congress",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/"
     },
     {
       "id": "field-visit",
@@ -89,11 +89,11 @@
     },
     {
       "id": "procurement-comparison",
-      "src": ".portfolio/procurement-comparison.webp",
-      "alt": "Procurement dashboard headed \"What this would have cost to buy\" with four figures: $632.57 actual cost, $68,441 median noise study, a bottom-up range, and scope not delivered.",
-      "caption": "The procurement comparison reports three cost instruments side by side and never averages them, and prices separately the field, survey, design and legal scope not delivered.",
-      "credit": "Screenshot of the Silencing the Span site",
-      "source": "screenshot of procurement/procurement-dashboard.html"
+      "src": ".portfolio/pick-8124ef67fde42b6dab27.webp",
+      "alt": "An annotated orange bridge model sits beside component notes and a row of view controls.",
+      "caption": "The model helps a reader locate the parts being discussed without presenting them as new acoustic measurements.",
+      "credit": "Screen recording: Silencing the Span, Ethical Tech CoLab (CC BY 4.0)",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/visual-review/model-3d.html"
     }
   ],
   "defaultImageId": "span-overview"

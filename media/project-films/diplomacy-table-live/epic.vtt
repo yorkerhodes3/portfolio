@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.516
+What exactly is running when an
+instructor replays an AI negotiation?
+
+00:00:24.650 --> 00:00:28.509
+Diplomacy Table separates
+recorded sessions, model-role
+
+00:00:28.509 --> 00:00:32.368
+explanations and the connection
+to an optional backend.
+
+00:00:43.650 --> 00:00:48.039
+The connection view makes the
+source of session data explicit.
+
+00:01:05.650 --> 00:01:08.680
+The console tells an
+instructor which parts
+
+00:01:08.680 --> 00:01:11.917
+are operating and which
+parts are explanatory.
+
+00:01:27.650 --> 00:01:30.804
+The reference lets an
+instructor examine proposed
+
+00:01:30.804 --> 00:01:34.020
+role assignments separately
+from a session replay.
+
+00:01:49.650 --> 00:01:53.598
+A recording cannot be steered
+or re-read from another
+
+00:01:53.598 --> 00:01:57.399
+seat: the View As selector
+is locked during replay,
+
+00:01:57.399 --> 00:02:00.981
+and running a new negotiation
+still needs a live
+
+00:02:00.981 --> 00:02:04.637
+DTSF backend, which is a
+separate private system.
+
+00:02:09.650 --> 00:02:12.829
+A replay is not a new live negotiation,
+
+00:02:12.829 --> 00:02:16.484
+and an example budget
+is not a measured cost.
+
+00:02:27.650 --> 00:02:31.326
+Trace one classroom example
+to its recorded source
+
+00:02:31.326 --> 00:02:34.713
+and identify which
+controls change the replay.

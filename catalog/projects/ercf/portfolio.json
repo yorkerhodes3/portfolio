@@ -75,27 +75,27 @@
   "images": [
     {
       "id": "scenario-builder",
-      "src": ".portfolio/scenario-builder.webp",
-      "alt": "ERCF scenario builder with an ethical notice banner, scenario parameter fields for population at risk, vulnerable population share, distance and terrain, a Level 0 baseline card, and empty evacuation cost and act-now-versus-wait panels awaiting a scenario.",
-      "caption": "The scenario builder: enter a population and conditions, and the tool estimates evacuation cost and compares evacuating now with waiting.",
-      "credit": "Screenshot of the ERCF site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-0e319bdc7fc5cdb8eb43.webp",
+      "alt": "A scenario form sits beside an orange risk classification, a radar chart and a modeled cost curve.",
+      "caption": "The dashboard puts a scenario's assumptions next to its estimated costs and classification.",
+      "credit": "Screen recording: Evacuation Risk and Cost Framework",
+      "source": "https://ethical-tech-colab.github.io/ercf/"
     },
     {
       "id": "risk-dimensions",
-      "src": ".portfolio/risk-dimensions.webp",
-      "alt": "Seven risk-dimension sliders from D1 Kinetic Threat to D7 Information, each marked validated, estimated or expert judgement, beside transport mode selection, a personnel cost assumption note and a data confidence notice.",
-      "caption": "Seven risk dimensions drive the score, and each input and cost assumption carries its evidence status.",
-      "credit": "Screenshot of the ERCF site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-8f105a2ce24172d63674.webp",
+      "alt": "A list of historical cases appears beside a radar chart comparing dimensions of risk.",
+      "caption": "The case browser gives the chart a reference scenario rather than an unexplained score.",
+      "credit": "Screen recording: Evacuation Risk and Cost Framework",
+      "source": "https://ethical-tech-colab.github.io/ercf/"
     },
     {
       "id": "break-even",
-      "src": ".portfolio/break-even.webp",
-      "alt": "Document excerpt card headed Evacuation Decision Analysis, quoting the README's description of the break-even chart comparing one-time evacuation cost with cumulative daily in-zone assistance cost.",
-      "caption": "The decision the tool supports: the day after which evacuating becomes the lower-cost option.",
-      "credit": "Excerpt from the ERCF README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-d639a21a7c072d73501c.webp",
+      "alt": "A colored regional map sits above the selected country's conflict and population indicators.",
+      "caption": "The map view places case-level indicators in geographic context.",
+      "credit": "Screen recording: Evacuation Risk and Cost Framework",
+      "source": "https://ethical-tech-colab.github.io/ercf/"
     }
   ],
   "defaultImageId": "scenario-builder"

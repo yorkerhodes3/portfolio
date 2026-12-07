@@ -109,27 +109,27 @@
   "images": [
     {
       "id": "landing",
-      "src": ".portfolio/landing.webp",
-      "alt": "Landing page with the eyebrow Ethical Tech CoLab · Fall 2025 Cohort, the paper title, a one-line summary, the list of ten authors and buttons to read the full paper or view it on GitHub.",
-      "caption": "The landing page presents the cohort's paper, its authors and the way into the full text.",
-      "credit": "Screenshot of the AI-Powered Assistance in Formulating Research Questions site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-e429db9b0f70447a35c8.webp",
+      "alt": "The paper's title and author line appear above links to the full paper and its repository.",
+      "caption": "The overview identifies the research question and where to read the argument in full.",
+      "credit": "Screen recording: AI-Powered Assistance in Formulating Research Questions",
+      "source": "https://ethical-tech-colab.github.io/ai-research-question-assistant/"
     },
     {
       "id": "five-mechanisms",
-      "src": ".portfolio/five-mechanisms.webp",
-      "alt": "Five numbered cards: identifying research gaps, formulating new questions (citing 1,107 of 4,451 SCIMUSE ideas rated highly interesting), summarizing the state of the art, comparing findings, and integrated research assistants.",
-      "caption": "The five ways the paper says AI assists question formulation, with the SCIMUSE figure pinned to its source after peer review.",
-      "credit": "Screenshot of the AI-Powered Assistance in Formulating Research Questions site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-ae58d670a15c0fae3887.webp",
+      "alt": "Five cards describe activities including identifying research gaps, formulating questions and summarizing prior art.",
+      "caption": "The cards distinguish several ways an assistant might contribute to question formulation.",
+      "credit": "Screen recording: AI-Powered Assistance in Formulating Research Questions",
+      "source": "https://ethical-tech-colab.github.io/ai-research-question-assistant/"
     },
     {
       "id": "guardrails",
-      "src": ".portfolio/guardrails.webp",
-      "alt": "Guardrails section listing four checks researchers should make, a box describing a proposed red-team agent, and Read & reuse cards for the full paper, the researcher prompt and the journal-credibility rubric.",
-      "caption": "The guardrails and proposed red-team agent, next to the reusable prompt and rubric the paper ships with.",
-      "credit": "Screenshot of the AI-Powered Assistance in Formulating Research Questions site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-52ce9a14e7ca7d7db837.webp",
+      "alt": "A Guardrails checklist and a red-team note sit above the Read and reuse resources.",
+      "caption": "These checks tell a researcher what still needs independent verification.",
+      "credit": "Screen recording: AI-Powered Assistance in Formulating Research Questions",
+      "source": "https://ethical-tech-colab.github.io/ai-research-question-assistant/"
     }
   ],
   "defaultImageId": "landing"

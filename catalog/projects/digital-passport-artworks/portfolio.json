@@ -57,27 +57,27 @@
   "images": [
     {
       "id": "pipeline-overview",
-      "src": ".portfolio/pipeline-overview.webp",
-      "alt": "Page headed \"One upload, one continuous chain: vectors first, then trust.\" with nine step chips from Upload to Verify and a prototype notice about single-session duplicate detection.",
-      "caption": "The single-flow prototype: one upload runs fingerprinting, similarity, forensics and risk scoring before the certificate chain signs a passport.",
-      "credit": "Screenshot of the Digital Passport for Artworks site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-a6edc7f4dc5e9bbcdaba.webp",
+      "alt": "A dark page introduces a single upload chain, with a panel distinguishing support signals from a verdict.",
+      "caption": "The prototype explicitly separates evidence about similarity from an authentication decision.",
+      "credit": "Screen recording: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/digital-passport-artworks/"
     },
     {
       "id": "forensic-signals",
-      "src": ".portfolio/forensic-signals.webp",
-      "alt": "Section describing matching tiers and \"Forensic signal fusion\", with a \"What's real vs. simplified\" note explaining which signals are genuine and which are advisory.",
-      "caption": "The similarity and forensic steps, including the page's own account of which signals are real and which are simplified.",
-      "credit": "Screenshot of the Digital Passport for Artworks site",
-      "source": "screenshot of index.html (scrolled to the similarity and forensics steps)"
+      "src": ".portfolio/pick-4fcceda7f6afc2ffc08f.webp",
+      "alt": "A fingerprint panel appears above a similarity search with ranked example artworks.",
+      "caption": "The example shows how a potential match can be surfaced for review.",
+      "credit": "Screen recording: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/digital-passport-artworks/"
     },
     {
       "id": "issue-revoke",
-      "src": ".portfolio/issue-revoke.webp",
-      "alt": "Trust-chain steps showing an issuing CA named Museo Civico Archeologico, a passport metadata form with a Sign & issue passport button, and a revocation toggle.",
-      "caption": "Issuance and revocation: the issuing CA signs the artwork record, and a StatusList2021-style bitstring revokes it instantly.",
-      "credit": "Screenshot of the Digital Passport for Artworks site",
-      "source": "screenshot of index.html (scrolled to the issue and revocation steps)"
+      "src": ".portfolio/pick-bc0d20b4c0844d0efa16.webp",
+      "alt": "Certificate-chain entries appear above the passport-issuance step in the prototype.",
+      "caption": "The chain provides context for reviewing the example passport; it is not independent proof of ownership.",
+      "credit": "Screen recording: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/digital-passport-artworks/"
     }
   ],
   "defaultImageId": "pipeline-overview"

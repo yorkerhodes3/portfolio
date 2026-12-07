@@ -1,0 +1,114 @@
+{
+  "id": "project-startup-guide",
+  "key": "af0d40cd000ed975c2004f338ac1b69deb9a7a71a259731d3f8795b68e89de14",
+  "evidence": "7f7fb1170e92f3c2a688ce71ca08f0fa75b43edb0caa680c2ed17219ba386c64",
+  "caseStudy": false,
+  "cuts": {
+    "reel": {
+      "seconds": 90,
+      "decodedFrames": 11,
+      "captions": 8,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "id": "question",
+          "start": 5,
+          "end": 19
+        },
+        {
+          "id": "view-1",
+          "start": 19,
+          "end": 34
+        },
+        {
+          "id": "view-2",
+          "start": 34,
+          "end": 49
+        },
+        {
+          "id": "view-3",
+          "start": 49,
+          "end": 64
+        },
+        {
+          "id": "limit",
+          "start": 64,
+          "end": 82
+        },
+        {
+          "id": "credits",
+          "start": 82,
+          "end": 90
+        }
+      ]
+    },
+    "epic": {
+      "seconds": 180,
+      "decodedFrames": 14,
+      "captions": 15,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "id": "question",
+          "start": 8,
+          "end": 24
+        },
+        {
+          "id": "decision",
+          "start": 24,
+          "end": 43
+        },
+        {
+          "id": "view-1",
+          "start": 43,
+          "end": 65
+        },
+        {
+          "id": "view-2",
+          "start": 65,
+          "end": 87
+        },
+        {
+          "id": "view-3",
+          "start": 87,
+          "end": 109
+        },
+        {
+          "id": "evidence",
+          "start": 109,
+          "end": 129
+        },
+        {
+          "id": "limit",
+          "start": 129,
+          "end": 147
+        },
+        {
+          "id": "next",
+          "start": 147,
+          "end": 167
+        },
+        {
+          "id": "credits",
+          "start": 167,
+          "end": 180
+        }
+      ]
+    }
+  },
+  "files": {
+    "reel.mp4": "a0e6979fa6a62ef219c1333221ddf38972c7150edcb2d53f3a2101d5f67e2a6a",
+    "reel.vtt": "5700a6bd720520e69104c625f840302c3c28177ab5e388eee824233d958fcf03",
+    "epic.mp4": "c593369f508b76b6ea0d9054336f03b2aa98813a2c6cd059697671914e4a5562",
+    "epic.vtt": "d6dd3c3e0622f1b37876e4e81370d54fe4aff7ba99f29ddec1bd38993451d2d6",
+    "credits.txt": "6727f7b601820999067ea137cb1f024212a6aa5f84b97c8bd929c664d987f3b2"
+  }
+}

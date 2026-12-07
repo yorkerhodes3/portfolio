@@ -1,0 +1,39 @@
+DPA — Digital Passport for Artworks
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Christine Lumen: Original author
+
+https://yorkerhodes3.github.io/portfolio/p/dpa/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/DPA/commit/cc0091782bb7aacaf9db3fbb069d134c4fe25d02
+
+coverage-argument: Screen recording: DPA: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/DPA/
+Approved screen recording, played once at recorded speed and then held.
+
+one-record: Screen recording: DPA: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/DPA/disclosure/
+Approved screen recording, played once at recorded speed and then held.
+
+what-is-real: Screen recording: DPA: Digital Passport for Artworks
+https://ethical-tech-colab.github.io/DPA/exhibit/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA/commit/cc0091782bb7aacaf9db3fbb069d134c4fe25d02
+
+README (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA#readme
+
+Decision records (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA/blob/main/docs/DECISIONS.md
+
+Architecture v0.4 (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA/blob/main/docs/ARCHITECTURE-v0.4.md
+
+Meeting brief (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA/blob/main/docs/MEETING-BRIEF.md
+
+Attribution (2026-08-19): https://github.com/Ethical-Tech-CoLab/DPA/blob/main/ATTRIBUTION.md
+
+Limit: The prototype does not independently establish ownership or authenticate a physical object.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

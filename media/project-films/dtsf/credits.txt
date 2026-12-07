@@ -1,0 +1,31 @@
+DTSF - Digital Twin Systems Framework
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/dtsf/
+
+Source not yet public. This film uses only the three owner-approved stills from the public case study. No private code or runtime was accessed.
+
+mission-control: Owner-provided screenshot of DTSF Mission Control
+https://yorkerhodes3.github.io/portfolio/media/dtsf/mission-control.webp
+Approved still, not a recording of an interaction.
+
+efficacy-lab: Owner-provided screenshot of DTSF Efficacy Lab
+https://yorkerhodes3.github.io/portfolio/media/dtsf/efficacy-lab.webp
+Approved still, not a recording of an interaction.
+
+ai-fix-controls: Owner-provided screenshot of DTSF twin dashboard
+https://yorkerhodes3.github.io/portfolio/media/dtsf/ai-fix-controls.webp
+Approved still, not a recording of an interaction.
+
+Owner-provided Mission Control screenshot (2026-11-30): https://yorkerhodes3.github.io/portfolio/media/dtsf/mission-control.webp
+
+Owner-provided twin-versus-twin comparison screenshot (2026-11-30): https://yorkerhodes3.github.io/portfolio/media/dtsf/efficacy-lab.webp
+
+Owner-provided intervention controls screenshot (2026-11-30): https://yorkerhodes3.github.io/portfolio/media/dtsf/ai-fix-controls.webp
+
+Limit: Source not yet public. These owner-provided stills do not show autonomous repair or equivalence to a live service.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

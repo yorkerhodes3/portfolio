@@ -1,0 +1,51 @@
+AI's Carbon Footprint
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Alexandra Du: Student researcher
+
+Elizabeth Matthews: Student researcher
+
+Emily Harrington: Student researcher
+
+Hannah Zhao: Student researcher
+
+Jennifer Hofmann: Student researcher
+
+Natasha Nagarajan: Student researcher
+
+Renata Gladkikh: Student researcher
+
+Smita Samanta: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/ai-carbon-footprint/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/ai-carbon-footprint/commit/188c2304eddf8d8ea87a10545628dcc84ead3146
+
+report-cover: Screen recording: AI's Carbon Footprint research report
+https://ethical-tech-colab.github.io/ai-carbon-footprint/
+Approved screen recording, played once at recorded speed and then held.
+
+cooling: Screen recording: AI's Carbon Footprint research report
+https://ethical-tech-colab.github.io/ai-carbon-footprint/
+Approved screen recording, played once at recorded speed and then held.
+
+policy-conclusion: Screen recording: AI's Carbon Footprint research report
+https://ethical-tech-colab.github.io/ai-carbon-footprint/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-27): https://github.com/Ethical-Tech-CoLab/ai-carbon-footprint/commit/188c2304eddf8d8ea87a10545628dcc84ead3146
+
+README (2026-07-27): https://github.com/Ethical-Tech-CoLab/ai-carbon-footprint#readme
+
+Research report (plain language) (2026-07-27): https://github.com/Ethical-Tech-CoLab/ai-carbon-footprint/blob/main/AICF-Paper.md
+
+Peer review (2026-07-27): https://github.com/Ethical-Tech-CoLab/ai-carbon-footprint/blob/main/PEER-REVIEW.md
+
+Limit: The figures are sourced estimates under particular conditions, not measurements of every AI service.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

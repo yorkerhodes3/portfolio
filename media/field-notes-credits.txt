@@ -13,7 +13,7 @@ VANGO / Art Passport
 Melanie MacKew · Carolina Moron · Yorke E. Rhodes III, advisor
 Research: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/VANGO-Paper.md
 Recorded interface: https://github.com/Ethical-Tech-CoLab/VANGO/blob/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6/vango-passport.html
-Excerpt of the CoLab student prototype for this portfolio film. Credit the researchers above; the underlying app and illustrations are not relicensed by the film tooling.
+Screen recording: VANGO student prototype. The approved gallery capture illustrates the passport introduction; the separate sample-code demonstration uses the pinned prototype. Credit the researchers above; the underlying app and illustrations are not relicensed by the film tooling.
 The stamp records that a code was collected. It does not prove physical attendance, authenticity, value or title. The prototype has not been evaluated with exhibition visitors; the recording uses a sample code, not evidence of a real visit.
 
 Forced Labor Structural Risk Index

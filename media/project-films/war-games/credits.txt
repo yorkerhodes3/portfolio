@@ -1,0 +1,37 @@
+Shall We Play a Game?
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/war-games/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/War-Games/commit/39e671a50919de9515e44f11dbe8c9266e109f29
+
+start-menu: Screen recording: Shall We Play a Game?
+https://ethical-tech-colab.github.io/War-Games/
+Approved screen recording, played once at recorded speed and then held.
+
+site-map: Screen recording: Shall We Play a Game?
+https://ethical-tech-colab.github.io/War-Games/
+Approved screen recording, played once at recorded speed and then held.
+
+design-system: Screen recording: Shall We Play a Game?
+https://ethical-tech-colab.github.io/War-Games/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-08): https://github.com/Ethical-Tech-CoLab/War-Games/commit/39e671a50919de9515e44f11dbe8c9266e109f29
+
+README (2026-11-08): https://github.com/Ethical-Tech-CoLab/War-Games#readme
+
+Monte Carlo simulation results (2026-11-08): https://github.com/Ethical-Tech-CoLab/War-Games/blob/main/Simulation-Output.md
+
+Paper: The Only Winning Move (2026-11-08): https://github.com/Ethical-Tech-CoLab/War-Games/blob/main/PAPER.md
+
+Development case study (2026-11-08): https://github.com/Ethical-Tech-CoLab/War-Games/blob/main/CASE-STUDY.md
+
+Limit: The terminal and its events belong to the game, not a real command system.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

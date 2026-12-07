@@ -60,27 +60,27 @@
   "images": [
     {
       "id": "platform",
-      "src": ".portfolio/platform.webp",
-      "alt": "Document excerpt card headed Civilian Evacuation Risk Platform, quoting the README: a single FastAPI application unifying three civilian-evacuation risk tools that share one backend, design language and set of API keys.",
-      "caption": "What Exodus is: one application that brings three separately built evacuation risk tools together.",
-      "credit": "Excerpt from the Exodus README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-54d7131aa5e5022a72f1.webp",
+      "alt": "An endangerment gauge and color scale appear beside assessment settings in the Exodus dashboard.",
+      "caption": "The displayed risk value belongs to the configured prototype assessment, not a field measurement.",
+      "credit": "Screen recording: Exodus civilian evacuation research platform",
+      "source": "https://exodus-ruddy.vercel.app/"
     },
     {
       "id": "crisis-map",
-      "src": ".portfolio/crisis-map.webp",
-      "alt": "Document excerpt card headed Crisis Map, quoting the README's description of an interactive world map of INFORM Severity Index crises with live news and an ACLED conflict timeline per country.",
-      "caption": "The Crisis Map tab, from the Evacuation Inform Index, puts crisis severity, news and conflict history on one map.",
-      "credit": "Excerpt from the Exodus README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-c7b10384865e8c001ee3.webp",
+      "alt": "Grouped input sliders appear beside panes for conditions and assumptions in the evacuation assessment.",
+      "caption": "The interface exposes assumptions that a reader can change before interpreting the output.",
+      "credit": "Screen recording: Exodus civilian evacuation research platform",
+      "source": "https://exodus-ruddy.vercel.app/"
     },
     {
       "id": "risk-assessment",
-      "src": ".portfolio/risk-assessment.webp",
-      "alt": "Document excerpt card headed Risk Assessment, quoting the README's description of an Endangerment and Feasibility assessment with gauges, a GDELT news feed and 47 historical cases.",
-      "caption": "The Risk Assessment tab, from CERAI, scores endangerment and feasibility against historical cases.",
-      "credit": "Excerpt from the Exodus README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-0403dcac09106d577c0a.webp",
+      "alt": "A readiness simulation shows destination cards and a colored assignment matrix beneath scenario controls.",
+      "caption": "The matrix compares possible assignments within a model rather than prescribing a real route.",
+      "credit": "Screen recording: Exodus civilian evacuation research platform",
+      "source": "https://exodus-ruddy.vercel.app/"
     }
   ],
   "defaultImageId": "platform"

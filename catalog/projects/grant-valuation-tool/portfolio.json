@@ -63,27 +63,27 @@
   "images": [
     {
       "id": "overview",
-      "src": ".portfolio/overview.webp",
-      "alt": "Document excerpt card headed ETC Grant Valuator, quoting the README: capture prospective grants, let Claude score each one against ETC's mission, and track the winners through to reporting and outcomes.",
-      "caption": "What the tool does: AI scoring of grant prospects against the lab's mission, plus pipeline tracking to award.",
-      "credit": "Excerpt from the ETC Grant Valuator README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-30e5fecb597de38f6b37.webp",
+      "alt": "The grant dashboard shows pipeline totals above a prioritized list of funding prospects.",
+      "caption": "The dashboard distinguishes prospective funding from awards already received.",
+      "credit": "Screen recording: ETC Grant Valuator",
+      "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/"
     },
     {
       "id": "scoring",
-      "src": ".portfolio/scoring.webp",
-      "alt": "Document excerpt card headed How scoring works, quoting the README: the fit score is computed server-side as the weighted average of five criterion scores with fixed weights, and expected value as amount times win probability.",
-      "caption": "The fit score is arithmetic in code, not a number the model asserts; expected value multiplies amount by win probability.",
-      "credit": "Excerpt from the ETC Grant Valuator README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-6f5d0a5425cf877c670d.webp",
+      "alt": "Cards for grant opportunities appear in columns from Prospect through Awarded and Rejected.",
+      "caption": "The pipeline makes an opportunity's present review stage visible.",
+      "credit": "Screen recording: ETC Grant Valuator",
+      "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/pipeline/"
     },
     {
       "id": "peer-review",
-      "src": ".portfolio/peer-review.webp",
-      "alt": "Document excerpt card headed Peer Review, quoting the review finding that win probability is the load-bearing number, nothing calibrates it, and the award-tracking feedback loop is not yet closed.",
-      "caption": "The independent peer review's central caution: win probability is uncalibrated until decided applications feed back in.",
-      "credit": "Excerpt from the ETC Grant Valuator README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-b99c53d7f76c02c2575d.webp",
+      "alt": "An AWS Imagine Grant for Nonprofits detail page shows the amount, stage, availability and timeline notes.",
+      "caption": "The detail view brings eligibility and timing into the same record as the funding opportunity.",
+      "credit": "Screen recording: ETC Grant Valuator",
+      "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/grants/a1000000-0000-4000-8000-000000000006/"
     }
   ],
   "defaultImageId": "overview"

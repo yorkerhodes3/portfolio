@@ -59,7 +59,7 @@ Never invent users, metrics, deployments, partners, awards, dates or quotes. Pre
 
 ### Animated highlights
 
-A GIF can be **one of the three images**, including the default. Review every frame for rights, privacy, readability, and the actual change it demonstrates. Pick an informative first frame; it is the still used for print, cards, social previews (unless overridden), and reduced motion. Use the normal `src`, alt, caption, and credit fields. Put a public project's GIF at its reviewed repository-relative path, or adopt a reviewed local asset:
+A GIF can be **one of the three images**, including the default. Review every frame for rights, privacy, readability, and the actual change it demonstrates. An informative first frame supplies the still used for print, cards, social previews (unless overridden), and reduced motion. If the recording opens on a solid loading frame, the mirror uses the clearer of its middle and final frames for the still and thumbnail; playback keeps the original sequence and timing. Use the normal `src`, alt, caption, and credit fields. Put a public project's GIF at its reviewed repository-relative path, or adopt a reviewed local asset:
 
 ```powershell
 node src\build\draft-media.mjs adopt <project-id> .work\approved-demo.gif <image-id>
@@ -69,26 +69,20 @@ Use the printed `.portfolio/<image-id>.webp` in the record. Adoption preserves m
 
 ### Cowork in the media desk
 
-From the portfolio root run `npm run media:review`, then open **`.work/media-review/index.html`** in Chrome or Edge. No server, account or upload service is involved. Choose a project, or open the desk with `#<project-id>` to go straight to it. This local tool is not part of the published site or event kit.
+Ask Copilot to open the **Project autosave** desk. It launches with `npm run media:review -- session` (append a project ID to start there). In that dedicated offline window, edits go straight into **`.work/media-review/reviews/<project-id>.json`**. There is no server, account, Downloads watcher or upload service. Nothing is applied, committed or published while you choose.
 
 1. **Nominate.** Drag PNG, JPEG, GIF or WebP files into a project's tray, or have Copilot stage an explicitly chosen file:
    ```powershell
    npm run media:review -- suggest vango "C:\path\to\passport.gif" "Shows a sample redemption, not a real visit."
    ```
-   Instead of the final note, use `--details "C:\path\to\metadata.json"` with optional `note`, `alt`, `caption`, `credit` and `source` strings. Rerun `suggest` with the same image to update its suggestion. Refresh the browser after Copilot changes the tray; export any unsaved work first. The desk does not scan project repositories, unreviewed originals or private screenshots. The limit is 16 MiB per candidate and 64 million total frame pixels, with room for a full 30-frame WebP capture up to 1,600 × 1,600.
-2. **Compare.** Pick a slot, then **Try in slot** for side-by-side views. Use **Play animation / Show still** to inspect motion and its print frame. Fill in the image record and choose the default. Other slots can stay unchanged. A project with an edited film still plays its film in event mode.
-3. **Share.** Use **Save draft for Copilot** to ask for feedback, even before choosing a picture. Give Copilot the **path to the downloaded handoff**, not its base64 contents. It includes this project's browser-added candidate files (up to 48 MiB total); leave it out of Git. Until you save, choices are only in the tab. Import restores candidates, picks and private notes to `.work/media-review/`, for both people and future sessions:
-   ```powershell
-   npm run media:review -- import "C:\path\to\vango.draft.media-review.json"
-   ```
-   Reload the desk to resume. The compact, human-readable selection lives at `.work/media-review/reviews/vango.json`. Copilot can inspect the original candidate files in the project's ignored candidate folders and nominate alternatives with reasons. A stale handoff cannot overwrite a newer gallery or coworker's review.
-4. **Approve and preview.** Review every selected frame, its rights, source, caption, alt text and credit. The owner checks the confirmation and uses **Export approved selection**. Import that new file, then:
-   ```powershell
-   npm run media:review -- plan vango
-   npm run media:review -- apply vango
-   npm run build
-   ```
-   `plan` shows proposed changes without writing. `apply` requires an imported, approved handoff; it updates **only that local project**: its source record, adopted WebPs, required still/thumbnail/motion derivatives and gallery fields in the snapshot. It does not touch inventory dates, film files or unrelated projects. Originals and unselected candidates are not published. Inspect the built gallery and event placeholder before any separate commit or deployment.
+   Instead of the final note, use `--details "C:\path\to\metadata.json"` with optional `note`, `alt`, `caption`, `credit` and `source` strings. Rerun `suggest` with the same image to update its suggestion. Reload the desk after it reports **saved** to see new nominations. Only deliberately supplied files go in the tray. The limit is 16 MiB per candidate and 64 million total frame pixels, with room for a full 30-frame WebP capture up to 1,600 × 1,600.
+2. **Compare.** Pick a slot, then **Try in slot**. Use **Play animation / Show still** to inspect motion and its print frame. Choose the default and leave any private note. You can move between projects; each has its own saved draft. No handoff, an omitted slot, or a slot without a pick keeps its existing picture and metadata. An omitted default keeps the current default.
+3. **Queue the asset choices.** Review the selected frames, rights and privacy, check the confirmation and click **Approve for batch**. Continue to the next project. Editing an approved selection starts a new draft. You can leave fields blank for Copilot to complete later. Existing descriptions are kept for retained or byte-identical pictures; a new view gets its own candidate metadata or copy grounded in that capture and the project. A missing selected candidate is flagged, never silently replaced.
+4. **Collect later.** Tell Copilot when the selections are finished. `npm run media:review -- queue` lists each approved review file, any text still needed, drafts, stale selections and projects that keep their current galleries. Copilot can then `plan <project>` and, **only when requested**, `apply <project>` using the `media:review` command, and rebuild once. Applying a replacement requires complete alt text, caption, credit and source. Inventory dates, unrelated projects and the film files are not updated.
+
+If an old gallery file is missing, the desk first uses remaining approved media or the recorded image in the local project draft. Only if those are unavailable does it read that exact file from the **reviewed public project commit**, without credentials. Recovered previews stay in the ignored `retained/` cache until an explicit apply restores missing gallery files. Private cases can recover only from approved local images. If the original is unavailable or cannot reproduce the expected dimensions/animation, the desk reports it instead of inventing a replacement.
+
+**Portable alternative:** `npm run media:review` still generates `.work/media-review/index.html` for an ordinary browser. That version cannot silently write into your project: use its handoff download only when exchanging files between machines. Copilot can import an existing handoff with `npm run media:review -- import "<handoff.json>"`. Keep it private; it can contain browser-added originals. A stale handoff cannot overwrite a newer gallery or coworker's review.
 
 An upstream-maintained record can receive a review, but must be changed in its source repository. A private-source case study requires its existing owner opt-in and deliberately supplied media. If a picture URL is itself dated evidence, discuss a replacement in a draft and revise the evidence separately; the desk will not silently replace the cited artifact.
 

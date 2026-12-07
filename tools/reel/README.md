@@ -4,9 +4,25 @@ For a new subject, start with the [Field Notes style guide and project brief](..
 
 Two documentary edits from **the same three public projects**: a 90-second sizzle and a three-minute extended film. The editorial spine is a theory of change, not a claim of measured social impact: **notice the gap → build something testable → invite a challenge → return to the field**. The final question belongs to a person, not the model.
 
-This is optional local tooling. The website serves the reviewed 180-second epic and the shorter excerpts selected for the [event showcase](../../README.md#event-showcase); it does not run a film build or ship models, encoders, stems or an edit kit. No image generation, stock music, cloud speech service or voice cloning is involved. Narration is a stock, free Kitten TTS voice; the instrumental score is synthesized in code. The FFmpeg and model binaries are tools, not redistributable assets of this portfolio.
+This is optional local tooling. The website serves both reviewed cuts and the shorter excerpts selected for the [event showcase](../../README.md#event-showcase); it does not run a film build or ship models, encoders, stems or an edit kit. No image generation, stock music, cloud speech service or voice cloning is involved. Narration is a stock, free Kitten TTS voice; the instrumental score is synthesized in code. The FFmpeg and model binaries are tools, not redistributable assets of this portfolio.
 
-## Watch or edit
+## Individual project films
+
+In addition to the collection film below, the [commissioned project briefs](../../config/project-film-edits.json) each supply a human question, a consequential choice, a limit and a next test. These are illustrated Field Notes films, not the gallery player exported twice. The short cut presents the question, three reviewed views and the limit. The extended cut adds the decision, trade-off, source record and proposed next test. Both include contributor and picture credits, the stock local narrator, the original procedural score and separate English captions. Short screen recordings play once at recorded speed and then hold; a document or screenshot is never described as a newly recorded interaction.
+
+After applying an authorized media review, use the existing local voice/encoder prerequisites below, then:
+
+```powershell
+node tools\reel\project-films.mjs render agentic-ontology
+node tools\reel\project-films.mjs verify agentic-ontology
+node tools\reel\project-films.mjs install agentic-ontology
+```
+
+Give more IDs or `--all` for the commissioned set. Rendering uses public gallery mirrors only. MP4s are 1920×1080 H.264 with a stereo AAC mix and chapters. The project cuts use variable frame timing to hold legible evidence without storing thousands of duplicate frames. Working plates, voice and score stay under `.work/reel/project-films/`; `install` copies only the verified cuts, VTTs, credits and build receipt into `media/project-films/<id>/`. The site builds from these files without downloading a voice or rendering a movie. A stale public record withholds the project films until rebuilt; a changed MP4, credit sheet or caption file fails verification.
+
+Private-source projects are excluded unless the owner has separately commissioned an illustrated public case-study film **and** every intended still is listed by digest in [film-case-studies.json](../../config/film-case-studies.json) and cited in the public case study. This exception has no runtime, network access, private source link or permission to include new footage. Existing collection documentary and project-excerpt restrictions do not change.
+
+## Watch or edit the collection documentary
 
 In the delivery directory, open `screening.html`, or open either MP4 directly. Each cut has a 1920×1080 H.264/AAC master, embedded English captions, VTT/SRT sidecars, a timecoded transcript, chapter markers, a poster from frame zero, narration and music stems, and a cue sheet. `SOURCE-GUIDE.md` gives the project credits and paper URLs. `footage/` contains the three short WebM takes and the scenario script/receipts, so a re-edit does not need a new browser capture.
 
@@ -94,6 +110,7 @@ For visual-only edits keep the cached segments and the previously verified `foot
 4. The event player needs no combined video render when you reorder a program. To refresh just one event film, run `node tools\reel\event-excerpts.mjs "<delivery directory>" media vango` after verifying the revised master. This replaces only VANGO's excerpt and captions, and updates the shared credits. List more project IDs if needed, or omit them to export all three. Review the result before the site build. Each excerpt keeps the consecutive demo and proof chapters, with captions retimed to zero. Gallery-only highlights update with the snapshot and approved images instead. Keep the original project's credits and the [source ledger](./sources.json) with the program.
 
 For the homepage **epic**, start with the verified epic master, not the sizzle or its excerpts. Remux without re-encoding: `ffmpeg -i the-missing-line-180s.mp4 -map 0:v:0 -map 0:a:0 -c copy -map_chapters 0 -movflags +faststart epic.mp4`. Use the epic's matching VTT rather than embedding a default subtitle track; the player's Captions control decides when it is shown. Ship those two files and their reviewed credits as described in the [site's epic registration instructions](../../README.md#event-showcase). The opening and closing interview beds remain part of the three minutes.
+For the homepage **reel**, remux the verified `the-missing-line-90s.mp4` the same way as `reel.mp4`, beside the epic. Copy the **sizzle's** VTT as `reel.vtt`; do not truncate the epic or borrow its caption timing for the short cut.
 
 ### References
 

@@ -1,0 +1,35 @@
+Digital Provenance Passport
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/arts-provenance-agent/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/arts-provenance-agent/commit/2e29c192bb4979e509975d001a13505bf70c4b09
+
+passport-flow: Screen recording: Provenance Tracer student prototype
+https://ethical-tech-colab.github.io/arts-provenance-agent/
+Approved screen recording, played once at recorded speed and then held.
+
+euphronios-krater: Screen recording: Provenance Tracer student prototype
+https://ethical-tech-colab.github.io/arts-provenance-agent/
+Approved screen recording, played once at recorded speed and then held.
+
+rosetta-stone: Screen recording: Provenance Tracer student prototype
+https://ethical-tech-colab.github.io/arts-provenance-agent/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/arts-provenance-agent/commit/2e29c192bb4979e509975d001a13505bf70c4b09
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/arts-provenance-agent#readme
+
+Research report (DPP-Paper.md) (2026-10-13): https://github.com/Ethical-Tech-CoLab/arts-provenance-agent/blob/main/DPP-Paper.md
+
+Peer review (2026-10-13): https://github.com/Ethical-Tech-CoLab/arts-provenance-agent/blob/main/PEER-REVIEW.md
+
+Limit: A displayed score does not establish authenticity, lawful title or a resolution to a contested claim.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

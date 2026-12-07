@@ -22,11 +22,13 @@ The portfolio and showcase links open the live site. **Alt+G capture and the can
 | Event showcase | [https://yorkerhodes3.github.io/portfolio/showcase/][chooser] · [Start the full portfolio loop][all-loop] | Open **Build a program link** to choose a lineup, or use the loop link for an event screen. |
 | Single, range or custom showcase | [One gallery][single-gallery] · [Items 2–5][range-loop] · [VANGO then Williamsburg Bridge][mixed-loop] | Ranges are one-based and inclusive. Use project IDs to keep a lineup stable if the catalog order changes. |
 | Short project reels | [Films-only loop][films-loop] · [Silencing the Span][span-reel] · [VANGO][vango-reel] · [Labor risk index][labor-reel] | Play the 20-second excerpts. Sound and English captions start off; toggle either in the lower menu. |
+| Individual project films | [All project Reels][project-reels] · [All project Epics][project-epics] · [Agentic Ontology Reel][ontology-reel] · [Agentic Ontology Epic][ontology-epic] | Each commissioned project has its own 1:30 Reel and 3:00 Epic, also linked from its project page. |
+| Full portfolio reel | [Play *The Missing Line* (1:30)][sizzle] · [MP4][sizzle-mp4] · [English captions (VTT)][sizzle-vtt] | Watch the complete short cut, including its opening and closing. |
 | Full-length epic | [Play *The Missing Line* (3:00)][epic] · [MP4][epic-mp4] · [English captions (VTT)][epic-vtt] | Watch the complete film rather than the short-reel loop. |
 | Showcase credits | [Gallery credits][gallery-credits] · [Short-reel credits][reel-credits] · [Epic credits][epic-credits] | Expand **Gallery credits** in the chooser, or open the film credit sheets directly. |
 | PDF downloads | [Downloads section][downloads] · [Full portfolio][portfolio-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf] | Open or save any of the four PDFs. |
 | Live capture (**Alt+G** or **F8**) | [Capture instructions][capture-guide] · [Control room source][capture-source] | **Local only.** Run `npm run media:live -- --from vango`. Each grab saves a full-resolution PNG and three seconds of animated WebP, up to 1,600 px on the long side. |
-| Candidate review page (**Media desk**) | [Review and approval instructions][desk-guide] · [Page template][desk-template] | **Local only.** Run `npm run media:review`, then open `.work/media-review/index.html` to compare candidates, pick the default and export a review. |
+| Candidate review page (**Media desk**) | [Review and approval instructions][desk-guide] · [Page template][desk-template] | **Local only.** Ask Copilot to open the project autosave desk (`npm run media:review -- session`). Compare candidates and **Approve for batch**; no downloads or manual imports. |
 | Offline event kit | [Packing and playback instructions][offline-kit] | **Local export.** Run `npm run build`, then `npm run showcase:pack`. Extract the ZIP and open `showcase/index.html` without Wi-Fi. |
 | Film production and incremental refresh | [Production kit][production-kit] | **Local tools.** Create the 90-second sizzle and three-minute epic, or re-render just the scenes affected by a changed picture or take. |
 | Storytelling and share previews | [House style guide][style-guide] · [Portfolio social preview][social-preview] | Use the evidence brief and visual references when preparing project pages, previews, PDFs and films. |
@@ -69,14 +71,17 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | Propose records, favicons and share images upstream | Run the [upstream metadata PR tool][upstream-tool] with `npm run upstream:open` from a machine signed in with `gh auth login`. It opens (or updates) one PR per repository on branch `portfolio/metadata`. `npm run upstream` is a dry run that writes each plan to `.work/upstream/<id>/plan.json`. Sites whose Pages build can't be safely patched get the images in `.portfolio/` and a note in the PR. |
 | Review every claim at once | `npm run review` regenerates the [project review table][catalog-review] from the [approved snapshot][snapshot] and [catalog/review-notes.json](catalog/review-notes.json). |
 | Add pictures for a new project | `node src/refresh/gather-context.mjs owner/repo`, `npm run capture -- <id>` and `node src/build/draft-media.mjs adopt …` following [docs/DRAFTING.md](docs/DRAFTING.md). |
-| Select replacement screenshots and GIFs with Copilot | Follow the [Media desk review and approval guide][desk-guide]. Run `npm run media:review` locally, then open `.work/media-review/index.html` to compare candidates, choose a default and export a handoff. The [page template][desk-template] is public; your review page is not. |
+| Select replacement screenshots and GIFs with Copilot | Follow the [Media desk review and approval guide][desk-guide]. In the **Project autosave** window, drafts and approvals go directly to `.work/media-review/reviews/<project-id>.json`. Unselected slots keep their old artwork. The [page template][desk-template] is public; your queue is not. |
 | Capture screenshots and motion together in real time | Follow the [live capture guide][capture-guide] to launch the local control room with `npm run media:live -- --from vango`. In the guest demo, press **Alt+G** or **F8** for a full-resolution PNG plus the **next 3 seconds** as animated WebP, up to 1,600 px on the long side. After three pairs choose **Capture more** or **Next project**. [View the control room source][capture-source]. |
 
 ## Event showcase
 
 On the [portfolio home page][home], choose [Play epic: *The Missing Line* (3:00)][epic] for the full film. The [MP4][epic-mp4], [English captions (VTT)][epic-vtt] and [epic credits][epic-credits] are also available separately.
+For the shorter program, choose [Play reel: *The Missing Line* (1:30)][sizzle]. It has its own [MP4][sizzle-mp4] and [English captions][sizzle-vtt]; both cuts share the same research and project credits.
 
 Open the [event showcase][chooser] to choose a program. **Event view** on a project page opens a single-project loop, like the [Williamsburg Bridge gallery highlight][single-gallery]. Films fill the viewport without cropping: no portfolio header, placeholder image or title slide, including between films and on repeat. Only gallery highlights use the dark portfolio title slide.
+
+The [full portfolio loop][all-loop] now plays the individual 90-second Reel for each approved film project, falling back to the gallery only where no film was commissioned. Play [all project Reels][project-reels] or [all project Epics][project-epics], or use a project page's **Play reel** and **Play epic** links, for example [Wayfinder's Reel][ontology-reel] and [Wayfinder's Epic][ontology-epic]. The extended cut adds the design decision, evidence, trade-off and a proposed next test. Documentation and case-study stills are labeled as such. The DTSF pair uses **only** the three owner-cleared stills already published in the public case study; it is not a recording of private software.
 
 For a venue without Wi-Fi, build once (`npm run build`), copy the **whole `dist` folder** to the display computer and open `showcase/index.html` in a browser. For a smaller handoff, run `npm run showcase:pack` after building (uses the bundled `tar` on Windows/macOS, or `bsdtar` on Linux). Extract `.work/portfolio-event.zip` before opening the page. Both versions include the player, its referenced media, credits and captions.
 
@@ -85,8 +90,10 @@ Use **Build a program link** in the [chooser][chooser], or open one of these exa
 | Showcase URL query (click to play) | Program |
 | --- | --- |
 | [`?reels=all&autoplay=1`][all-loop] | Start every approved project in current portfolio order. Without a query, the chooser offers the same lineup. |
-| [`?reels=films`][films-loop] | Only projects with an edited event film. |
+| [`?reels=films`][films-loop] | The three original 20-second documentary excerpts. |
+| [`?reels=project-reels`][project-reels] / [`?reels=project-epics`][project-epics] | Individual project films in portfolio order. Use `reel:<project-id>` or `epic:<project-id>` to mix individual cuts with other items. |
 | [`?reels=epic:the-missing-line`][epic] | The full 3:00 epic, not an excerpt. Epics are separate from the project count, positions and short-film loop. |
+| [`?reels=reel:the-missing-line`][sizzle] | The full 1:30 reel. Like the epic, it can be mixed into an explicit program without changing numbered project positions. |
 | [`?reels=2-5&autoplay=1`][range-loop] | Positions 2 through 5 inclusive, numbered from 1. Use IDs if the selection needs to survive catalog reordering. |
 | [`?reels=vango`][vango-reel] | Start VANGO's film directly and repeat it without a title slide. |
 | [`?reels=vango,williamsburg-bridge-3d&autoplay=1`][mixed-loop] | Play VANGO's film, then the Williamsburg Bridge gallery, and repeat. IDs, positions and ranges can be mixed. Repeats are deduplicated at their first occurrence. |
@@ -94,13 +101,14 @@ Use **Build a program link** in the [chooser][chooser], or open one of these exa
 
 The three 20-second excerpts from *The Missing Line* are [Silencing the Span][span-reel], [VANGO / Art Passport][vango-reel] and the [Forced Labor Structural Risk Index][labor-reel]. Each includes the action and its caveat; the [short-reel credits][reel-credits] identify the research, images and sound.
 
-Other projects use a **Gallery highlight** placeholder: three uncropped pictures paired with the project's summary, decision and limitation in muted blue monospace. Each holds for at least 6.5 seconds, or a full animation cycle if longer. The slides keep alt text and the private-source disclosure, without displaying a caption or attribution line. Image captions and contributor credits remain on the project pages and under [Gallery credits][gallery-credits] in the chooser, including offline. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
+Projects without a commissioned film use a **Gallery highlight**: three uncropped pictures paired with the project's summary, decision and limitation in muted blue monospace. Existing bare project-ID links still open their original gallery or 20-second excerpt. Each gallery picture holds for at least 6.5 seconds, or a full animation cycle if longer. The slides keep alt text and the private-source disclosure, without displaying a caption or attribution line. Image captions and contributor credits remain on the project pages and under [Gallery credits][gallery-credits] in the chooser, including offline. An unknown ID or invalid range shows an error rather than silently playing a different lineup.
 
 For the event: open the program link, or use **Start showcase** from the chooser. Sound and English captions start **off**. Move the pointer, tap, or use the keyboard to reveal the lower menu; **Sound** and **Captions** are independent and their settings carry across films and loops until you start a new program. **Full screen** hides the browser chrome (browsers require a gesture); if the browser blocks playback, use **Resume**. Use Previous/Next or the arrow keys to navigate, Pause/Resume to hold, and Escape to exit fullscreen. Reduced motion removes gallery fades and uses still gallery images. A missing or stalled item is reported and skipped for this run. If none can play, the player stops and offers Retry. Turn off the display computer's sleep timer before leaving it unattended.
 
 To add a reviewed event film, put `reel.mp4` (H.264/AAC) and UTF-8 `captions.vtt` in `media/<project-id>/` and list that public project in [config/showcase.json](config/showcase.json). The build packages only those two named files for projects in the approved snapshot; a listed project with missing files fails the build. Withdrawn/unlisted projects aren't shown. See [animated assets](docs/DRAFTING.md#animated-highlights) and [incremental film refresh](tools/reel/README.md#refreshing-visuals-without-rebuilding-every-scene).
 
 For a full-length epic, put the reviewed `epic.mp4`, its own `captions.vtt` and `credits.txt` in `media/epics/<id>/`. Add its ID, title, runtime in seconds and **all contributing public project IDs** to `epics` in the same config. This creates the two Play links and includes the film in the offline kit. If any source is withdrawn or becomes private, the site build omits the epic's links and files.
+For a companion reel from the same projects, add `reelSeconds` to that definition. Put `reel.mp4` and the short cut's `reel.vtt` beside the epic; both cuts use the same withdrawal check and credits.
 
 ## Local development
 
@@ -142,6 +150,13 @@ Code: Apache-2.0. Fonts: Bebas Neue, Space Mono and Inter under the SIL Open Fon
 [vango-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=vango
 [labor-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=forced-labor-structural-risk-index
 [epic]: https://yorkerhodes3.github.io/portfolio/showcase/index.html?reels=epic:the-missing-line
+[sizzle]: https://yorkerhodes3.github.io/portfolio/showcase/index.html?reels=reel:the-missing-line
+[sizzle-mp4]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/reel.mp4
+[sizzle-vtt]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/reel.vtt
+[project-reels]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=project-reels
+[project-epics]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=project-epics
+[ontology-reel]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=reel:agentic-ontology
+[ontology-epic]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=epic:agentic-ontology
 [epic-mp4]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/epic.mp4
 [epic-vtt]: https://yorkerhodes3.github.io/portfolio/media/epics/the-missing-line/captions.vtt
 [gallery-credits]: https://yorkerhodes3.github.io/portfolio/showcase/#gallery-credits

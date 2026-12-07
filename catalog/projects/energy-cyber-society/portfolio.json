@@ -70,27 +70,27 @@
   "images": [
     {
       "id": "town",
-      "src": "docs/screenshots/town.png",
-      "alt": "Pixel-art town map with buildings such as Newsroom, Threat Lab, Press Review, Verification Office and Incident Desk, energy facilities around the edges, named residents walking the streets and one speech bubble.",
-      "caption": "The town: each building is a resident's desk, and residents can be overheard or clicked to talk; the tabs above open the brief, risk check and methodology.",
-      "credit": "Image from the energy-cyber-society repository",
-      "source": "repository file docs/screenshots/town.png"
+      "src": ".portfolio/pick-f1f5cbac8c55406c47ad.webp",
+      "alt": "A pixel-art town places characters among brightly colored buildings under a row of news-desk tabs.",
+      "caption": "The town gives the project's simulated news roles distinct places in a shared interface.",
+      "credit": "Screen recording: Energy Cyber Society",
+      "source": "https://ethical-tech-colab.github.io/energy-cyber-society/"
     },
     {
       "id": "gazette",
-      "src": ".portfolio/gazette.webp",
-      "alt": "Broadsheet titled The Energy Cyber Gazette for Tuesday, November 24, 2026, with a headline on four confirmed energy incidents, sourced story columns, a press review and editor's considerations.",
-      "caption": "The Gazette prints the same board as a newspaper, with each story's sources and the Verifier's grade beneath it.",
-      "credit": "Screenshot of the Energy Cyber Society site",
-      "source": "screenshot of docs/gazette.html"
+      "src": ".portfolio/pick-024e1688610114a3574b.webp",
+      "alt": "A dark reference panel headed Where to look lists sources over the dimmed pixel-art town.",
+      "caption": "The reader can inspect the source list rather than relying only on a generated briefing.",
+      "credit": "Screen recording: Energy Cyber Society",
+      "source": "https://ethical-tech-colab.github.io/energy-cyber-society/"
     },
     {
       "id": "topology",
-      "src": ".portfolio/topology.webp",
-      "alt": "Diagram linking External sources, Envoy gateway, quarantined Reader, 14 domain desks, Auditor, Policy and Mandate Engine, Event Ledger, Consumers and Out of mandate to human, coloured by code, quarantine and human roles.",
-      "caption": "The intelligence framework: untrusted text is quarantined, policy runs in code, an independent auditor re-checks, and anything out of mandate goes to a person.",
-      "credit": "Image from the energy-cyber-society repository",
-      "source": "repository file docs/topology.svg"
+      "src": ".portfolio/pick-c3d64ac0f873902b8fb3.webp",
+      "alt": "An Incident Desk panel overlays the town with a headline, a written summary and source labels.",
+      "caption": "The desk view shows how a news item is presented for review.",
+      "credit": "Screen recording: Energy Cyber Society",
+      "source": "https://ethical-tech-colab.github.io/energy-cyber-society/"
     }
   ],
   "defaultImageId": "town"

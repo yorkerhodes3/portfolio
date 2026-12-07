@@ -44,27 +44,27 @@
   "images": [
     {
       "id": "editorial",
-      "src": ".portfolio/editorial.webp",
-      "alt": "Editorial concept home with a Concept preview banner stating all projects, people, numbers and dates are fictional, the headline Find the people and the problem worth building for, and a sample project card.",
-      "caption": "The editorial concept: an orientation and project-discovery experience, labeled as fictional throughout.",
-      "credit": "Screenshot of the Violet / Lab preview site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-4995aa4a8ba50974c667.webp",
+      "alt": "The Violet / Lab sidebar sits beside a project search field and illustrated cards for things to create or join.",
+      "caption": "The project browser lets visitors explore examples in this unofficial hackathon concept.",
+      "credit": "Screen recording: Violet / Lab concept preview",
+      "source": "https://yorkerhodes3.github.io/nyu-violet-lab-preview/"
     },
     {
       "id": "portal",
-      "src": ".portfolio/portal.webp",
-      "alt": "Portal-style concept titled NYU University Hackathon Preview 2026, with a sidebar of overview, challenge, submission and registrant pages, a fictional profile, and cards to browse projects, find a challenge or choose a role.",
-      "caption": "The portal-style concept, a closer interpretation of enterprise hackathon layouts, offered for comparison with the editorial version.",
-      "credit": "Screenshot of the Violet / Lab preview site",
-      "source": "screenshot of studio/index.html"
+      "src": ".portfolio/pick-53c87c94bf069935bdeb.webp",
+      "alt": "A purple example-project card sits beside a headline about finding people and problems worth building for.",
+      "caption": "The overview frames team formation around a shared problem rather than a registration form.",
+      "credit": "Screen recording: Violet / Lab concept preview",
+      "source": "https://yorkerhodes3.github.io/nyu-violet-lab-preview/"
     },
     {
       "id": "data-dignity-art",
-      "src": ".portfolio/data-dignity-art.webp",
-      "alt": "Illustration of a shield with a lime padlock in front of three placeholder profile cards on a purple background.",
-      "caption": "Card artwork for Data Dignity Kit, one of the fictional demo projects visitors can browse and save.",
-      "credit": "Image from the nyu-violet-lab-preview repository",
-      "source": "repository file public/project-art/data-dignity.svg"
+      "src": ".portfolio/pick-138e5d76e3cd93314838.webp",
+      "alt": "The overview shows project-discovery buttons, participation counts and a purple student-project card.",
+      "caption": "The examples illustrate a proposed experience using synthetic content, not an official event roster.",
+      "credit": "Screen recording: Violet / Lab concept preview",
+      "source": "https://yorkerhodes3.github.io/nyu-violet-lab-preview/"
     }
   ],
   "defaultImageId": "editorial"

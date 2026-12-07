@@ -61,11 +61,11 @@
   "images": [
     {
       "id": "haer-drawing",
-      "src": "viewer/public/reference/haer-ny18-tower.png",
-      "alt": "Detail of the HAER NY-18 measured drawing: a Brooklyn Bridge tower elevation annotated on main cables, suspenders, diagonal stays and granite stonework, dimensioned 276'-6\" overall to the waterline with 110' clearance.",
-      "caption": "Tower detail from the HAER NY-18 measured drawing, one of the reference views the viewer's compare panel overlays on the model.",
-      "credit": "Image from the brooklyn-bridge-3d repository (HAER No. NY-18, a work of the U.S. Government)",
-      "source": "repository file viewer/public/reference/haer-ny18-tower.png"
+      "src": ".portfolio/pick-5dafb30c52db37cebbd3.webp",
+      "alt": "The Brooklyn Bridge viewer looks along the deck toward a stone tower above a blue water surface.",
+      "caption": "The model gives a perspective view of the cable pattern and tower, rather than a historical drawing.",
+      "credit": "Screen recording: Brooklyn Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/brooklyn-bridge-3d/"
     },
     {
       "id": "tower-photo",
@@ -77,11 +77,11 @@
     },
     {
       "id": "source-rule",
-      "src": ".portfolio/source-rule.webp",
-      "alt": "Document excerpt card titled Brooklyn Bridge Digital Twin, quoting the rule that every dimension traces to a registered source with an explicit confidence grade and unsourced parts are graded D.",
-      "caption": "The model's governing rule, quoted from the README.",
-      "credit": "Excerpt from the Brooklyn Bridge Digital Twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-88cd5f0ddd5e780e3e15.webp",
+      "alt": "An underside view highlights the deck structure beside panels for the selected part, source and provenance.",
+      "caption": "The inspector connects the visible structure to an explicit source record.",
+      "credit": "Screen recording: Brooklyn Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/brooklyn-bridge-3d/"
     }
   ],
   "defaultImageId": "haer-drawing"

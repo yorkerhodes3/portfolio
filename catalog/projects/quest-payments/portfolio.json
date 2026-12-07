@@ -45,27 +45,27 @@
   "images": [
     {
       "id": "how-it-works",
-      "src": ".portfolio/how-it-works.webp",
-      "alt": "Quest Payments overview with four How It Works steps (Purchase, Quest, Verify, Settle) and example incentive cards such as sharing the event (-5%), referring a friend (-10%) and completing all incentives (-25%).",
-      "caption": "The mechanism in four steps, with the example discounts that reduce a ticket's final price.",
-      "credit": "Screenshot of the Quest Payments site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-833dfda23649f384567c.webp",
+      "alt": "Four cards labeled Purchase, Quest, Verify and Settle sit above a list of example incentives.",
+      "caption": "The four steps explain how a proposed ticket incentive would be earned and recognized.",
+      "credit": "Screen recording: Quest Payments",
+      "source": "https://yorkerhodes3.github.io/quest-payments/"
     },
     {
       "id": "architecture",
-      "src": ".portfolio/architecture.webp",
-      "alt": "Payment Architecture section with a front-end credit card payments panel and a back-end x402 + USDC settlement panel, followed by Auth-then-Capture and Charge-then-Refund settlement strategies with their constraints.",
-      "caption": "The two-layer payment stack and the settlement strategies, each shown with its stated constraint or tradeoff.",
-      "credit": "Screenshot of the Quest Payments site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-9f8a9ff626f58c251c75.webp",
+      "alt": "A Settlement Strategies section lists capture, refund, escrow and hybrid options in separate rows.",
+      "caption": "The design compares alternatives rather than claiming that a payment was settled.",
+      "credit": "Screen recording: Quest Payments",
+      "source": "https://yorkerhodes3.github.io/quest-payments/"
     },
     {
       "id": "builder",
-      "src": ".portfolio/builder.webp",
-      "alt": "Quest builder page with a Demo Quests carousel showing TechConf 2025 and its incentives, above Quest Details, configuration preview and Export & Download panels.",
-      "caption": "The quest builder lets an organizer fork a demo quest and export its configuration; no payment is taken.",
-      "credit": "Screenshot of the Quest Payments site",
-      "source": "screenshot of docs/builder/index.html"
+      "src": ".portfolio/pick-d1cf4e7d0b059e295544.webp",
+      "alt": "Example incentive tags appear above cards comparing credit-card payments and USDC settlement.",
+      "caption": "The view distinguishes the attendee's action from the mechanism proposed for payment.",
+      "credit": "Screen recording: Quest Payments",
+      "source": "https://yorkerhodes3.github.io/quest-payments/"
     }
   ],
   "defaultImageId": "how-it-works"

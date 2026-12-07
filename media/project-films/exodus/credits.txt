@@ -1,0 +1,33 @@
+Exodus — Civilian Evacuation Risk Platform
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+cruiz: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/exodus/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/Exodus/commit/0d8ee48b0a8108c4fd4354b4e8d1a98dcc766e37
+
+platform: Screen recording: Exodus civilian evacuation research platform
+https://exodus-ruddy.vercel.app/
+Approved screen recording, played once at recorded speed and then held.
+
+crisis-map: Screen recording: Exodus civilian evacuation research platform
+https://exodus-ruddy.vercel.app/
+Approved screen recording, played once at recorded speed and then held.
+
+risk-assessment: Screen recording: Exodus civilian evacuation research platform
+https://exodus-ruddy.vercel.app/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-23): https://github.com/Ethical-Tech-CoLab/Exodus/commit/0d8ee48b0a8108c4fd4354b4e8d1a98dcc766e37
+
+README (2026-07-23): https://github.com/Ethical-Tech-CoLab/Exodus#readme
+
+Limit: Its gauges and assignment matrices are modeled comparisons, not field measurements or route recommendations.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

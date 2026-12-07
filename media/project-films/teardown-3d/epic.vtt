@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:12.899
+How can a reader locate one
+component in a densely packed rack?
+
+00:00:24.650 --> 00:00:28.658
+The teardown moves from an
+assembled cabinet to exposed and
+
+00:00:28.658 --> 00:00:32.533
+isolated parts while keeping
+their relationships visible.
+
+00:00:43.650 --> 00:00:48.466
+The assembled rack is the reference
+point for the later exploded views.
+
+00:01:05.650 --> 00:01:08.835
+Isolating a part makes
+its position visible
+
+00:01:08.835 --> 00:01:11.947
+without hiding the
+assembly it belongs to.
+
+00:01:27.650 --> 00:01:32.864
+Opening the model reveals components
+that cannot be seen in the exterior view.
+
+00:01:49.650 --> 00:01:52.653
+Procedural geometry is not vendor CAD,
+
+00:01:52.653 --> 00:01:56.427
+so dimensions and wattages
+are illustrative, and
+
+00:01:56.427 --> 00:01:59.815
+different mechanical
+architectures need new
+
+00:01:59.815 --> 00:02:03.204
+geometry rather than
+a same-shape SKU swap.
+
+00:02:09.650 --> 00:02:16.021
+This is an explanatory digital model,
+not an inspection of installed equipment.
+
+00:02:27.650 --> 00:02:31.480
+Compare an isolated part
+with its bill-of-materials
+
+00:02:31.480 --> 00:02:34.868
+entry and its position
+in the assembled view.

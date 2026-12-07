@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:05.650 --> 00:00:09.745
+Can different readers see different
+parts of the same provenance record?
+
+00:00:19.650 --> 00:00:24.857
+The demo lets a reader choose whose
+view of a provenance record to inspect.
+
+00:00:34.650 --> 00:00:37.923
+The design attaches
+disclosure rules to the record
+
+00:00:37.923 --> 00:00:41.454
+rather than relying solely
+on what an interface hides.
+
+00:00:49.650 --> 00:00:52.782
+Selecting a part of
+the exhibit connects an
+
+00:00:52.782 --> 00:00:55.842
+object detail to its
+recorded description.
+
+00:01:04.650 --> 00:01:08.123
+The prototype does not
+independently establish
+
+00:01:08.123 --> 00:01:11.448
+ownership or authenticate
+a physical object.

@@ -44,12 +44,31 @@ export async function adoptPicture(input) {
   return animated ? animatedWebp(image, { quality: 80 }, meta) : image.webp({ quality: 80 }).toBuffer();
 }
 
+async function stillPage(input, meta) {
+  if (!(meta.pages > 1)) return 0;
+  const contrast = async page => {
+    const sample = await sharp(input, { page }).resize({ width: 96, height: 96, fit: 'inside', withoutEnlargement: true }).png().toBuffer();
+    const { channels } = await sharp(sample).stats();
+    return Math.max(...channels.map(c => c.stdev));
+  };
+  if (await contrast(0) > 1) return 0;
+  // Some real screen captures open on a solid navigation frame. Use actual later
+  // pixels for the card/print still only; never trim or rearrange the animation.
+  let page = 0, best = 1;
+  for (const n of new Set([Math.floor(meta.pages / 2), meta.pages - 1])) {
+    const value = await contrast(n);
+    if (value > best) { best = value; page = n; }
+  }
+  return page;
+}
+
 // The full picture and thumbnail are stills for cards, previews, reduced motion and print.
 // Keep movement as a separate, opt-in asset. Detect it from the bytes, not the filename.
 export async function pictureVersions(input) {
   const meta = await sharp(input).metadata();
-  const full = await sharp(input).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer({ resolveWithObject: true });
-  const thumb = await sharp(input).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer();
+  const page = await stillPage(input, meta);
+  const full = await sharp(input, { page }).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer({ resolveWithObject: true });
+  const thumb = await sharp(input, { page }).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer();
   const motion = meta.pages > 1 && ['gif', 'webp'].includes(meta.format)
     ? await animatedWebp(sharp(input, { animated: true }).resize({ width: 1600, withoutEnlargement: true }), { quality: 78 }, meta)
     : null;

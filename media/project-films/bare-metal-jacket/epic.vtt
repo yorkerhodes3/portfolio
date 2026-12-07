@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.032
+Can a team keep a familiar release
+workflow while controlling the hardware?
+
+00:00:24.650 --> 00:00:28.819
+Bare Metal Jacket separates
+a developer-facing control
+
+00:00:28.819 --> 00:00:33.216
+plane from the build, registry
+and node responsibilities.
+
+00:00:43.650 --> 00:00:47.018
+The project frames
+self-hosting as a developer
+
+00:00:47.018 --> 00:00:50.170
+workflow, not just a
+collection of servers.
+
+00:01:05.650 --> 00:01:10.812
+The diagram separates responsibilities
+along the proposed release path.
+
+00:01:27.650 --> 00:01:30.927
+The closing page names
+the smallest release
+
+00:01:30.927 --> 00:01:33.831
+path the platform sets out to support.
+
+00:01:49.650 --> 00:01:53.129
+Public or hostile
+multi-tenancy, autoscaling,
+
+00:01:53.129 --> 00:01:57.365
+multiple regions, GPU scheduling,
+managed databases and
+
+00:01:57.365 --> 00:02:01.071
+Kubernetes are explicitly
+deferred, so the first
+
+00:02:01.071 --> 00:02:05.079
+release serves trusted
+internal users on one server.
+
+00:02:09.650 --> 00:02:13.162
+The architecture and
+release-path illustrations
+
+00:02:13.162 --> 00:02:16.381
+are not evidence of
+production reliability.
+
+00:02:27.650 --> 00:02:31.607
+Follow one example release
+from input to health check and
+
+00:02:31.607 --> 00:02:35.427
+record which boundaries still
+need an integration test.

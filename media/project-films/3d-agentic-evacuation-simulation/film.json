@@ -1,0 +1,114 @@
+{
+  "id": "3d-agentic-evacuation-simulation",
+  "key": "4bde77cdcf63fb84440b190450bd675ede422f8f03f3d0e4b11c02a4dddf6437",
+  "evidence": "16d0d4b23458b5b9c289c84c86067d2da31e876ca5c857a49938a7a9bc794fe9",
+  "caseStudy": false,
+  "cuts": {
+    "reel": {
+      "seconds": 90,
+      "decodedFrames": 43,
+      "captions": 9,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "id": "question",
+          "start": 5,
+          "end": 19
+        },
+        {
+          "id": "view-1",
+          "start": 19,
+          "end": 34
+        },
+        {
+          "id": "view-2",
+          "start": 34,
+          "end": 49
+        },
+        {
+          "id": "view-3",
+          "start": 49,
+          "end": 64
+        },
+        {
+          "id": "limit",
+          "start": 64,
+          "end": 82
+        },
+        {
+          "id": "credits",
+          "start": 82,
+          "end": 90
+        }
+      ]
+    },
+    "epic": {
+      "seconds": 180,
+      "decodedFrames": 46,
+      "captions": 17,
+      "chapters": [
+        {
+          "id": "opening",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "id": "question",
+          "start": 8,
+          "end": 24
+        },
+        {
+          "id": "decision",
+          "start": 24,
+          "end": 43
+        },
+        {
+          "id": "view-1",
+          "start": 43,
+          "end": 65
+        },
+        {
+          "id": "view-2",
+          "start": 65,
+          "end": 87
+        },
+        {
+          "id": "view-3",
+          "start": 87,
+          "end": 109
+        },
+        {
+          "id": "evidence",
+          "start": 109,
+          "end": 129
+        },
+        {
+          "id": "limit",
+          "start": 129,
+          "end": 147
+        },
+        {
+          "id": "next",
+          "start": 147,
+          "end": 167
+        },
+        {
+          "id": "credits",
+          "start": 167,
+          "end": 180
+        }
+      ]
+    }
+  },
+  "files": {
+    "reel.mp4": "0b3685bc551b5d0a054f778b57d9e9d0460afa7ee3692e9c6bca5e6ef3ad8b1a",
+    "reel.vtt": "0cdfed7e5dd820b3634ede29b61fa7fe8043b86a022bc400021a882f8b7aa417",
+    "epic.mp4": "a305c345a8707289a3e4e20f57d273201ea034943d2f9bdc61ea30282174a45d",
+    "epic.vtt": "60b434ef9d7712ab7e45ae2a611dd47ebfe2455418ebb6071273730b069b0f40",
+    "credits.txt": "40fffe77479d869c0460f3764d2aec00373f9c851330769b8d84b20e9448a8a3"
+  }
+}

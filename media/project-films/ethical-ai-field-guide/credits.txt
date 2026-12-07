@@ -1,0 +1,37 @@
+The Human Choice: AI, Power & Dignity Field Guide
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/ethical-ai-field-guide/
+
+Reviewed revision: https://github.com/yorkerhodes3/ethical-ai-field-guide/commit/3ed42c0a4b6373f1ab1551f4185172522ce1ce34
+
+dashboard: Screen recording: The Human Choice field guide
+https://yorkerhodes3.github.io/ethical-ai-field-guide/
+Approved screen recording, played once at recorded speed and then held.
+
+dignity-audit: Screen recording: The Human Choice field guide
+https://yorkerhodes3.github.io/ethical-ai-field-guide/
+Approved screen recording, played once at recorded speed and then held.
+
+favicon-study: Screen recording: The Human Choice field guide
+https://yorkerhodes3.github.io/ethical-ai-field-guide/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide/commit/3ed42c0a4b6373f1ab1551f4185172522ce1ce34
+
+README (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide#readme
+
+Executive brief (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide/blob/main/EXECUTIVE-BRIEF.md
+
+Consolidated point of view (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide/blob/main/research/consolidated-point-of-view.md
+
+Research method and limits (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide/blob/main/research/methodology.md
+
+Citation ledger (2026-08-31): https://github.com/yorkerhodes3/ethical-ai-field-guide/blob/main/research/citation-ledger.md
+
+Limit: The exercises support discussion; they do not certify a system as ethical.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

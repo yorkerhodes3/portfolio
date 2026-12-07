@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:05.650 --> 00:00:10.070
+When can many passing tests still
+miss the important assumption?
+
+00:00:19.650 --> 00:00:22.817
+The example lets a
+learner inspect a failed
+
+00:00:22.817 --> 00:00:26.633
+assumption separately from
+the size of a test suite.
+
+00:00:34.650 --> 00:00:40.018
+The opening identifies the conversion at
+the center of the historical case study.
+
+00:00:49.650 --> 00:00:53.045
+The percentage belongs to
+a chosen model of testing,
+
+00:00:53.045 --> 00:00:56.311
+not a guarantee that a
+real failure will be found.
+
+00:01:04.650 --> 00:01:07.834
+Detection probabilities
+apply to the chosen
+
+00:01:07.834 --> 00:01:10.946
+sampling model, not
+to all future systems.

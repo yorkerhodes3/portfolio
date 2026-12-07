@@ -67,27 +67,27 @@
   "images": [
     {
       "id": "capture-app",
-      "src": ".portfolio/capture-app.webp",
-      "alt": "Plumb capture screen with an empty camera view listing three steps, a CAL-0 not-to-scale badge, grid and ruler toggles, and Capture and Calibrate panels on the right.",
-      "caption": "The browser client: start the camera, calibrate against something of known size, add a hold-out check, then measure; nothing leaves the device.",
-      "credit": "Screenshot of the Plumb site",
-      "source": "screenshot of prototype/index.html"
+      "src": ".portfolio/pick-c0bd88b42ea139802ec8.webp",
+      "alt": "An empty black viewfinder sits beside camera controls and an option to load a reference photograph.",
+      "caption": "The capture starts with an image source; there is no measured building in the empty viewfinder.",
+      "credit": "Screen recording: Plumb",
+      "source": "https://ethical-tech-colab.github.io/plumb/"
     },
     {
       "id": "calibration-target",
-      "src": ".portfolio/calibration-target.webp",
-      "alt": "Printable Plumb calibration target with four checkerboard corner markers, width and height arrows, a form for measured dimensions and a 100 mm check bar.",
-      "caption": "The printed calibration target puts a scale in the frame, the requirement landmark documentation standards set for measured photographs.",
-      "credit": "Image from the Plumb repository",
-      "source": "repository file docs/assets/target-a4.svg"
+      "src": ".portfolio/pick-9274967ad6e731fca0e1.webp",
+      "alt": "The Plumb viewfinder remains empty while the sidebar shows calibration settings and a depth check.",
+      "caption": "The interface keeps calibration separate from taking a photograph.",
+      "credit": "Screen recording: Plumb",
+      "source": "https://ethical-tech-colab.github.io/plumb/"
     },
     {
       "id": "off-plane-trap",
-      "src": ".portfolio/off-plane-trap.webp",
-      "alt": "Section diagram of a camera photographing a wall with a cornice projecting 600 mm, showing how the cornice reads about 24 mm wrong when only the wall plane is calibrated.",
-      "caption": "The field guide's main warning: Plumb is exact only on the calibrated surface, so projecting features need their depth entered or a second plane.",
-      "credit": "Image from the Plumb repository",
-      "source": "repository file docs/assets/06-off-plane-trap.svg"
+      "src": ".portfolio/pick-4a7c031d5f7a02dddab7.webp",
+      "alt": "The right-hand sidebar shows a plane check, export controls and an upload-and-data-use section.",
+      "caption": "The review checks remain visible before a measured photograph can be exported.",
+      "credit": "Screen recording: Plumb",
+      "source": "https://ethical-tech-colab.github.io/plumb/"
     }
   ],
   "defaultImageId": "capture-app"

@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.992
+Which model comparison matters for the
+task a person actually needs accepted?
+
+00:00:24.650 --> 00:00:28.078
+The handbook ties benchmarks
+and cost comparisons
+
+00:00:28.078 --> 00:00:31.506
+to dated sources and the
+conditions of each task.
+
+00:00:43.650 --> 00:00:46.160
+The reader can check when the comparison
+
+00:00:46.160 --> 00:00:48.792
+was compiled and what
+the handbook covers.
+
+00:01:05.650 --> 00:01:09.259
+The comparison asks what
+an accepted task costs,
+
+00:01:09.259 --> 00:01:12.352
+rather than comparing token prices alone.
+
+00:01:27.650 --> 00:01:31.345
+The chart keeps benchmark-specific
+results distinct
+
+00:01:31.345 --> 00:01:35.110
+instead of implying one
+universal performance score.
+
+00:01:49.650 --> 00:01:53.219
+Claims that cannot meet
+the standard are recorded
+
+00:01:53.219 --> 00:01:56.431
+as 'Not publicly
+disclosed' or 'Insufficient
+
+00:01:56.431 --> 00:02:00.214
+independent evidence' rather
+than estimated, so many
+
+00:02:00.214 --> 00:02:03.925
+cells stay empty and no
+model ranking is published.
+
+00:02:09.650 --> 00:02:12.855
+A benchmark result or
+listed price does not
+
+00:02:12.855 --> 00:02:16.351
+predict every deployment's
+performance or cost.
+
+00:02:27.650 --> 00:02:30.631
+Choose an acceptance
+criterion first, then
+
+00:02:30.631 --> 00:02:33.889
+compare the evidence for
+that particular task.

@@ -1,0 +1,37 @@
+VANGO — Art Passport
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Melanie MacKew: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/vango/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/VANGO/commit/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6
+
+passport-cover: Screen recording: VANGO student prototype
+https://ethical-tech-colab.github.io/VANGO/
+Approved screen recording, played once at recorded speed and then held.
+
+stamp-page: Screen recording: VANGO student prototype
+https://ethical-tech-colab.github.io/VANGO/
+Approved screen recording, played once at recorded speed and then held.
+
+how-it-works: Screen recording: VANGO student prototype
+https://ethical-tech-colab.github.io/VANGO/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-23): https://github.com/Ethical-Tech-CoLab/VANGO/commit/de5b8a3d4a6b2cb59a308fc4b6363b60443646c6
+
+README (2026-07-23): https://github.com/Ethical-Tech-CoLab/VANGO#readme
+
+Research report (plain language) (2026-07-23): https://github.com/Ethical-Tech-CoLab/VANGO/blob/main/VANGO-Paper.md
+
+Stamp URLs and signed tokens (2026-07-23): https://github.com/Ethical-Tech-CoLab/VANGO/blob/main/docs/stamp-urls.md
+
+Limit: Redeeming a code does not prove physical attendance, authenticity or ownership.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

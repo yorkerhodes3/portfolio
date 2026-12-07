@@ -65,27 +65,27 @@
   "images": [
     {
       "id": "passport-flow",
-      "src": ".portfolio/passport-flow.webp",
-      "alt": "Document-excerpt card titled \"Digital Provenance Passport\" quoting the README's one-sentence description of the x402-native agent and its signed Passport.",
-      "caption": "What the agent does: trace provenance, flag looting, repatriation and valuation risk, and sign a tamper-evident Passport per object.",
-      "credit": "Excerpt from the Digital Provenance Passport README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-a348ed4572ac0784e43e.webp",
+      "alt": "A grid of tracked objects shows artifact thumbnails, names, location summaries and status tags.",
+      "caption": "The catalog makes each object's provenance record a separate starting point for inquiry.",
+      "credit": "Screen recording: Provenance Tracer student prototype",
+      "source": "https://ethical-tech-colab.github.io/arts-provenance-agent/"
     },
     {
       "id": "euphronios-krater",
-      "src": "public/objects/euphronios-krater.jpg",
-      "alt": "Photograph of the Euphronios Krater, a red-figure Greek vase with a painted scene of winged figures lifting a fallen warrior, in a museum display case.",
-      "caption": "The Euphronios Krater, a catalogue case of archaeological looting: made in Athens, looted in Italy and held in New York, so only the Italian register reaches it.",
-      "credit": "Image from the arts-provenance-agent repository",
-      "source": "repository file public/objects/euphronios-krater.jpg"
+      "src": ".portfolio/pick-a36d1dbd1d406cd7fe1c.webp",
+      "alt": "The Bust of Nefertiti record shows a provenance score, movement history and a repatriation panel.",
+      "caption": "The example separates the displayed object history from the prototype's interpretation of risk.",
+      "credit": "Screen recording: Provenance Tracer student prototype",
+      "source": "https://ethical-tech-colab.github.io/arts-provenance-agent/"
     },
     {
       "id": "rosetta-stone",
-      "src": "public/objects/rosetta-stone.jpg",
-      "alt": "Photograph of the Rosetta Stone, a dark granodiorite slab inscribed with hieroglyphic, Demotic and Greek text, against a black background.",
-      "caption": "The Rosetta Stone, a colonial-acquisition case the catalogue marks as structurally uncovered: no register can hold a colonial-era seizure from Egypt.",
-      "credit": "Image from the arts-provenance-agent repository",
-      "source": "repository file public/objects/rosetta-stone.jpg"
+      "src": ".portfolio/pick-38a70fc88d8ff40aa1d6.webp",
+      "alt": "The methodology page lists metadata queried from Wikidata, recorded for claims and written to object files.",
+      "caption": "The documentation helps a reviewer distinguish retrieved information from the prototype's own output.",
+      "credit": "Screen recording: Provenance Tracer student prototype",
+      "source": "https://ethical-tech-colab.github.io/arts-provenance-agent/"
     }
   ],
   "defaultImageId": "passport-flow"

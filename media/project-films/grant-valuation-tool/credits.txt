@@ -1,0 +1,35 @@
+ETC Grant Valuator
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/grant-valuation-tool/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/commit/aed0a8d57a25bdbae685f7519ae9652b09091b53
+
+overview: Screen recording: ETC Grant Valuator
+https://ethical-tech-colab.github.io/grant-valuation-tool/
+Approved screen recording, played once at recorded speed and then held.
+
+scoring: Screen recording: ETC Grant Valuator
+https://ethical-tech-colab.github.io/grant-valuation-tool/pipeline/
+Approved screen recording, played once at recorded speed and then held.
+
+peer-review: Screen recording: ETC Grant Valuator
+https://ethical-tech-colab.github.io/grant-valuation-tool/grants/a1000000-0000-4000-8000-000000000006/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/commit/aed0a8d57a25bdbae685f7519ae9652b09091b53
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/grant-valuation-tool#readme
+
+Research paper (2026-10-13): https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/blob/main/GrantValuator-Paper.md
+
+Peer review (2026-10-13): https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/blob/main/PEER-REVIEW.md
+
+Limit: A ranked prospect or dollar amount is not an award or a guarantee of eligibility.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:05.650 --> 00:00:08.233
+What can a city-scale crowd simulation
+
+00:00:08.233 --> 00:00:11.147
+demonstrate without
+observing a real crowd?
+
+00:00:19.650 --> 00:00:25.342
+The plan is visible before the model
+starts, providing a baseline for the run.
+
+00:00:34.650 --> 00:00:37.689
+The running view shows a simulated event
+
+00:00:37.689 --> 00:00:41.469
+unfolding rather than a
+record of an actual crowd.
+
+00:00:49.650 --> 00:00:54.157
+The transition connects the
+plan to its simulated execution.
+
+00:01:04.650 --> 00:01:07.973
+Moving markers represent
+simulated agents,
+
+00:01:07.973 --> 00:01:11.374
+not measured crowd
+behavior or safe routes.

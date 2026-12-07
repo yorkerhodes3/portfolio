@@ -1,0 +1,37 @@
+Evacuation Inform Index (EII)
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/evacuation-inform-index-carolina/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/commit/d2caf17969d57d0f7a9d6cfae4e6a144380553aa
+
+crisis-map: Screen recording: Evacuation Inform Index
+https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/
+Approved screen recording, played once at recorded speed and then held.
+
+scope: Screen recording: Evacuation Inform Index
+https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/
+Approved screen recording, played once at recorded speed and then held.
+
+proxy-check: Screen recording: Evacuation Inform Index
+https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/commit/d2caf17969d57d0f7a9d6cfae4e6a144380553aa
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina#readme
+
+Research report (plain language) (2026-10-13): https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/blob/main/EII-Paper.md
+
+Peer review (2026-10-13): https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/blob/main/PEER-REVIEW.md
+
+Known gaps (backlog) (2026-10-13): https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/blob/main/BACKLOG.md
+
+Limit: The comparisons are strategic model indicators, not individual safety guidance.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

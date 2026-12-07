@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.331
+How can a researcher use suggested
+questions without outsourcing judgment?
+
+00:00:24.650 --> 00:00:28.086
+The paper separates
+question-formulation tasks
+
+00:00:28.086 --> 00:00:31.450
+from checks on sources,
+citations and claims.
+
+00:00:43.650 --> 00:00:46.717
+The overview identifies
+the research question
+
+00:00:46.717 --> 00:00:49.383
+and where to read the argument in full.
+
+00:01:05.650 --> 00:01:08.775
+The cards distinguish
+several ways an assistant
+
+00:01:08.775 --> 00:01:11.509
+might contribute to question formulation.
+
+00:01:27.650 --> 00:01:32.601
+These checks tell a researcher what
+still needs independent verification.
+
+00:01:49.650 --> 00:01:53.190
+The guidance is model-agnostic
+text rather than
+
+00:01:53.190 --> 00:01:56.435
+software, so nothing
+enforces it: its value
+
+00:01:56.435 --> 00:02:00.491
+depends on researchers
+independently checking sources,
+
+00:02:00.491 --> 00:02:03.662
+and the red-team agent
+remains a proposal.
+
+00:02:09.650 --> 00:02:13.300
+An assistant's plausible
+suggestion is neither a
+
+00:02:13.300 --> 00:02:17.024
+verified research gap nor
+a supported conclusion.
+
+00:02:27.650 --> 00:02:30.551
+Trace a proposed question
+to the literature
+
+00:02:30.551 --> 00:02:33.122
+and ask what evidence could answer it.

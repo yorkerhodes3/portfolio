@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:10.896
+What can a similarity
+match tell a reviewer
+
+00:00:10.896 --> 00:00:13.397
+about an artwork, and
+what can it not tell them?
+
+00:00:24.650 --> 00:00:28.016
+The prototype keeps matching
+signals, certificate
+
+00:00:28.016 --> 00:00:31.247
+checks and passport
+issuance as distinct steps.
+
+00:00:43.650 --> 00:00:46.524
+The prototype explicitly
+separates evidence
+
+00:00:46.524 --> 00:00:49.790
+about similarity from an
+authentication decision.
+
+00:01:05.650 --> 00:01:10.413
+The example shows how a potential
+match can be surfaced for review.
+
+00:01:27.650 --> 00:01:31.129
+The chain provides context
+for reviewing the example
+
+00:01:31.129 --> 00:01:34.542
+passport; it is not
+independent proof of ownership.
+
+00:01:49.650 --> 00:01:52.578
+With no server or database, there is no
+
+00:01:52.578 --> 00:01:55.946
+persistent registry:
+duplicate detection only
+
+00:01:55.946 --> 00:01:59.533
+compares submissions
+within one browser session,
+
+00:01:59.533 --> 00:02:02.681
+and refreshing the
+page clears all memory.
+
+00:02:09.650 --> 00:02:13.101
+A match or certificate
+in the example does not
+
+00:02:13.101 --> 00:02:16.845
+independently establish
+authenticity or ownership.
+
+00:02:27.650 --> 00:02:30.793
+Inspect the evidence for
+an example match before
+
+00:02:30.793 --> 00:02:33.551
+deciding whether it
+warrants human review.

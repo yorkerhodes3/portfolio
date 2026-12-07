@@ -76,27 +76,27 @@
   "images": [
     {
       "id": "main-tower",
-      "src": "sources/photos/image-set-001-main-towers/SRC-018-332346b3dc1e.jpg",
-      "alt": "Black-and-white HAER photograph NY-127-7 looking up at a Manhattan Bridge main tower, its lattice-braced steel legs rising from a masonry pier, with main cables, suspenders and the stiffening truss deck receding across the river.",
-      "caption": "A registered source photograph of a main tower. Photographs enter the model only with a source ID, licence, attribution and checksum, and can grade materials but not dimensions.",
-      "credit": "HAER NY-127-7, Historic American Engineering Record, Library of Congress; via Ethical Tech CoLab manhattan-bridge-noise-dumbo, CC BY 4.0",
-      "source": "repository file sources/photos/image-set-001-main-towers/SRC-018-332346b3dc1e.jpg"
+      "src": ".portfolio/pick-f09588f49c21dcdcf17e.webp",
+      "alt": "A perspective view looks down the bridge deck toward its towers, between component and model-data panels.",
+      "caption": "The deck-level view shows the relationship between the roadway, towers and suspension cables.",
+      "credit": "Screen recording: Manhattan Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-3d/"
     },
     {
       "id": "photo-review",
-      "src": ".portfolio/photo-review.webp",
-      "alt": "Photo review page titled 'Manhattan Bridge — material and arrangement evidence — photo review' with Save decisions and filter controls, a counter reading 0 kept, 0 skipped, 253 undecided, and definitions for categories such as masonry, arch, truss, steel surface and cable.",
-      "caption": "The photograph audit sheet: each category states what a photo can establish and which open question it feeds; all 253 photographs are still undecided.",
-      "credit": "Screenshot of the Manhattan Bridge Digital Twin site",
-      "source": "screenshot of viewer/public/review/index.html"
+      "src": ".portfolio/pick-5ba145437956428864a3.webp",
+      "alt": "An oblique view shows the full suspended span against a blue background in the control viewer.",
+      "caption": "The overview gives the reader a reference for locating individual modeled parts.",
+      "credit": "Screen recording: Manhattan Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-3d/"
     },
     {
       "id": "deck-underside",
-      "src": "sources/photos/image-set-008-approach-spans/SRC-018-3943aec4c91d.jpg",
-      "alt": "Colour photograph from a lawn beneath the Manhattan Bridge looking up at the underside of its deck framing and suspender cables, with trees and DUMBO buildings below and a blue sky.",
-      "caption": "Crowdsourced views come from where people stand, which covers the underside well but cannot see inside the truss bays where placeholders remain.",
-      "credit": "Ethical Tech CoLab, manhattan-bridge-noise-dumbo pedestrian site visits, CC BY 4.0",
-      "source": "repository file sources/photos/image-set-008-approach-spans/SRC-018-3943aec4c91d.jpg"
+      "src": ".portfolio/pick-ff5dd83d097bab4374af.webp",
+      "alt": "A color-coded underside view highlights a tower support in green beneath the deck.",
+      "caption": "The control model separates parts that overlap in the exterior view.",
+      "credit": "Screen recording: Manhattan Bridge Digital Twin",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-3d/"
     }
   ],
   "defaultImageId": "main-tower"

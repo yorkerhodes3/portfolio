@@ -70,27 +70,27 @@
   "images": [
     {
       "id": "dashboard",
-      "src": ".portfolio/dashboard.webp",
-      "alt": "CrowdDeck dashboard hero reading The DJ booth and the jukebox have never shared one machine, with a button to open the live deck, cards adding DJ app, TouchTunes and MIDI tiers into CrowdDeck, and counts of products, projects, requirements and stories.",
-      "caption": "The project dashboard states the thesis and the research behind it: 11 products analysed, 41 open-source projects triaged, 123 requirements and 91 stories.",
-      "credit": "Screenshot of the CrowdDeck site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-0cee990d7ad392d7f17c.webp",
+      "alt": "The CrowdDeck landing page places a live-deck button above cards for the DJ app, the jukebox and their connection.",
+      "caption": "The overview introduces the two venue workflows that the project proposes to run together.",
+      "credit": "Screen recording: CrowdDeck",
+      "source": "https://yorkerhodes3.github.io/crowddeck/"
     },
     {
       "id": "live-deck",
-      "src": ".portfolio/live-deck.webp",
-      "alt": "Browser DJ deck with two decks, platters, three-band EQ and pitch faders, cue and play buttons, hot cues, beat loops, a central mixer with crossfader and automix, and a search bar for openly licensed music.",
-      "caption": "The live deck runs two decks with EQ, hot cues, loops, crossfader and sync entirely in the browser, speaking the same engine contract as the stub.",
-      "credit": "Screenshot of the CrowdDeck site",
-      "source": "screenshot of docs/demo/index.html"
+      "src": ".portfolio/pick-c048db82695ca61302cf.webp",
+      "alt": "A table under The interconnect fabric compares elements of the DJ and jukebox systems.",
+      "caption": "The table shows where the two interfaces would share infrastructure.",
+      "credit": "Screen recording: CrowdDeck",
+      "source": "https://yorkerhodes3.github.io/crowddeck/"
     },
     {
       "id": "staging-lane",
-      "src": ".portfolio/staging-lane.webp",
-      "alt": "Document excerpt card headed The idea in one paragraph, quoting the README on one runtime for a daytime jukebox and a night-time DJ room, with crowd requests landing in the DJ's staging lane.",
-      "caption": "The core idea: crowd requests go to the DJ's staging lane, not straight to the output.",
-      "credit": "Excerpt from the CrowdDeck README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-f05567086820c6147e11.webp",
+      "alt": "A grid of cards under What TouchTunes actually got right describes features of the jukebox experience.",
+      "caption": "The design notes identify which existing venue behaviors are worth preserving.",
+      "credit": "Screen recording: CrowdDeck",
+      "source": "https://yorkerhodes3.github.io/crowddeck/"
     }
   ],
   "defaultImageId": "dashboard"

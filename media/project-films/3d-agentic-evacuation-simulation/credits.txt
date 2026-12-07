@@ -1,0 +1,39 @@
+3D Agentic Evacuation Simulation
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/3d-agentic-evacuation-simulation/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/commit/e9bc726c6fc9157acb2fe4426f7ea357e4a25a7b
+
+console: Screen recording: 3D Agentic Evacuation Simulation
+https://ethical-tech-colab.github.io/3d-agentic-evacuation-simulation/
+Approved screen recording, played once at recorded speed and then held.
+
+transit-result: Screen recording: 3D Agentic Evacuation Simulation
+https://ethical-tech-colab.github.io/3d-agentic-evacuation-simulation/
+Approved screen recording, played once at recorded speed and then held.
+
+households: Excerpt from the 3D Agentic Evacuation Simulation README
+README excerpt
+Approved still, not a recording of an interaction.
+
+Latest commit (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/commit/e9bc726c6fc9157acb2fe4426f7ea357e4a25a7b
+
+README (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation#readme
+
+Method: what is real, modelled and illustrative (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/blob/main/docs/METHOD.md
+
+Agent decision rules (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/blob/main/docs/AGENT_DECISIONS.md
+
+Evacuation input reference (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/blob/main/docs/EVACUATION_INPUT_REFERENCE.md
+
+Model invariant tests (2026-11-20): https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation/blob/main/test/model.test.mjs
+
+Limit: The colored paths are model outputs, not field observations or directions for a real evacuation.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

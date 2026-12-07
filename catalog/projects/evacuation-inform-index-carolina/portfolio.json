@@ -69,27 +69,27 @@
   "images": [
     {
       "id": "crisis-map",
-      "src": ".portfolio/crisis-map.webp",
-      "alt": "Evacuation Inform Index map with coloured crisis circles over a heatmap on a grey background, layer controls on the left, a blue-to-red EII legend and crisis-type filters showing 104 of 104 crises.",
-      "caption": "The crisis map: colour is the EII ratio of evacuating to staying, size is INFORM severity, and filters group crises by driver.",
-      "credit": "Screenshot of the Evacuation Inform Index site",
-      "source": "screenshot of index.html"
+      "src": ".portfolio/pick-ad68e4689c59e2d4474a.webp",
+      "alt": "Colored circles cover parts of an interactive world map between a legend and crisis-data controls.",
+      "caption": "The map supports comparison of indexed crises, not navigation of an evacuation route.",
+      "credit": "Screen recording: Evacuation Inform Index",
+      "source": "https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/"
     },
     {
       "id": "scope",
-      "src": ".portfolio/scope.webp",
-      "alt": "Document excerpt card headed Scope, quoting that the unit of analysis is one score per crisis, mostly at country level, refreshed monthly.",
-      "caption": "What the index is for: comparing crises strategically, not planning a corridor, a convoy or an hour.",
-      "credit": "Excerpt from the Evacuation Inform Index README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-a1ff7357dc9c5f9f2269.webp",
+      "alt": "The Live Updates and Conflict panel places a selected crisis and an update notice above two indicator bars.",
+      "caption": "The update view distinguishes a displayed baseline from information that can be refreshed.",
+      "credit": "Screen recording: Evacuation Inform Index",
+      "source": "https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/"
     },
     {
       "id": "proxy-check",
-      "src": ".portfolio/proxy-check.webp",
-      "alt": "Document excerpt card headed Peer Review, quoting a correlation of r = 0.62 between Conditions (RSS) and Complexity (RSE).",
-      "caption": "The peer review's central objection, tested against the live 104-crisis dataset: Complexity is a different measurement from Conditions, not a noisy copy.",
-      "credit": "Excerpt from the Evacuation Inform Index README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-2f2a1a1aa1fdd56bf522.webp",
+      "alt": "The Methodology page shows the index formula above notes on data and interpretation.",
+      "caption": "The explanation makes the quantities behind the index available for inspection.",
+      "credit": "Screen recording: Evacuation Inform Index",
+      "source": "https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/"
     }
   ],
   "defaultImageId": "crisis-map"

@@ -1,0 +1,37 @@
+What Is Ethical AI?
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/what-is-ethical-ai/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai/commit/30a26ead1cb92258047dca8c4644673b8c830fb2
+
+paper-cover: Screen recording: What Is Ethical AI? research paper
+https://ethical-tech-colab.github.io/what-is-ethical-ai/
+Approved screen recording, played once at recorded speed and then held.
+
+responsible-ai-section: Screen recording: What Is Ethical AI? research paper
+https://ethical-tech-colab.github.io/what-is-ethical-ai/
+Approved screen recording, played once at recorded speed and then held.
+
+references: Screen recording: What Is Ethical AI? research paper
+https://ethical-tech-colab.github.io/what-is-ethical-ai/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai/commit/30a26ead1cb92258047dca8c4644673b8c830fb2
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai#readme
+
+Paper (REPORT.md) (2026-10-13): https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai/blob/main/REPORT.md
+
+Paper (PDF) (2026-10-13): https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai/blob/main/docs/pdf/What-Is-Ethical-AI-ETC-Report.pdf
+
+Credibility review (BACKLOG.md) (2026-10-13): https://github.com/Ethical-Tech-CoLab/what-is-ethical-ai/blob/main/BACKLOG.md
+
+Limit: A historical synthesis does not itself establish that a particular AI system is responsible.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

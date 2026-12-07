@@ -69,27 +69,27 @@
   "images": [
     {
       "id": "cost-calculator",
-      "src": ".portfolio/cost-calculator.webp",
-      "alt": "Interactive companion page titled Cost, speed, and energy per accepted task, with the research cut-off date, evidence-grade badges A, B and C, and the start of a calculator with input, output and reasoning token sliders.",
-      "caption": "The interactive companion frames model choice as cost per accepted task rather than advertised price, and labels each figure with its evidence grade.",
-      "credit": "Screenshot of the AI Models Research interactive page",
-      "source": "screenshot of docs/interactive/index.html"
+      "src": ".portfolio/pick-6ec9ccfaea449809e960.webp",
+      "alt": "The handbook introduction shows its research cut-off, scope and a right-hand table of contents.",
+      "caption": "The reader can check when the comparison was compiled and what the handbook covers.",
+      "credit": "Screen recording: AI Models Research",
+      "source": "https://ethical-tech-colab.github.io/AI-Models-Research/"
     },
     {
       "id": "request-cost",
-      "src": "assets/charts/fig4-illustrative-request-cost.png",
-      "alt": "Bar chart titled A 26-fold spread in nominal cost for the same request, showing per-request cost for eight models from $1.25 for Claude Fable 5 down to $0.048 for DeepSeek V4 Pro.",
-      "caption": "The same illustrative document-analysis job varies 26-fold in nominal cost across models; quality is not held constant and the data are provider-reported (Grade C).",
-      "credit": "Image from the AI-Models-Research repository",
-      "source": "repository file assets/charts/fig4-illustrative-request-cost.png"
+      "src": ".portfolio/pick-dfc7e8cfebb20d05a2f1.webp",
+      "alt": "The interactive comparison introduces cost, speed and energy per accepted task above a highlighted note.",
+      "caption": "The comparison asks what an accepted task costs, rather than comparing token prices alone.",
+      "credit": "Screen recording: AI Models Research",
+      "source": "https://ethical-tech-colab.github.io/AI-Models-Research/interactive/"
     },
     {
       "id": "energy-per-query",
-      "src": "assets/charts/fig5-energy-per-query.png",
-      "alt": "Bar chart titled Reasoning budget, not model size, drives energy per query, comparing a median 0.34 Wh representative query with a median 4.32 Wh query using 15 times the test-time tokens.",
-      "caption": "Analytical estimates show reasoning budget, not model size, dominating energy per query (Grade A; not measurements of a named service).",
-      "credit": "Image from the AI-Models-Research repository",
-      "source": "repository file assets/charts/fig5-energy-per-query.png"
+      "src": ".portfolio/pick-b0f0ed50097fcde7f87c.webp",
+      "alt": "A horizontal bar chart compares reported model results with human baselines across named benchmarks.",
+      "caption": "The chart keeps benchmark-specific results distinct instead of implying one universal performance score.",
+      "credit": "Screen recording: AI Models Research",
+      "source": "https://ethical-tech-colab.github.io/AI-Models-Research/interactive/"
     }
   ],
   "defaultImageId": "cost-calculator"

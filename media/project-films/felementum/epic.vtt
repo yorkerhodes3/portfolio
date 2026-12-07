@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.340
+Which supplier connects parts of a
+network that otherwise look independent?
+
+00:00:24.650 --> 00:00:27.966
+Felementum follows several
+tiers of suppliers in a
+
+00:00:27.966 --> 00:00:31.282
+graph that can be filtered,
+rotated and inspected.
+
+00:00:43.650 --> 00:00:48.898
+Selecting a node gives context to one
+supplier within the larger network.
+
+00:01:05.650 --> 00:01:08.471
+The dashboard connects
+the visible network
+
+00:01:08.471 --> 00:01:11.030
+to its distribution across categories.
+
+00:01:27.650 --> 00:01:32.635
+Zooming in separates neighboring
+suppliers that overlap in the overview.
+
+00:01:49.650 --> 00:01:53.313
+No real supplier data is
+shown, so concentration and
+
+00:01:53.313 --> 00:01:56.906
+exposure figures demonstrate
+the method rather than
+
+00:01:56.906 --> 00:02:00.361
+describe any company,
+and larger datasets must be
+
+00:02:00.361 --> 00:02:04.439
+downloaded to the browser
+(about 6 MB for the stress set).
+
+00:02:09.650 --> 00:02:13.096
+A prominent node in the
+example is not, on its
+
+00:02:13.096 --> 00:02:16.468
+own, evidence of a real
+supply-chain failure.
+
+00:02:27.650 --> 00:02:31.820
+Select a node, follow its neighbors,
+and check its underlying
+
+00:02:31.820 --> 00:02:35.318
+supplier record before
+interpreting its importance.

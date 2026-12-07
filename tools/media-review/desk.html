@@ -17,7 +17,8 @@ button:hover,.upload:hover{border-color:var(--accent)}button:disabled{opacity:.5
 @media(max-width:650px){.projects,.fields{grid-template-columns:1fr}.compare{gap:.45rem}.frame{padding:.4rem}.frame img{height:9rem}.slots{gap:.3rem}.slots button{padding:.35rem}.slots img{height:3rem}}
 </style></head><body>
 <header><p class="k">Portfolio workshop / Local only</p><h1>Media desk</h1>
-<p>Compare screenshots, animated WebP and GIFs, try them in the three gallery slots, then hand your picks to Copilot. Nothing here publishes.</p></header>
+<p>Compare screenshots, animated WebP and GIFs and choose which gallery slots to update. Slots you skip keep their existing artwork. Nothing here publishes.</p>
+<p id="storage-mode" class="hint">Portable desk: this tab exports handoff files. Ask Copilot to open the project autosave window to save without downloading.</p></header>
 <main>
 <section class="panel" aria-labelledby="project-title"><p class="k">01 / Choose a project</p>
 <div class="projects"><label>Filter projects<input id="filter" type="search" placeholder="Title or project ID"></label>
@@ -38,12 +39,12 @@ button:hover,.upload:hover{border-color:var(--accent)}button:disabled{opacity:.5
 <section class="panel" aria-labelledby="record-title"><p class="k">03 / Describe this slot</p><h2 id="record-title">Picture record</h2>
 <div class="fields"><label>Alt text · what is visible<textarea id="alt" maxlength="300"></textarea></label><label>Caption · why it matters<textarea id="caption" maxlength="300"></textarea></label>
 <label>Credit · creator or owner<input id="credit" maxlength="200"></label><label>Source · page, paper, or recording<input id="source" maxlength="200"></label></div>
-<p class="hint">These fields go on the project record. The event placeholder itself stays uncluttered.</p></section>
+<p class="hint">These fields go on the project record. You can approve the pictures first and leave new copy for Copilot to complete from the capture and project evidence.</p></section>
 <section class="panel" aria-labelledby="handoff-title"><p class="k">04 / Cowork</p><h2 id="handoff-title">Review handoff</h2>
 <label>Private note for your collaborator<textarea id="note" maxlength="1500" placeholder="Which shot works best? What should we check before using it?"></textarea></label>
-<label class="check"><input id="rights" type="checkbox">I reviewed the selected pictures, including all GIF frames, and approve their descriptions, credits, rights and privacy for this portfolio.</label>
+<label class="check"><input id="rights" type="checkbox">I approve these asset selections for the portfolio, including rights and privacy across all frames. Missing picture text must be completed before use.</label>
 <div class="actions"><button type="button" id="draft">Save draft for Copilot</button><button type="button" id="approve" class="primary">Export approved selection</button></div>
-<p id="progress" class="hint"></p><p class="hint">Save a separate handoff per project and give Copilot its file path. It includes this project's browser-added files. Keep it private; do not commit it. A download never changes the catalog.</p></section>
+<p id="progress" class="hint" aria-live="polite"></p><p class="hint" id="handoff-help">Save a separate handoff per project and give Copilot its file path. It includes this project's browser-added files. Keep it private; do not commit it. A download never changes the catalog.</p></section>
 </div></main><p id="message" role="status" aria-live="polite"></p>
 <script id="model" type="application/json">/* MEDIA_DESK_DATA */</script><script>/* MEDIA_DESK_APP */</script>
 </body></html>

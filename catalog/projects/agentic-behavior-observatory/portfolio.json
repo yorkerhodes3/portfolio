@@ -58,27 +58,27 @@
   "images": [
     {
       "id": "dashboard",
-      "src": ".portfolio/dashboard.webp",
-      "alt": "Observatory tab with an Analyze a repository URL field, axis filter chips, summary counts such as 22 repositories, 15 ETC projects and 42 model versions, and score cards for the observatory itself, microsoft/autogen and camel-ai/camel.",
-      "caption": "The dashboard: paste a repository URL to analyze it live, or filter the committed corpus by axis.",
-      "credit": "Screenshot of the Agentic Behavior Observatory site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-dcd9184a320e1ee820a0.webp",
+      "alt": "A repository input and Analyze button sit above filter chips, summary counts and colored score cards.",
+      "caption": "The overview connects a repository search to the collection available for comparison.",
+      "credit": "Screen recording: Agentic Behavior Observatory",
+      "source": "https://ethical-tech-colab.github.io/agentic-behavior-observatory/"
     },
     {
       "id": "corpus-cards",
-      "src": ".portfolio/corpus-cards.webp",
-      "alt": "Grid of repository cards including AgentTorch, PettingZoo, ercf, SDV, AI-Models-Research and Exodus, each with six axis bars and tags for the demographic dimensions and model versions found.",
-      "caption": "Each card sets a repository's six axis scores beside the demographic dimensions and model versions detected in it.",
-      "credit": "Screenshot of the Agentic Behavior Observatory site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-b1c15b84754446269f73.webp",
+      "alt": "A definitions page gives separate explanations for reinforcement behavior and reinforcement learning.",
+      "caption": "The glossary specifies what a label means before a reader interprets a score.",
+      "credit": "Screen recording: Agentic Behavior Observatory",
+      "source": "https://ethical-tech-colab.github.io/agentic-behavior-observatory/"
     },
     {
       "id": "limits",
-      "src": ".portfolio/limits.webp",
-      "alt": "Document excerpt card headed Limits worth stating, quoting the README that regular expressions match vocabulary, not meaning, which is why every signal links to its evidence.",
-      "caption": "The README states the method's main limit: signals detect vocabulary, so every score links back to its evidence.",
-      "credit": "Excerpt from the Agentic Behavior Observatory README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-fc7f80fbe19ddf336d61.webp",
+      "alt": "A grid of named repositories shows a different set of colored horizontal bars on each card.",
+      "caption": "The cards expose the individual scoring dimensions behind a repository comparison.",
+      "credit": "Screen recording: Agentic Behavior Observatory",
+      "source": "https://ethical-tech-colab.github.io/agentic-behavior-observatory/"
     }
   ],
   "defaultImageId": "dashboard"

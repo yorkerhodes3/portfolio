@@ -72,19 +72,19 @@
   "images": [
     {
       "id": "capture-client",
-      "src": ".portfolio/capture-client.webp",
-      "alt": "Turnstone capture screen with a dark camera panel reading 'Record an object from every side.', a fitness class of insufficient with score 0/100, and setup fields for subject, identifier, material sensitivity, scale reference and camera focus locking.",
-      "caption": "The offline capture client: guidance, scoring and object details such as material sensitivity and scale reference are gathered before the first frame.",
-      "credit": "Screenshot of the Turnstone site",
-      "source": "screenshot of web/capture.html"
+      "src": ".portfolio/pick-06e630c62447491d1052.webp",
+      "alt": "An empty capture canvas shows a circular zero-percent indicator beside a column of image-quality checks.",
+      "caption": "The starting view shows which checks need evidence before an object record can be assessed.",
+      "credit": "Screenshot: Turnstone",
+      "source": "https://ethical-tech-colab.github.io/turnstone/"
     },
     {
       "id": "quality-demo",
-      "src": ".portfolio/quality-demo.webp",
-      "alt": "Turnstone quality demo page stating 'This page measures capture quality from real pixels', with Run demo, Camera, Scale bar and Reset controls and a side panel explaining that the class is the worst dimension, never the average.",
-      "caption": "The quality demo explains each measurement and why a single weak dimension sets the record's class.",
-      "credit": "Screenshot of the Turnstone site",
-      "source": "screenshot of web/index.html"
+      "src": ".portfolio/pick-3180f1aa8a8444fb5e8b.webp",
+      "alt": "A sample surface fills a small square as the coverage ring and quality indicators begin to fill.",
+      "caption": "The example makes the difference between taking a photo and covering an object visible.",
+      "credit": "Screen recording: Turnstone",
+      "source": "https://ethical-tech-colab.github.io/turnstone/"
     },
     {
       "id": "capture-mat",

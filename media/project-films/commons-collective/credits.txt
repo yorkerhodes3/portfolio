@@ -1,0 +1,37 @@
+Commons Collective
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/commons-collective/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/commons-collective/commit/6de0faa59d112f0ffb7af8e9f5f0673cdd7f6898
+
+workshop-brief: Screen recording: Commons Collective
+https://ethical-tech-colab.github.io/commons-collective/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+proposed-club: Excerpt from the Commons Collective README
+README excerpt
+Approved still, not a recording of an interaction.
+
+funding-trials: Screen recording: Commons Collective
+https://ethical-tech-colab.github.io/commons-collective/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective/commit/6de0faa59d112f0ffb7af8e9f5f0673cdd7f6898
+
+README (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective#readme
+
+Source report (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective/blob/main/research/report.md
+
+Startup funding methods and trial results (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective/blob/main/agentic-model/STARTUP-FUNDING.md
+
+Focused first-draft paper (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective/blob/main/papers/commons-collective-paper-draft.md
+
+Evidence register (2026-09-20): https://github.com/Ethical-Tech-CoLab/commons-collective/blob/main/research/sources.json
+
+Limit: These are proposals and workshop material, not measured outcomes for a functioning bargaining institution.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

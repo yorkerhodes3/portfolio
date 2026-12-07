@@ -83,27 +83,27 @@
   "images": [
     {
       "id": "city-banner",
-      "src": "docs/images/banner.png",
-      "alt": "Banner of a dark 3D city model with neon-lit towers, a Ferris wheel, a pyramid and a stadium along a lit street grid, overlaid with the words 'Race condition' in large white type.",
-      "caption": "The upstream Race Condition 3D city simulation that the fork repurposes from a Las Vegas marathon into evacuation scenarios.",
-      "credit": "Image from the race-condition-mod repository",
-      "source": "repository file docs/images/banner.png"
+      "src": ".portfolio/pick-03004144f56dc2117009.webp",
+      "alt": "A dark overhead Las Vegas map sits beside a night-marathon plan card with a Run Simulation button.",
+      "caption": "The plan is visible before the model starts, providing a baseline for the run.",
+      "credit": "Screenshot: Race Condition: Evacuation Twin",
+      "source": "https://yorkerhodes3.github.io/race-condition-mod/"
     },
     {
       "id": "why-fork",
-      "src": ".portfolio/why-fork.webp",
-      "alt": "Document excerpt card headed 'Why this fork exists' quoting the README: the fork changes what the simulation is about — a marathon becomes an evacuation — without forking the engine's behaviour.",
-      "caption": "The fork's core design constraint: new scenarios are additive and leave the upstream engine and demo unchanged.",
-      "credit": "Excerpt from the Race Condition — Evacuation Twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-9e152aa49025af81500e.webp",
+      "alt": "Colored moving markers follow streets between 3D blocks beside a Simulation progress counter.",
+      "caption": "The running view shows a simulated event unfolding rather than a record of an actual crowd.",
+      "credit": "Screen recording: Race Condition: Evacuation Twin",
+      "source": "https://yorkerhodes3.github.io/race-condition-mod/"
     },
     {
       "id": "fidelity",
-      "src": ".portfolio/fidelity.webp",
-      "alt": "Document excerpt card headed 'Fidelity & ethics' quoting the README: zones, exits, evacuation corridors and all demographics are illustrative or synthetic, and building heights are hashed, not real storeys.",
-      "caption": "What is real (OpenStreetMap footprints) and what is illustrative is labeled for every scenario layer.",
-      "credit": "Excerpt from the Race Condition — Evacuation Twin README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-57eef3f1a1384e2fd7ee.webp",
+      "alt": "The map and marathon plan remain visible as the running indicator and color display change.",
+      "caption": "The transition connects the plan to its simulated execution.",
+      "credit": "Screen recording: Race Condition: Evacuation Twin",
+      "source": "https://yorkerhodes3.github.io/race-condition-mod/"
     }
   ],
   "defaultImageId": "city-banner"

@@ -1,0 +1,33 @@
+DUMBO District Digital Twin
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/dumbo-district-3d/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/dumbo-district-3d/commit/be41ddd3d29ca2e2d2dec20d1c69609d93ed8672
+
+twin-overview: Screen recording: DUMBO District Digital Twin
+https://ethical-tech-colab.github.io/dumbo-district-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+tree-fixtures: Screen recording: DUMBO District Digital Twin
+https://ethical-tech-colab.github.io/dumbo-district-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+control-document: Screen recording: DUMBO District Digital Twin; map © OpenStreetMap contributors
+https://ethical-tech-colab.github.io/dumbo-district-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-14): https://github.com/Ethical-Tech-CoLab/dumbo-district-3d/commit/be41ddd3d29ca2e2d2dec20d1c69609d93ed8672
+
+README (2026-08-14): https://github.com/Ethical-Tech-CoLab/dumbo-district-3d#readme
+
+Phase 1 implementation report (2026-08-14): https://github.com/Ethical-Tech-CoLab/dumbo-district-3d/blob/main/IMPLEMENTATION-REPORT.md
+
+Source register (2026-08-14): https://github.com/Ethical-Tech-CoLab/dumbo-district-3d/blob/main/DUMBO-SOURCE-REGISTER.md
+
+Limit: A modeled street and map are not a live record of present conditions.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

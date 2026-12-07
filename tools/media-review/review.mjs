@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { adoptPicture, mirrorPicture } from '../../src/lib/picture.mjs';
@@ -39,10 +39,70 @@ function imageMedia(p, im) {
     (!m.motion || m.motion === `${base}.motion.webp`), `Unexpected gallery media for ${p.id}/${im.id}`);
   return m;
 }
+function sourceRevision(p) {
+  const prefix = `https://github.com/${p.repo.toLowerCase()}/commit/`;
+  return [p.sourceCommit, ...p.evidence.links.map(e => e.url.toLowerCase()).filter(u => u.startsWith(prefix)).map(u => u.slice(prefix.length))]
+    .find(ref => typeof ref === 'string' && /^[a-f0-9]{40}$/i.test(ref));
+}
+function mirrorPath(p, im, file) {
+  if (existsSync(file)) return file;
+  const key = digest(JSON.stringify([p.repo, p.source, p.sourceVisibility, sourceRevision(p), im.src, imageMedia(p, im)]));
+  return join(work, 'retained', p.id, key, basename(file));
+}
+const mirrorFiles = m => [m.full, m.thumb, ...(m.motion ? [m.motion] : [])];
+class ReviewMediaUnavailable extends Error {}
+function requireMedia(ok, message) { if (!ok) throw new ReviewMediaUnavailable(message); }
+
+// Recover only the recorded asset, never a suggested replacement or a guessed URL.
+// Recovery is private until an explicit apply, even when the published mirror is missing.
+async function recoverGallery(p) {
+  for (const im of p.images) {
+    const m = imageMedia(p, im), missing = mirrorFiles(m).filter(f => !existsSync(mirrorPath(p, im, f)));
+    if (!missing.length) continue;
+    const old = [m.motion, m.full].find(f => f && existsSync(mirrorPath(p, im, f)) && (!missing.includes(m.motion) || f === m.motion));
+    let bytes;
+    if (old) bytes = readFileSync(mirrorPath(p, im, old));
+    else {
+      requireMedia(!/[:\\]/.test(im.src) && im.src.split('/').every(s => s && s !== '.' && s !== '..'), `Cannot recover ${p.id}/${im.id}: expected a recorded repository-relative source.`);
+      const privateSource = p.sourceVisibility === 'private';
+      requireMedia(!privateSource || /^\.portfolio\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|gif)$/.test(im.src), 'Private-source recovery requires an approved local image.');
+      const local = join('catalog', 'projects', p.id, im.src);
+      if (p.source !== 'upstream' && existsSync(local)) {
+        try { bytes = boundedRead(local, maxFile); } catch (cause) {
+          throw new ReviewMediaUnavailable(`Cannot read the recorded local image for ${p.id}/${im.id}: ${cause.message}`, { cause });
+        }
+      } else {
+        requireMedia(!privateSource, `Restore the approved local ${im.src} for ${p.id}; private repositories are never fetched.`);
+        const ref = sourceRevision(p);
+        requireMedia(ref && /^[\w.-]+\/[\w.-]+$/.test(p.repo), `No reviewed public revision for ${p.id}/${im.id}; restore its original locally.`);
+        const url = `https://raw.githubusercontent.com/${p.repo}/${ref}/${im.src.split('/').map(encodeURIComponent).join('/')}`;
+        try {
+          const response = await fetch(url, { credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(20000) });
+          insist(response.ok, `HTTP ${response.status}`);
+          const parts = []; let size = 0;
+          for await (const part of response.body) { size += part.length; insist(size <= maxFile, 'Recorded source exceeds the 16 MiB limit.'); parts.push(part); }
+          bytes = Buffer.concat(parts);
+        } catch (cause) {
+          throw new ReviewMediaUnavailable(`Cannot recover ${p.id}/${im.id} from its reviewed public revision: ${cause.message}`, { cause });
+        }
+      }
+    }
+    const rebuilt = await mirrorPicture(p.id, im.id, bytes).catch(cause => {
+      throw new ReviewMediaUnavailable(`Cannot decode the recorded image for ${p.id}/${im.id}: ${cause.message}`, { cause });
+    });
+    requireMedia(rebuilt.media.width === m.width && rebuilt.media.height === m.height, `Recovered ${p.id}/${im.id} dimensions differ from the approved picture.`);
+    requireMedia(!missing.includes(m.motion) || rebuilt.media.motionMs === m.motionMs, `Recovered ${p.id}/${im.id} timing differs from the approved animation.`);
+    const files = new Map(rebuilt.files);
+    writeBatch(missing.map(f => {
+      requireMedia(files.has(f), `Recorded source cannot restore ${f}; inspect it before continuing.`);
+      return [mirrorPath(p, im, f), files.get(f)];
+    }));
+  }
+}
 function galleryKey(p) {
   const assets = p.images.map(im => {
     const m = imageMedia(p, im);
-    return [digest(readFileSync(m.full)), m.motion && digest(readFileSync(m.motion))];
+    return [digest(readFileSync(mirrorPath(p, im, m.full))), m.motion && digest(readFileSync(mirrorPath(p, im, m.motion)))];
   });
   return digest(JSON.stringify([p.repo, p.source, p.sourceVisibility, p.images, p.defaultImageId, p.media, assets]));
 }
@@ -86,7 +146,7 @@ const candidateDir = (id, key) => join(work, 'candidates', id, key);
 function candidate(id, key) {
   insist(typeof key === 'string' && keyPattern.test(key), 'Invalid candidate ID.');
   const dir = candidateDir(id, key);
-  insist(existsSync(join(dir, 'candidate.json')), `Candidate ${key.slice(0, 12)} is missing for ${id}. Import it before applying.`);
+  requireMedia(existsSync(join(dir, 'candidate.json')), `Candidate ${key.slice(0, 12)} is missing for ${id}. Import it before applying.`);
   const c = json(join(dir, 'candidate.json'));
   insist(formats.includes(c.format), 'Unsupported candidate format.');
   const path = `candidates/${id}/${key}`;
@@ -147,42 +207,91 @@ export async function stageCapturePair(session, p, number, source, png, webp, st
 function cleanReview(input, p) {
   insist(input.version === 1 && input.project === p.id && ['draft', 'approved'].includes(input.status), 'Not a version 1 media-desk review.');
   insist(input.base === galleryKey(p), 'Stale gallery: the approved pictures changed. Rebuild the desk and review against the current images.');
-  insist(Array.isArray(input.slots) && input.slots.length === 3 && p.images.some(im => im.id === input.defaultImageId), 'Choose three slots and a valid default.');
+  const provided = input.slots ?? [], defaultImageId = input.defaultImageId ?? p.defaultImageId;
+  insist(Array.isArray(provided) && provided.length <= 3 && p.images.some(im => im.id === defaultImageId), 'Choose existing slots and a valid default.');
+  const byId = new Map();
+  for (const s of provided) {
+    insist(s && p.images.some(im => im.id === s.id) && !byId.has(s.id), 'Unknown or repeated gallery slot ID.');
+    byId.set(s.id, s);
+  }
   const used = new Set();
-  const slots = input.slots.map((slot, i) => {
-    insist(slot.id === p.images[i].id, 'Gallery slot IDs or order changed.');
-    if (slot.pick !== null) {
-      insist(typeof slot.pick === 'string' && keyPattern.test(slot.pick) && !used.has(slot.pick), 'Choose distinct candidates for the three slots.');
-      used.add(slot.pick);
+  const slots = p.images.map(im => {
+    const slot = byId.get(im.id) || {}, pick = slot.pick ?? null;
+    if (pick !== null) {
+      insist(typeof pick === 'string' && keyPattern.test(pick) && !used.has(pick), 'Choose distinct candidates for the three slots.');
+      used.add(pick);
     }
-    return { id: slot.id, pick: slot.pick, alt: short(slot.alt, 300, 'alt text'), caption: short(slot.caption, 300, 'caption'),
-      credit: short(slot.credit, 200, 'credit'), source: short(slot.source, 200, 'source') };
+    const result = { id: im.id, pick };
+    for (const [field, max] of Object.entries({ alt: 300, caption: 300, credit: 200, source: 200 })) {
+      result[field] = short(slot[field] ?? '', max, field) || (!pick && im[field]) || '';
+    }
+    return result;
   });
-  return { version: 1, project: p.id, base: input.base, status: input.status, note: short(input.note, 1500, 'review note'), defaultImageId: input.defaultImageId, slots };
+  return { version: 1, project: p.id, base: input.base, status: input.status, note: short(input.note ?? '', 1500, 'review note'), defaultImageId, slots };
 }
-async function importReview(file) {
-  const input = JSON.parse(boundedRead(file, Math.ceil(maxUploads * 4 / 3) + 128 * 1024)), p = project(input.project);
+const needsText = review => review.slots.filter(s => s.alt.length < 10 || s.caption.length < 5 || s.credit.length < 2 || (s.pick && !s.source)).map(s => s.id);
+
+function selectedCandidate(id, slot) {
+  const c = candidate(id, slot.pick);
+  requireMedia(existsSync(join(work, c.original)), `Selected original is missing for ${id}/${slot.id}. Restore that candidate; it will not be silently substituted.`);
+  return c;
+}
+function resolvePicks(review, p) {
+  for (const slot of review.slots) if (slot.pick) {
+    const c = selectedCandidate(p.id, slot);
+    let identical;
+    for (const [field, max] of Object.entries({ alt: 300, caption: 300, credit: 200, source: 200 })) {
+      if (slot[field]) continue;
+      slot[field] = short(c[field] ?? '', max, field);
+      if (slot[field]) continue;
+      // Only reuse a different slot's description if these are actually the same image bytes.
+      identical ??= p.images.find(im => {
+        const m = imageMedia(p, im);
+        return [m.full, m.motion].filter(Boolean).some(f => digest(readFileSync(mirrorPath(p, im, f))) === slot.pick);
+      }) || {};
+      slot[field] = identical[field] || '';
+    }
+  }
+  return review;
+}
+export async function saveReview(input) {
+  const p = project(input.project);
+  await recoverGallery(p);
   const review = cleanReview(input, p), old = savedReview(p.id);
-  insist(input.revision === revision(old) || encode(old) === encode(review), 'A coworker saved a newer review. Reopen the desk before replacing it.');
-  insist(Array.isArray(input.uploads), 'Missing handoff uploads list.');
+  if ((input.revision ?? null) !== revision(old)) {
+    const known = old && review.slots.every(s => !s.pick || existsSync(join(candidateDir(p.id, s.pick), 'candidate.json')));
+    insist(known && encode(old) === encode(resolvePicks(review, p)), 'A coworker saved a newer review. Reopen the desk before replacing it.');
+  }
+  const uploads = input.uploads ?? [];
+  insist(Array.isArray(uploads), 'Invalid handoff uploads list.');
   let total = 0;
-  for (const upload of input.uploads) {
+  for (const upload of uploads) {
     insist(typeof upload.data === 'string' && upload.data.length <= Math.ceil(maxFile / 3) * 4, 'Invalid or oversized uploaded candidate.');
     const bytes = Buffer.from(upload.data, 'base64'); total += bytes.length;
     insist(total <= maxUploads && digest(bytes) === upload.key, 'Upload limit exceeded or candidate checksum mismatch.');
     await nominate(p.id, bytes, upload.name);
   }
-  for (const slot of review.slots) if (slot.pick) candidate(p.id, slot.pick);
+  resolvePicks(review, p);
   insist(galleryKey(project(p.id)) === review.base && revision(savedReview(p.id)) === revision(old), 'The gallery or shared review changed during import; reopen the desk.');
   writeBatch([[savedFile(p.id), encode(review)]]);
-  console.log(`Imported ${review.status} review for ${p.id} into the shared desk. No catalog files changed.`);
+  return { project: p.id, status: review.status, revision: revision(review), needsText: needsText(review) };
 }
 
 async function applyReview(id, apply) {
   const snapshot = json(snapshotFile), p = project(id, snapshot), saved = savedReview(id);
-  insist(saved, `No saved review for ${id}. Import the handoff first.`);
+  await recoverGallery(p);
+  const restore = im => mirrorFiles(imageMedia(p, im)).filter(f => !existsSync(f)).map(f => [f, readFileSync(mirrorPath(p, im, f))]);
+  if (!saved) {
+    const files = p.images.flatMap(restore);
+    console.log(`${id}: no queued selections; keep the current gallery. Missing approved files to restore: ${files.length}.`);
+    if (apply && files.length) {
+      insist(encode(project(id)) === encode(p) && !savedReview(id), 'Project or selection changed during recovery.');
+      writeBatch(files);
+    }
+    return;
+  }
   const review = cleanReview(saved, p);
-  if (apply) insist(review.status === 'approved', 'Draft only. The owner must export an approved selection before apply.');
+  if (apply) insist(review.status === 'approved', 'Draft only. The owner must approve the selection before apply.');
   insist(['draft', 'case-study'].includes(p.source), 'Upstream-maintained record: use the saved review to propose changes in the source repository. Local apply is disabled.');
   const dir = join('catalog', 'projects', id), recordFile = join(dir, 'portfolio.json'), record = json(recordFile);
   insist(record.id === id && record.repo === p.repo && record.sourceVisibility === p.sourceVisibility &&
@@ -195,7 +304,8 @@ async function applyReview(id, apply) {
       const refs = [...cited(p, old), ...cited({ ...p, evidence: record.evidence }, old)];
       insist(!refs.length, `${old.id} is cited as dated evidence (${refs[0]}). Keep it or review its evidence links separately; the desk will not overwrite the cited image.`);
       insist(slot.source, `${old.id}: record where the replacement came from.`);
-      const c = candidate(id, slot.pick), bytes = boundedRead(join(work, c.original), maxFile);
+      insist(!needsText(review).includes(slot.id), `Picture text is not ready for ${id}/${slot.id}. Complete it from the selected picture and project evidence before applying.`);
+      const c = selectedCandidate(id, slot), bytes = boundedRead(join(work, c.original), maxFile);
       insist(digest(bytes) === slot.pick, `Candidate changed after review: ${c.name}`);
       await inspectPicture(bytes);
       const adopted = await adoptPicture(bytes);
@@ -204,7 +314,11 @@ async function applyReview(id, apply) {
       media[old.id] = picture.media;
       writes.push([join(dir, next.src), adopted], ...picture.files);
       changes.push(`${old.id} <- ${c.name}${picture.media.motion ? ' (animated)' : ' (still)'}\n  ${slot.caption}\n  Credit: ${slot.credit}\n  Source: ${slot.source}`);
-    } else if (encode(old) !== encode(next)) changes.push(`${old.id}: update image description/credit`);
+    } else {
+      const restored = restore(old); writes.push(...restored);
+      if (restored.length) changes.push(`${old.id}: restore ${restored.length} missing approved file(s)`);
+      if (encode(old) !== encode(next)) changes.push(`${old.id}: update image description/credit`);
+    }
     images.push(next);
   }
   const nextRecord = { ...record, images, defaultImageId: review.defaultImageId };
@@ -221,38 +335,69 @@ async function applyReview(id, apply) {
   console.log('Applied locally. Run npm run build to preview. Nothing was committed or published.');
 }
 
-export function buildDesk() {
-  const projects = approvedProjects(json(snapshotFile)).sort(compareProjects).map(p => {
-    const base = galleryKey(p), saved = savedReview(p.id);
+export async function deskModel() {
+  const approved = approvedProjects().sort(compareProjects), projects = [];
+  for (const p of approved) {
+    const saved = savedReview(p.id);
+    let base;
+    try {
+      await recoverGallery(p);
+      base = galleryKey(p);
+      if (saved?.base === base) for (const s of saved.slots) if (s.pick) selectedCandidate(p.id, s);
+    } catch (error) {
+      if (!(error instanceof ReviewMediaUnavailable)) throw error;
+      console.warn(`Media desk: ${p.id} blocked: ${error.message}`);
+      projects.push({ id: p.id, title: p.title, summary: p.summary, saved, candidates: [], blocked: error.message });
+      continue;
+    }
     const dir = join(work, 'candidates', p.id);
     const candidates = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && keyPattern.test(d.name)).map(d => candidate(p.id, d.name)) : [];
-    return { id: p.id, title: p.title, summary: p.summary, authority: p.source, private: p.sourceVisibility === 'private', live: Boolean(publicDemo(p)), base,
+    projects.push({ id: p.id, title: p.title, summary: p.summary, authority: p.source, private: p.sourceVisibility === 'private', live: Boolean(publicDemo(p)), base,
       defaultImageId: p.defaultImageId, candidates, revision: revision(saved), saved: saved?.base === base ? saved : null, stale: Boolean(saved && saved.base !== base),
       images: p.images.map(im => {
         const m = imageMedia(p, im);
+        const url = file => `${relative(work, mirrorPath(p, im, file)).split(sep).join('/')}?v=${base.slice(0, 12)}`;
         return { id: im.id, alt: im.alt, caption: im.caption, credit: im.credit, source: im.source || '', cited: cited(p, im),
-          still: `../../${m.full}?v=${base.slice(0, 12)}`, motion: m.motion ? `../../${m.motion}?v=${base.slice(0, 12)}` : null };
-      }) };
-  });
+          still: url(m.full), motion: m.motion ? url(m.motion) : null };
+      }) });
+  }
+  return { projects, maxFile, maxUploads };
+}
+
+export async function buildDesk() {
+  const data = await deskModel();
   const template = readFileSync(new URL('desk.html', import.meta.url), 'utf8'), script = readFileSync(new URL('desk.js', import.meta.url), 'utf8');
   const styles = readFileSync(new URL('../../src/site/css/tokens.css', import.meta.url), 'utf8') + inlineFontFaces();
-  const model = JSON.stringify({ projects, maxFile, maxUploads }).replace(/</g, '\\u003c');
+  const model = JSON.stringify(data).replace(/</g, '\\u003c');
   const file = join(work, 'index.html');
   writeBatch([[file, template.replace('/* MEDIA_DESK_STYLE */', () => styles).replace('/* MEDIA_DESK_APP */', () => script).replace('/* MEDIA_DESK_DATA */', () => model)]]);
-  console.log(`Media desk: ${projects.length} projects\n${pathToFileURL(file).href}`);
+  console.log(`Media desk: ${data.projects.length} projects\n${pathToFileURL(file).href}`);
+  return file;
 }
 
 async function main() {
   const [command = 'open', arg, file, note, ...extra] = process.argv.slice(2);
-  if (command === 'open' && !arg) buildDesk();
+  if (command === 'open' && !arg) await buildDesk();
+  else if (command === 'session' && !file) {
+    if (arg) project(arg);
+    const { launchDesk } = await import('./session.mjs');
+    await launchDesk(arg);
+  } else if (command === 'queue' && !arg) {
+    const { projects } = await deskModel();
+    console.log(encode(projects.map(p => ({ project: p.id, status: p.blocked ? 'blocked' : p.stale ? 'stale' : p.saved?.status ?? 'keep-current',
+      ...(p.blocked ? { reason: p.blocked } : {}),
+      ...(p.saved ? { file: savedFile(p.id), defaultImageId: p.saved.defaultImageId, needsText: needsText(p.saved) } : {}) }))));
+  }
   else if (command === 'suggest' && file && (note === '--details' ? extra.length === 1 : !extra.length)) {
     const p = project(arg);
     const details = note === '--details' ? JSON.parse(boundedRead(extra[0], 16 * 1024)) : { note };
     const key = await nominate(p.id, boundedRead(file, maxFile), basename(file), details);
     console.log(`Staged for ${p.id} (not selected): ${candidateDir(p.id, key)}`);
-    buildDesk();
+    await buildDesk();
   } else if (command === 'import' && arg && !file) {
-    await importReview(arg); buildDesk();
+    const result = await saveReview(JSON.parse(boundedRead(arg, Math.ceil(maxUploads * 4 / 3) + 128 * 1024)));
+    console.log(`Imported ${result.status} review for ${result.project}. No catalog files changed.`);
+    await buildDesk();
   } else if (['plan', 'apply'].includes(command) && arg && !file) {
     if (command === 'plan') await applyReview(arg, false);
     else {
@@ -260,9 +405,9 @@ async function main() {
       mkdirSync(work, { recursive: true });
       writeFileSync(lock, String(process.pid), { flag: 'wx' });
       try { await applyReview(arg, true); } finally { unlinkSync(lock); }
-      buildDesk();
+      await buildDesk();
     }
-  } else throw new Error('Usage: npm run media:review -- [open | suggest <project> <file> ["why" | --details metadata.json] | import <handoff.json> | plan <project> | apply <project>]');
+  } else throw new Error('Usage: npm run media:review -- [session [project] | open | queue | suggest <project> <file> ["why" | --details metadata.json] | import <handoff.json> | plan <project> | apply <project>]');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(error => { console.error(`media:review: ${error.message}`); process.exitCode = 1; });

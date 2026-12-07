@@ -143,7 +143,7 @@ export async function startSession(context, queue, save, report = () => {}, sess
     nextTitle: queue[i + 1]?.title || '', nextCheckpoint: checkpoint });
   async function display(next, message, focus = false) {
     if (ended && next !== 'finished') return;
-    phase = next; note = message; const model = state(); report(model);
+    phase = next; note = message; const model = state(); await report(model);
     if (!control.isClosed()) {
       await control.evaluate(model => window.paint(model), model);
       if (focus && !control.isClosed()) await control.bringToFront();
@@ -259,29 +259,25 @@ async function main() {
   }
   const queue = queueFor(projects, args), session = randomUUID(), dir = sessionDir(session);
   mkdirSync(dir, { recursive: true });
-  const chrome = chromePath() || (process.platform === 'win32' ? [
-    join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
-    join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-  ].find(existsSync) : undefined);
   console.log(`Live media session: ${dir}\nGuest preview only. Alt+G or F8 = full PNG + 3-second animated WebP (up to ${maxEdge}px). Close the control room to finish.`);
-  const browser = await chromium.launch({ executablePath: chrome, headless: false });
+  const browser = await chromium.launch({ executablePath: chromePath(), headless: false });
   let studio;
   try {
     const context = await browser.newContext({ viewport: null, acceptDownloads: false });
     studio = await startSession(context, queue, async (...a) => {
       const receipt = await stageCapturePair(session, ...a);
       console.log(`Saved ${receipt.project} pair ${receipt.pair}: screenshot ${receipt.screenshot.slice(0, 12)}, animated WebP ${receipt.webp.slice(0, 12)}.`);
-    }, state => {
+    }, async state => {
       writeFileSync(join(dir, 'status.tmp'), JSON.stringify(state, null, 2) + '\n');
       renameSync(join(dir, 'status.tmp'), join(dir, 'status.json'));
       console.log(`${state.position}/${state.total} · ${state.id} · ${state.note}`);
-      if (state.phase === 'decision') buildDesk();
+      if (state.phase === 'decision') await buildDesk();
     }, session);
     const stopListening = listenForAnswers(dir, studio);
     const finish = () => { void studio.finish(); };
     process.once('SIGINT', finish);
     try { await studio.done; } finally { stopListening(); process.off('SIGINT', finish); }
-  } finally { await browser.close(); buildDesk(); }
+  } finally { await browser.close(); await buildDesk(); }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(error => { console.error(`media:live: ${error.message}`); process.exitCode = 1; });

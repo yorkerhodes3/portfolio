@@ -1,0 +1,37 @@
+AI Models Research
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/ai-models-research/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/AI-Models-Research/commit/379d7200009b35dc324e7f5ab226328b1b999eef
+
+cost-calculator: Screen recording: AI Models Research
+https://ethical-tech-colab.github.io/AI-Models-Research/
+Approved screen recording, played once at recorded speed and then held.
+
+request-cost: Screen recording: AI Models Research
+https://ethical-tech-colab.github.io/AI-Models-Research/interactive/
+Approved screen recording, played once at recorded speed and then held.
+
+energy-per-query: Screen recording: AI Models Research
+https://ethical-tech-colab.github.io/AI-Models-Research/interactive/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/AI-Models-Research/commit/379d7200009b35dc324e7f5ab226328b1b999eef
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/AI-Models-Research#readme
+
+Research methodology (2026-10-13): https://github.com/Ethical-Tech-CoLab/AI-Models-Research/blob/main/research-methodology.md
+
+Limitations (2026-10-13): https://github.com/Ethical-Tech-CoLab/AI-Models-Research/blob/main/limitations.md
+
+Research gaps (chapter 21) (2026-10-13): https://github.com/Ethical-Tech-CoLab/AI-Models-Research/blob/main/docs/21-research-gaps.md
+
+Limit: A benchmark result or listed price does not predict every deployment's performance or cost.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

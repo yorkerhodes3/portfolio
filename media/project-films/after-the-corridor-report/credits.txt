@@ -1,0 +1,49 @@
+After the Corridor
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+Christine Lumen: Student researcher
+
+Alana Robertson: Student researcher
+
+Melanie MacKew: Student researcher
+
+Carlos D. Ruiz: Student researcher
+
+India Clarke: Student researcher
+
+Yago Rocha: Student researcher
+
+Teresa Cantero: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/after-the-corridor-report/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/after-the-corridor-report/commit/9f425449e6e944d06179f3407f341f52f1545c16
+
+report-cover: Screen recording: After the Corridor research report
+https://ethical-tech-colab.github.io/after-the-corridor-report/
+Approved screen recording, played once at recorded speed and then held.
+
+financial-model: Screen recording: After the Corridor research report
+https://ethical-tech-colab.github.io/after-the-corridor-report/
+Approved screen recording, played once at recorded speed and then held.
+
+accountability: Screen recording: After the Corridor research report
+https://ethical-tech-colab.github.io/after-the-corridor-report/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/after-the-corridor-report/commit/9f425449e6e944d06179f3407f341f52f1545c16
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/after-the-corridor-report#readme
+
+Report (Markdown source) (2026-10-13): https://github.com/Ethical-Tech-CoLab/after-the-corridor-report/blob/main/REPORT.md
+
+Report (PDF) (2026-10-13): https://github.com/Ethical-Tech-CoLab/after-the-corridor-report/blob/main/docs/pdf/After-the-Corridor-ETC-Research-Report.pdf
+
+Limit: The proposed tools and index are not measured outcomes for a displaced community.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

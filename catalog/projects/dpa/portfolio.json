@@ -74,27 +74,27 @@
   "images": [
     {
       "id": "coverage-argument",
-      "src": ".portfolio/coverage-argument.webp",
-      "alt": "Document excerpt card titled 58 is worse than 28, quoting the README on why the Bura askos, scoring 58 and structurally uncovered, is less safe than the Getty Bronze, scoring 28 and well covered.",
-      "caption": "The system's core argument: a provenance score shown without its coverage class inverts.",
-      "credit": "Excerpt from the DPA README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-fcd4f36de3c679b09218.webp",
+      "alt": "A role selector and object selector sit beneath the heading One record, five lawful views.",
+      "caption": "The demo lets a reader choose whose view of a provenance record to inspect.",
+      "credit": "Screen recording: DPA: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/DPA/"
     },
     {
       "id": "one-record",
-      "src": ".portfolio/one-record.webp",
-      "alt": "Document excerpt card titled What DPA is, quoting the README that a passport is not a certificate of authenticity or a title deed but a single signed record with as many lawful views as there are roles.",
-      "caption": "What a passport is and is not: one signed record disclosed differently to each role.",
-      "credit": "Excerpt from the DPA README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-d922fb7d374e474b8a79.webp",
+      "alt": "The disclosure page lays out provenance and source-evidence fields under a heading about record-level disclosure.",
+      "caption": "The design attaches disclosure rules to the record rather than relying solely on what an interface hides.",
+      "credit": "Screen recording: DPA: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/DPA/disclosure/"
     },
     {
       "id": "what-is-real",
-      "src": ".portfolio/what-is-real.webp",
-      "alt": "Document excerpt card titled What is real and what is not, quoting the README that no live register was ever contacted and register checks run over committed fixtures.",
-      "caption": "The README's own statement of what the demonstration does not do.",
-      "credit": "Excerpt from the DPA README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-00669aa95d06f2ef1a14.webp",
+      "alt": "A brown vessel with numbered markers appears beside a reading panel about its neck and handle.",
+      "caption": "Selecting a part of the exhibit connects an object detail to its recorded description.",
+      "credit": "Screen recording: DPA: Digital Passport for Artworks",
+      "source": "https://ethical-tech-colab.github.io/DPA/exhibit/"
     }
   ],
   "defaultImageId": "coverage-argument"

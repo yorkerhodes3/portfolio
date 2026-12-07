@@ -1,0 +1,63 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:11.840
+How could an event attendee
+earn a ticket incentive
+
+00:00:11.840 --> 00:00:14.539
+without confusing a
+promise with a payment?
+
+00:00:24.650 --> 00:00:28.217
+The design separates purchase,
+quest completion,
+
+00:00:28.217 --> 00:00:31.493
+verification and
+settlement into four steps.
+
+00:00:43.650 --> 00:00:46.901
+The four steps explain
+how a proposed ticket
+
+00:00:46.901 --> 00:00:49.935
+incentive would be earned and recognized.
+
+00:01:05.650 --> 00:01:10.952
+The design compares alternatives rather
+than claiming that a payment was settled.
+
+00:01:27.650 --> 00:01:30.606
+The view distinguishes
+the attendee's action
+
+00:01:30.606 --> 00:01:33.298
+from the mechanism proposed for payment.
+
+00:01:49.650 --> 00:01:53.453
+Auth-then-capture is limited
+by card authorizations
+
+00:01:53.453 --> 00:01:57.329
+that expire in 2 to 7 days,
+charge-then-refund loses
+
+00:01:57.329 --> 00:02:01.205
+processing fees, and the
+most cost-efficient option,
+
+00:02:01.205 --> 00:02:05.812
+stablecoin escrow, requires
+crypto-native users or an on-ramp.
+
+00:02:09.650 --> 00:02:15.118
+The pages describe a payment design,
+not a completed financial transaction.
+
+00:02:27.650 --> 00:02:30.914
+Trace one example incentive
+through verification
+
+00:02:30.914 --> 00:02:34.244
+and compare the proposed
+settlement alternatives.

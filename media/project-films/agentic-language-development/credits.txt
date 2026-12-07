@@ -1,0 +1,39 @@
+Agentic Language Development
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/agentic-language-development/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/agentic-language-development/commit/feb68708333d2a1212bc7789480fa48e999ae643
+
+concept-site: Screen recording: Agentic Language Development
+https://ethical-tech-colab.github.io/agentic-language-development/
+Approved screen recording, played once at recorded speed and then held.
+
+research-book: Screen recording: Agentic Language Development
+https://ethical-tech-colab.github.io/agentic-language-development/
+Approved screen recording, played once at recorded speed and then held.
+
+manuscript: Screen recording: Agentic Language Development
+https://ethical-tech-colab.github.io/agentic-language-development/research-book.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/commit/feb68708333d2a1212bc7789480fa48e999ae643
+
+README (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development#readme
+
+Research manuscript (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/blob/main/RESEARCH.md
+
+Concept and rationale (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/blob/main/CONCEPT-IDEA.md
+
+Specification (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/blob/main/SPECIFICATION.md
+
+Ledger integrity design (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/blob/main/LEDGER-INTEGRITY-DESIGN.md
+
+Experiment notebook (2026-09-03): https://github.com/Ethical-Tech-CoLab/agentic-language-development/blob/main/EXPERIMENT-NOTEBOOK.md
+
+Limit: The research book describes a study design, not an observed emergence of language.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

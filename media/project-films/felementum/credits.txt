@@ -1,0 +1,33 @@
+Felementum
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/felementum/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/felementum/commit/bb23f6b6b1935ac4e9c97ebf2e7d6a6fe020220a
+
+graph: Screen recording: Felementum
+https://ethical-tech-colab.github.io/felementum/supply-chain-graph.html
+Approved screen recording, played once at recorded speed and then held.
+
+generator: Screen recording: Felementum
+https://ethical-tech-colab.github.io/felementum/supply-chain-graph.html
+Approved screen recording, played once at recorded speed and then held.
+
+landing: Screen recording: Felementum
+https://ethical-tech-colab.github.io/felementum/supply-chain-graph.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-15): https://github.com/Ethical-Tech-CoLab/felementum/commit/bb23f6b6b1935ac4e9c97ebf2e7d6a6fe020220a
+
+README (2026-11-15): https://github.com/Ethical-Tech-CoLab/felementum#readme
+
+End-to-end test suite (2026-11-15): https://github.com/Ethical-Tech-CoLab/felementum/blob/main/tests/e2e/README-E2E.md
+
+Synthetic data guide (2026-11-15): https://github.com/Ethical-Tech-CoLab/felementum/blob/main/docs/SYNTHETIC_DATA_GUIDE.md
+
+Limit: A prominent node in the example is not, on its own, evidence of a real supply-chain failure.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

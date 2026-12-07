@@ -1,0 +1,37 @@
+Avatar Impact Stories — Many Voices
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Shiran Mlamdovsky Somech: Contributor
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/avatar-impact-stories/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/Avatar-Impact-Stories/commit/adef8013bf5fe8516c590e4cdb4f13978f178bbf
+
+start-screen: Screen recording: Avatar Impact Stories: Many Voices
+https://ethical-tech-colab.github.io/Avatar-Impact-Stories/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+how-it-was-made: Screen recording: Avatar Impact Stories: Many Voices
+https://ethical-tech-colab.github.io/Avatar-Impact-Stories/index.html
+Approved screen recording, played once at recorded speed and then held.
+
+crowd-backdrop: Screen recording: Avatar Impact Stories: Many Voices
+https://ethical-tech-colab.github.io/Avatar-Impact-Stories/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-09-15): https://github.com/Ethical-Tech-CoLab/Avatar-Impact-Stories/commit/adef8013bf5fe8516c590e4cdb4f13978f178bbf
+
+README (2026-09-15): https://github.com/Ethical-Tech-CoLab/Avatar-Impact-Stories#readme
+
+How this was made (provenance page) (2026-09-15): https://github.com/Ethical-Tech-CoLab/Avatar-Impact-Stories/blob/main/about.html
+
+Kiosk regression suite (2026-09-15): https://github.com/Ethical-Tech-CoLab/Avatar-Impact-Stories/blob/main/tools/test_kiosk.py
+
+Limit: A generated portrait is not the survivor's likeness. This film does not reproduce or invent anybody's testimony.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

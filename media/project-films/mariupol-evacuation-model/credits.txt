@@ -1,0 +1,41 @@
+Humanitarian Corridors Under Siege: Mariupol 2022
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Christine Lumen: Original author
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/mariupol-evacuation-model/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/commit/47af9d5decd9502a1084cc5958c0ee5b0e175e05
+
+severity-timeline: Screen recording: Humanitarian Corridors Under Siege: Mariupol 2022
+https://ethical-tech-colab.github.io/mariupol-evacuation-model/
+Approved screen recording, played once at recorded speed and then held.
+
+decision-matrix: Screen recording: Humanitarian Corridors Under Siege: Mariupol 2022
+https://ethical-tech-colab.github.io/mariupol-evacuation-model/
+Approved screen recording, played once at recorded speed and then held.
+
+sensitivity: Screen recording: Mariupol 2022 research project; damage assessment credited on screen to UNOSAT
+https://ethical-tech-colab.github.io/mariupol-evacuation-model/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/commit/47af9d5decd9502a1084cc5958c0ee5b0e175e05
+
+README (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model#readme
+
+Research report (plain language) (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/blob/main/Mariupol-Severity-Model-Paper.md
+
+Methodology (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/blob/main/docs/METHODOLOGY.md
+
+Peer review (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/blob/main/PEER-REVIEW.md
+
+Sensitivity analysis script (2026-07-26): https://github.com/Ethical-Tech-CoLab/mariupol-evacuation-model/blob/main/docs/sensitivity.js
+
+Limit: The 2022 case is retrospective. The model is not a present-day map or operational guidance.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

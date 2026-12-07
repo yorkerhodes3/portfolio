@@ -93,6 +93,7 @@ test('Alt+G and F8 capture a full PNG and detailed 1600px animated WebP, pausing
     assert.deepEqual([publishedMotion.width, publishedMotion.height, gallery.motionMs, publishedMotion.loop], [1600, 788, 3000, 0]);
     for (const [next, width, height, expected] of [['browsing', 400, 300, [400, 300]], ['decision', 900, 1800, [800, 1600]]]) {
       await demo.setViewportSize({ width, height });
+      await demo.waitForFunction(([w,h]) => innerWidth === w && innerHeight === h, [width,height]);
       await demo.keyboard.press('F8'); await phase('recording'); await phase(next);
       const m = await sharp(readFileSync(join(files, receipts.at(-1).webp, 'original.webp'))).metadata();
       assert.deepEqual([m.width, m.height], expected);

@@ -99,11 +99,11 @@
     },
     {
       "id": "uncertainty-excerpt",
-      "src": ".portfolio/uncertainty-excerpt.webp",
-      "alt": "Document excerpt card headed 'What the pipeline does' quoting the README on 90% rank bands from 10,000 seeded Monte-Carlo re-scorings and lower-confidence flags.",
-      "caption": "Every scored country ships with a rank band and a confidence flag, so scores are read in tiers.",
-      "credit": "Excerpt from the FLSRI README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-ce96bf32301020645920.webp",
+      "alt": "The About the index page separates what the index is, how it is built and the data it uses.",
+      "caption": "The methodology explains why structural risk is not a count of people in forced labor.",
+      "credit": "Screen recording: Forced Labor Structural Risk Index",
+      "source": "https://ethical-tech-colab.github.io/forced-labor-structural-risk-index/pages/about.html"
     }
   ],
   "defaultImageId": "risk-map"

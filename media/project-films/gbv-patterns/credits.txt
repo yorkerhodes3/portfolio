@@ -1,0 +1,49 @@
+GBV Patterns
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+Taina Bien-Aimé: Contributor
+
+Nora Hennick: Contributor
+
+Giorgia Piantanida: Contributor
+
+Catherine Hidalgo Jara: Contributor
+
+Mia: Contributor
+
+Elly: Contributor
+
+https://yorkerhodes3.github.io/portfolio/p/gbv-patterns/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/GBV-patterns/commit/9e38644a5cb43111246f789209efb73e95d0bfbf
+
+home: Screen recording: GBV Patterns, Coalition Against Trafficking in Women
+https://ethical-tech-colab.github.io/GBV-patterns/
+Approved screen recording, played once at recorded speed and then held.
+
+about-catw: Screen recording: GBV Patterns, Coalition Against Trafficking in Women
+https://ethical-tech-colab.github.io/GBV-patterns/game.html
+Approved screen recording, played once at recorded speed and then held.
+
+the-gap: Screen recording: GBV Patterns, Coalition Against Trafficking in Women
+https://ethical-tech-colab.github.io/GBV-patterns/sex-trade.html
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-20): https://github.com/Ethical-Tech-CoLab/GBV-patterns/commit/9e38644a5cb43111246f789209efb73e95d0bfbf
+
+README (2026-11-20): https://github.com/Ethical-Tech-CoLab/GBV-patterns#readme
+
+Presenter walkthrough (2026-11-20): https://github.com/Ethical-Tech-CoLab/GBV-patterns/blob/main/WALKTHROUGH.md
+
+Invisible Men New York collection protocol (2026-11-20): https://github.com/Ethical-Tech-CoLab/GBV-patterns/blob/main/analysis/INVISIBLE_MEN_NY_PROTOCOL.md
+
+Backlog of unbuilt work (2026-11-20): https://github.com/Ethical-Tech-CoLab/GBV-patterns/blob/main/BACKLOG.md
+
+Limit: An advocacy argument and a statistical comparison are different kinds of evidence.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -65,27 +65,27 @@
   "images": [
     {
       "id": "lenovo-rack",
-      "src": "docs/lenovo-rack.png",
-      "alt": "Lenovo AI Rack teardown at stage 00 showing a closed 42U cabinet, a rack elevation with GPU node 4 marked at risk, a power panel, a bill of materials with flagged parts in red, risk signals and teardown stage controls.",
-      "caption": "The featured Lenovo rack teardown: bill of materials, power budget and red highlights on the parts an external risk signal names.",
-      "credit": "Image from the teardown-3D repository",
-      "source": "repository file docs/lenovo-rack.png"
+      "src": ".portfolio/pick-2015d768a3b17b7e1cb6.webp",
+      "alt": "A closed black rack stands at the center of the teardown viewer, with its component list on the left.",
+      "caption": "The assembled rack is the reference point for the later exploded views.",
+      "credit": "Screen recording: Lenovo AI Rack Teardown",
+      "source": "https://yorkerhodes3.github.io/teardown-3D/"
     },
     {
       "id": "bee",
-      "src": "docs/bee.gif",
-      "alt": "Mellis HB-7 robotic bee simulator with an exploded abdomen in the centre and surrounding panels for wing beat, power, leg servos, flight, assemblies and subsystems.",
-      "caption": "An example from the upstream skill: a fictional robotic bee built as a take-apart simulator with live instrument panels.",
-      "credit": "Image from the teardown-3D repository (upstream elvarofficial/teardown example)",
-      "source": "repository file docs/bee.gif"
+      "src": ".portfolio/pick-54d5d2be475e2bc4d157.webp",
+      "alt": "The Components stage highlights red parts inside a translucent outline of the rack assembly.",
+      "caption": "Isolating a part makes its position visible without hiding the assembly it belongs to.",
+      "credit": "Screen recording: Lenovo AI Rack Teardown",
+      "source": "https://yorkerhodes3.github.io/teardown-3D/"
     },
     {
       "id": "scorpion",
-      "src": "docs/scorpion.gif",
-      "alt": "Telson SC-8 robotic scorpion simulator standing in the centre, with panels for gait, tail strike, leg servos, claw grip, assemblies and an operation log.",
-      "caption": "Another upstream example: every panel reads the machine's own numbers, and the page tours itself when left alone.",
-      "credit": "Image from the teardown-3D repository (upstream elvarofficial/teardown example)",
-      "source": "repository file docs/scorpion.gif"
+      "src": ".portfolio/pick-bed932414918c78eeefc.webp",
+      "alt": "The Lid off stage exposes the internal boards of a server sliding out of the rack.",
+      "caption": "Opening the model reveals components that cannot be seen in the exterior view.",
+      "credit": "Screen recording: Lenovo AI Rack Teardown",
+      "source": "https://yorkerhodes3.github.io/teardown-3D/"
     }
   ],
   "defaultImageId": "lenovo-rack"

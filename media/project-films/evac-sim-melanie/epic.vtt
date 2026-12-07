@@ -1,0 +1,63 @@
+WEBVTT
+
+00:00:08.650 --> 00:00:13.001
+How does information move through a
+synthetic community after a warning?
+
+00:00:24.650 --> 00:00:28.202
+The student model separates
+a narrative guide from the
+
+00:00:28.202 --> 00:00:31.560
+network of agents and their
+simulated interactions.
+
+00:00:43.650 --> 00:00:47.031
+The starting model gives
+the reader a reference
+
+00:00:47.031 --> 00:00:50.061
+before information
+spreads between agents.
+
+00:01:05.650 --> 00:01:08.797
+The links make interactions
+in the synthetic
+
+00:01:08.797 --> 00:01:11.664
+community visible as the run progresses.
+
+00:01:27.650 --> 00:01:32.375
+The guide links a narrative step
+to its representation in the model.
+
+00:01:49.650 --> 00:01:53.570
+Because transitions are
+probabilistic, a single run shows
+
+00:01:53.570 --> 00:01:57.692
+little and results need multi-run
+comparison; some outcomes,
+
+00:01:57.692 --> 00:02:01.747
+such as cars equalising vulnerability,
+follow directly from
+
+00:02:01.747 --> 00:02:05.599
+the parameter table rather
+than emerging from the model.
+
+00:02:09.650 --> 00:02:12.700
+A model of information spread is not an
+
+00:02:12.700 --> 00:02:16.512
+observation of how a real
+community will respond.
+
+00:02:27.650 --> 00:02:30.924
+Repeat a synthetic run
+with one information
+
+00:02:30.924 --> 00:02:34.868
+assumption changed and
+compare the network response.

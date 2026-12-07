@@ -1,0 +1,41 @@
+Manhattan Bridge Digital Twin
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Built
+
+https://yorkerhodes3.github.io/portfolio/p/manhattan-bridge-3d/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/commit/e5ddb9b14eb1fb31c69135e6c0ca11cc015b428f
+
+main-tower: Screen recording: Manhattan Bridge Digital Twin
+https://ethical-tech-colab.github.io/manhattan-bridge-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+photo-review: Screen recording: Manhattan Bridge Digital Twin
+https://ethical-tech-colab.github.io/manhattan-bridge-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+deck-underside: Screen recording: Manhattan Bridge Digital Twin
+https://ethical-tech-colab.github.io/manhattan-bridge-3d/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/commit/e5ddb9b14eb1fb31c69135e6c0ca11cc015b428f
+
+README (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d#readme
+
+Geometry control (source of truth) (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/GEOMETRY-CONTROL.md
+
+Source register (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/SOURCE-REGISTER.md
+
+Confidence model (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/CONFIDENCE-MODEL.md
+
+FOIL records request (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/FOIL-REQUEST.md
+
+Validation report (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/tests/validation_report.json
+
+How to design a sibling bridge (2026-08-15): https://github.com/Ethical-Tech-CoLab/manhattan-bridge-3d/blob/main/HOW-TO-DESIGN.md
+
+Limit: The model is for review and study, not a substitute for an engineering survey or condition inspection.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -1,0 +1,37 @@
+Evacuation Simulator
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Melanie MacKew: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/evac-sim-melanie/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/Evac-Sim-Melanie/commit/bf67959de2fda7e2c6ce454165719f4baae08120
+
+guide-cycle: Screen recording: Evacuation Simulator student prototype
+https://ethical-tech-colab.github.io/Evac-Sim-Melanie/
+Approved screen recording, played once at recorded speed and then held.
+
+corridor-blocking: Screen recording: Evacuation Simulator student prototype
+https://ethical-tech-colab.github.io/Evac-Sim-Melanie/
+Approved screen recording, played once at recorded speed and then held.
+
+neighbour-influence: Screen recording: Evacuation Simulator student prototype
+https://ethical-tech-colab.github.io/Evac-Sim-Melanie/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-07-23): https://github.com/Ethical-Tech-CoLab/Evac-Sim-Melanie/commit/bf67959de2fda7e2c6ce454165719f4baae08120
+
+README (2026-07-23): https://github.com/Ethical-Tech-CoLab/Evac-Sim-Melanie#readme
+
+Research report (EvacSim-Paper.md) (2026-07-23): https://github.com/Ethical-Tech-CoLab/Evac-Sim-Melanie/blob/main/EvacSim-Paper.md
+
+Peer review (2026-07-23): https://github.com/Ethical-Tech-CoLab/Evac-Sim-Melanie/blob/main/PEER-REVIEW.md
+
+Limit: A model of information spread is not an observation of how a real community will respond.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -1,0 +1,37 @@
+Energy Cyber Society
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/energy-cyber-society/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/energy-cyber-society/commit/b0afd93982fd9d849cacb2106945f5c703d7253d
+
+town: Screen recording: Energy Cyber Society
+https://ethical-tech-colab.github.io/energy-cyber-society/
+Approved screen recording, played once at recorded speed and then held.
+
+gazette: Screen recording: Energy Cyber Society
+https://ethical-tech-colab.github.io/energy-cyber-society/
+Approved screen recording, played once at recorded speed and then held.
+
+topology: Screen recording: Energy Cyber Society
+https://ethical-tech-colab.github.io/energy-cyber-society/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-11-24): https://github.com/Ethical-Tech-CoLab/energy-cyber-society/commit/b0afd93982fd9d849cacb2106945f5c703d7253d
+
+README (2026-11-24): https://github.com/Ethical-Tech-CoLab/energy-cyber-society#readme
+
+Rules (39) (2026-11-24): https://github.com/Ethical-Tech-CoLab/energy-cyber-society/blob/main/RULES.md
+
+Intelligence analysis procedure (2026-11-24): https://github.com/Ethical-Tech-CoLab/energy-cyber-society/blob/main/INTELLIGENCE_ANALYSIS.md
+
+Critical peer review (2026-11-24): https://github.com/Ethical-Tech-CoLab/energy-cyber-society/blob/main/REVIEW.md
+
+Limit: An agent-written briefing is not independent confirmation that an incident occurred.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

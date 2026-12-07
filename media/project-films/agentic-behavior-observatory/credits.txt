@@ -1,0 +1,33 @@
+Agentic Behavior Observatory
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/agentic-behavior-observatory/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/agentic-behavior-observatory/commit/9b3c6e1a97cdce7ae5ab43909726a5a8dd41ba73
+
+dashboard: Screen recording: Agentic Behavior Observatory
+https://ethical-tech-colab.github.io/agentic-behavior-observatory/
+Approved screen recording, played once at recorded speed and then held.
+
+corpus-cards: Screen recording: Agentic Behavior Observatory
+https://ethical-tech-colab.github.io/agentic-behavior-observatory/
+Approved screen recording, played once at recorded speed and then held.
+
+limits: Screen recording: Agentic Behavior Observatory
+https://ethical-tech-colab.github.io/agentic-behavior-observatory/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/agentic-behavior-observatory/commit/9b3c6e1a97cdce7ae5ab43909726a5a8dd41ba73
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/agentic-behavior-observatory#readme
+
+Self-analysis report (2026-10-13): https://github.com/Ethical-Tech-CoLab/agentic-behavior-observatory/blob/main/data/reports/Ethical-Tech-CoLab__agentic-behavior-observatory.md
+
+Limit: The scores describe the observable repository evidence, not the real-world behavior of every system.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

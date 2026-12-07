@@ -72,27 +72,27 @@
   "images": [
     {
       "id": "monte-carlo",
-      "src": ".portfolio/monte-carlo.webp",
-      "alt": "Bar chart titled 'A million green tests can miss an out-of-profile bug': million_legacy 0 of 1,000,000 detected, expanded_faithful 25,005 of 100,000, rare_tail_faithful 96 of 200,000, and three expanded variants at 0 of 100,000.",
-      "caption": "Detection counts across the six seeded campaigns: only test worlds that include the dangerous input and model the mechanism faithfully find the failure.",
-      "credit": "Chart from the ariane-501-blind-spot-lab repository",
-      "source": "repository file results/monte_carlo.svg"
+      "src": ".portfolio/pick-152aea24de29a92a13c5.webp",
+      "alt": "A slider for a conversion example appears beside a red Navigation lost result in the browser lab.",
+      "caption": "The example lets a learner inspect a failed assumption separately from the size of a test suite.",
+      "credit": "Screen recording: The 37-Second Blind Spot",
+      "source": "https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/demo.html"
     },
     {
       "id": "detection-readiness",
-      "src": ".portfolio/detection-readiness.webp",
-      "alt": "Grid titled 'What has to be true for a failure to become actionable?' with rows such as No overflow exposure and Packet-only oracle, columns E, L, F, O, B, R, A, and Detect, 95% and Block outcome cells marked 1 or 0.",
-      "caption": "The prerequisite experiment removes one test-process condition at a time to show which are needed for detection, a 95% discovery target and a modeled response.",
-      "credit": "Chart from the ariane-501-blind-spot-lab repository",
-      "source": "repository file results/detection_readiness.svg"
+      "src": ".portfolio/pick-e4166e444bc086b0fcc3.webp",
+      "alt": "The project introduction pairs The 37-Second Blind Spot title with a large 64-to-16 conversion panel.",
+      "caption": "The opening identifies the conversion at the center of the historical case study.",
+      "credit": "Screen recording: The 37-Second Blind Spot",
+      "source": "https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/index.html"
     },
     {
       "id": "detection-probability",
-      "src": ".portfolio/detection-probability.webp",
-      "alt": "Line chart titled 'More tests help only when exposure is nonzero' plotting probability of at least one detection against test budget on a log scale for p = 0.25, 0.0005, 1e-06 and a flat line for p = 0.",
-      "caption": "Analytic detection probability by test budget: when exposure is zero, no budget is large enough.",
-      "credit": "Chart from the ariane-501-blind-spot-lab repository",
-      "source": "repository file results/detection_probability.svg"
+      "src": ".portfolio/pick-932804c45123719aa460.webp",
+      "alt": "A detection-probability result and controls appear beside the question When does more testing help?",
+      "caption": "The percentage belongs to a chosen model of testing, not a guarantee that a real failure will be found.",
+      "credit": "Screen recording: The 37-Second Blind Spot",
+      "source": "https://ethical-tech-colab.github.io/ariane-501-blind-spot-lab/demo.html"
     }
   ],
   "defaultImageId": "monte-carlo"

@@ -1,0 +1,37 @@
+Cyber Dictionary
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/cyber-dictionary/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/cyber-dictionary/commit/176036b9a929735d3b134a29102d4c4432d67521
+
+dictionary-shelves: Screen recording: Cyber Dictionary
+https://ethical-tech-colab.github.io/cyber-dictionary/
+Approved screen recording, played once at recorded speed and then held.
+
+library-page: Screen recording: Cyber Dictionary
+https://ethical-tech-colab.github.io/cyber-dictionary/
+Approved screen recording, played once at recorded speed and then held.
+
+case-studies: Screen recording: Cyber Dictionary
+https://ethical-tech-colab.github.io/cyber-dictionary/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/cyber-dictionary/commit/176036b9a929735d3b134a29102d4c4432d67521
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/cyber-dictionary#readme
+
+Volume I: The Cyber Dictionary (PDF) (2026-10-13): https://github.com/Ethical-Tech-CoLab/cyber-dictionary/blob/main/book/dictionary/cyber-dictionary.pdf
+
+Volume II: The Database Library (PDF) (2026-10-13): https://github.com/Ethical-Tech-CoLab/cyber-dictionary/blob/main/book/library/database-library.pdf
+
+Link check results (2026-10-13): https://github.com/Ethical-Tech-CoLab/cyber-dictionary/blob/main/link-status.json
+
+Limit: A glossary definition is a starting point for understanding, not a security assessment.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

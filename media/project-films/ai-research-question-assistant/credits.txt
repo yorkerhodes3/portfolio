@@ -1,0 +1,57 @@
+AI-Powered Assistance in Formulating Research Questions
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Advisor/Prof
+
+Nathaniel Fossella: Student researcher
+
+Alexa Shamie: Student researcher
+
+Kirsten Co: Student researcher
+
+Taylor Badt: Student researcher
+
+Amanda Lindsey: Student researcher
+
+Grace Driscoll: Student researcher
+
+Mohagani Townsend: Student researcher
+
+Pegi Bracaj: Student researcher
+
+Vedant Jain: Student researcher
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/ai-research-question-assistant/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/commit/5052adde3a2f4a52999da768f31f2d7922075a53
+
+landing: Screen recording: AI-Powered Assistance in Formulating Research Questions
+https://ethical-tech-colab.github.io/ai-research-question-assistant/
+Approved screen recording, played once at recorded speed and then held.
+
+five-mechanisms: Screen recording: AI-Powered Assistance in Formulating Research Questions
+https://ethical-tech-colab.github.io/ai-research-question-assistant/
+Approved screen recording, played once at recorded speed and then held.
+
+guardrails: Screen recording: AI-Powered Assistance in Formulating Research Questions
+https://ethical-tech-colab.github.io/ai-research-question-assistant/
+Approved screen recording, played once at recorded speed and then held.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/commit/5052adde3a2f4a52999da768f31f2d7922075a53
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant#readme
+
+Full paper (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/blob/main/docs/paper.md
+
+Research report (plain-language) (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/blob/main/ResearchQuestions-Paper.md
+
+Peer review (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/blob/main/PEER-REVIEW.md
+
+Researcher prompt (2026-10-13): https://github.com/Ethical-Tech-CoLab/ai-research-question-assistant/blob/main/docs/researcher-prompt.md
+
+Limit: An assistant's plausible suggestion is neither a verified research gap nor a supported conclusion.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

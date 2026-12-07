@@ -1,0 +1,39 @@
+Diplomatic Simulator
+
+Field Notes / 90-second Reel and 180-second Epic
+
+Yorke E. Rhodes III: Co-built
+
+Carolina Moron: Student researcher
+
+https://yorkerhodes3.github.io/portfolio/p/diplomatic-simulator/
+
+Reviewed revision: https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/commit/cf2bfdd9ee71d657f7b761e5132d3afcba6d5298
+
+session-dashboard: Screenshot: Diplomatic Simulator
+https://ethical-tech-colab.github.io/diplomatic-simulator/dashboard.html
+Approved still, not a recording of an interaction.
+
+scenario-library: Screen recording: Diplomatic Simulator
+https://ethical-tech-colab.github.io/diplomatic-simulator/live.html
+Approved screen recording, played once at recorded speed and then held.
+
+session-report: Screenshot of the Diplomatic Simulator site
+screenshot of diplomacy-session-report.html
+Approved still, not a recording of an interaction.
+
+Latest commit (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/commit/cf2bfdd9ee71d657f7b761e5132d3afcba6d5298
+
+README (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator#readme
+
+Research report (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/blob/main/DiplomaticSimulator-Paper.md
+
+Peer review (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/blob/main/PEER-REVIEW.md
+
+Mixed-model run findings (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/blob/main/sim/analysis/mixed-model/findings.md
+
+Settleability analysis (2026-10-13): https://github.com/Ethical-Tech-CoLab/diplomatic-simulator/blob/main/sim/analysis/settleability.md
+
+Limit: The parties and scores belong to a simulation, not an assessment of an actual diplomatic agreement.
+
+Editorial questions and narration are not quotations. Stock synthetic narrator: Kitten TTS Nano 0.8 int8, voice 3. Original procedural Field Notes score. Fonts: Bebas Neue, Space Mono and Inter, SIL Open Font License. No interview recordings.

@@ -10,6 +10,8 @@ import sharp from 'sharp';
 import { mirrorPicture } from '../src/lib/picture.mjs';
 import { chromePath } from '../src/build/capture.mjs';
 import { renderShowcase } from '../src/build/showcase.mjs';
+import { deskModel } from '../tools/media-review/review.mjs';
+import { connectDesk } from '../tools/media-review/session.mjs';
 
 const root = resolve(import.meta.dirname, '..'), cli = join(root, 'tools/media-review/review.mjs');
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -148,5 +150,116 @@ test('invalid handoffs, changed candidates, cited evidence and upstream records 
   writeFileSync(f.path('.work/media-review/candidates/example', key, 'original.gif'), f.frames[0]);
   assert.throws(() => f.run('apply', 'example'), /changed after review/);
   submit(f.review('other')); assert.throws(() => f.run('apply', 'other'), /Upstream-maintained/);
+  rmSync(f.path('.work/media-review/candidates/example', key, 'original.gif'));
+  const queue = JSON.parse(f.run('queue'));
+  assert.match(queue.find(p => p.project === 'example').reason, /Selected original is missing/);
+  assert.equal(queue.find(p => p.project === 'other').status, 'approved', 'one missing pick does not block other reviews');
   assert.ok(readFileSync(f.path('catalog/snapshot.json')).equals(original));
+});
+
+test('connected desk autosaves per project, queues approvals with unfinished copy, and resumes without a download', async t => {
+  const f = await fixture(t), before = readFileSync(f.path('catalog/snapshot.json')), cwd = process.cwd();
+  f.run('open');
+  const browser = await chromium.launch({ executablePath: chromePath() });
+  try {
+    process.chdir(f.path());
+    const page = await browser.newPage({ offline: true });
+    const downloads = [], errors = [];
+    page.on('download', d => downloads.push(d.suggestedFilename())); page.on('pageerror', e => errors.push(e.message));
+    await connectDesk(page, f.desk);
+    await page.goto(pathToFileURL(f.desk).href + '#example');
+    await page.locator('body[data-storage="project"] #editor:not([hidden])').waitFor();
+    const select = page.getByRole('combobox', { name: 'Project', exact: true });
+    const file = f.path('.work/media-review/reviews/example.json');
+    await page.getByRole('button', { name: /Slot 2 .*choice/i }).click();
+    await page.getByLabel('Add screenshots or animations').setInputFiles({ name: 'take.gif', mimeType: 'image/gif', buffer: f.gif });
+    await page.locator('.candidate').filter({ hasText: 'take.gif' }).getByRole('button', { name: 'Try in slot 2' }).click();
+    await page.getByLabel(/Private note/).fill('Finish the copy together at pickup.');
+    await select.selectOption('other');
+    await page.waitForFunction(() => [...document.querySelector('#project').options].some(o => o.value === 'example' && o.text.endsWith('· draft')));
+    const draft = read(file);
+    assert.equal(draft.status, 'draft'); assert.equal(draft.note, 'Finish the copy together at pickup.');
+    assert.equal(draft.slots[1].pick, createHash('sha256').update(f.gif).digest('hex'));
+    assert.ok(!existsSync(f.path('.work/media-review/reviews/other.json')), 'visiting a project does not queue it');
+    await select.selectOption('example');
+    await page.getByRole('button', { name: 'Approve for batch' }).click();
+    assert.match(await page.getByRole('status').textContent(), /Confirm rights/);
+    assert.equal(read(file).status, 'draft');
+    await page.getByLabel(/Private note/).fill('Review the picture copy at pickup.');
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Approve for batch' }).click();
+    await page.waitForFunction(() => document.querySelector('#progress').textContent.includes('Approved selection queued'));
+    const queue = JSON.parse(f.run('queue'));
+    assert.deepEqual(queue.find(p => p.project === 'example').needsText, ['choice']);
+    assert.equal(read(file).status, 'approved', 'the pending draft does not supersede the approval');
+    assert.equal(queue.find(p => p.project === 'other').status, 'keep-current');
+    assert.throws(() => f.run('apply', 'example'), /where the replacement came from|text is not ready/);
+    await page.reload();
+    await page.locator('body[data-storage="project"] #editor:not([hidden])').waitFor();
+    assert.equal(await page.getByLabel(/Private note/).inputValue(), 'Review the picture copy at pickup.');
+    assert.match(await page.locator('.candidate').innerText(), /take.gif[\s\S]*In slot 2/);
+    await page.getByLabel(/Private note/).fill('Changed after approval');
+    await page.waitForFunction(() => document.querySelector('#progress').textContent.startsWith('Draft saved'));
+    assert.equal(read(file).status, 'draft', 'editing revokes approval without affecting other projects');
+    write(file, { ...read(file), note: 'Newer note saved by a collaborator.' });
+    await page.getByLabel(/Private note/).fill('An edit from the older window');
+    await page.waitForFunction(() => document.querySelector('#progress').textContent.includes('newer review'));
+    assert.equal(read(file).note, 'Newer note saved by a collaborator.');
+    await select.selectOption('other');
+    page.once('dialog', dialog => dialog.accept());
+    await page.reload();
+    await page.locator('body[data-storage="project"] #editor:not([hidden])').waitFor();
+    assert.equal(await select.inputValue(), 'other', 'reload resumes the active project');
+    assert.deepEqual(downloads, []); assert.deepEqual(errors, []);
+    assert.ok(readFileSync(f.path('catalog/snapshot.json')).equals(before));
+  } finally { await browser.close(); process.chdir(cwd); }
+});
+
+test('sparse selections keep existing assets, metadata, order and default and never substitute a missing pick', async t => {
+  const f = await fixture(t);
+  writeFileSync(f.path('animated.gif'), f.gif);
+  write(f.path('details.json'), { alt: 'Two animated color states.', caption: 'An animation of the two states.', source: 'Reviewed source recording', credit: 'Fixture artist' });
+  f.run('suggest', 'example', f.path('animated.gif'), '--details', f.path('details.json'));
+  const p = f.model().projects.find(p => p.id === 'example'), key = p.candidates[0].key;
+  const handoff = { version: 1, project: p.id, status: 'approved', base: p.base, slots: [{ id: 'result', pick: key }, { id: 'overview', alt: '' }] };
+  write(f.path('sparse.json'), handoff); f.run('import', f.path('sparse.json')); f.run('import', f.path('sparse.json'));
+  const saved = read(f.path('.work/media-review/reviews/example.json'));
+  assert.equal(saved.defaultImageId, f.record.defaultImageId); assert.deepEqual(saved.slots.map(s => s.pick), [null, null, key]);
+  assert.equal(saved.slots[2].credit, 'Fixture artist');
+  f.run('apply', 'example'); const next = f.snap().projects[0];
+  assert.deepEqual(next.images.slice(0, 2), f.record.images.slice(0, 2)); assert.deepEqual(next.media.choice, f.snapshot.projects[0].media.choice);
+  const bad = { ...f.review('example'), slots: [{ id: 'result', pick: '0'.repeat(64) }] };
+  write(f.path('missing.json'), bad); assert.throws(() => f.run('import', f.path('missing.json')), /Candidate .* is missing/);
+});
+
+test('retained artwork resolves from the old mirror, local project, then the pinned public project; never fetch a private case', async t => {
+  const f = await fixture(t), cwd = process.cwd(), p = f.snap().projects[0], snap = f.snap();
+  const rev = 'a'.repeat(40);
+  p.evidence.links.push({ label: 'Latest commit', url: `https://github.com/${p.repo}/commit/${rev}`, date: '2026-03-01' });
+  snap.projects[0] = p; write(f.path('catalog/snapshot.json'), snap);
+  const orig = f.path('catalog/projects/example/.portfolio'), originalBytes = readFileSync(join(orig, 'result.webp'));
+  const originalFull = readFileSync(f.path(p.media.result.full));
+  rmSync(f.path(p.media.overview.thumb));  // full mirror is still available
+  for (const id of ['choice', 'result']) for (const k of ['full', 'thumb']) rmSync(f.path(p.media[id][k]));
+  rmSync(join(orig, 'result.webp'));      // only this one needs the public repo
+  const fetcher = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, `https://raw.githubusercontent.com/${p.repo}/${rev}/.portfolio/result.webp`);
+    assert.equal(options.credentials, 'omit'); assert.equal(options.redirect, 'error');
+    return new Response(originalBytes);
+  });
+  try {
+    process.chdir(f.path()); const model = await deskModel();
+    assert.ok(model.projects.find(row => row.id === p.id).images[2].still.startsWith('retained/'));
+    assert.equal(fetcher.mock.callCount(), 1);
+    assert.ok(!existsSync(f.path(p.media.result.full)), 'reviewing caches privately; it does not change the gallery');
+    assert.match(f.run('plan', 'example'), /keep the current gallery/);
+    f.run('apply', 'example'); assert.ok(readFileSync(f.path(p.media.result.full)).equals(originalFull));
+    assert.deepEqual(f.snap(), snap);
+    p.source = 'case-study'; p.sourceVisibility = 'private'; write(f.path('catalog/snapshot.json'), snap);
+    const d = read(f.path('catalog/dispositions.json')); d.caseStudies[p.repo] = 'Approved local case study'; write(f.path('catalog/dispositions.json'), d);
+    rmSync(f.path(p.media.result.full)); rmSync(f.path(p.media.result.thumb));
+    const blocked = (await deskModel()).projects.find(row => row.id === p.id);
+    assert.match(blocked.blocked, /private repositories are never fetched/);
+    assert.equal(fetcher.mock.callCount(), 1);
+  } finally { process.chdir(cwd); }
 });

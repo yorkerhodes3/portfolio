@@ -12,7 +12,10 @@ import { token } from '../lib/github.mjs';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.geojson': 'application/json', '.csv': 'text/csv', '.txt': 'text/plain', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon', '.md': 'text/markdown', '.pdf': 'application/pdf', '.mp4': 'video/mp4' };
 export const contentType = p => TYPES[extname(p).toLowerCase()] || 'application/octet-stream';
-export const chromePath = () => process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(existsSync);
+export const chromePath = () => process.env.CHROME_PATH || (process.platform === 'win32' ? [
+  join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+  join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+] : ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']).find(existsSync);
 
 // ---- npm CDN shim -------------------------------------------------------------------------
 const NPM_CACHE = '.work/npm';

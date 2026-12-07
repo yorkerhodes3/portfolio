@@ -67,27 +67,27 @@
   "images": [
     {
       "id": "missing-joint",
-      "src": ".portfolio/missing-joint.webp",
-      "alt": "Diagram of Google SAM, ERC-8004 and ERC-8226 as three boxes with a question mark between SAM and ERC-8004, above a gap panel where a network identity and an on-chain identity are joined only by a dashed line labelled nothing binds these.",
-      "caption": "The missing joint: network identity and on-chain identity are not bound, so on-chain trust cannot gate mesh traffic. SATM's binding closes that gap.",
-      "credit": "Image from the sovereign-agent-trust-mesh repository",
-      "source": "repository file site/assets/diagrams/missing-joint.svg"
+      "src": ".portfolio/pick-3cf8c40afd8d6f5969dc.webp",
+      "alt": "A white overview page asks how agents can trust one another above a table comparing three standards.",
+      "caption": "The introduction separates the ability to exchange messages from the authority to act.",
+      "credit": "Screen recording: Sovereign Agent Trust Mesh",
+      "source": "https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/index.html"
     },
     {
       "id": "binding",
-      "src": ".portfolio/binding.webp",
-      "alt": "Diagram of one canonical binding document listing agentRegistry, agentId, agentWallet, peerId, sidecarKey, meshId, nonce and expiry, signed by both the libp2p host key and the ERC-8004 agentWallet via EIP-712.",
-      "caption": "The Agent Mesh Binding is signed by two keys; forging one requires both, and neither claim alone proves anything.",
-      "credit": "Image from the sovereign-agent-trust-mesh repository",
-      "source": "repository file site/assets/diagrams/binding.svg"
+      "src": ".portfolio/pick-006417dd963c47c9b87f.webp",
+      "alt": "The evidence page lists automated-test counts above a table of claims and what each test demonstrates.",
+      "caption": "The table connects specific project claims to tests rather than implying general trustworthiness.",
+      "credit": "Screen recording: Sovereign Agent Trust Mesh",
+      "source": "https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/evidence.html"
     },
     {
       "id": "revocation",
-      "src": ".portfolio/revocation.webp",
-      "alt": "Four-step diagram: an agent's NFT is sold, ERC-8004 clears agentWallet, the broker's reconciler re-reads it and check B7 fails, and access is revoked; a panel notes this is verified by an automated test against a live chain.",
-      "caption": "Selling an agent revokes its mesh access with no SATM-specific logic, verified by a live-chain test; an RPC outage revokes nothing.",
-      "credit": "Image from the sovereign-agent-trust-mesh repository",
-      "source": "repository file site/assets/diagrams/revocation.svg"
+      "src": ".portfolio/pick-3a78ac905e4178ecb38f.webp",
+      "alt": "A two-column table headed What must fail, and where pairs failure cases with their expected point of rejection.",
+      "caption": "The architecture describes where checks belong when trust conditions are not met.",
+      "credit": "Screen recording: Sovereign Agent Trust Mesh",
+      "source": "https://yorkerhodes3.github.io/sovereign-agent-trust-mesh/architecture.html"
     }
   ],
   "defaultImageId": "missing-joint"

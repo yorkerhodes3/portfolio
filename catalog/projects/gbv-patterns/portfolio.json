@@ -90,27 +90,27 @@
   "images": [
     {
       "id": "home",
-      "src": ".portfolio/home.webp",
-      "alt": "Dark home page titled Femicide in New York State over drifting silhouettes of women and men, calling on New York to be the first US state to codify femicide into law, with Ethical Tech CoLab and Coalition logos.",
-      "caption": "The platform's argument in one screen: femicide is counted elsewhere, and New York could be the first US state to name it in law.",
-      "credit": "Screenshot of the GBV Patterns site",
-      "source": "screenshot of docs/index.html"
+      "src": ".portfolio/pick-f737a1a7db9edf1fc720.webp",
+      "alt": "The title Femicide in New York State appears against a dark field of human-shaped figures.",
+      "caption": "The opening identifies the geographic scope of the advocacy project.",
+      "credit": "Screen recording: GBV Patterns, Coalition Against Trafficking in Women",
+      "source": "https://ethical-tech-colab.github.io/GBV-patterns/"
     },
     {
       "id": "about-catw",
-      "src": ".portfolio/about-catw.webp",
-      "alt": "About CATW page describing the Coalition Against Trafficking in Women's work since 1988 and three areas: advocating for strong laws, raising public awareness and supporting survivor leadership.",
-      "caption": "CATW, the partner behind the platform; the site describes itself as the data arm of CATW's argument for New York.",
-      "credit": "Screenshot of the GBV Patterns site",
-      "source": "screenshot of docs/about-catw.html"
+      "src": ".portfolio/pick-7ceecc1ec15302cfb7a8.webp",
+      "alt": "Simplified figures stand in a hazy space beneath the heading Learn their stories.",
+      "caption": "The exhibit invites visitors to approach the stories without using photographs of people harmed.",
+      "credit": "Screen recording: GBV Patterns, Coalition Against Trafficking in Women",
+      "source": "https://ethical-tech-colab.github.io/GBV-patterns/game.html"
     },
     {
       "id": "the-gap",
-      "src": ".portfolio/the-gap.webp",
-      "alt": "Document excerpt card headed GBV Patterns, quoting that a woman killed by a buyer, a pimp or a trafficker has no category to be counted in New York.",
-      "caption": "The gap the platform exists to make visible: these deaths are uncounted, which is not the same as zero.",
-      "credit": "Excerpt from the GBV Patterns README",
-      "source": "README excerpt"
+      "src": ".portfolio/pick-0f57065cca283f88d2c4.webp",
+      "alt": "A panel headed What the health record says places a bar comparison beside boxed findings.",
+      "caption": "The page attributes the figures to the health record and presents them as comparisons.",
+      "credit": "Screen recording: GBV Patterns, Coalition Against Trafficking in Women",
+      "source": "https://ethical-tech-colab.github.io/GBV-patterns/sex-trade.html"
     }
   ],
   "defaultImageId": "home"
