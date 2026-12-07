@@ -9,6 +9,7 @@ import { sceneKey, loadPicture } from './visuals.mjs';
 import { installStage } from './art.mjs';
 import { installFieldNotesRails } from './field-notes-rails.mjs';
 import { chromium } from 'playwright-core';
+import jsQR from 'jsqr';
 import sharp from 'sharp';
 
 test('both editorial cuts have distinct, unvoiced handles and all three demo/paper pairs',()=>{
@@ -57,6 +58,33 @@ test('individual MP4s match the published Missing Line masthead, source rail and
   }
   const longTitle=frame(join(root,'media','project-films','forced-labor-structural-risk-index','reel.mp4'),1.25);
   match(frame(reference,1.25),longTitle,[386,38,192,42],'a long project title must not shrink FIELD NOTES');
+});
+
+test('the shortened claim chapter alone carries the purple ETC code, with no closing credits chapter',()=>{
+  const dir=join(root,'media','project-films','dtsf'),receipt=json(join(dir,'film.json')),url=json(join(root,'config','site.json')).colabUrl;
+  assert.equal(receipt.claimUrl,url);
+  const sample=(file,t)=>encode(['-ss',String(t),'-i',file,'-an','-frames:v','1','-vf','scale=640:360:flags=area,format=rgba','-f','rawvideo','pipe:1']);
+  const decode=buf=>jsQR(new Uint8ClampedArray(buf.buffer,buf.byteOffset,buf.byteLength),640,360,{inversionAttempts:'dontInvert'});
+  for(const [cut,seconds] of [['reel',73],['epic',158]]){
+    const {chapters}=receipt.cuts[cut],limit=chapters.find(c=>c.id==='limit'),file=join(dir,cut+'.mp4');
+    assert.equal(chapters.at(-1).end,seconds);assert(!chapters.some(c=>c.id==='credits'));
+    assert.equal(limit.end-limit.start,9);assert.equal(chapters.at(-1).id,cut==='reel'?'limit':'next');
+    assert.equal(decode(sample(file,limit.start-.5)),null);
+    if(cut==='epic')assert.equal(decode(sample(file,limit.end+.5)),null);
+    const pixels=sample(file,limit.start+4.5),code=decode(pixels);
+    assert.equal(code?.data,url);
+    const {topLeftCorner:tl,bottomRightCorner:br}=code.location;
+    const cx=(tl.x+br.x)/2,cy=(tl.y+br.y)/2;
+    const purple=(x,y)=>{const i=4*(640*y+x);return Math.abs(pixels[i]-91)<35 && Math.abs(pixels[i+1]-33)<35 && Math.abs(pixels[i+2]-182)<35;};
+    let letters=0;
+    for(let y=Math.round(cy)-6;y<=Math.round(cy)+6;y++)for(let x=Math.round(cx)-10;x<=Math.round(cx)+10;x++)if(purple(x,y))letters++;
+    assert(letters>12,'the white center must retain visible violet ETC lettering after encoding');
+    const header=encode(['-ss','1','-i',file,'-an','-frames:v','1','-vf','crop=82:28:308:42,format=gray','-f','rawvideo','pipe:1']);
+    const marked=x=>Array.from({length:28},(_,y)=>header[y*82+x]>80).some(Boolean);
+    const columns=Array.from({length:82},(_,x)=>x).filter(marked).map(x=>308+x);
+    const lastLetter=columns.filter(x=>x<354).at(-1),divider=columns.find(x=>x>=354);
+    assert(lastLetter && divider>=372 && divider<=374 && divider-lastLetter>=21,'expected one extra Space Mono space before the masthead divider');
+  }
 });
 
 test('replacing one reviewed visual or take invalidates just the scenes that draw it in either cut',()=>{

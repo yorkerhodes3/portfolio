@@ -15,7 +15,8 @@ export function installFieldNotesRails() {
     function rail(id,tone,light=false,series='THE MISSING LINE'){
       const col=light?slate:muted,fg=light?ink:paper;
       mono('ETHICAL TECH COLAB',76,66,25,fg);
-      line(358,45,358,68,col,1.5);
+      const divider=358+c.measureText(' ').width;
+      line(divider,45,divider,68,col,1.5);
       const prefix='FIELD NOTES   /   ',label=prefix+series;
       c.font='22px Mono';
       if(c.measureText(label).width<=786)mono(label,390,66,22,col);

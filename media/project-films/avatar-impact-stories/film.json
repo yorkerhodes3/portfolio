@@ -1,12 +1,13 @@
 {
   "id": "avatar-impact-stories",
-  "key": "cabfe69686818ecea579af4118850ebf5a5faccc3c2965845cd33aea5b8a68e9",
+  "key": "a91881b0293547cffc52341eb4c94a4c4b0a25f2a6facfcb99b5e55256ebd1c7",
   "evidence": "03a609dde7806f1a5569fad9cdbc5483a430e4ff8c24d4950b0f68720c9b4417",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 9,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 17,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "a6026f312ee1d794830054958dcf9e974909513e6debcefb63fdd094797d1dde",
-    "reel.vtt": "d17b06f45814a065828ac0455fe97de4aa56fb15ea1aef17202552bd830ef91a",
-    "epic.mp4": "005216de2fbac67c0c3db2b07bf4a3970de56fcc283fc886b57d2fe2e4035113",
-    "epic.vtt": "23868b4e936faa60bce4a557c1e747d0cd8cfe42a30e25454978f4de4f1f36be",
-    "credits.txt": "0f8ac969191c909239ae9066c24ffb277666c63af1b101e01fb6ef830d8e5e90"
+    "reel.mp4": "9fc7e2c000697527dda55501a3124529fe701c9b1bb6d28361920cbddad6c753",
+    "reel.vtt": "b9a6bd88e04bcda761deb82c4ac000dc863631f37db4e48907e9540bc2ed605c",
+    "epic.mp4": "01f1fbcb8d78edd44e78c363b630d3fe7cadf437d4925ba16a9394953432c874",
+    "epic.vtt": "164a8ad259b3df90a6f55321f40055a5210c3bf46d61005fd315e7617cb43c52",
+    "credits.txt": "f148adcf2ca6927029181ef7ab91521b0cf632652de2512fe28a43ecec8539b7"
   }
 }

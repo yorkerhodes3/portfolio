@@ -1,12 +1,13 @@
 {
   "id": "mariupol-evacuation-model",
-  "key": "fc1003e91261d533cecdc79f4bd35e2d0aa0f8bc8f0a992af8c2c004469ef8d6",
+  "key": "9445f162e1c93893e49d8fe42b6423f23c583b77b6f388e33fd40d6ce34594de",
   "evidence": "19a73ef9eeb01428512aeaa0d0c6ca34c8bbc0a4bd983a621b2bdc16963ea2eb",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 9,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 17,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "441bff9541968f222b379c0317b12ae4c7a482c9bbdf5dfcb91f2100a473a266",
-    "reel.vtt": "2edda9500760262a7c35ee72286d7574658a6ff8207967e86e209ded6f1a8498",
-    "epic.mp4": "99560f73e7f2d3a83c84fb92de33b16cbd8ab38981c9a83a4ac21163e85b53e7",
-    "epic.vtt": "425584ce7d4f99160eb1df97a09b934ca842533b080f94b977cd7d983903bccc",
-    "credits.txt": "1ad75b3218e972aa290d5d7384d1b07e1a8387081ce6ccef2271805d245f16bb"
+    "reel.mp4": "b4130b40c9ceef131fdbb40c752b923445b4e5af4c002f71092322ce7bdf1813",
+    "reel.vtt": "fd57cff17b65c64cbb0c96d7a50080c0dbbadaf85e110c4841e7958988ecbda4",
+    "epic.mp4": "c9819b961e73dbaf353f97f79dca3a330960d057993a04bf324ff10c894a5774",
+    "epic.vtt": "de6b408bf6032cd94e36615b9e23241d276e00c1388313c490b9a29cd2c32d14",
+    "credits.txt": "4380d1d46c2f62b04222024282d10b6eb683f891c9911aed0c7a17b79c7640cf"
   }
 }

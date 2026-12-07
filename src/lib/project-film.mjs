@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-export const projectCuts = { reel: 90, epic: 180 };
+export const projectCuts = { reel: 73, epic: 158 };
 export const caseStudyStills = JSON.parse(readFileSync(new URL('../../config/film-case-studies.json', import.meta.url)));
 
 // A public case-study film is a reading of explicitly cleared published stills.

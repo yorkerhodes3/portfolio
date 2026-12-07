@@ -75,7 +75,7 @@ export function siteHeader(prefix, current, cutoff) {
 </div></header>`;
 }
 
-export function siteFooter(snapshot, prefix = '') {
+export function siteFooter(snapshot, colabUrl, prefix = '') {
   return `<footer class="site-foot"><div class="wrap">
   <div class="footer-grid">
     <div class="footer-identity">
@@ -96,7 +96,7 @@ export function siteFooter(snapshot, prefix = '') {
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a></li>
         <li><a href="https://github.com/yorkerhodes3">GitHub</a></li>
-        <li><a href="https://ethical-tech-colab.github.io/website/">Ethical Tech CoLab</a></li>
+        <li><a href="${esc(colabUrl)}">Ethical Tech CoLab</a></li>
       </ul>
     </nav>
   </div>

@@ -1,12 +1,13 @@
 {
   "id": "manhattan-bridge-noise-dumbo",
-  "key": "c7047d36e1184c83d5948be411e7eb5f6aad199f463193e2c89e5c1df03d88ee",
+  "key": "9920e6c56fa9f62c0bb7f093582b128faddc2bca506f08306bdbdf3e86b6e305",
   "evidence": "61f6fe626ea911696301b74e93107d2de665f30ebd705b719426b2560a85faba",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 11,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 19,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "2e0d63e413f72bad4d81012c8d54ca1e3282c17c460545d4459905cce8c5ead3",
+    "reel.mp4": "39340ec0bb4ae973ac946c13d489cf4ba899118cfc57f692dfd61353aba38840",
     "reel.vtt": "6929c1724d83206984e5dd4d1f4af159c45f53545924d5637528edd6aa54ddce",
-    "epic.mp4": "5e7a57febca7e48a02720c98100c9c44d60e441f74d11ee692354325b6487574",
-    "epic.vtt": "15479f2c34807f4a105caa7e71f5d3068bd1ce465eaa3692410366b2904b22d9",
-    "credits.txt": "58d9b5d77600ab63739974b230de4860961bf78aa294db5b4f19a5980b72f38e"
+    "epic.mp4": "ef723369ce055ff3df0a93475c4699af3151ff3f087480909afeb05d5255ee0b",
+    "epic.vtt": "62a9985f1e9f22fd13c65f35b6d6c2a2923fe53fdc941e21dc4ad514802d4092",
+    "credits.txt": "b596b7cb307ec77f448dc60a222f80d1823ef36d5f420bb2170d58e625abbaa6"
   }
 }

@@ -1,12 +1,13 @@
 {
   "id": "williamsburg-bridge-3d",
-  "key": "371a22837088e5ea33374d52d9f6d48aede19ec8920d27aac57bfe4cebf02894",
+  "key": "f60b655f053c1573d408ff719b69c70bd3cfc32195f4521e14823f1f71ac14c4",
   "evidence": "c150609d3cadeda7ec429ebefcf8cd0c98c5c609eae8036ca22bbce4328d880f",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 7,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 15,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "76e346d925eaf1008497fcff9a8d1bcfa3cc5f6b4773e29a40c8f978e2cdfcbd",
+    "reel.mp4": "b0d0119d8c1d5554d28efe6feaa0a6084c94496579c7b26d3bc1efae99187113",
     "reel.vtt": "a7e25ca20bf3bce4dce2e3c5c3c6916957b7abd4e4dd5a4a783b0f305f3db24d",
-    "epic.mp4": "5173ffd00d83d957ce6ef42578351c3726b16b62c93b53150db7991c1a6a4399",
-    "epic.vtt": "465e1fe7e08c501d17a320334ff759e13b891f55d4bd461d925c310ced5f1515",
-    "credits.txt": "54f140e36a925054382322c2e810ef808ed6123cc9cc8745337d695043567dc2"
+    "epic.mp4": "ce4b1389d189777edf643d1d1c457af9a1a1f64cfa131a53647c102fb5d9631c",
+    "epic.vtt": "6f63e762d82b22a6359360f9a35ad16cef5c74abf50c38a5b169be77dffc196b",
+    "credits.txt": "eafe142c896dc6a0c59b3c421134633c6d0eb07f4e72a49c23949a1178053455"
   }
 }

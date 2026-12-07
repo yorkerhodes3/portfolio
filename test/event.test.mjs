@@ -140,11 +140,15 @@ test('event page packages only selected, extant public-output files and defaults
   const configured = read(rootFile('config/showcase.json')).reels;
   assert.deepEqual(selectLineup(entries,'?reels=films').map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
   const commissioned = Object.keys(read(rootFile('config/project-film-edits.json'))).filter(id=>items.some(p=>p.id===id)).sort();
-  for (const [selector,seconds] of [['project-reels',90],['project-epics',180]]) {
+  for (const [selector,seconds,duration] of [['project-reels',73,'1:13'],['project-epics',158,'2:38']]) {
     const cuts=selectLineup(entries,`?reels=${selector}`);
     assert.deepEqual(cuts.map(c=>c.id).sort(),commissioned);
     assert.ok(cuts.every(c=>c.seconds===seconds && c.video.includes('/project-films/')));
-    for (const c of cuts) assert.ok(readFileSync(rootFile(`dist/p/${c.id}/index.html`),'utf8').includes(`?reels=${c.format}:${c.id}`));
+    assert.ok(html.includes(`${cuts.length}, ${duration} each`));
+    for (const c of cuts) {
+      const link=readFileSync(rootFile(`dist/p/${c.id}/index.html`),'utf8').split(`?reels=${c.format}:${c.id}">`)[1];
+      assert.ok(link?.split('</a>')[0].endsWith(`(${duration})`),`${c.id} ${c.format} link must state its actual runtime`);
+    }
   }
   for (const p of entries) for (const path of [p.video, p.captions, p.credits, ...(p.pictures || []).flatMap(i => [i.still, i.motion])].filter(Boolean)) {
     assert.ok(existsSync(resolve(rootFile('dist/showcase'), path)), `Missing published asset: ${path}`);

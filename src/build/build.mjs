@@ -156,7 +156,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>Download ${esc(d.title)}</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
 </div></section>
 </main>
-${siteFooter(snapshot)}
+${siteFooter(snapshot, site.colabUrl)}
 <script type="application/json" id="catalog-data">${JSON.stringify(catalogData).replace(/</g, '\\u003c')}</script>
 <script type="module" src="assets/js/catalog.js"></script>
 <script type="module">
@@ -217,7 +217,7 @@ ${siteHeader(prefix, 'work', snapshot.cutoff)}
     <article class="panel"><h2>Known limitation</h2><p>${esc(p.narrative.limitation)}</p></article>
   </section>
 </div></main>
-${siteFooter(snapshot, prefix)}
+${siteFooter(snapshot, site.colabUrl, prefix)}
 <script type="module" src="${prefix}assets/js/project.js"></script>
 </body></html>`;
 }
@@ -233,7 +233,7 @@ ${head({ title: `Not found · ${site.name}`, description: 'This page does not ex
 const out = (path, html) => { mkdirSync(join(DIST, path, '..'), { recursive: true }); writeFileSync(join(DIST, path), html); };
 const showcase = read('config/showcase.json');
 const features = buildFeatureCuts(showcase.epics, projects, DIST);
-const projectFilms = buildProjectCuts(read('config/project-film-edits.json'), projects, site.siteUrl, DIST);
+const projectFilms = buildProjectCuts(read('config/project-film-edits.json'), projects, site, DIST);
 out('index.html', dashboard(features, projectFilms.length > 0));
 out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showcase.reels, features, projectFilms, dist: DIST }));
 out('assets/js/showcase.js', showcaseScript());

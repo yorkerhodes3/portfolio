@@ -55,18 +55,18 @@ services (INFORM/ACAPS, ACLED,
 Tavily, GDELT, Anthropic), with
 fallbacks when keys are missing.
 
-00:02:09.650 --> 00:02:13.765
+00:02:09.650 --> 00:02:13.723
 Its gauges and assignment
 matrices are modeled comparisons,
 
-00:02:13.765 --> 00:02:17.126
+00:02:13.723 --> 00:02:17.050
 not field measurements
 or route recommendations.
 
-00:02:27.650 --> 00:02:31.111
+00:02:18.650 --> 00:02:22.111
 Trace one dashboard value
 back to its component
 
-00:02:31.111 --> 00:02:34.500
+00:02:22.111 --> 00:02:25.500
 model and check which
 assumptions it inherits.

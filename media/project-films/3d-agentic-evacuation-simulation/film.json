@@ -1,12 +1,13 @@
 {
   "id": "3d-agentic-evacuation-simulation",
-  "key": "8e97e70dc1a9f3b6ca9dd5077a236201fefd1b2a53ad11b8becd1d951cc32cb5",
+  "key": "bdc9fd26b1a257fca34e7f1de8cfc7f80b800da0041c87a26567f912e9ab78e7",
   "evidence": "16d0d4b23458b5b9c289c84c86067d2da31e876ca5c857a49938a7a9bc794fe9",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 9,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 17,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "43fec9d288e4d90595c0d30cf5a459829b316269f4be042c772d7311b5a366f5",
+    "reel.mp4": "910b95ccc965070dd46f9ffe2abb6f9fc04a5a979946165ab0ef4f1f543f51eb",
     "reel.vtt": "0cdfed7e5dd820b3634ede29b61fa7fe8043b86a022bc400021a882f8b7aa417",
-    "epic.mp4": "762da8e2e14aac7d15ceed6251dd13ffb9f8adf8fa2c65b3de4e1dec67c284e7",
-    "epic.vtt": "60b434ef9d7712ab7e45ae2a611dd47ebfe2455418ebb6071273730b069b0f40",
-    "credits.txt": "40fffe77479d869c0460f3764d2aec00373f9c851330769b8d84b20e9448a8a3"
+    "epic.mp4": "3f6298b975cee778da0e49a153e27c934ef333b9577039b5c241eead2ead1b24",
+    "epic.vtt": "7ef1e26aaf32d63883345c7361ed947d8c6761abf379bf12495f791881327895",
+    "credits.txt": "8eaf8a6dfbf8e83b62a0dda0fc577486de558b48edb17527d1491ac0a5590dd1"
   }
 }

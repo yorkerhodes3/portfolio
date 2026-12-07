@@ -5,6 +5,7 @@ import { selectLineup } from '../site/js/lineup.js';
 import { filmEvidence, projectCuts, sha256 } from '../lib/project-film.mjs';
 
 const distinctIds = ids => Array.isArray(ids) && ids.every(id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) && new Set(ids).size === ids.length;
+const runtime = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 function copyFilm(dir, filename, dist, captions = 'captions.vtt') {
   mkdirSync(join(dist, dir), { recursive: true });
@@ -36,18 +37,17 @@ export function buildFeatureCuts(definitions, projects, dist) {
 }
 
 export function featureLink(cut, player) {
-  const runtime = `${Math.floor(cut.seconds / 60)}:${String(cut.seconds % 60).padStart(2, '0')}`;
-  return `<a class="btn" href="${player}?reels=${cut.format}:${cut.id}">Play ${cut.format}: ${esc(cut.title)} (${runtime})</a>`;
+  return `<a class="btn" href="${player}?reels=${cut.format}:${cut.id}">Play ${cut.format}: ${esc(cut.title)} (${runtime(cut.seconds)})</a>`;
 }
 
-export function buildProjectCuts(briefs, projects, siteUrl, dist) {
+export function buildProjectCuts(briefs, projects, site, dist) {
   const cuts = [];
   for (const p of projects.filter(p => Object.hasOwn(briefs, p.id))) {
-    const evidence = filmEvidence(p, siteUrl);
+    const evidence = filmEvidence(p, site.siteUrl);
     if (!evidence) { console.warn(`showcase: withholding ${p.id} project films: evidence not cleared`); continue; }
     const dir = `media/project-films/${p.id}`, receipt = JSON.parse(readFileSync(join(dir, 'film.json'), 'utf8'));
-    if (receipt.id !== p.id || receipt.evidence !== sha256(JSON.stringify(evidence)) || receipt.caseStudy !== evidence.isCase) {
-      console.warn(`showcase: withholding stale project films for ${p.id}; re-render against its current public record`); continue;
+    if (receipt.id !== p.id || receipt.evidence !== sha256(JSON.stringify(evidence)) || receipt.caseStudy !== evidence.isCase || receipt.claimUrl !== site.colabUrl) {
+      console.warn(`showcase: withholding stale project films for ${p.id}; re-render against the current public record and CoLab URL`); continue;
     }
     for (const [format, seconds] of Object.entries(projectCuts)) {
       if (receipt.cuts[format]?.seconds !== seconds) throw new Error(`Wrong ${format} runtime for ${p.id}`);
@@ -100,14 +100,14 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     <p id="selection">Select a program and start the continuous loop.</p>
     <button id="start" class="btn primary" type="button" hidden>Start showcase</button>
     <p><a href="?reels=all">Entire portfolio (${items.length})</a>${filmCount ? ` · <a href="?reels=films">20-second excerpts (${filmCount})</a>` : ''} · <a href="${esc(site.siteUrl)}">Portfolio website (online)</a></p>
-    ${pairs.size ? `<p><a href="?reels=project-reels">Project reels (${pairs.size}, 1:30 each)</a> · <a href="?reels=project-epics">Project epics (${pairs.size}, 3:00 each)</a></p>` : ''}
+    ${pairs.size ? `<p><a href="?reels=project-reels">Project reels (${pairs.size}, ${runtime(projectCuts.reel)} each)</a> · <a href="?reels=project-epics">Project epics (${pairs.size}, ${runtime(projectCuts.epic)} each)</a></p>` : ''}
     ${features.map(cut => `<p>${featureLink(cut, './index.html')} · <a href="${esc(cut.credits)}">${esc(cut.title)} credits</a></p>`).join('')}
     ${filmCount ? '<p class="small">Edited excerpts: <i>The Missing Line</i>. <a href="../media/field-notes-credits.txt">Research, image and sound credits</a>.</p>' : ''}
     <details><summary>Build a program link</summary><p>Use <code>1-3</code> for a range, or comma-separated project IDs in your preferred order. Numbers start at 1.</p>
       <form action="./index.html" method="get"><label>Reels <input id="program-input" name="reels" value="all" required></label>
         <label><input type="checkbox" name="autoplay" value="1"> Start automatically even if the first item is a gallery</label>
         <button type="submit" class="btn sm">Open program</button></form>
-      <ol>${items.map(p => `<li><a href="?reels=${pairs.has(p.id)?'reel:':''}${p.id}">${esc(p.title)}</a>${pairs.has(p.id)?` · Reel (1:30) · <a href="?reels=epic:${p.id}">Epic (3:00)</a> · <a href="${esc(pairs.get(p.id).credits)}">Film credits</a>`:p.video?' · Film':''} <code>${p.id}</code></li>`).join('')}</ol>
+      <ol>${items.map(p => `<li><a href="?reels=${pairs.has(p.id)?'reel:':''}${p.id}">${esc(p.title)}</a>${pairs.has(p.id)?` · Reel (${runtime(projectCuts.reel)}) · <a href="?reels=epic:${p.id}">Epic (${runtime(projectCuts.epic)})</a> · <a href="${esc(pairs.get(p.id).credits)}">Film credits</a>`:p.video?' · Film':''} <code>${p.id}</code></li>`).join('')}</ol>
     </details>
     ${galleries.length ? `<details id="gallery-credits"><summary>Gallery credits</summary>${galleries.map(p => {
       const people = p.contribution.credits.map(c => c.name).join(', ');

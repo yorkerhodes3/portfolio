@@ -19,4 +19,6 @@ For **a Reel and an Epic per approved project**, use the [individual project fil
 
 Use the [original Field Notes rails](../../../tools/reel/field-notes-rails.mjs) on every encoded scene: ETHICAL TECH COLAB masthead, source and maker credits, and the per-frame scene ruler. Compare decoded dark and paper frames at the same fraction of a scene with *The Missing Line*; a matching poster or CSS player overlay is not a motion check.
 
+The individual project claim card lasts nine seconds. Keep the violet ETC QR in its lower-right content area and scan it from the encoded video at reduced size. Credit contributors on the rails and in the linked credit sheet; do not reinsert a separate end card.
+
 For a hands-on demo session, [queue the live capture room](../../../docs/DRAFTING.md#live-capture-with-copilot). The operator drives the guest page and presses Alt+G (or F8) for each PNG / animated WebP pair. Read the current checkpoint before relaying a “more” or “next” answer; a successful capture is a nomination, not approval to use it.

@@ -4,13 +4,13 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSy
 import { basename, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
+import jsQR from 'jsqr';
 import { chromePath } from '../../src/build/capture.mjs';
 import { filmEvidence, projectCuts, sha256 } from '../../src/lib/project-film.mjs';
 import { briefs, projectCredits, projectStory } from './project-story.mjs';
 import { filmFps, projectPlate, rulerImages, rulerTimeline, rulerTop, setupProjectStage } from './project-stage.mjs';
 import { cache, encode, ffprobe, info, json, root, run, save } from './lib.mjs';
 import { rate, writeWav, synth, stretch, level, timecode, captionSegments, score } from './audio.mjs';
-import { timeline } from './edit.mjs';
 
 const output=join(cache,'project-films'), source=json(join(root,'catalog/snapshot.json')).projects, site=json(join(root,'config/site.json'));
 const [action,...ids]=process.argv.slice(2);
@@ -19,15 +19,22 @@ const targets=ids.length===1 && ids[0]==='--all'?Object.keys(briefs):ids;
 assert(new Set(targets).size===targets.length && targets.every(id=>Object.hasOwn(briefs,id)),'Unknown or repeated project film ID');
 const files=['reel.mp4','reel.vtt','epic.mp4','epic.vtt','credits.txt'];
 const hash=file=>sha256(readFileSync(file));
-const toolHash=sha256(['project-films.mjs','project-story.mjs','project-stage.mjs','field-notes-rails.mjs','audio.mjs'].map(f=>hash(new URL(f,import.meta.url))).join(''));
+const toolHash=sha256(['project-films.mjs','project-story.mjs','project-stage.mjs','field-notes-rails.mjs','audio.mjs','package-lock.json'].map(f=>hash(new URL(f,import.meta.url))).join(''));
 const art=(p,cut)=>projectStory(p,cut);
-const storyKey=p=>sha256(JSON.stringify([p,briefs[p.id],toolHash]));
-const bed=cut=>join(output,`${cut}-score.wav`);
-function prepareBed(cut) {
-  if(existsSync(bed(cut)))return;
-  const duration=projectCuts[cut], original=cut==='reel'?'sizzle':'epic';
-  const [l,r]=score(timeline(original),duration*rate,cut==='reel'?88:80);
-  writeWav(bed(cut),duration*rate,2,(i,ch)=>(ch?r:l)[i]);
+const storyKey=p=>sha256(JSON.stringify([p,briefs[p.id],projectCuts,site.colabUrl,toolHash]));
+function prepareBed(cut,edit) {
+  const duration=projectCuts[cut],bpm=cut==='reel'?88:80;
+  const beats=edit.map(({id,start,end})=>({id,start,end,...(id==='opening'?{slot:'open'}:{})}));
+  const key=sha256(JSON.stringify([rate,bpm,beats,score.toString()])).slice(0,20);
+  const file=join(output,`${cut}-score-${key}.wav`);
+  if(!existsSync(file)){
+    const [l,r]=score(beats,duration*rate,bpm),temp=file+`.${process.pid}.tmp`;
+    try {
+      writeWav(temp,duration*rate,2,(i,ch)=>(ch?r:l)[i]);
+      if(!existsSync(file))renameSync(temp,file);
+    } finally {if(existsSync(temp))unlinkSync(temp);}
+  }
+  return file;
 }
 function audio(dir,cut,edit) {
   const duration=projectCuts[cut], voice=new Float32Array(duration*rate), subs=[];
@@ -86,12 +93,12 @@ async function rulerTrack(page,edit) {
   }
   return file;
 }
-function master(dir,cut,edit,list,ruler) {
+function master(dir,cut,edit,list,ruler,bed) {
   const seconds=projectCuts[cut], meta=join(dir,cut+'.ffmeta');
   writeFileSync(meta,';FFMETADATA1\n'+edit.map(c=>`[CHAPTER]\nTIMEBASE=1/1000\nSTART=${c.start*1000}\nEND=${c.end*1000}\ntitle=${c.label}`).join('\n')+'\n');
   const mix='[1:a]pan=stereo|c0=c0|c1=c0,volume=1.15[voice];[2:a]volume=0.36[bed];[voice][bed]amix=inputs=2,loudnorm=I=-16:LRA=10:TP=-2[a]';
   const video=`[0:v]fps=${filmFps},scale=out_color_matrix=bt709,format=yuv420p[body];[4:v]settb=1/${filmFps},setpts=N,scale=out_color_matrix=bt709,format=yuv420p[strip];[body][strip]overlay=0:${rulerTop}:shortest=1[v]`;
-  encode(['-f','concat','-safe','0','-i',basename(list),'-i',join(dir,cut+'-voice.wav'),'-i',bed(cut),'-f','ffmetadata','-i',meta,'-i',ruler,
+  encode(['-f','concat','-safe','0','-i',basename(list),'-i',join(dir,cut+'-voice.wav'),'-i',bed,'-f','ffmetadata','-i',meta,'-i',ruler,
     '-filter_complex_threads','2','-filter_complex',video+';'+mix,'-map','[v]','-map','[a]','-map_metadata','3','-map_chapters','3','-t',String(seconds),
     '-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-bf','0','-threads','3',
     '-force_key_frames',edit.map(c=>c.start).join(','),'-video_track_timescale','24000','-c:a','aac','-b:a','80k','-ar','48000','-movflags','+faststart',join(dir,cut+'.mp4')],{cwd:dir});
@@ -114,6 +121,18 @@ function verifyCut(dir,cut,edit) {
     assert(peak>25 && Math.abs(65+2*at-expected)<6,`${cut}/${c.id} frame ${f}: expected ruler head at ${expected.toFixed(1)}, got ${65+2*at} (contrast ${peak})`);
   }
   assert.deepEqual(detail.chapters.map(c=>[c.tags.title,Number(c.start_time),Number(c.end_time)]),edit.map(c=>[c.label,c.start,c.end]));
+  const claim=edit.find(c=>c.id==='limit'), claimFrames=claim.seconds*filmFps;
+  const samples=[0,Math.floor(claimFrames/2),claimFrames-1],w=640,h=360,frameBytes=w*h*4;
+  const qrFrames=encode(['-ss',String(claim.start),'-i',file,'-an','-vf',`select='${samples.map(n=>`eq(n,${n})`).join('+')}',scale=${w}:${h}:flags=area,format=rgba`,
+    '-vsync','0','-frames:v',String(samples.length),'-f','rawvideo','pipe:1']);
+  assert.equal(qrFrames.length,frameBytes*samples.length);
+  for(const [i,n] of samples.entries()){
+    const data=new Uint8ClampedArray(qrFrames.buffer,qrFrames.byteOffset+i*frameBytes,frameBytes);
+    const qr=jsQR(data,w,h,{inversionAttempts:'dontInvert'});
+    assert.equal(qr?.data,site.colabUrl,`${cut}: unreadable or incorrect claim QR on frame ${n}`);
+    const {topLeftCorner,bottomRightCorner}=qr.location;
+    assert(topLeftCorner.x>w*.7 && topLeftCorner.y>h*.45 && bottomRightCorner.x<w*.97 && bottomRightCorner.y<h*.85,`${cut}: QR is outside the lower-right content area`);
+  }
   const cues=readFileSync(join(dir,cut+'.vtt'),'utf8').trim().split(/\n\n+/).slice(1);
   const plain=cues.map(s=>s.split('\n').slice(1).join(' ')).join(' ');
   assert.equal(plain,edit.filter(c=>c.speech).map(c=>c.speech).join(' ').replace(/\s+/g,' '),'Captions must match this edit');
@@ -137,16 +156,16 @@ try{
     const dir=join(output,id), receipt=join(dir,'film.json'), key=storyKey(p);mkdirSync(dir,{recursive:true});
     const valid=existsSync(receipt) && json(receipt).key===key && files.every(f=>existsSync(join(dir,f)) && json(receipt).files[f]===hash(join(dir,f)));
     if(action==='render' && !valid){
-      if(!browser){browser=await chromium.launch({executablePath:chromePath()});page=await browser.newPage({offline:true,viewport:{width:1920,height:1080}});await setupProjectStage(page);}
+      if(!browser){browser=await chromium.launch({executablePath:chromePath()});page=await browser.newPage({offline:true,viewport:{width:1920,height:1080}});await setupProjectStage(page,site.colabUrl);}
       writeFileSync(join(dir,'credits.txt'),projectCredits(p));
       const cuts={};
       for(const cut of Object.keys(projectCuts)){
-        prepareBed(cut);const edit=art(p,cut);
+        const edit=art(p,cut),bed=prepareBed(cut,edit);
         audio(dir,cut,edit);
-        const list=await frames(page,p,cut,edit,dir);master(dir,cut,edit,list,await rulerTrack(page,edit));cuts[cut]=verifyCut(dir,cut,edit);
+        const list=await frames(page,p,cut,edit,dir);master(dir,cut,edit,list,await rulerTrack(page,edit),bed);cuts[cut]=verifyCut(dir,cut,edit);
       }
-      save(receipt,{id,key,evidence:sha256(JSON.stringify(p)),caseStudy:p.isCase,cuts,files:Object.fromEntries(files.map(f=>[f,hash(join(dir,f))]))});
-      console.log(`${id}: mastered and decoded 90s reel + 180s epic`);
+      save(receipt,{id,key,evidence:sha256(JSON.stringify(p)),caseStudy:p.isCase,claimUrl:site.colabUrl,cuts,files:Object.fromEntries(files.map(f=>[f,hash(join(dir,f))]))});
+      console.log(`${id}: mastered and decoded ${projectCuts.reel}s reel + ${projectCuts.epic}s epic; CoLab QR verified`);
     }else{
       assert(valid,`Project films are absent or stale: ${id}. Render first.`);
       if(action==='verify'){for(const cut of Object.keys(projectCuts))verifyCut(dir,cut,art(p,cut));}

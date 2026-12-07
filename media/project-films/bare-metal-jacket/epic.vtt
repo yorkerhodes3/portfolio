@@ -55,10 +55,10 @@ release-path illustrations
 are not evidence of
 production reliability.
 
-00:02:27.650 --> 00:02:31.607
+00:02:18.650 --> 00:02:22.607
 Follow one example release
 from input to health check and
 
-00:02:31.607 --> 00:02:35.427
+00:02:22.607 --> 00:02:26.427
 record which boundaries still
 need an integration test.

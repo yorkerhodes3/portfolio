@@ -1,12 +1,13 @@
 {
   "id": "manhattan-bridge-3d",
-  "key": "52febf3593616ab9c42012e9635a0350445eccdde6e0968ac5d7305c25335e15",
+  "key": "ace4e9b523104035d8c26268cdee12179d2e13de7d9bd6ca92ae4e15179037dd",
   "evidence": "ee4b9731633a22bbceb3e9a78997d0d3f33a09ed233faf09135fd0849d2fb555",
   "caseStudy": false,
+  "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
     "reel": {
-      "seconds": 90,
-      "decodedFrames": 2160,
+      "seconds": 73,
+      "decodedFrames": 1752,
       "captions": 8,
       "chapters": [
         {
@@ -37,18 +38,13 @@
         {
           "id": "limit",
           "start": 64,
-          "end": 82
-        },
-        {
-          "id": "credits",
-          "start": 82,
-          "end": 90
+          "end": 73
         }
       ]
     },
     "epic": {
-      "seconds": 180,
-      "decodedFrames": 4320,
+      "seconds": 158,
+      "decodedFrames": 3792,
       "captions": 14,
       "chapters": [
         {
@@ -89,26 +85,21 @@
         {
           "id": "limit",
           "start": 129,
-          "end": 147
+          "end": 138
         },
         {
           "id": "next",
-          "start": 147,
-          "end": 167
-        },
-        {
-          "id": "credits",
-          "start": 167,
-          "end": 180
+          "start": 138,
+          "end": 158
         }
       ]
     }
   },
   "files": {
-    "reel.mp4": "3c5aa03bfbd38db6a2aade5bb191598300c89591a822cc97db3940d06c91effc",
+    "reel.mp4": "d70d397c1503e8addd2fddf4f12be969609bb27b6f45d966594f97c4cf33e05f",
     "reel.vtt": "c9b78c9af7b37cecdc7c6f8b9b6eb39be7508d6347250e6dcbb977c1c4880118",
-    "epic.mp4": "f7bce1f4549b0e58a3a60450520a9861dd59259fe0ab693f1d31b9ae96f3edbe",
-    "epic.vtt": "4facfeab318d747bdfee474eeae1cab527d87da9fc539e730d6afff4244e187e",
-    "credits.txt": "55dc18a24aa9934dae8b1d54128f57cc4c3515db537483050bb9be7b30f6cf2f"
+    "epic.mp4": "c2b2e0120ae3323a24eb501445dd67060edbf5fef5466c6d125f6896897000af",
+    "epic.vtt": "6dc8096172752d66d3fcb4f3f42a5b075038a3e2036c22bead99b22a2e435952",
+    "credits.txt": "852833b3f55e459589b45339ca27d179426095ba5ef3be54b97ce6ad4ec4da44"
   }
 }
