@@ -1,12 +1,12 @@
 {
   "id": "quest-payments",
-  "key": "d99ae8504927488d83077c77b535069ffa05fa83fc07f3731586c0c5a7d84e74",
+  "key": "93fb2f37ec422a8748fb4a387b406059763bc5b28ec030e4f422b403fa1a6b0e",
   "evidence": "bcdb1a0856871449f5729544e8b273dc7b4eb441eae960b1f56b07df928cd99e",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 14,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 17,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "ab10a9988957759acb91a530ad53ca7c1510f1a8938ceac6c518f06f48b305e9",
+    "reel.mp4": "cf803e19586ec56627a7222b4184498430779f3d443173b82723140bb3c7b004",
     "reel.vtt": "91b0c83d896b09852aa0087267f125382296d48e766531424162f45348584b7a",
-    "epic.mp4": "b12401f13afa1e03c350c52292ec66f31b1ec1e5d240ea161864eaf882e00107",
+    "epic.mp4": "2efceb6e06e36834b8a3d2ae9ab117d477c04a5b20c9a4b10927e118536251d8",
     "epic.vtt": "6222db77aa451ea9738117b7f320628241c343ef8632a9d6949fc512e998040b",
     "credits.txt": "b789f260004f3af89859fb02d2ae3836f56db223fe3d644c23617c0e199633e2"
   }

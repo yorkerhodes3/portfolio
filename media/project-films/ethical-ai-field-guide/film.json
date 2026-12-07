@@ -1,12 +1,12 @@
 {
   "id": "ethical-ai-field-guide",
-  "key": "8d4104882de779dc2c6e2f2994f78ff3eca1547658d2b77ba205c6dcfcc7c054",
+  "key": "198e068fa55a0c6d18d9c0a3b87938cf14090a4941ae75778eb92156fc9e3c15",
   "evidence": "028d458cc2ef6c1686329a7dd12a8dd432d2f6c0ff9078ca382b1d9ac0868f90",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 23,
+      "decodedFrames": 2160,
       "captions": 7,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 26,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "51fbc22774d6e419e34543b3608e855793d7f7ebc0b2d052d2be9cea3550818d",
+    "reel.mp4": "08255f4f7c23d4d9f91c32a44fa9055c5f2c86ae19c62d4d4dcc1fabeee1872f",
     "reel.vtt": "fcec3e434e144b00f8297b212c706585fbb19092ab9a25b5b092331a64f96311",
-    "epic.mp4": "1f55539045f2d5d3e4ca070a616886ce3252f2e0f555ff081adba16964a3cee2",
+    "epic.mp4": "7422e223a537de379ab6ea09ff5ea48f08c3752743f4ae67e612c4a2a01b42a9",
     "epic.vtt": "28dbbf47d0dead9c2198a06262782727d60c695921c7e7d0cc525000cd605757",
     "credits.txt": "55a02ee6b7cfa5640f5ee46ff64bd19c7a0effb9719e4f89bc569cc6996cad66"
   }

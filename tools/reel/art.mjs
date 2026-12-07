@@ -41,15 +41,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
   const ease=x=>1-(1-clamp(x))**3;
   const mix=(a,b,t)=>a+(b-a)*t;
   const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
-  function line(x,y,X,Y,color,lw=2) {c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=lw;c.stroke();}
-  function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();}
-  function txt(text,x,y,size,color=paper,family='Display',max=Infinity,align='left'){
-    c.font=`${size}px ${family}`; c.textAlign=align; c.textBaseline='alphabetic';
-    const measured=c.measureText(text).width;
-    if(measured>max)c.font=`${size*max/measured}px ${family}`;
-    c.fillStyle=color; c.fillText(text,x,y);
-  }
-  function mono(text,x,y,size=23,color=muted,max){txt(text,x,y,size,color,'Mono',max);}
+  const {line,dot,txt,mono,rail,footer}=window.fieldNotesRails(c);
   function para(text,x,y,max,size=34,color=paper,leading=1.31){
     c.font=`${size}px Text`;let row='';
     for(const word of text.split(' ')){
@@ -78,25 +70,6 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     c.restore();
   }
   function border(x,y,w,h,color){c.strokeStyle=color;c.lineWidth=2;c.strokeRect(x,y,w,h);}
-  function ticks(x,y,w,p,accent){
-    line(x,y,x+w,y,'#465157',2);
-    for(let i=0;i<=40;i++){const xx=x+w*i/40;line(xx,y,xx,y+(i%5?6:14),i/40<=p?accent:'#657277',1.6);}
-    line(x,y,x+w*clamp(p),y,accent,3);dot(x+w*clamp(p),y,4,accent);
-  }
-  function rail(id,p,tone,light=false){
-    const col=light?slate:muted, fg=light?ink:paper;
-    mono('ETHICAL TECH COLAB',76,66,25,fg);
-    line(358,45,358,68,col,1.5);
-    mono('FIELD NOTES   /   THE MISSING LINE',390,66,22,col);
-    txt(id,1844,66,23,light?ink:tone,'Mono',635,'right');
-    line(76,91,1844,91,light?'#b7b6a9':'#3b464c',1.5);
-  }
-  function footer(tag,credit,p,accent,light=false){
-    const col=light?slate:muted;
-    line(76,946,1844,946,light?'#aaa99c':'#455057',1.5);
-    mono(tag,76,990,22,light?ink:accent,730);
-    txt(credit,1844,990,22,col,'Mono',975,'right');ticks(76,1024,1768,p,light?'#596a45':accent);
-  }
   function field(p,t,accent=lime) {
     grid(0,0,W,H,'rgba(172,199,192,.055)',80);
     // A register line, used throughout the film, breaks rather than interpolating a missing reading.
@@ -111,7 +84,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     rect(0,0,W,H,ink);grid(0,94,1050,850,'#1d252b',74);
     const x=1095;photo(picture('archival'),x,93,749,824,1.04+.035*p,.48,.30);
     c.save();c.globalAlpha=.12;rect(x,93,749,824,'#92b3ab');c.restore();
-    rect(x,93,8,824,lime);rail('RESEARCH FILM    /    01',p,lime);
+    rect(x,93,8,824,lime);rail('RESEARCH FILM    /    01',lime);
     mono('A CITY  /  A GALLERY  /  A MODEL',79,193,25,lime);
     blocks(['THE','MISSING','LINE'],74,391,189,paper,960,152,t);
     line(82,757,395+190*p,757,lime,5);line(489+190*p,757,959,757,'#495557',2);
@@ -119,7 +92,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     footer('HAER NY-127-7  /  LIBRARY OF CONGRESS','Jack E. Boucher · National Park Service',p,lime);
   }
   function premise(t,p){
-    rect(0,0,W,H,ink);field(p,t,aqua);rail('PROLOGUE    /    THE QUESTION',p,aqua);
+    rect(0,0,W,H,ink);field(p,t,aqua);rail('PROLOGUE    /    THE QUESTION',aqua);
     mono('01     A SOUND',78,181,23,aqua);mono('02     A VISIT',685,181,23,lilac);mono('03     A SCORE',1286,181,23,orange);
     const cards=[[picture('bridgeStill'),.35],[picture('bookStill'),.45],[picture('mapStill'),.5]];
     for(let i=0;i<3;i++){
@@ -140,7 +113,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     labor:{n:'03',color:orange,verb:'CHALLENGE',name:'Forced Labor Structural Risk Index',short:'The index / Labor rights',card:['QUESTION','THE SCORE.'],fact:'A different combining rule can give a different structural-risk score.',limit:'Conditions, not prevalence.',credit:'Carolina Moron · aml1045, contributor | Advisor: Yorke E. Rhodes III',ref:'FLSRI paper · §§1.2–1.4, 1.8'},
   };
   function intro(key,t,p){
-    const a=projects[key];rect(0,0,W,H,ink);rail(`${a.n}   /   ${a.verb}`,p,a.color);
+    const a=projects[key];rect(0,0,W,H,ink);rail(`${a.n}   /   ${a.verb}`,a.color);
     const image=picture({bridge:'bridgeStill',passport:'bookStill',labor:'mapStill'}[key]);
     const x=key==='passport'?1080:1000;
     if(key==='labor'){
@@ -157,7 +130,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
   }
   function demo(key,t,p){
     const a=projects[key],v=vids[key];rect(0,0,W,H,ink);grid(0,95,W,840,'#1d2529',64);
-    rail(`TAKE ${a.n}   /   RECORDED DEMO`,p,a.color);
+    rail(`TAKE ${a.n}   /   RECORDED DEMO`,a.color);
     if(key==='passport'){
       const x=1080,y=125,w=735,h=781;
       rect(x,y,w,h,'#292a36');grid(x,y,w,h,'#373544',45);
@@ -182,7 +155,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
   }
   function proof(key,t,p){
     const a=projects[key],x=76;
-    rect(0,0,W,H,paper);grid(75,130,1770,765,'#e1ddcf',63);rail(`PAPER ${a.n}   /   LIMIT OF THE CLAIM`,p,a.color,true);
+    rect(0,0,W,H,paper);grid(75,130,1770,765,'#e1ddcf',63);rail(`PAPER ${a.n}   /   LIMIT OF THE CLAIM`,a.color,true);
     if(key==='bridge'){
       mono('FROM THE PUBLISHED RECORD',x,179,25,slate);
       blocks(['WHERE WOULD YOU','PUT THE NEXT METER?'],71,327,130,ink,1760,115,t);
@@ -213,7 +186,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     footer('SOURCE   /   '+a.ref,a.credit,p,a.color,true);
   }
   function returning(t,p){
-    rect(0,0,W,H,ink);rail('SYNTHESIS   /   THEORY OF CHANGE',p,lime);
+    rect(0,0,W,H,ink);rail('SYNTHESIS   /   THEORY OF CHANGE',lime);
     mono('PROPOSED PATH   /   NOT A MEASURED SOCIAL OUTCOME',77,173,24,lime);
     blocks(['TAKE THE TEST','BACK OUTSIDE.'],72,347,141,paper,1740,118,t);
     const steps=[['01','NOTICE','Name a gap.'],['02','BUILD','Make it testable.'],['03','CHALLENGE','Expose the choice.'],['04','CHECK AGAIN','Measure in context.']];
@@ -226,7 +199,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     footer('EVIDENCE → PROTOTYPE → CHALLENGE → FIELD TEST','Ethical Tech CoLab / three research projects',p,lime);
   }
   function credits(t,p){
-    rect(0,0,W,H,paper);rail('CREDITS    /    READ THE RESEARCH',p,ink,true);
+    rect(0,0,W,H,paper);rail('CREDITS    /    READ THE RESEARCH',ink,true);
     blocks(['BEHIND THE EVIDENCE'],73,265,123,ink,1740,107,t);
     const rows=[
       ['01','Silencing the Span','Yorke E. Rhodes III','Pre-proposal study · MTA readings, not a CoLab field survey'],
@@ -241,7 +214,7 @@ export async function installStage({ fonts, pictures, movies, width, height }) {
     footer('ORIGINAL SCORE   /   STOCK SYNTHETIC NARRATOR','Paper links, footage revisions and limitations in the source guide',p,ink,true);
   }
   function closing(cue,t,p,quote){
-    rect(0,0,W,H,ink);grid(0,92,W,848,'#1f292b',80);rail('CODA   /   AN OPEN QUESTION',p,lime);
+    rect(0,0,W,H,ink);grid(0,92,W,848,'#1f292b',80);rail('CODA   /   AN OPEN QUESTION',lime);
     mono(quote?quote.voice.toUpperCase():'ETHICAL TECH COLAB   /   NEXT FIELD TEST',78,213,28,lime);
     blocks(['WHAT WOULD','YOU TEST NEXT?'],73,447,174,paper,1680,157,t);
     const span=mix(790,1400,ease(p));line(78,701,span,701,lime,5);dot(span,701,8,lime);

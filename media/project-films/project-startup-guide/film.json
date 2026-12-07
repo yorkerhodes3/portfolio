@@ -1,12 +1,12 @@
 {
   "id": "project-startup-guide",
-  "key": "af0d40cd000ed975c2004f338ac1b69deb9a7a71a259731d3f8795b68e89de14",
+  "key": "aa4f49142475f7d66414a769313cb2a6efe202f0c6c769f0b15067a93fb5c264",
   "evidence": "7f7fb1170e92f3c2a688ce71ca08f0fa75b43edb0caa680c2ed17219ba386c64",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 11,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 14,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "a0e6979fa6a62ef219c1333221ddf38972c7150edcb2d53f3a2101d5f67e2a6a",
+    "reel.mp4": "2902c0baad5fddcb10ba269d521f1bbfbd74fb1109c1260378fba6a6c5c6a97a",
     "reel.vtt": "5700a6bd720520e69104c625f840302c3c28177ab5e388eee824233d958fcf03",
-    "epic.mp4": "c593369f508b76b6ea0d9054336f03b2aa98813a2c6cd059697671914e4a5562",
+    "epic.mp4": "326160480a56838a8f5ce3e9c41fc619402a8e358dea24ba70a69a2beb193982",
     "epic.vtt": "d6dd3c3e0622f1b37876e4e81370d54fe4aff7ba99f29ddec1bd38993451d2d6",
     "credits.txt": "6727f7b601820999067ea137cb1f024212a6aa5f84b97c8bd929c664d987f3b2"
   }

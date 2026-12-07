@@ -1,12 +1,12 @@
 {
   "id": "digital-passport-artworks",
-  "key": "de55ed9155c0d317d4dd0ac0955e9a79cfd75b2ed948299d892df055e1fe3874",
+  "key": "7b43353a6667dd8f67af34c8bed5eebe6979d3347e562344aa38cc82ebd5d92a",
   "evidence": "7d74117d5f03f9855439933bd09b58e1e775e1164d02c6c176a63ebfb7779d48",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 12,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 15,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "a2c76ae3953fb23525013a6a5bfc9add23d515bdb1196535a3a222cca268bd9c",
+    "reel.mp4": "bc2c98bb4ad592e0cfe77c5b84c249d1e4c2afcf6e9db0190eb68f07fb5944f8",
     "reel.vtt": "3ddbbceb5332240f4a7233759f9898dbcc79f866dabf725d636cbbe057563058",
-    "epic.mp4": "48fe9f71a8b948b761fbaeebed28bca03141e1fab38758a675b05b56482a3b34",
+    "epic.mp4": "16ba48d90ea5db06150aa7efb5aedd54f21c6e81a175e20dc20759e52142111e",
     "epic.vtt": "64dc69b718bcf2da1fdeb35ccc29b9206e82b915857668a2722d6e5319057bf5",
     "credits.txt": "fecd460c39f859c98a7fd7e88f69be34efb5509b133513695715bd304c628786"
   }

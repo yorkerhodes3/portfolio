@@ -1,12 +1,12 @@
 {
   "id": "war-games",
-  "key": "423cb340e4d4996c8d8a6acd0124d08377986b47d662b012ef9a14ee96314cf3",
+  "key": "d9ab106eac114a723f278bad1a2867dbec3c0be7159a29703476cd9e29185324",
   "evidence": "5568c245709aca2d5e52be40190b251baf0ffbcbbbb472cf15b3a2eecb962658",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 79,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 82,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "a36a7785f622156c792716b4ca2c0aa2b407e7b0f8afee420552ac37f9f6abca",
+    "reel.mp4": "bde23905f5704854525f6f29641d651dd9f218082150639d7f7cc2b71841893c",
     "reel.vtt": "a9e0f2f6dce083f4ad39b5ff5e94c805d4da24145642d4ef40739eb52505ccd5",
-    "epic.mp4": "fbace2bceaa247619ede64dd231cd429db83749a4a345f6bbd1e4d3ee4fad31a",
+    "epic.mp4": "a0b6b5d1496cfcbb19b2bb7edab443ceb67c54074728777d8d492ec2809bee0c",
     "epic.vtt": "f93aa6e2951e1a27c995181f933715f8c132d565c58faf615b0ed3badab4351e",
     "credits.txt": "852a432487de986caa447277e7bb9e51c2a3fbcc655a2ae83f0c3be20053a030"
   }

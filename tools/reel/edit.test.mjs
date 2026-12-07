@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { here, cache, json, encode, save } from './lib.mjs';
+import { here, cache, root, json, encode, save } from './lib.mjs';
 import { timeline } from './edit.mjs';
 import { sceneKey, loadPicture } from './visuals.mjs';
 import { installStage } from './art.mjs';
+import { installFieldNotesRails } from './field-notes-rails.mjs';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 
@@ -20,6 +21,42 @@ test('both editorial cuts have distinct, unvoiced handles and all three demo/pap
       assert.ok(edit.some(c=>c.id===`${id}-proof` && c.lines.length>0));
     }
   }
+});
+
+test('individual MP4s match the published Missing Line masthead, source rail and moving ruler on ink and paper',()=>{
+  const dir=join(root,'media','project-films','agentic-ontology'), reference=join(root,'media','epics','the-missing-line','reel.mp4');
+  const receipt=json(join(dir,'film.json'));
+  const frame=(file,seconds)=>encode(['-ss',String(seconds),'-i',file,'-an','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','pipe:1']);
+  function match(ref,actual,[left,top,width,height],label) {
+    let union=0,intersection=0,error=0;
+    for(let y=top;y<top+height;y++)for(let x=left;x<left+width;x++){
+      const i=3*(1920*y+x);
+      const ink=b=>Math.abs(.2126*(b[i]-b[0])+.7152*(b[i+1]-b[1])+.0722*(b[i+2]-b[2]))>32;
+      const a=ink(ref),b=ink(actual);
+      if(a||b){union++;intersection+=Number(a&&b);for(let k=0;k<3;k++)error+=Math.abs(ref[i+k]-actual[i+k]);}
+    }
+    assert.ok(union>100 && intersection/union>.90 && error/(3*union)<13,
+      `${label}: foreground overlap ${(intersection/union).toFixed(3)}, mean RGB difference ${(error/(3*union)).toFixed(2)}`);
+  }
+  for(const [scene,original] of [['opening','opening'],['limit','bridge-proof']]){
+    const ref=timeline('sizzle').find(c=>c.id===original);
+    for(const fraction of [.25,.75]){
+      const referenceFrame=frame(reference,ref.start+fraction*ref.seconds);
+      for(const cut of ['reel','epic']){
+        const c=receipt.cuts[cut].chapters.find(c=>c.id===scene);
+        const actual=frame(join(dir,cut+'.mp4'),c.start+fraction*(c.end-c.start)), label=`${cut}/${scene}/${fraction}`;
+        match(referenceFrame,actual,[68,38,510,42],label+' brand, divider and Field Notes');
+        match(referenceFrame,actual,[68,1016,1784,28],label+' ticks, colored line and playhead');
+        if(scene==='limit'){
+          match(referenceFrame,actual,[1580,38,270,42],label+' paper running head');
+          match(referenceFrame,actual,[72,962,152,38],label+' source label');
+          match(referenceFrame,actual,[1530,962,320,38],label+' right-aligned maker credit');
+        }
+      }
+    }
+  }
+  const longTitle=frame(join(root,'media','project-films','forced-labor-structural-risk-index','reel.mp4'),1.25);
+  match(frame(reference,1.25),longTitle,[386,38,192,42],'a long project title must not shrink FIELD NOTES');
 });
 
 test('replacing one reviewed visual or take invalidates just the scenes that draw it in either cut',()=>{
@@ -45,6 +82,7 @@ test('GIF highlight frames in the film follow the edit clock, including determin
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
   try{
     const page=await browser.newPage({offline:true});
+    await page.evaluate(installFieldNotesRails);
     await page.evaluate(installStage,{fonts:{},pictures:{bookStill:motion},movies:{},width:960,height:540});
     const cue=timeline('epic').find(c=>c.id==='passport-intro');
     async function pixel(frame){

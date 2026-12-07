@@ -1,12 +1,12 @@
 {
   "id": "energy-cyber-society",
-  "key": "2585703509e2eb0e66e96cf9ef3f1d63c3820f790405252ba4d10586bd0af06e",
+  "key": "5b45c426acbdc745140d700ee46c323def6d676d694405896d62052dac6978a0",
   "evidence": "388bbd0c1d48bf2ab0a9b59e7c08631b9b110b6558483ff70732f84ae8ce6bba",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 92,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 95,
+      "decodedFrames": 4320,
       "captions": 14,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "dccf43b321b3798d6c6adc314bdb2493a5ef9d0ba3ef09844fb70917faadcf7f",
+    "reel.mp4": "7925c7202f52c10c23621e6b0212e77d8ebf4c8fcb50efe970db3583a2cb81ff",
     "reel.vtt": "c3a2bd109c4bdd286bd343832d9585538a87b0d027151b2dabd2801f50e7d388",
-    "epic.mp4": "71649402fad04b6c85846aeaa3192bb8bbe9a40d73ea7b0bacc3ea9fecacbbee",
+    "epic.mp4": "9b6a458247f8b57bfc0e72a2f17a0335748b35004f1107adc4678682946910cb",
     "epic.vtt": "21c2c7f62fb8ec97a026abcf6f489f421ef452b1e4b75d23bb776c224db24da4",
     "credits.txt": "97f66eecd5309754c0abdba820a2821506b3412737e71720198979ff6230bda1"
   }

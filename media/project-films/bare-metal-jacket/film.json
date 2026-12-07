@@ -1,12 +1,12 @@
 {
   "id": "bare-metal-jacket",
-  "key": "d0de6d1d112a473a0905e05ae1d431108f8fcc0461eafd5efa05da660c7a9344",
+  "key": "2a7981c08c0ce6a09eb9688d2e7c65880292d0360dfa7d2e059ec611fa5519e7",
   "evidence": "9f6ecb0117ede58e077a47ccfc66b9fa4b38f3fbac0499faef7dbae9509b4acd",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 16,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 19,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "cf24ee95a4bdabf74d029622a8df99c263b8131223f8de8b1231eb0aeb7ed200",
+    "reel.mp4": "c1a1756d9a34f46f2cd3dc253760bcbc0957cabd35e11d7d2782b7cf76337762",
     "reel.vtt": "ad073cf25fa6236d879c67143c7ec556f0828fa80c3e2f9265282fe30274c479",
-    "epic.mp4": "fedc65127b1872f439496960376b26f328414ecf83249f7cf88ae9a15644c5fe",
+    "epic.mp4": "ad1c23cd2fc63fa8bbb485695e4ebe71cc2e9589d3ad9ca22d2dd09afed971fc",
     "epic.vtt": "65003c5bf8ca486cf70e9f49a8b1816324a3bb4756ab921441f0fffd9da7b6e7",
     "credits.txt": "d27bbe04120bf04863f00b246b81ddc3e36076f41e9b0bc8babdbd692a61cb80"
   }

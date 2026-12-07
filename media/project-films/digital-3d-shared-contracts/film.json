@@ -1,12 +1,12 @@
 {
   "id": "digital-3d-shared-contracts",
-  "key": "ec9401234c2324b3180a7197b6326fd8f19ebcd79d89f26311afef295f457539",
+  "key": "f526e02ea269bbfec0d68a3a5841afe34bb9a886c5945a7fb969f62fa10c11f1",
   "evidence": "6f300125f7e37b01420d6f6cff5fa683e6b48a731a8eef9d37e690c96b2b4f20",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 8,
+      "decodedFrames": 2160,
       "captions": 10,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 11,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "ed77f71668b54cd4cd07131047bbd1aac5010f81aadf11d60390aaed63c2e20e",
+    "reel.mp4": "7bed5d03e858ff64c8ec149aefb6061a29325b008ba558135298ae1deb72d14d",
     "reel.vtt": "ed64ffaa817a08d27464da72ac8339ac6866d65887fb712ab825001641cb59c7",
-    "epic.mp4": "3dc231630ab6fa400ff54024a81bdab5909da4e4d3b935ddf32d0a3331f6dff7",
+    "epic.mp4": "cf2e519393bb33d74b3d8e320555020df29fd08a91a009665555adf94680dcfb",
     "epic.vtt": "20e384e3356b31b03bb7e46a0eb7aee9418651c44407a12efe2aaca1c0d44dfd",
     "credits.txt": "cc4b1f4279e5fbf17bc7cb79078633172efd69d1cc02de2353aa0f62e00cb92e"
   }

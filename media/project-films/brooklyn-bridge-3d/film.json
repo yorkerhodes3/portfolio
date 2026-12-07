@@ -1,12 +1,12 @@
 {
   "id": "brooklyn-bridge-3d",
-  "key": "29ec844ea6d611d153cff84093f713bfca402588369a786f0fd6dd3cd32f5e29",
+  "key": "c0022f563acc99040903a478303e9635a150e7528a347afdefcfc4786524ee9f",
   "evidence": "e8b54212dcc4dd0e910d548b44a2fc299646ae71eb0c4de9354304e8733996ea",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 28,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 31,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "fac2e1338699d63b28818d528819a685d9c8cf574adc85953019fa9a21275a2c",
+    "reel.mp4": "f99c4a347a70fb340fabd0722c31e9dab5ebd44e65815981200dc1682659c32f",
     "reel.vtt": "f0624db2e99cee686c66c13d010dfab8ade213461b57614cfa008c39acc64555",
-    "epic.mp4": "01141d26925748a18d3b5c884eac9f72b24cbd67688c23ec9915cdba5cb1b40b",
+    "epic.mp4": "ba5b6a976c5f83f0a8dc8ed1ecdecc1a60725068288113182158bad4a79b6624",
     "epic.vtt": "f42b630a7fc8e68a6b1efcc30782cc3b8e02408c73a862d3407986a0a79fa220",
     "credits.txt": "e3fa27679a81486e2293541fbee4b4c514688376558995a1b79046ccd86db3af"
   }

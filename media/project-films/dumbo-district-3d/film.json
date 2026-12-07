@@ -1,12 +1,12 @@
 {
   "id": "dumbo-district-3d",
-  "key": "80d71db8b620ae8b7a87120f1750e4408a0f9b004cb87dc1b02ac2eef6850479",
+  "key": "fc00ff61f51b864a0f970ea902574d5e55ce330ba819f84793bcd17cf73dbc18",
   "evidence": "a2ee24c573cf599ae1d2565ab020796454bb1fdb1baf8ee6bd04c0f3b50ec758",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 63,
+      "decodedFrames": 2160,
       "captions": 7,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 66,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "c844e3cefbd5bad4eb25a6fe381a8ed1b39f60d00d98b00cec6b7666a114b37f",
+    "reel.mp4": "1c6f58697118c92308384b63eeea6e6c5a14b1ba684fa91f8adb7c1968935c02",
     "reel.vtt": "7c1c268a31b2527195d709adb11d5e16435f9ef0b633694bf3982062cfb10e7b",
-    "epic.mp4": "86797f4b7d87c42a2add790defa9bb4646a97ffb50ee173e83b54f7b3b444119",
+    "epic.mp4": "f551cdcc35267bf983135ae3b447428720860f37c7d5327c3fb443b0e7aac9b5",
     "epic.vtt": "cb02337e2b431734a31a829087e3c337bec3207ec7f8282bfe90f0434ba5d070",
     "credits.txt": "651580aeb477bdb3a7fe99ab38eb7c3c7ee633463c0dcc983e65d3b19effde10"
   }

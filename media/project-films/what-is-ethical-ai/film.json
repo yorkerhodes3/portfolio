@@ -1,12 +1,12 @@
 {
   "id": "what-is-ethical-ai",
-  "key": "c8d6aa87bb135bdfb4d68eaa149b75a38da5ee853a67aa3fe51014b1d0adf92d",
+  "key": "aecda6b592d81e7966f81d419801bd2b601625fe23dd0eaf281af76f2ca38b39",
   "evidence": "66923514f3a3bba9c57adbd3fd5646c15c70aa5e0780eb7cbf7afd50f2d6a4c9",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 19,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 22,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "109846b6c98874e5d2ee6bb2dbd7d60178c35692855cac899706b3886f186a00",
+    "reel.mp4": "10ee0f55b117d6820078a0d1b4be271314d0b47ffdea5a0f94bf84297f7d895e",
     "reel.vtt": "c42ff73710ce4d19934a0eb11857bcce242fccbf0aee5280afac77e976a5121a",
-    "epic.mp4": "e07fe209ba4e1e7e4addd6a3ff878e6c335e48e1811eee7396a6e8e23260b004",
+    "epic.mp4": "3b5cc4a5caebac8e4fc9cdf1ed8c685fd81db9300b9018b6988ef30d3270b375",
     "epic.vtt": "849bcf31b89f51b66e0b654d28d3849e88b5434ced275c6daedc23deaa6e3148",
     "credits.txt": "8de8de9df6b0f19e8ef5a67060f5b33bcfcf33530dbed5275c71682074539ed5"
   }

@@ -1,12 +1,12 @@
 {
   "id": "manhattan-bridge-3d",
-  "key": "be9c8a14dfaee7cb07d24ec460e2b6fa6e1b7e5a7395b6eb3f68bdaa646c9677",
+  "key": "52febf3593616ab9c42012e9635a0350445eccdde6e0968ac5d7305c25335e15",
   "evidence": "ee4b9731633a22bbceb3e9a78997d0d3f33a09ed233faf09135fd0849d2fb555",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 55,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 58,
+      "decodedFrames": 4320,
       "captions": 14,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "256f242b8351743d50cacf3227dbf0123b6d0ef36b35fb06b77f51177894100f",
+    "reel.mp4": "3c5aa03bfbd38db6a2aade5bb191598300c89591a822cc97db3940d06c91effc",
     "reel.vtt": "c9b78c9af7b37cecdc7c6f8b9b6eb39be7508d6347250e6dcbb977c1c4880118",
-    "epic.mp4": "7916089b8c1e6baac14bcefed8cb856ea1601fa0c193c78d5dc6dba6cb65e636",
+    "epic.mp4": "f7bce1f4549b0e58a3a60450520a9861dd59259fe0ab693f1d31b9ae96f3edbe",
     "epic.vtt": "4facfeab318d747bdfee474eeae1cab527d87da9fc539e730d6afff4244e187e",
     "credits.txt": "55dc18a24aa9934dae8b1d54128f57cc4c3515db537483050bb9be7b30f6cf2f"
   }

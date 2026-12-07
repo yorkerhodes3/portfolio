@@ -1,12 +1,12 @@
 {
   "id": "nyu-violet-lab-preview",
-  "key": "b28b2a2e9edc1efd3a2bd7af8590d0bcd5dda4abe37885611adc2bfeaab63b60",
+  "key": "fc0b2b546595f1d8fb2755a725ce0a6e1464786a49b94e654fe68b2852a98e92",
   "evidence": "44186b8150ebb9a1eca72c86f72d195b4da84df9730b69e8f6be95e7cb8f7385",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 45,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 48,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "b38cb220c6fbd790932975407a40a065dde9390d88066e3499b2e89332234b04",
+    "reel.mp4": "339ea946f4706363f6af1ff2d8da0dd086e99dadf724f8bbb146531c1a753d20",
     "reel.vtt": "6a2e41d72d6d1ebd417bf27ccebd9e0704f35a69825023eb0b4dd90fca8bd2b5",
-    "epic.mp4": "05ddecff618844b1f0d8a8ea2187bcd09c7a14e4948cf0e85b15bbb5041835da",
+    "epic.mp4": "e23416e26d4322dc17b4624e6dfa5de349d8f71d3dfc7a255c6aa1235d59e6c7",
     "epic.vtt": "fd3eabebb20fe5c797b6549fc6288dbd20424e76e991a25a8740a6a73ff18a77",
     "credits.txt": "ccf0f974656644d18ce4b40998b96ac565adf2f8dc34c6af3f34d2fbc8611085"
   }

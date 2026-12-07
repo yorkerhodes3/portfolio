@@ -1,12 +1,12 @@
 {
   "id": "pageturn-book",
-  "key": "f5cd0cf19af9773119df316db4654b8ab55b5dcec1a49920d8b928bd11038b4e",
+  "key": "6caf5b580ee5a68f4a817a58a9a40a9407c78d95b04fc6a9bde1277db754a961",
   "evidence": "66cd97c9fdb7f3b3f9a1ef50ae5f17972a5e0cc28fa18ad79e7a207a15d55328",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 41,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 44,
+      "decodedFrames": 4320,
       "captions": 14,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "a2be047fbfae6c2b6d863ea2ed0fb9f6a3ff4dacd55f762d2a8226bcec20da28",
+    "reel.mp4": "1c2898d32dc0c9c72a17d46936fde85b80143acc5a3a3f7988cd1d76d3b97e9c",
     "reel.vtt": "885ad9aef0d70c9f77a5f28030022ab088d9371164187d00d545699dbe9b69d1",
-    "epic.mp4": "6d80e984a23a0ddcea4cb138163c3d5e880ce7c684743053c52a18fd66348654",
+    "epic.mp4": "af34704bebd4e11a3279c26e54b1a952863690690ab5c779b43c24cecccaa01e",
     "epic.vtt": "628fa9e5b0bc210359ac34836b5de2ae7026ad8a8e69481f173f5728ad15e540",
     "credits.txt": "c56f658d9df9f1fb29eb26d9ac201d4909143e6448d85bc2e78238f61fb50d8f"
   }

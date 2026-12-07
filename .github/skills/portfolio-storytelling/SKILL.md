@@ -17,4 +17,6 @@ For a collaborative picture selection, launch the [project autosave desk](../../
 
 For **a Reel and an Epic per approved project**, use the [individual project film workflow](../../../tools/reel/README.md#individual-project-films), not just the two collection masters or the 20-second excerpts. Give each project its own sourced question, choice, limit and next test. Keep short takes at their recorded speed and explicitly identify held pictures and document evidence; private code and runtime never enter this pipeline. A separately commissioned public case-study film can use only its digest-pinned public evidence stills.
 
+Use the [original Field Notes rails](../../../tools/reel/field-notes-rails.mjs) on every encoded scene: ETHICAL TECH COLAB masthead, source and maker credits, and the per-frame scene ruler. Compare decoded dark and paper frames at the same fraction of a scene with *The Missing Line*; a matching poster or CSS player overlay is not a motion check.
+
 For a hands-on demo session, [queue the live capture room](../../../docs/DRAFTING.md#live-capture-with-copilot). The operator drives the guest page and presses Alt+G (or F8) for each PNG / animated WebP pair. Read the current checkpoint before relaying a “more” or “next” answer; a successful capture is a nomination, not approval to use it.

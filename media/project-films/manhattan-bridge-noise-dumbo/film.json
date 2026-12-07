@@ -1,12 +1,12 @@
 {
   "id": "manhattan-bridge-noise-dumbo",
-  "key": "06b2f5b3aa2694dee81d77da4c55a93b60bfa75f5104e723c0934b97d7c36c8b",
+  "key": "c7047d36e1184c83d5948be411e7eb5f6aad199f463193e2c89e5c1df03d88ee",
   "evidence": "61f6fe626ea911696301b74e93107d2de665f30ebd705b719426b2560a85faba",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 16,
+      "decodedFrames": 2160,
       "captions": 11,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 19,
+      "decodedFrames": 4320,
       "captions": 19,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "be16fab6ec8c0ca162cb9905b726388e862bf63d1f6530ca0e2baeb998533e39",
+    "reel.mp4": "2e0d63e413f72bad4d81012c8d54ca1e3282c17c460545d4459905cce8c5ead3",
     "reel.vtt": "6929c1724d83206984e5dd4d1f4af159c45f53545924d5637528edd6aa54ddce",
-    "epic.mp4": "0cf585fe0cd8cba873289a99608f5a1f5436f1c2c1afbae17749b483d437d287",
+    "epic.mp4": "5e7a57febca7e48a02720c98100c9c44d60e441f74d11ee692354325b6487574",
     "epic.vtt": "15479f2c34807f4a105caa7e71f5d3068bd1ce465eaa3692410366b2904b22d9",
     "credits.txt": "58d9b5d77600ab63739974b230de4860961bf78aa294db5b4f19a5980b72f38e"
   }

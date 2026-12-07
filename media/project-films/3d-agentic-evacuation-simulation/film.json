@@ -1,12 +1,12 @@
 {
   "id": "3d-agentic-evacuation-simulation",
-  "key": "4bde77cdcf63fb84440b190450bd675ede422f8f03f3d0e4b11c02a4dddf6437",
+  "key": "8e97e70dc1a9f3b6ca9dd5077a236201fefd1b2a53ad11b8becd1d951cc32cb5",
   "evidence": "16d0d4b23458b5b9c289c84c86067d2da31e876ca5c857a49938a7a9bc794fe9",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 43,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 46,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "0b3685bc551b5d0a054f778b57d9e9d0460afa7ee3692e9c6bca5e6ef3ad8b1a",
+    "reel.mp4": "43fec9d288e4d90595c0d30cf5a459829b316269f4be042c772d7311b5a366f5",
     "reel.vtt": "0cdfed7e5dd820b3634ede29b61fa7fe8043b86a022bc400021a882f8b7aa417",
-    "epic.mp4": "a305c345a8707289a3e4e20f57d273201ea034943d2f9bdc61ea30282174a45d",
+    "epic.mp4": "762da8e2e14aac7d15ceed6251dd13ffb9f8adf8fa2c65b3de4e1dec67c284e7",
     "epic.vtt": "60b434ef9d7712ab7e45ae2a611dd47ebfe2455418ebb6071273730b069b0f40",
     "credits.txt": "40fffe77479d869c0460f3764d2aec00373f9c851330769b8d84b20e9448a8a3"
   }

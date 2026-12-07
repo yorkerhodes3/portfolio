@@ -1,12 +1,12 @@
 {
   "id": "exodus",
-  "key": "b8384bab2aa5702f46888df079a9c6a451a92bd72625c7cf19e8835992d6d173",
+  "key": "e4b13fa51ee0f092d74177adaee5a8cdce41929875ee5e78270b7680058f2af5",
   "evidence": "564231449b9a9e34797a28265fcefff53d80e705d4780a75160afba9e1c799c8",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 12,
+      "decodedFrames": 2160,
       "captions": 10,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 15,
+      "decodedFrames": 4320,
       "captions": 18,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "143173fcf1a43799a2d6e39c1367707c110b486697a37000ac776f49da97df15",
+    "reel.mp4": "4ba1b2296dd87194e4f2aa044d6cc9fa158ab0e01c6caaf6df8b9c767e46ad87",
     "reel.vtt": "5ad27b26e597e405528e1609764248f329d98f216cf747953470ead37a2e8e17",
-    "epic.mp4": "e1761991d41515f97ce26018b568b9a093f1eef93459e3b639bea4b86bb9f27d",
+    "epic.mp4": "0c6dc35df946151e11ccecfe1f18778802589455247f04e4167e33307d2e3347",
     "epic.vtt": "5f33baa34a0bb0d7814fdb9b12d751f2f82ac180447acefa1abe8a19056da193",
     "credits.txt": "2243232b6f1b7f65dad7666a4af606e774519228d7bf23b35bbde3a396e3b0f0"
   }

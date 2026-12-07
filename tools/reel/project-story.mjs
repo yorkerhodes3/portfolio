@@ -5,10 +5,11 @@ import { projectCuts } from '../../src/lib/project-film.mjs';
 export const briefs = JSON.parse(readFileSync(new URL('../../config/project-film-edits.json',import.meta.url)));
 const vocab = JSON.parse(readFileSync(new URL('../../catalog/tags.json',import.meta.url)));
 export const who = p => [`Yorke E. Rhodes III: ${vocab.roles[p.contribution.role]}`, ...p.contribution.credits.map(c => `${c.name}${c.role ? ': '+c.role : ''}`)];
+export const projectReference = p => p.references.find(e => !/^(latest commit|readme)$/i.test(e.label)) || p.references[0];
 export function projectStory(p, cut) {
   const [question, decision, limit, next] = briefs[p.id], epic = cut === 'epic';
   const scene = (id, label, seconds, heading, body, speech, pic, detail) => ({id,label,seconds,heading,body,speech,pic,detail});
-  const source = p.references.find(e => !/^(latest commit|readme)$/i.test(e.label)) || p.references[0];
+  const source = projectReference(p);
   const trade = p.narrative.tradeoff, people = who(p);
   const evidenceVoice = trade.split(/\s+/).length <= 37 ? trade : `The project record cites ${source.label}. Compare its scope with the trade-off shown here.`;
   const list = [

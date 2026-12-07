@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { root, cache, out, sources, json, info, encode, ffmpeg, digest, save } from './lib.mjs';
 import { timeline } from './edit.mjs';
 import { installStage } from './art.mjs';
+import { installFieldNotesRails } from './field-notes-rails.mjs';
 import { sceneKey, loadPicture } from './visuals.mjs';
 
 const fps=24, W=1920, H=1080, segments=join(cache,'segments');
@@ -43,7 +44,7 @@ for(const id of Object.keys(sources)){
   moviePaths[id]=file;
 }
 for(const [id,file] of Object.entries(picturePaths))hashes.pictures[id]=digest(readFileSync(file));
-const fingerprint=digest(JSON.stringify([installStage.toString(),fonts,W,H,fps,'encode4']));
+const fingerprint=digest(JSON.stringify([installStage.toString(),installFieldNotesRails.toString(),fonts,W,H,fps,'encode4']));
 const segmentFile=(cut,cue,quote)=>join(segments,`${cut}-${cue.id}-${sceneKey(fingerprint,cue,quote,hashes)}.mp4`);
 function measure(file){
   const cmd=spawnSync(ffmpeg,['-hide_banner','-nostdin','-i',file,'-vn','-af','loudnorm=I=-16:LRA=10:TP=-2:print_format=json','-f','null','-'],{encoding:'utf8',windowsHide:true});
@@ -110,6 +111,7 @@ try{
       browser??=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
       page=await browser.newPage({viewport:{width:W,height:H},offline:true});
       await page.setContent('<!doctype html><meta charset="utf-8"><title>Film compositor</title><body style="margin:0;background:#11151a"></body>');
+      await page.evaluate(installFieldNotesRails);
       await page.evaluate(installStage,{fonts,pictures,movies,width:W,height:H});
     }
     if(proof){

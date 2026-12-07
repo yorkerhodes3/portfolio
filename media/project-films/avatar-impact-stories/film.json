@@ -1,12 +1,12 @@
 {
   "id": "avatar-impact-stories",
-  "key": "d5783d23b6fb9ad32128ff918dd9af31da91e69e813b490306052f5c63d96e35",
+  "key": "cabfe69686818ecea579af4118850ebf5a5faccc3c2965845cd33aea5b8a68e9",
   "evidence": "03a609dde7806f1a5569fad9cdbc5483a430e4ff8c24d4950b0f68720c9b4417",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 65,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 68,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "1d06e503bbf127fea287bf93daea2da741f936d4cef3fe25a5e5e64c3e517e48",
+    "reel.mp4": "a6026f312ee1d794830054958dcf9e974909513e6debcefb63fdd094797d1dde",
     "reel.vtt": "d17b06f45814a065828ac0455fe97de4aa56fb15ea1aef17202552bd830ef91a",
-    "epic.mp4": "bb2a2fc9e9e2a03c0ffcb0f882cdb53c569956bdb2d240deecc2862dec6354a5",
+    "epic.mp4": "005216de2fbac67c0c3db2b07bf4a3970de56fcc283fc886b57d2fe2e4035113",
     "epic.vtt": "23868b4e936faa60bce4a557c1e747d0cd8cfe42a30e25454978f4de4f1f36be",
     "credits.txt": "0f8ac969191c909239ae9066c24ffb277666c63af1b101e01fb6ef830d8e5e90"
   }

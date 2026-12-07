@@ -1,12 +1,12 @@
 {
   "id": "evacuation-inform-index-carolina",
-  "key": "dd6912074858acafada57f0eefa886ddc2ea4c2875091809e14adf73815f1a48",
+  "key": "f1f1e4ad27dd6e4d55850dc70d16fde4d5919331ccef1ec7d5ce825803c1c466",
   "evidence": "9d4f891daeb404d8f736406aa10488879329d8e1ea924bde34ca14fa65dd4784",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 23,
+      "decodedFrames": 2160,
       "captions": 10,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 26,
+      "decodedFrames": 4320,
       "captions": 18,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "fac086a371e45f271298a84ba29bd901b2e61d7f498408adc391a8292f3abcaf",
+    "reel.mp4": "11c124cfea98cb37fc1ec0a238a5f0a88f03086fbd62cf7ac9fae2d9ef62e146",
     "reel.vtt": "917dc39d11f2f5480137c6f01a7e111159c2ef9e872b9be96e0c11de827277cd",
-    "epic.mp4": "70af0d4059ff6e52875f54eedb3ebf6bcc55b9b6f24bf37aea349c30c99cb81c",
+    "epic.mp4": "4330317d5d4fa294cb9ee02cef4da326713cc0d02cd49ca92da7974f18eb8d36",
     "epic.vtt": "8a3f99ffe4450a0e4a89942760962bd13bb033bbe6596ee40b74c50fe16c8257",
     "credits.txt": "068d717c7ba6fd3e2bce21adc35f51e98daf02b2664099ccc268c39299834ef5"
   }

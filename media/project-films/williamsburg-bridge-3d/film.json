@@ -1,12 +1,12 @@
 {
   "id": "williamsburg-bridge-3d",
-  "key": "3477324a191cbc94b2aa41301b1bb01ee9f70ce523b05f8cfbf58a18524fc984",
+  "key": "371a22837088e5ea33374d52d9f6d48aede19ec8920d27aac57bfe4cebf02894",
   "evidence": "c150609d3cadeda7ec429ebefcf8cd0c98c5c609eae8036ca22bbce4328d880f",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 65,
+      "decodedFrames": 2160,
       "captions": 7,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 68,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "2a980bcaa88f8b407a2c5f9045d837448e9e9b985289d6d6f041fd346c6840ad",
+    "reel.mp4": "76e346d925eaf1008497fcff9a8d1bcfa3cc5f6b4773e29a40c8f978e2cdfcbd",
     "reel.vtt": "a7e25ca20bf3bce4dce2e3c5c3c6916957b7abd4e4dd5a4a783b0f305f3db24d",
-    "epic.mp4": "c0600765ad6c35c35fba38a1bc90883b72903554f3c53a945e804e9a6d68e4fc",
+    "epic.mp4": "5173ffd00d83d957ce6ef42578351c3726b16b62c93b53150db7991c1a6a4399",
     "epic.vtt": "465e1fe7e08c501d17a320334ff759e13b891f55d4bd461d925c310ced5f1515",
     "credits.txt": "54f140e36a925054382322c2e810ef808ed6123cc9cc8745337d695043567dc2"
   }

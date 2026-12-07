@@ -1,12 +1,12 @@
 {
   "id": "forced-labor-structural-risk-index",
-  "key": "1353c299ad2f8b5e72e142c6b061d85c1a85018afd6d6b0efec1f4fb47871622",
+  "key": "5fd8e08d49de27939d160880a4104a027f4c37a4ecdad1be2dd56128316565cd",
   "evidence": "8a747b6969ad4a38560ccd38b158e9f6bae124bc70e109be87d3f4bdb6110722",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 10,
+      "decodedFrames": 2160,
       "captions": 11,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 13,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "1418cb7d1a7df99538a3ea48ad62b8470889ee04d6849c9f254d40954cabd797",
+    "reel.mp4": "9959fa2432e378f0d7c0476efc2381aab88325368ae026da538ca8ba857c0fd6",
     "reel.vtt": "840bb27d6d5a4828b397b9340b120ab6e022fb7e9c37e45040bf8f74bad6a755",
-    "epic.mp4": "9998a7e00faaa1e24baa5a990bb7cc88b3552e2857789bb8b596376fe5225d84",
+    "epic.mp4": "792a9d91cee8b3fd8956b45166b6c8c1165376b41b7f564f19a1106481bf51b3",
     "epic.vtt": "1195d3deb9a5b7e5d67a57f848c6ae842105c247ccc6cb06794464158062629e",
     "credits.txt": "f2d1fc7c29805891a056d25704c29b69fcb6d7d5d2f1d0edc169b09dbde36cb4"
   }

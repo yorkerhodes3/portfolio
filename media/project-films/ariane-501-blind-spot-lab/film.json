@@ -1,12 +1,12 @@
 {
   "id": "ariane-501-blind-spot-lab",
-  "key": "7cc2e64cad0764820255141fe0270207e0017914bab26be7212eb03603fe2b03",
+  "key": "b53d953c2c87b03ecabe6f31c2a9eaf352798af898648b28a86233d0459cd7d2",
   "evidence": "ff31672c3a6c81e3da5d1458bfba1c8a755f4b1edbee9a2d0e59630cddf7e357",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 31,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 34,
+      "decodedFrames": 4320,
       "captions": 14,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "485667787b3062f47b625eb219273823a88cbe840f65e85f2305ccac4fc03bdd",
+    "reel.mp4": "a439348cf7eae4304e84905acbf91ead14e34268c0acf89e9d639790918a2557",
     "reel.vtt": "46bd1feff26284f619ddc88452d7f82bc51894856cf81ccdc1a4053baf433eb7",
-    "epic.mp4": "29d60d2e7f19e6e55f60cc7feef5a51fb78e88312e530c4efb85b85e92e219a3",
+    "epic.mp4": "89bef380e4391bd43db92c624478551a9d1232718cfd95a6bd74ff147f3d4a09",
     "epic.vtt": "a1a5f647fbe8572ec4f1414e46449c189abdccdff6ed27ed407a69553a47e4c8",
     "credits.txt": "0e43a5aec2bb3271a7a020548656f23844d2767554345b469b638aa8b9ce4bfc"
   }

@@ -1,12 +1,12 @@
 {
   "id": "agentic-language-development",
-  "key": "f1acdd625e4387925e0f280d3874459f6f1ff8ead9779e3e749f4230ad06c209",
+  "key": "5880d4fc13cfd6c89a751ca2ef775530118feab1bb2515ac589c04075315e7f9",
   "evidence": "86a04522bcb46b520ce9d8cb67d2b76ccffd455a7c710e8b160e6d601ca228da",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 27,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 30,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "8d1cf7bdf886c8e0c7657d490659f84d9540df4310dddf83b526a704ab142738",
+    "reel.mp4": "d2be4ed3f0e5927438d693cf2926663e07337927becce8f3dec6dd2721fb7ece",
     "reel.vtt": "ba091dbba13097718df6f1625b738ef8dfa7c5fabe1c519de8a694e29fa317bb",
-    "epic.mp4": "4825791f4d4c98352bf4f0809ae0866fe14732b06acd80bc87821efe2a38a4fb",
+    "epic.mp4": "4fc82f60ce7c417017a3b57998f99389121623485d3542c94264e5ec5306d30d",
     "epic.vtt": "b687612f5ce5eb5c2b60afe6e254d1e12696431eb671a120c6d9d635db88556f",
     "credits.txt": "bdeb95861405c3173ab632d92c808cc41e41b052fda563fccf5c6e73cb6c8333"
   }

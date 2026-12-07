@@ -1,12 +1,12 @@
 {
   "id": "agentic-behavior-observatory",
-  "key": "7bea16236f18ba347e26648ff380aabe01501f9bbc0e14deb6a76a126462bba6",
+  "key": "189c1b33eec7e08e57ef644c2b31ae17c809c40bd20138995517f021090f3bce",
   "evidence": "b643fcd5361f8a30ca99db297dd703c3547944b47c145947e62e098ff3e1d36f",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 27,
+      "decodedFrames": 2160,
       "captions": 8,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 30,
+      "decodedFrames": 4320,
       "captions": 15,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "169d2200db406355c4d9c57532539a262689a8effa669ca1847043d1fdaae2ae",
+    "reel.mp4": "1f712d32f47c65b8cc157d1780c30ae8c3dd61196277b679b517b4ac610918a5",
     "reel.vtt": "5073f8c98f2e67933cd34aaed146ec034b3382a5ab14be190e302b3bde25260f",
-    "epic.mp4": "5f46439cba11e03f10ecbd38a939bab609b4f4b05534d09c84211634f26f09e5",
+    "epic.mp4": "d2c22dc00538359ac1d9dd4ab61cf9619d1f78416e9adbbf3688f6361216d5ea",
     "epic.vtt": "7331c6f52b8e7e7d9d31c985eb59016f692949c952a9b2ccffe3ef88ff80a458",
     "credits.txt": "7a49e735e45aefe8c9cf3e78552921700ecb429c1bb357e0109f1769396da915"
   }

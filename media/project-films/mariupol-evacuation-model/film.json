@@ -1,12 +1,12 @@
 {
   "id": "mariupol-evacuation-model",
-  "key": "1bbef220f307d5a982003bf562ea36ff5855727bc223e81b8a5affcb6d217b81",
+  "key": "fc1003e91261d533cecdc79f4bd35e2d0aa0f8bc8f0a992af8c2c004469ef8d6",
   "evidence": "19a73ef9eeb01428512aeaa0d0c6ca34c8bbc0a4bd983a621b2bdc16963ea2eb",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 33,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 36,
+      "decodedFrames": 4320,
       "captions": 17,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "9f50d7e74ebc5465df60e374184c08f012be3eba52b3e83129298f41cde16dd7",
+    "reel.mp4": "441bff9541968f222b379c0317b12ae4c7a482c9bbdf5dfcb91f2100a473a266",
     "reel.vtt": "2edda9500760262a7c35ee72286d7574658a6ff8207967e86e209ded6f1a8498",
-    "epic.mp4": "fc09472613402d2d7085862ecb780fa58ea7e36ebdce6f8da068244eaedbf87e",
+    "epic.mp4": "99560f73e7f2d3a83c84fb92de33b16cbd8ab38981c9a83a4ac21163e85b53e7",
     "epic.vtt": "425584ce7d4f99160eb1df97a09b934ca842533b080f94b977cd7d983903bccc",
     "credits.txt": "1ad75b3218e972aa290d5d7384d1b07e1a8387081ce6ccef2271805d245f16bb"
   }

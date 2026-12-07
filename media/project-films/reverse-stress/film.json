@@ -1,12 +1,12 @@
 {
   "id": "reverse-stress",
-  "key": "cde293fb1eff8f354c3b3dbb4e30f4a4eadde9dbac27125630c0abc40ff7420e",
+  "key": "255c9ce6ec0828207b97ddc298c054740c25850a7efecb792d1f4e9308c13871",
   "evidence": "f63db07091d01344c4e4dd53ff1da506897a64e548177bb5335484857184adb6",
   "caseStudy": false,
   "cuts": {
     "reel": {
       "seconds": 90,
-      "decodedFrames": 9,
+      "decodedFrames": 2160,
       "captions": 9,
       "chapters": [
         {
@@ -48,7 +48,7 @@
     },
     "epic": {
       "seconds": 180,
-      "decodedFrames": 12,
+      "decodedFrames": 4320,
       "captions": 16,
       "chapters": [
         {
@@ -105,9 +105,9 @@
     }
   },
   "files": {
-    "reel.mp4": "70d5587b3f587bf70760e2ab2460b45f507831a96329559a3133030df4d72f87",
+    "reel.mp4": "e7f966ebdf3b2dd3e32a98e09a2461428a67f47f1c2297c12cd2fc95d2fb1a30",
     "reel.vtt": "0dfddd82c23d0e6e723b8148fecc833faa582cf3b335017584f19d9c910630bb",
-    "epic.mp4": "73122e002a4fc23ade9d09ee61ba45ab282fbd5624614981d9a0f05fb3f89355",
+    "epic.mp4": "0c43dfa1c05585fe3a971057fc2f65ff624dbbcf0186aec2fe658cb50f22f58e",
     "epic.vtt": "cee22d547542bf5472fd144ed4edfa9d4adc2b2cc7a42c25b86f75271e69874b",
     "credits.txt": "98907f211ed4fe98127f471a4bc2e9ef6c6c6b6e292346d8169aa943c3799ec1"
   }
