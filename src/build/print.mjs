@@ -2,10 +2,10 @@ import { esc, longDate, plural, depthRoles, frameworkSummaries, PORTFOLIO_TITLE,
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const ym = v => v == null ? 'Present' : /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.slice(5, 7)) - 1]} ${v.slice(0, 4)}`;
-const pageHead = (title, css) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
+const pageHead = (title, css, className = '', style = '') => `<!doctype html><html lang="en"${className ? ` class="${esc(className)}"` : ''}${style ? ` style="${esc(style)}"` : ''}><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/${css}"></head>`;
 
-export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }) {
+export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner, light = false }) {
   const { method: { tags: METHOD }, domain: { tags: DOMAIN } } = vocab.facets;
   const KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
   const c = snapshot.counts;
@@ -35,7 +35,7 @@ export function renderPrintPortfolio({ site, snapshot, projects, vocab, checks, 
   <footer class="pf">${esc(site.name)} · Portfolio · ${esc(share(p))}</footer>
 </section>`;
   };
-  return `${pageHead(`${site.name} · Full portfolio · ${snapshot.inventoryDate}`, 'print-portfolio.css')}<body>
+  return `${pageHead(`${site.name} · Full portfolio${light ? ' · Light' : ''} · ${snapshot.inventoryDate}`, 'print-portfolio.css', light ? 'portfolio-light' : '', light ? `--portfolio-url: ${JSON.stringify(site.siteUrl)}` : '')}<body>
 <section class="sheet cover">
   <div class="grid-bg"></div>
   <span class="eyebrow">${esc(PORTFOLIO_TITLE)} · work since ${esc(longDate(snapshot.cutoff))}</span>

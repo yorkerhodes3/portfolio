@@ -94,16 +94,76 @@ test('withdrawn projects are absent from pages, media, downloads data and the si
   const inventory = JSON.parse(readFileSync(resolve(ROOT, 'catalog/inventory.json'), 'utf8'));
   const checks = JSON.parse(readFileSync(resolve(ROOT, 'catalog/checks.json'), 'utf8'));
   const sitemap = readFileSync(resolve(ROOT, 'dist/sitemap.xml'), 'utf8');
-  const print = readFileSync(resolve(ROOT, 'dist/print/portfolio.html'), 'utf8');
-  for (const id of ['dropboard', 'website', 'colab-board', 'webpage-note']) {
+  const prints = ['portfolio', 'portfolio-light'].map(key => readFileSync(resolve(ROOT, `dist/print/${key}.html`), 'utf8'));
+  for (const id of ['dropboard', 'website', 'colab-board', 'webpage-note', 'grant-valuation-tool', 'read-as-book']) {
     assert.ok(!snap.projects.some(p => p.id === id));
     assert.equal(inventory.candidates.find(p => p.id === id).disposition, 'withdrawn');
     assert.equal(checks.demos[id], undefined);
     assert.ok(!existsSync(resolve(ROOT, 'dist/p', id, 'index.html')));
     assert.ok(!existsSync(resolve(ROOT, 'dist/media', id)));
     assert.ok(!sitemap.includes(`/p/${id}/`));
-    assert.ok(!print.includes(`data-project="${id}"`));
+    for (const print of prints) assert.ok(!print.includes(`data-project="${id}"`));
     assert.ok(existsSync(resolve(ROOT, 'catalog/projects', id, 'portfolio.json')), 'source record retained for audit');
+  }
+});
+
+test('light portfolio preserves the dark cover, content and screenshots with readable paper colors', { skip: !ready && 'run npm run build first' }, async () => {
+  const server = await startServer(resolve(ROOT, 'dist'), 0);
+  const browser = await chromium.launch({ executablePath: chromePath() });
+  try {
+    const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
+    await page.emulateMedia({ media: 'print' });
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const render = async key => {
+      await page.goto(`${origin}/print/${key}.html`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all([...document.images].map(img => img.decode()));
+        window.fitSheets();
+      });
+    };
+    await render('portfolio');
+    const cover = await page.locator('.cover').screenshot();
+    const content = await page.locator('.sheet').allTextContents();
+    const images = await page.locator('figure img').evaluateAll(imgs => imgs.map(img => [img.getAttribute('src'), img.getAttribute('alt')]));
+    const dark = await page.locator('.project').first().evaluate(el => getComputedStyle(el).backgroundColor);
+    await render('portfolio-light');
+    assert.ok((await page.locator('.cover').screenshot()).equals(cover), 'the first page is visually unchanged');
+    assert.deepEqual(await page.locator('.sheet').allTextContents(), content, 'same projects, claims and credits in the same order');
+    assert.deepEqual(await page.locator('figure img').evaluateAll(imgs => imgs.map(img => [img.getAttribute('src'), img.getAttribute('alt')])), images, 'project UI is not recolored or replaced');
+    assert.notEqual(await page.locator('.project').first().evaluate(el => getComputedStyle(el).backgroundColor), dark);
+    assert.equal(await page.locator('figure img').evaluateAll(imgs => imgs.every(img => getComputedStyle(img).objectFit === 'contain')), true);
+    const pictures = await page.locator('.project figure img').evaluateAll(imgs => imgs.map(img => {
+      const style = getComputedStyle(img), rect = img.getBoundingClientRect();
+      const width = rect.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+      const height = rect.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+      return { id: img.closest('.project').dataset.project, width, height, ratio: width / height, naturalRatio: img.naturalWidth / img.naturalHeight, radius: parseFloat(style.borderRadius) };
+    }));
+    for (const picture of pictures) {
+      assert.ok(Math.abs(picture.ratio / picture.naturalRatio - 1) < 0.005, `frame hugs the screenshot without letterboxing: ${picture.id}`);
+      assert.ok(picture.radius <= 3, `near-square screenshot frame: ${picture.id}`);
+    }
+    const oldFrames = await page.addStyleTag({ content: '.portfolio-light figure img { width: 100%; }' });
+    const previousPictures = await page.locator('.project figure img').evaluateAll(imgs => imgs.map(img => {
+      const style = getComputedStyle(img), rect = img.getBoundingClientRect();
+      const width = rect.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+      const height = rect.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+      const scale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
+      return { width: img.naturalWidth * scale, height: img.naturalHeight * scale };
+    }));
+    await oldFrames.evaluate(el => el.remove());
+    for (const [i, picture] of pictures.entries()) {
+      assert.ok(Math.abs(picture.width - previousPictures[i].width) < 1 && Math.abs(picture.height - previousPictures[i].height) < 1,
+        `screenshot scale is preserved when tightening the frame: ${picture.id}`);
+    }
+    assert.equal(await page.locator('.sheet[data-fit="overflow"]').count(), 0, 'content fits above the printed footer');
+    const axe = readFileSync(resolve(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
+    await page.addScriptTag({ content: axe });
+    const contrast = await page.evaluate(() => window.axe.run(document, { runOnly: ['color-contrast'] }));
+    assert.deepEqual(contrast.violations.map(v => `${v.id}: ${v.nodes[0].target}`), [], 'light text and paper surfaces meet WCAG AA contrast');
+  } finally {
+    await browser.close();
+    server.close();
   }
 });
 
@@ -176,11 +236,13 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
       ['Advisor/Prof', snap.counts.byRole['advisor-prof']],
     ]);
     const downloadLabels = await page.locator('[data-download]').allTextContents();
-    assert.equal(downloadLabels.length, 6);
+    assert.equal(downloadLabels.length, 7);
     assert.ok(downloadLabels.every(label => !label.includes('(PDF)')), 'download buttons omit the PDF suffix');
     const portfolioDownload = page.locator('.download').filter({ has: page.getByRole('heading', { name: 'Full portfolio', exact: true }) });
     assert.equal(await portfolioDownload.locator('p:not(.edition)').textContent(), 'Every published project, its credits, evidence and default picture.');
-    assert.equal(await page.locator('.download p:not(.edition)').count(), 4, 'all download descriptions remain');
+    assert.equal(await page.locator('.download p:not(.edition)').count(), 5, 'all download descriptions remain');
+    assert.equal(await page.getByRole('link', { name: 'Download Full portfolio (light)', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-portfolio-light.pdf');
+    assert.equal(await page.locator('.hero').getByRole('link', { name: 'Download CV', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-cv.pdf');
     assert.deepEqual(await page.locator('.featured-item').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
       'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',
     ]);

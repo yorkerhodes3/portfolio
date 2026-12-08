@@ -8,58 +8,58 @@
   ],
   "complete": true,
   "counts": {
-    "projects": 58,
-    "withDemo": 53,
+    "projects": 56,
+    "withDemo": 51,
     "byOwner": {
-      "Ethical-Tech-CoLab": 46,
+      "Ethical-Tech-CoLab": 44,
       "yorkerhodes3": 12
     },
     "byMonth": {
       "2026-11": 11,
-      "2026-10": 14,
+      "2026-10": 12,
       "2026-09": 6,
       "2026-07": 11,
       "2026-08": 15,
       "2026-02": 1
     },
     "byKind": {
-      "decision-model": 13,
+      "decision-model": 12,
       "research": 14,
-      "tool": 10,
+      "tool": 9,
       "application": 16,
       "infrastructure": 5
     },
     "byRole": {
       "co-built": 8,
-      "advisor-prof": 24,
+      "advisor-prof": 22,
       "built": 26
     },
     "byEvidence": {
-      "working-demo": 34,
+      "working-demo": 33,
       "design": 5,
-      "evaluated-result": 18,
+      "evaluated-result": 17,
       "field-use": 1
     },
     "byMethod": {
-      "decision-models": 22,
+      "decision-models": 21,
       "digital-twins": 14,
       "data-visualization": 12,
-      "open-source": 25,
-      "applied-ai": 19,
+      "open-source": 24,
+      "applied-ai": 18,
       "agentic-workloads": 10,
       "provenance": 16,
-      "frontier-models": 11,
+      "frontier-models": 10,
       "blockchain": 4,
       "ethereum": 4,
       "edge-hardware": 4,
-      "collaboration-tools": 3
+      "collaboration-tools": 2
     },
     "byDomain": {
       "humanitarian-response": 12,
       "civic-infrastructure": 9,
       "human-rights": 4,
       "ai-governance": 12,
-      "education": 19,
+      "education": 17,
       "climate-energy": 3,
       "cultural-heritage": 9,
       "commerce": 4,
@@ -4387,124 +4387,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "grant-valuation-tool",
-      "title": "ETC Grant Valuator",
-      "repo": "Ethical-Tech-CoLab/grant-valuation-tool",
-      "summary": "An AI-assisted grant valuation and pipeline tool for the Ethical Tech CoLab that scores funding prospects against the lab's mission and tracks applications from prospect through award and reporting.",
-      "kind": "decision-model",
-      "methodTags": [
-        "applied-ai",
-        "frontier-models",
-        "decision-models"
-      ],
-      "domainTags": [
-        "education"
-      ],
-      "contribution": {
-        "date": "2026-10-13",
-        "role": "advisor-prof",
-        "roleNote": "Ethical Tech CoLab internal tool with an accompanying research paper and peer review.",
-        "credits": [
-          {
-            "name": "Carolina Moron",
-            "github": "carolina-moron",
-            "role": "Student researcher"
-          }
-        ]
-      },
-      "narrative": {
-        "problem": "A small research lab has to find grant opportunities, judge which fit its mission and are worth the effort, write to each funder's review criteria, and keep track of deadlines, applications, awards and reporting across a pipeline.",
-        "decision": "Claude (claude-opus-4-8) returns per-criterion scores, win probability, red flags and a pursue / consider / pass recommendation, but the fit score is computed in code as the weighted average of the five criterion scores using fixed weights in mission.ts.",
-        "tradeoff": "Win probability, which drives expected value, remains the model's judgement and nothing calibrates it yet; the peer review found two-thirds of the pipeline's expected value rests on a single unvalidated estimate.",
-        "limitation": "A stability check (re-scoring the same grants) and the calibration loop are still open. Grants live in a committed JSON file that is not safe for concurrent writes or multi-user use, and there is no authentication yet.",
-        "caveat": "The GitHub Pages link is a static overview; the full tool needs a Node server and an Anthropic API key. Fit scores and win probabilities are AI judgements, not calibrated predictions."
-      },
-      "evidence": {
-        "level": "evaluated-result",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/commit/aed0a8d57a25bdbae685f7519ae9652b09091b53",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/grant-valuation-tool#readme",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Research paper",
-            "url": "https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/blob/main/GrantValuator-Paper.md",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "Peer review",
-            "url": "https://github.com/Ethical-Tech-CoLab/grant-valuation-tool/blob/main/PEER-REVIEW.md",
-            "date": "2026-10-13"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/grant-valuation-tool",
-        "demo": "https://ethical-tech-colab.github.io/grant-valuation-tool/"
-      },
-      "images": [
-        {
-          "id": "overview",
-          "src": ".portfolio/pick-30e5fecb597de38f6b37.webp",
-          "alt": "The grant dashboard shows pipeline totals above a prioritized list of funding prospects.",
-          "caption": "The dashboard distinguishes prospective funding from awards already received.",
-          "credit": "Screen recording: ETC Grant Valuator",
-          "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/"
-        },
-        {
-          "id": "scoring",
-          "src": ".portfolio/pick-6f5d0a5425cf877c670d.webp",
-          "alt": "Cards for grant opportunities appear in columns from Prospect through Awarded and Rejected.",
-          "caption": "The pipeline makes an opportunity's present review stage visible.",
-          "credit": "Screen recording: ETC Grant Valuator",
-          "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/pipeline/"
-        },
-        {
-          "id": "peer-review",
-          "src": ".portfolio/pick-b99c53d7f76c02c2575d.webp",
-          "alt": "An AWS Imagine Grant for Nonprofits detail page shows the amount, stage, availability and timeline notes.",
-          "caption": "The detail view brings eligibility and timing into the same record as the funding opportunity.",
-          "credit": "Screen recording: ETC Grant Valuator",
-          "source": "https://ethical-tech-colab.github.io/grant-valuation-tool/grants/a1000000-0000-4000-8000-000000000006/"
-        }
-      ],
-      "defaultImageId": "overview",
-      "source": "draft",
-      "media": {
-        "overview": {
-          "full": "media/grant-valuation-tool/overview.webp",
-          "thumb": "media/grant-valuation-tool/overview-640.webp",
-          "width": 1296,
-          "height": 756,
-          "motion": "media/grant-valuation-tool/overview.motion.webp",
-          "motionMs": 3000
-        },
-        "scoring": {
-          "full": "media/grant-valuation-tool/scoring.webp",
-          "thumb": "media/grant-valuation-tool/scoring-640.webp",
-          "width": 1296,
-          "height": 756,
-          "motion": "media/grant-valuation-tool/scoring.motion.webp",
-          "motionMs": 3000
-        },
-        "peer-review": {
-          "full": "media/grant-valuation-tool/peer-review.webp",
-          "thumb": "media/grant-valuation-tool/peer-review-640.webp",
-          "width": 1296,
-          "height": 756,
-          "motion": "media/grant-valuation-tool/peer-review.motion.webp",
-          "motionMs": 3000
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "india-evacsimulation",
       "title": "Evacuation Readiness & Uncertainty Simulator",
       "repo": "Ethical-Tech-CoLab/India-EvacSimulation",
@@ -5956,106 +5838,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "read-as-book",
-      "title": "read-as-book",
-      "repo": "Ethical-Tech-CoLab/read-as-book",
-      "summary": "A drop-in \"Read as book\" page turner that lets any website show a PDF as a full-screen book with page curl, plus a React component and a PDF-to-pages CLI.",
-      "kind": "tool",
-      "methodTags": [
-        "collaboration-tools",
-        "open-source"
-      ],
-      "domainTags": [
-        "education"
-      ],
-      "contribution": {
-        "date": "2026-10-13",
-        "role": "advisor-prof",
-        "roleNote": "Extracted from the Ethical Tech CoLab website, where it powers the report readers.",
-        "credits": [
-          {
-            "name": "Carolina Moron",
-            "github": "carolina-moron",
-            "role": "Student researcher"
-          }
-        ]
-      },
-      "narrative": {
-        "problem": "Sites that publish reports as PDFs, such as the Ethical Tech CoLab website, want readers to flip through them like a real book, on static hosts such as GitHub Pages, Netlify or S3, without a server or a PDF renderer in the page.",
-        "decision": "Pages are plain images pre-rendered from the PDF at build time by the included CLI, so the browser never loads pdf.js, the book opens instantly, and it works on a purely static host.",
-        "tradeoff": "Very long documents become many image files, and because the aspect ratio is taken from page 1, a PDF with mixed page sizes will letterbox.",
-        "limitation": "The README offers a GitHub install for when the package is not on npm; the repository's checks are a typecheck plus a CLI smoke test, and the bundled example runs on generated placeholder pages."
-      },
-      "evidence": {
-        "level": "working-demo",
-        "links": [
-          {
-            "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/read-as-book/commit/7931a167d118511e76b2e31472a27087eeffb96a",
-            "date": "2026-10-13"
-          },
-          {
-            "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/read-as-book#readme",
-            "date": "2026-10-13"
-          }
-        ]
-      },
-      "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/read-as-book",
-        "demo": "https://ethicaltechlab.org/publications"
-      },
-      "images": [
-        {
-          "id": "page-turner",
-          "src": ".portfolio/page-turner.webp",
-          "alt": "Document-excerpt card titled \"read-as-book\" quoting the README's description of a drop-in page turner with page curl, keyboard control and a mobile single-page mode.",
-          "caption": "What the library does: a full-screen page-curl reader that drops into any website.",
-          "credit": "Excerpt from the read-as-book README",
-          "source": "README excerpt"
-        },
-        {
-          "id": "example-page",
-          "src": ".portfolio/example-page.webp",
-          "alt": "Example page titled read-as-book with an instruction to point PAGES at your own images or run the read-as-book-pages CLI, and a \"Read as book\" button.",
-          "caption": "The bundled example: one button opens the reader, and the CLI command shown renders a real PDF into its pages.",
-          "credit": "Screenshot of the read-as-book example",
-          "source": "screenshot of example/index.html"
-        },
-        {
-          "id": "static-pages",
-          "src": ".portfolio/static-pages.webp",
-          "alt": "Document-excerpt card titled \"Turn your PDF into pages\" quoting the README on pre-rendering page images at build time so the book works on static hosts.",
-          "caption": "The key design choice: pre-rendered page images instead of in-browser PDF rendering.",
-          "credit": "Excerpt from the read-as-book README",
-          "source": "README excerpt"
-        }
-      ],
-      "defaultImageId": "page-turner",
-      "source": "draft",
-      "media": {
-        "page-turner": {
-          "full": "media/read-as-book/page-turner.webp",
-          "thumb": "media/read-as-book/page-turner-640.webp",
-          "width": 1600,
-          "height": 900
-        },
-        "example-page": {
-          "full": "media/read-as-book/example-page.webp",
-          "thumb": "media/read-as-book/example-page-640.webp",
-          "width": 1440,
-          "height": 900
-        },
-        "static-pages": {
-          "full": "media/read-as-book/static-pages.webp",
-          "thumb": "media/read-as-book/static-pages-640.webp",
-          "width": 1600,
-          "height": 900
-        }
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "reverse-stress",
       "title": "Resilience Atlas",
       "repo": "Ethical-Tech-CoLab/reverse-stress",
@@ -6565,11 +6347,11 @@
       "images": [
         {
           "id": "ledger",
-          "src": ".portfolio/ledger.webp",
-          "alt": "Document-excerpt card titled \"What a Copilot CLI project actually cost\" quoting the README on the local SQLite ledger with one row per request.",
-          "caption": "The data source: a ledger written as the work happened, carrying the model, tokens, duration and billed price of every request.",
-          "credit": "Excerpt from the usage-calc README",
-          "source": "README excerpt"
+          "src": ".portfolio/silencing-span-cost.webp",
+          "alt": "Silencing the Span's usage dashboard shows request and token totals, model-use bars and a breakdown of list-price costs.",
+          "caption": "A real usage-calc output for Silencing the Span and four linked bridge projects, with model requests, tokens and list-price-equivalent costs; not an invoice.",
+          "credit": "Screenshot: Silencing the Span usage dashboard, Ethical Tech CoLab",
+          "source": "https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/usage/usage-dashboard.html @ 8f773706699643382299444db2245b20e6697119"
         },
         {
           "id": "two-machines",
@@ -6595,7 +6377,7 @@
           "full": "media/usage-calc/ledger.webp",
           "thumb": "media/usage-calc/ledger-640.webp",
           "width": 1600,
-          "height": 900
+          "height": 1100
         },
         "two-machines": {
           "full": "media/usage-calc/two-machines.webp",
@@ -6829,7 +6611,7 @@
           "source": "https://ethical-tech-colab.github.io/War-Games/"
         }
       ],
-      "defaultImageId": "start-menu",
+      "defaultImageId": "site-map",
       "source": "draft",
       "media": {
         "start-menu": {

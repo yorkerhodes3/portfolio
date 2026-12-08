@@ -50,3 +50,51 @@ figcaption { font-size: 8pt; margin-top: 5px; color: var(--fg); }
 .caveat b { color: var(--warn); }
 .pf { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.3in; font-size: 7.5pt; color: var(--faint); border-top: 1px solid var(--border); padding-top: 5px; }
 .grid-bg { opacity: 0.7; }
+
+/* Native page bands also cover continued tables and any overflowing project sheet. */
+@page portfolio-light {
+  margin: 2px 0 0.6in;
+  @top-center {
+    content: "";
+    width: 100%;
+    background: var(--glow);
+  }
+  @bottom-center {
+    content: "PORTFOLIO \00b7 " var(--portfolio-url) " \00b7 " counter(page) " / " counter(pages);
+    width: 100%;
+    background: var(--bg);
+    color: var(--muted);
+    border-top: 2px solid var(--glow);
+    font: 400 8pt var(--font-mono);
+    vertical-align: middle;
+  }
+}
+@page portfolio-cover {
+  margin: 0;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+html.portfolio-light, .portfolio-light body { background: var(--paper) !important; }
+.portfolio-light body { page: portfolio-light; }
+.portfolio-light .cover { page: portfolio-cover; }
+.portfolio-light .sheet:not(.cover) {
+  --bg: var(--paper);
+  --card: var(--paper-card);
+  --fg: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --faint: var(--paper-faint);
+  --accent: var(--secondary);
+  --border: rgba(59, 24, 120, 0.2);
+  --border-strong: rgba(59, 24, 120, 0.45);
+  --warn: #80510b;
+  color: var(--fg);
+  background: var(--bg);
+  padding-top: calc(0.55in - 2px);
+  padding-bottom: 0;
+}
+.portfolio-light .framework, .portfolio-light .project { height: calc(10.4in - 2px); }
+.portfolio-light figure img { width: auto; margin-inline: auto; border-color: #0c0812; border-radius: 3px; }
+.portfolio-light .badge { background: rgba(59, 24, 120, 0.06); }
+.portfolio-light .tag { background: rgba(59, 24, 120, 0.04); border-color: var(--border); }
+.portfolio-light .caveat { border-color: rgba(128, 81, 11, 0.4); background: rgba(128, 81, 11, 0.05); }
+.portfolio-light .pf { display: none; }

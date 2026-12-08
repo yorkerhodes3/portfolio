@@ -44,11 +44,11 @@
   "images": [
     {
       "id": "ledger",
-      "src": ".portfolio/ledger.webp",
-      "alt": "Document-excerpt card titled \"What a Copilot CLI project actually cost\" quoting the README on the local SQLite ledger with one row per request.",
-      "caption": "The data source: a ledger written as the work happened, carrying the model, tokens, duration and billed price of every request.",
-      "credit": "Excerpt from the usage-calc README",
-      "source": "README excerpt"
+      "src": ".portfolio/silencing-span-cost.webp",
+      "alt": "Silencing the Span's usage dashboard shows request and token totals, model-use bars and a breakdown of list-price costs.",
+      "caption": "A real usage-calc output for Silencing the Span and four linked bridge projects, with model requests, tokens and list-price-equivalent costs; not an invoice.",
+      "credit": "Screenshot: Silencing the Span usage dashboard, Ethical Tech CoLab",
+      "source": "https://ethical-tech-colab.github.io/manhattan-bridge-noise-dumbo/usage/usage-dashboard.html @ 8f773706699643382299444db2245b20e6697119"
     },
     {
       "id": "two-machines",

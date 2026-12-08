@@ -1,10 +1,10 @@
 # Refresh report
 
-Run 2026-12-01 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
+Run 2026-12-08 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 58 | 0 | 0 | 1 | 0 | 4 | 0 | 0 | 1 |
+| 56 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 1 |
 
 ## Warnings
 
@@ -24,10 +24,8 @@ Run 2026-12-01 (approved local case studies only). Review this with the snapshot
 
 ## Withdrawn
 
-- dropboard
-- website
-- colab-board
-- webpage-note
+- grant-valuation-tool
+- read-as-book
 
 ## Awaiting a record
 
@@ -72,7 +70,6 @@ Run 2026-12-01 (approved local case studies only). Review this with the snapshot
 | felementum | not checked | — |  |
 | forced-labor-structural-risk-index | not checked | — |  |
 | gbv-patterns | not checked | — |  |
-| grant-valuation-tool | not checked | — |  |
 | india-evacsimulation | not checked | — |  |
 | manhattan-bridge-3d | not checked | — |  |
 | manhattan-bridge-noise-dumbo | not checked | — |  |
@@ -85,7 +82,6 @@ Run 2026-12-01 (approved local case studies only). Review this with the snapshot
 | provenance-search | not checked | — |  |
 | quest-payments | not checked | — |  |
 | race-condition-mod | not checked | — |  |
-| read-as-book | not checked | — |  |
 | reverse-stress | not checked | — |  |
 | sovereign-agent-trust-mesh | not checked | — |  |
 | teardown-3d | not checked | — |  |

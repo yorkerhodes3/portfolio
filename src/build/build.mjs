@@ -19,6 +19,7 @@ const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND
 const projects = [...snapshot.projects].sort(compareProjects);
 export const DOWNLOADS = [
   { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', text: 'Every published project, its credits, evidence and default picture.', edition: snapshot.inventoryDate, available: projects.length > 0 },
+  { key: 'portfolio-light', file: 'yorke-rhodes-portfolio-light.pdf', title: 'Full portfolio (light)', text: 'The same portfolio on warm ivory pages, with the original dark cover and dark page footers.', edition: snapshot.inventoryDate, available: projects.length > 0 },
   { key: 'cv', file: 'yorke-rhodes-cv.pdf', title: 'CV', text: 'A traditional, single-column CV: profile, experience, selected work, education.', edition: career?.edition.revised, available: !!career },
   { key: 'full-bio', file: 'yorke-rhodes-full-bio.pdf', title: 'Full Bio', text: 'A one-page third-person biography.', edition: career?.edition.revised, available: !!career?.fullBio },
   { key: 'speaker-bio', file: 'yorke-rhodes-speaker-bio.pdf', title: 'Speaker Bio', text: 'A short introduction to read aloud before a talk or panel.', edition: career?.edition.revised, available: !!career?.speakerBio },
@@ -108,7 +109,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <p class="bio-line">${bioHtml}</p>
   <p class="lede">${esc(site.headline)}.</p>
   <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
-  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${features.map(cut => featureLink(cut, 'showcase/index.html')).join('')}${hasProjectFilms ? '<a class="btn" href="showcase/?reels=project-reels">Play project reels</a><a class="btn" href="showcase/?reels=project-epics">Play project epics</a>' : ''}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS[1].file}" data-download>Download CV</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${features.map(cut => featureLink(cut, 'showcase/index.html')).join('')}${hasProjectFilms ? '<a class="btn" href="showcase/?reels=project-reels">Play project reels</a><a class="btn" href="showcase/?reels=project-epics">Play project epics</a>' : ''}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS.find(d => d.key === 'cv').file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
 </div></section>
 
@@ -240,6 +241,7 @@ out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p, projectFilms.filter(c => c.id === p.id)));
 out('404.html', notFound());
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));
+out('print/portfolio-light.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner, light: true }));
 if (career) {
   const selected = career.selectedProjects.map(id => projects.find(p => p.id === id)).filter(Boolean).sort(compareProjects);
   out('print/cv.html', renderCv({ site, career, selected }));
@@ -250,4 +252,4 @@ writeFileSync(join(DIST, '.nojekyll'), '');
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[site.siteUrl, ...projects.map(p => abs(`p/${p.id}/`))].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(DIST, 'downloads.json'), JSON.stringify(DOWNLOADS, null, 2));
-console.log(`build: ${projects.length} project pages, dashboard, 404 and ${career ? 4 : 1} print pages in dist/`);
+console.log(`build: ${projects.length} project pages, dashboard, 404 and ${DOWNLOADS.filter(d => d.available).length} print pages in dist/`);

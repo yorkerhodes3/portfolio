@@ -4,7 +4,7 @@
 
 **Live site:** [https://yorkerhodes3.github.io/portfolio/][home] · [Browse the work][work] by method, domain or type. The portfolio covers publicly visible open-source work and explicitly approved case studies since January 2026 across [yorkerhodes3](https://github.com/yorkerhodes3) and [Ethical-Tech-CoLab](https://github.com/Ethical-Tech-CoLab). Private source code and unapproved proprietary material are not published.
 
-**[PDF downloads][downloads]:** [Full illustrated portfolio][portfolio-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf].
+**[PDF downloads][downloads]:** [Full illustrated portfolio (dark)][portfolio-pdf] · [Light portfolio][portfolio-light-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf].
 
 The project follows the Ethical Tech CoLab [project-startup-guide](https://github.com/Ethical-Tech-CoLab/project-startup-guide): [CONCEPT-IDEA](CONCEPT-IDEA.md) → [SPECIFICATION](SPECIFICATION.md) → [PLAN](PLAN.md) → [BACKLOG](BACKLOG.md), each reviewed before building. The visual style is [Wayfinder](https://yorkerhodes3.github.io/agentic-ontology/style-guide.html)'s default CoLab theme.
 
@@ -26,7 +26,7 @@ The portfolio and showcase links open the live site. **Alt+G capture and the can
 | Full portfolio reel | [Play *The Missing Line* (1:30)][sizzle] · [MP4][sizzle-mp4] · [English captions (VTT)][sizzle-vtt] | Watch the complete short cut, including its opening and closing. |
 | Full-length epic | [Play *The Missing Line* (3:00)][epic] · [MP4][epic-mp4] · [English captions (VTT)][epic-vtt] | Watch the complete film rather than the short-reel loop. |
 | Showcase credits | [Gallery credits][gallery-credits] · [Short-reel credits][reel-credits] · [Epic credits][epic-credits] | Expand **Gallery credits** in the chooser, or open the film credit sheets directly. |
-| PDF downloads | [Downloads section][downloads] · [Full portfolio][portfolio-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf] | Open or save any of the four PDFs. |
+| PDF downloads | [Downloads section][downloads] · [Dark portfolio][portfolio-pdf] · [Light portfolio][portfolio-light-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf] | Open or save any of the five PDFs. |
 | Live capture (**Alt+G** or **F8**) | [Capture instructions][capture-guide] · [Control room source][capture-source] | **Local only.** Run `npm run media:live -- --from vango`. Each grab saves a full-resolution PNG and three seconds of animated WebP, up to 1,600 px on the long side. |
 | Candidate review page (**Media desk**) | [Review and approval instructions][desk-guide] · [Page template][desk-template] | **Local only.** Ask Copilot to open the project autosave desk (`npm run media:review -- session`). Compare candidates and **Approve for batch**; no downloads or manual imports. |
 | Offline event kit | [Packing and playback instructions][offline-kit] | **Local export.** Run `npm run build`, then `npm run showcase:pack`. Extract the ZIP and open `showcase/index.html` without Wi-Fi. |
@@ -50,6 +50,7 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 - **Nothing publishes without review.** The refresh proposes changes to the [catalog snapshot][snapshot] and writes a [refresh report][refresh-report]; merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.
 - Visitors read the approved snapshot; the site makes no GitHub calls, uses no tracking and needs no account.
 - The [five-lens dashboard][framework] and the [full portfolio PDF][portfolio-pdf] read Volume, Depth, Domains, Methods, then Type. Featured projects use 16:9 previews that show the whole screenshot without cropping.
+- **Two portfolio print formats:** the original [dark edition][portfolio-pdf] keeps its existing URL and design. The [light edition][portfolio-light-pdf] uses the same content and unchanged dark cover, followed by warm ivory cardstock-style pages, plum ink and dark numbered footers on every content page. The website and career PDFs retain their existing styling. Run `npm run build`, `npm run pdf`, and `npm run check:pdf` to produce and verify both editions; `dist/print/portfolio-light.html` is the editable-render preview.
 - The header places the portfolio title and cutoff beneath the name. The footer follows the CoLab site's identity / Navigate / Connect structure, with a separate copyright/inventory strip and provenance notes.
 - Framework summaries combine Blockchain and Ethereum using distinct projects matching either tag, not the sum of overlapping counts. The combined bar selects both method tags. Teams & collaboration and Creative media & games are omitted from the Domains summary. Project tags and detailed filters remain intact; the PDF uses the same summary rules.
 - Volume shows distinct projects, demo links and owner totals. There is no monthly graph: records date the latest contribution, not the project's start. Depth combines Built and Co-built and omits roles with zero projects; individual project credits retain the original role.
@@ -149,6 +150,7 @@ npm run preview         # http://127.0.0.1:4173/
 Code: Apache-2.0. Fonts: Bebas Neue, Space Mono and Inter under the SIL Open Font License (license files ship in `dist/assets/fonts/`). Project pictures belong to their projects and are credited on each page; student work is credited to the students.
 
 [home]: https://yorkerhodes3.github.io/portfolio/
+[portfolio-light-pdf]: https://yorkerhodes3.github.io/portfolio/downloads/yorke-rhodes-portfolio-light.pdf
 [framework]: https://yorkerhodes3.github.io/portfolio/#framework
 [work]: https://yorkerhodes3.github.io/portfolio/#work
 [digital-twins]: https://yorkerhodes3.github.io/portfolio/?m=digital-twins#work

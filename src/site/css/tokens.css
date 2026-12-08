@@ -12,6 +12,11 @@
   --glow: #7b5cff;
   --glow-2: #b8d400;
   --secondary: #3b1878;
+  --paper: #f6f1e7;
+  --paper-card: #fffcf6;
+  --paper-ink: #261e30;
+  --paper-muted: #51465c;
+  --paper-faint: #62566a;
   --border: rgba(139, 92, 246, 0.26);
   --border-strong: rgba(200, 240, 75, 0.4);
   --ok: #4ade80;

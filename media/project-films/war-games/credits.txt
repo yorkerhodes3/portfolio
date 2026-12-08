@@ -10,11 +10,11 @@ https://yorkerhodes3.github.io/portfolio/p/war-games/
 
 Reviewed revision: https://github.com/Ethical-Tech-CoLab/War-Games/commit/39e671a50919de9515e44f11dbe8c9266e109f29
 
-start-menu: Screen recording: Shall We Play a Game?
+site-map: Screen recording: Shall We Play a Game?
 https://ethical-tech-colab.github.io/War-Games/
 Approved screen recording, played once at recorded speed and then held.
 
-site-map: Screen recording: Shall We Play a Game?
+start-menu: Screen recording: Shall We Play a Game?
 https://ethical-tech-colab.github.io/War-Games/
 Approved screen recording, played once at recorded speed and then held.
 

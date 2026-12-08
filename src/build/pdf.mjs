@@ -1,4 +1,4 @@
-// Prints the four downloads from dist/print/*.html with Chrome (PLAN D-08), then checks them.
+// Prints the downloads from dist/print/*.html with Chrome (PLAN D-08).
 // Fonts and pictures are local, so both are embedded and the PDFs work offline.
 import { mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -23,7 +23,8 @@ for (const d of downloads) {
     await document.fonts.ready;
     await Promise.all([...document.images].map(img => img.complete ? (img.naturalWidth ? null : Promise.reject(new Error(`image failed: ${img.src}`))) : new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error(`image failed: ${img.src}`)); })));
   });
-  if (d.key === 'portfolio') {
+  const portfolio = d.key === 'portfolio' || d.key === 'portfolio-light';
+  if (portfolio) {
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => null))));
     const over = await page.evaluate(() => { window.fitSheets(); return [...document.querySelectorAll('.sheet.project[data-fit=overflow]')].map(s => s.dataset.project); });
@@ -32,7 +33,7 @@ for (const d of downloads) {
   const opts = d.key === 'cv'
     ? { displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer(`CV · Edition ${d.edition}`), margin: { top: '0.55in', bottom: '0.6in', left: '0.65in', right: '0.65in' } }
     : { preferCSSPageSize: true };
-  await page.pdf({ path: join('dist/downloads', d.file), format: 'Letter', printBackground: true, tagged: true, outline: d.key === 'portfolio', ...opts });
+  await page.pdf({ path: join('dist/downloads', d.file), format: 'Letter', printBackground: true, tagged: true, outline: portfolio, ...opts });
   await page.close();
   console.log(`pdf: ${d.file}`);
 }

@@ -277,10 +277,11 @@
     {
       "repo": "Ethical-Tech-CoLab/grant-valuation-tool",
       "id": "grant-valuation-tool",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
       "pages": true,
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "Ethical-Tech-CoLab/haste",
@@ -354,10 +355,11 @@
     {
       "repo": "Ethical-Tech-CoLab/read-as-book",
       "id": "read-as-book",
-      "disposition": "included",
+      "disposition": "withdrawn",
       "source": "draft",
       "homepage": "https://ethicaltechlab.org/publications",
-      "branch": "main"
+      "branch": "main",
+      "reason": "Withdrawn by the owner."
     },
     {
       "repo": "Ethical-Tech-CoLab/reverse-stress",
