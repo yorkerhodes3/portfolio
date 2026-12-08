@@ -79,8 +79,7 @@ function paperHeader(site, career, subtitle) {
 </header>`;
 }
 
-export function renderCv({ site, career, selected, vocab }) {
-  const ROLE = vocab.roles;
+export function renderCv({ site, career, selected }) {
   const list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
   return `${pageHead(`${site.name} · CV · ${career.edition.revised}`, 'paper.css')}<body class="cv">
 ${paperHeader(site, career, site.headline)}
@@ -91,13 +90,13 @@ ${career.experience.map(org => `<div class="org"><h3>${esc(org.organization)} <s
 ${org.roles.map(r => `<div class="role"><h4>${esc(r.title)} <span class="dates">${esc(ym(r.start))} – ${esc(ym(r.end))}</span></h4>${list(r.bullets)}</div>`).join('')}</div>`).join('\n')}
 </section>
 <section><h2>Selected systems</h2><ul>${career.systems.map(s => `<li><b>${esc(s.name)}:</b> ${esc(s.detail)}</li>`).join('')}</ul></section>
-<section><h2>Selected work since 2026</h2><p class="lead">From the portfolio at ${esc(site.siteUrl)}; each has a demo or source and its credits online.</p>
-<ul>${selected.map(p => `<li><b>${esc(p.title)}</b> (${esc(ROLE[p.contribution.role])}): ${esc(p.summary)}</li>`).join('')}</ul></section>
+<section><h2>Selected work since 2026</h2><p class="lead">From the portfolio at ${esc(site.siteUrl)}</p>
+<ul>${selected.map(p => `<li><b>${esc(p.title)}</b>: ${esc(p.summary)}</li>`).join('')}</ul></section>
 <section><h2>Teaching and convening</h2>${list(career.teaching)}</section>
 <section><h2>Public engagement</h2>${list(career.engagement)}</section>
 <section><h2>Recognition</h2>${list(career.recognition)}</section>
 <section><h2>Boards and affiliations</h2>${list(career.affiliations)}</section>
-<section><h2>Education</h2><ul>${career.education.map(e => `<li><b>${esc(e.institution)}</b>, ${esc(e.degree)}, ${esc(e.year)}</li>`).join('')}</ul></section>
+<section><h2>Education</h2><ul>${career.education.map(e => `<li><b>${esc(e.institution)}</b>, ${esc(e.degree)}</li>`).join('')}</ul></section>
 <section><h2>Skills and languages</h2><p>${esc(career.skills.join(' · '))}. Languages: ${esc(career.languages.join(', '))}.</p></section>
 </body></html>`;
 }

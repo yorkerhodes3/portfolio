@@ -7,11 +7,43 @@ import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
 import { featuredProjects, depthRoles, frameworkSummaries } from '../src/build/html.mjs';
+import { renderCv } from '../src/build/print.mjs';
 import { compareProjects } from '../src/site/js/project-order.js';
 import sharp from 'sharp';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ready = existsSync(resolve(ROOT, 'dist/index.html'));
+
+test('CV omits education dates, including legacy years, while retaining role dates and escaped credentials', () => {
+  const career = JSON.parse(readFileSync(resolve(ROOT, 'career/career.json'), 'utf8'));
+  const site = JSON.parse(readFileSync(resolve(ROOT, 'config/site.json'), 'utf8'));
+  const html = renderCv({
+    site,
+    career: { ...career, education: [
+      { institution: 'Example & Institute', degree: 'B.S., Computing', year: '1985' },
+      { institution: 'Another University', degree: 'M.S., Systems' },
+    ] },
+    selected: [],
+  });
+  const education = html.split('<h2>Education</h2>')[1].split('</section>')[0];
+  assert.equal(education, '<ul><li><b>Example &amp; Institute</b>, B.S., Computing</li><li><b>Another University</b>, M.S., Systems</li></ul>');
+  assert.doesNotMatch(html, /\b1985\b|undefined/);
+  assert.match(html, /Jul 2023 – Present/);
+});
+
+test('CV selected work uses a portfolio introduction and omits role labels', () => {
+  const career = JSON.parse(readFileSync(resolve(ROOT, 'career/career.json'), 'utf8'));
+  const site = JSON.parse(readFileSync(resolve(ROOT, 'config/site.json'), 'utf8'));
+  const selected = [
+    { title: 'A & B', summary: 'A working prototype.', contribution: { role: 'built' } },
+    { title: 'Shared work', summary: 'A joint project.', contribution: { role: 'co-built' } },
+  ];
+  const html = renderCv({ site, career, selected });
+  const work = html.split('<h2>Selected work since 2026</h2>')[1].split('</section>')[0];
+  assert.equal(work, `<p class="lead">From the portfolio at ${site.siteUrl}</p>
+<ul><li><b>A &amp; B</b>: A working prototype.</li><li><b>Shared work</b>: A joint project.</li></ul>`);
+  assert.deepEqual(selected.map(p => p.contribution.role), ['built', 'co-built']);
+});
 
 test('featured projects honor the flag and reject invalid selections', () => {
   const projects = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];

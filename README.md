@@ -74,6 +74,18 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 | Select replacement screenshots and GIFs with Copilot | Follow the [Media desk review and approval guide][desk-guide]. In the **Project autosave** window, drafts and approvals go directly to `.work/media-review/reviews/<project-id>.json`. Unselected slots keep their old artwork. The [page template][desk-template] is public; your queue is not. |
 | Capture screenshots and motion together in real time | Follow the [live capture guide][capture-guide] to launch the local control room with `npm run media:live -- --from vango`. In the guest demo, press **Alt+G** or **F8** for a full-resolution PNG plus the **next 3 seconds** as animated WebP, up to 1,600 px on the long side. After three pairs choose **Capture more** or **Next project**. [View the control room source][capture-source]. |
 
+### CV editing
+
+The CV's experience, education, skills and both bios are in [career/career.json](career/career.json). Shared identity, the headline and bio line come from [config/site.json](config/site.json); layout lives in [the print renderer](src/build/print.mjs) and [paper styles](src/site/css/paper.css). Rebuild with `npm run build`, then `npm run pdf` and `npm run check:pdf`; no catalog refresh is needed for career-only changes.
+
+- Omit graduation dates from the public education record and rendered CV. Keep employment dates and exact titles aligned with a current LinkedIn export; do not infer promotions or silently change dates.
+- Use concise, action-led accomplishment bullets. Include at least one verified outcome or scale metric per group of three bullets within a role. Where dollar values would misrepresent the work, use an owner-confirmed qualitative outcome instead: Microsoft Traceability addresses brand exposure from trade-compliance risk, not an invented dollar saving. Do not count dates, product names, regulatory scope numbers or company rankings as business-impact metrics, and never invent numbers to meet the cadence.
+- Preserve attribution and measurement limits: the Microsoft team's platform **uncovered $50 million in hidden costs**; this is not a claim of personally delivering $50 million in realized savings.
+- Titles, role dates and the scope of descriptions were cross-checked against the signed-in [LinkedIn Experience section](https://www.linkedin.com/in/yorkerhodes/details/experience/) on December 8, 2026. Preserve source units: OnDemand Research reached 100,000 unique views per month, not a separately verified visitor count. LinkedIn groups the COO role under XL Marketing - Zeta Interactive; its Inc. 500 recognition names Ward Media.
+- The owner confirmed on December 8, 2026 that NYU graduating cohorts develop AI-forward compliance, regulation and global-affairs skills and the lab's public open-source portfolio exceeds 53 projects. Credit the student researchers and their public portfolios. This lab-wide count is not derived from this portfolio's date-filtered inventory.
+
+These are resume conventions, not new legal requirements for 2026. [AARP's resume guidance](https://www.aarp.org/work/job-search/writing-winning-resume/) supports omitting education dates, emphasizing accomplishments and tailoring keywords to the target job. For applications, consider a separate targeted two-page resume emphasizing the most recent 10–15 years; retain this portfolio's fuller CV rather than deleting its approved career history.
+
 ## Event showcase
 
 On the [portfolio home page][home], choose [Play epic: *The Missing Line* (3:00)][epic] for the full film. The [MP4][epic-mp4], [English captions (VTT)][epic-vtt] and [epic credits][epic-credits] are also available separately.

@@ -242,7 +242,7 @@ out('404.html', notFound());
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));
 if (career) {
   const selected = career.selectedProjects.map(id => projects.find(p => p.id === id)).filter(Boolean).sort(compareProjects);
-  out('print/cv.html', renderCv({ site, career, selected, vocab }));
+  out('print/cv.html', renderCv({ site, career, selected }));
   out('print/full-bio.html', renderFullBio({ site, career }));
   out('print/speaker-bio.html', renderSpeakerBio({ site, career }));
 }
