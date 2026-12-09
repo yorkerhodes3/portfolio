@@ -39,17 +39,16 @@ test('individual MP4s match the published Missing Line masthead, source rail and
     assert.ok(union>100 && intersection/union>.90 && error/(3*union)<13,
       `${label}: foreground overlap ${(intersection/union).toFixed(3)}, mean RGB difference ${(error/(3*union)).toFixed(2)}`);
   }
-  for(const [scene,original] of [['opening','opening'],['limit','bridge-proof']]){
+  for(const [scene,original] of [['opening','opening'],['limit','opening'],['decision','bridge-proof']]){
     const ref=timeline('sizzle').find(c=>c.id===original);
     for(const fraction of [.25,.75]){
       const referenceFrame=frame(reference,ref.start+fraction*ref.seconds);
-      for(const cut of ['reel','epic']){
+      for(const cut of scene==='decision'?['epic']:['reel','epic']){
         const c=receipt.cuts[cut].chapters.find(c=>c.id===scene);
         const actual=frame(join(dir,cut+'.mp4'),c.start+fraction*(c.end-c.start)), label=`${cut}/${scene}/${fraction}`;
         match(referenceFrame,actual,[68,38,510,42],label+' brand, divider and Field Notes');
         match(referenceFrame,actual,[68,1016,1784,28],label+' ticks, colored line and playhead');
-        if(scene==='limit'){
-          match(referenceFrame,actual,[1580,38,270,42],label+' paper running head');
+        if(scene==='decision'){
           match(referenceFrame,actual,[72,962,152,38],label+' source label');
           match(referenceFrame,actual,[1530,962,320,38],label+' right-aligned maker credit');
         }
@@ -71,14 +70,21 @@ test('the shortened claim chapter alone carries the purple ETC code, with no clo
     assert.equal(limit.end-limit.start,9);assert.equal(chapters.at(-1).id,cut==='reel'?'limit':'next');
     assert.equal(decode(sample(file,limit.start-.5)),null);
     if(cut==='epic')assert.equal(decode(sample(file,limit.end+.5)),null);
-    const pixels=sample(file,limit.start+4.5),code=decode(pixels);
+    const pixels=sample(file,limit.start+4.5),code=decode(pixels),opening=sample(file,1);
     assert.equal(code?.data,url);
+    const pixel=(buf,x,y)=>Array.from(buf.subarray(4*(640*Math.round(y)+Math.round(x)),4*(640*Math.round(y)+Math.round(x))+3));
+    const near=(a,b,tolerance)=>a.every((v,i)=>Math.abs(v-b[i])<=tolerance);
+    const ground=pixel(pixels,5,40);
+    assert(near(ground,[17,21,26],8) && near(ground,pixel(opening,5,40),4),'claim card should share the dark film ground');
     const {topLeftCorner:tl,bottomRightCorner:br}=code.location;
     const cx=(tl.x+br.x)/2,cy=(tl.y+br.y)/2;
-    const purple=(x,y)=>{const i=4*(640*y+x);return Math.abs(pixels[i]-91)<35 && Math.abs(pixels[i+1]-33)<35 && Math.abs(pixels[i+2]-182)<35;};
+    const unit=(br.x-tl.x)/(17+4*code.version),finder=code.location.topLeftFinderPattern;
+    assert(near(pixel(pixels,finder.x,finder.y),[59,24,120],14),'finder uses the deep CoLab purple');
+    assert(near(pixel(pixels,tl.x-2*unit,finder.y),[189,177,214],14),'quiet zone is muted lavender, not white');
+    const purple=(x,y)=>near(pixel(pixels,x,y),[59,24,120],32);
     let letters=0;
     for(let y=Math.round(cy)-6;y<=Math.round(cy)+6;y++)for(let x=Math.round(cx)-10;x<=Math.round(cx)+10;x++)if(purple(x,y))letters++;
-    assert(letters>12,'the white center must retain visible violet ETC lettering after encoding');
+    assert(letters>12,'the centered ETC lettering remains visible after encoding');
     const header=encode(['-ss','1','-i',file,'-an','-frames:v','1','-vf','crop=82:28:308:42,format=gray','-f','rawvideo','pipe:1']);
     const marked=x=>Array.from({length:28},(_,y)=>header[y*82+x]>80).some(Boolean);
     const columns=Array.from({length:82},(_,x)=>x).filter(marked).map(x=>308+x);

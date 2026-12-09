@@ -1,6 +1,6 @@
 {
   "id": "forced-labor-structural-risk-index",
-  "key": "ca5b300b3cbb211eea37eac601d63cfeea5a400e6d5021f820c05c47a791325a",
+  "key": "2a9e5971aa1d7842f6f4b18fa3a7b5116f83a40d12d4a5476618bff1bbe2bc73",
   "evidence": "8a747b6969ad4a38560ccd38b158e9f6bae124bc70e109be87d3f4bdb6110722",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "053a8d6c96b1eaf279f8d34464358a5eadfdcee0640a2d8f145e1fb11bd8dd27",
+    "reel.mp4": "032fe8040d0607181db5d6e4d21863935f42386bb1a5a94ba272f0149a691b60",
     "reel.vtt": "840bb27d6d5a4828b397b9340b120ab6e022fb7e9c37e45040bf8f74bad6a755",
-    "epic.mp4": "582d763362c3ccad1ed7a2544ac02835871930d558a4cc7b67be87287177fe0d",
+    "epic.mp4": "9555763f8c0f478d171d06375e9a185c86c3e5f2f911fc988adb5adf17e07bde",
     "epic.vtt": "a7f7cf70cf9c0b6905fce4460d7c2894926e0529080f2649f10e1fe37ec60742",
     "credits.txt": "c94040f1366b2ac4cc755801de6b88641cf405899f9798d7aa97eb3eaa6d3e0a"
   }

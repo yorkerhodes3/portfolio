@@ -1,6 +1,6 @@
 {
   "id": "manhattan-bridge-3d",
-  "key": "ace4e9b523104035d8c26268cdee12179d2e13de7d9bd6ca92ae4e15179037dd",
+  "key": "f0c96c338a2279e46cce5d2ba602f0354b85ecb0ddfd618b016e004f3d621d0e",
   "evidence": "ee4b9731633a22bbceb3e9a78997d0d3f33a09ed233faf09135fd0849d2fb555",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "d70d397c1503e8addd2fddf4f12be969609bb27b6f45d966594f97c4cf33e05f",
+    "reel.mp4": "396b0371c3c508b4609df9518ba8977b21dbc260633b4b64d7b9475c186087e6",
     "reel.vtt": "c9b78c9af7b37cecdc7c6f8b9b6eb39be7508d6347250e6dcbb977c1c4880118",
-    "epic.mp4": "c2b2e0120ae3323a24eb501445dd67060edbf5fef5466c6d125f6896897000af",
+    "epic.mp4": "f696a916c25b3e4f325d0e6c4cfd9ad22287cd43cbb28b656ad2a4a370da9753",
     "epic.vtt": "6dc8096172752d66d3fcb4f3f42a5b075038a3e2036c22bead99b22a2e435952",
     "credits.txt": "852833b3f55e459589b45339ca27d179426095ba5ef3be54b97ce6ad4ec4da44"
   }

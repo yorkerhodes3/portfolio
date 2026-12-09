@@ -1,6 +1,6 @@
 {
   "id": "ariane-501-blind-spot-lab",
-  "key": "6a00d4552f4db387e94f63140d91caa3c7ab352e3bedd32f25b91daa148bf9d9",
+  "key": "2ffea6e8243ee0714b98d9a4ccbe970a630b17b81cce15bd5d571600e1ff3468",
   "evidence": "ff31672c3a6c81e3da5d1458bfba1c8a755f4b1edbee9a2d0e59630cddf7e357",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "243f953a3ec5774732d7bf01c68a24845adab32dc3c83ba50bec27f43ab95f54",
+    "reel.mp4": "f2cdabb1d33186804b910949e5d707f978dc535fc84002eb73191152f7b55445",
     "reel.vtt": "46bd1feff26284f619ddc88452d7f82bc51894856cf81ccdc1a4053baf433eb7",
-    "epic.mp4": "e6d1526a0f0aecf3d8f875853b3e86310b061cf04a11e1b7224fca406de9609d",
+    "epic.mp4": "3f4e2fa61888e71209bcabb613f206953a7633b971ce8d54b0513ba5b65d9af9",
     "epic.vtt": "bc75cb27dbc9dd60b709585bb70ccfc65facbfd6357808a8865699bffee6aec6",
     "credits.txt": "2ea3ec86a1bd9b50767b4fe6f217c2d33777efaf0999d05151d56b524013dcb5"
   }

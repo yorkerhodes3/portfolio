@@ -1,6 +1,6 @@
 {
   "id": "bare-metal-jacket",
-  "key": "3fd7cdeedbc7ab2a1807221b9931f48a2d59672b3587db91222dda015cc6fb1f",
+  "key": "0c6e64e54dd53300b8189f29ddff1e01bf0026a93471359d95791f2e3146cb6b",
   "evidence": "9f6ecb0117ede58e077a47ccfc66b9fa4b38f3fbac0499faef7dbae9509b4acd",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "de0fd7b6a570c23d536a30e05881ce60695e5134afbe81dc46ed0add3f496a19",
+    "reel.mp4": "a84381cbcb4f7dd91e41bf1a5c6aef47ea96cbf8c2f0d15b6031afad8f2dbff5",
     "reel.vtt": "ad073cf25fa6236d879c67143c7ec556f0828fa80c3e2f9265282fe30274c479",
-    "epic.mp4": "012d86290538488654663695e00d27b99f366c2f666dde8f0819643f381fd04b",
+    "epic.mp4": "15fca0435892eef87cda73557ef502c2111e9215a664b57ff3dc747cbb1f2bd4",
     "epic.vtt": "2af95a5f4bb3748e7d3b0522f30ccd6496f827156459bc9de381ac02d4ffda5c",
     "credits.txt": "87e4f7ec55e91b9bae06f3475342cedb816d5d848ade3ab3561e4f81ea878aff"
   }

@@ -7,7 +7,7 @@ import { projectReference } from './project-story.mjs';
 
 export const filmFps=24, rulerTop=1016, rulerHeight=32;
 function railStyle(c) {
-  const paper=['decision','evidence','limit','next'].includes(c.id);
+  const paper=['decision','evidence','next'].includes(c.id);
   const tone=({'question':'#95d7cd','view-1':'#95d7cd','view-2':'#ccb4f4','view-3':'#f5b16b'})[c.id] || '#c7f65c';
   return {paper,tone};
 }
@@ -44,7 +44,7 @@ body.image main{width:565px}body:not(.image) main{max-width:1530px}#tag{font:30p
 h1,p{margin:0}h1{font:96px/1.03 Display,sans-serif;text-wrap:balance}p{font:43px/1.32 Text;color:#bdc9c7}.paper p{color:#354447}
 .image h1{font-size:73px}.image p{font-size:31px}.opening h1{font-size:94px}
 #mat{position:absolute;left:686px;top:166px;width:1158px;height:675px;background:#20282b;border:2px solid #627276}body:not(.image) #mat{display:none}
-body.limit main{right:480px}#lab-code{position:absolute;right:76px;bottom:170px;margin:0;text-align:center;color:#47585c;font:22px Mono,monospace}
+body.limit main{right:480px}#lab-code{position:absolute;right:76px;bottom:170px;margin:0;text-align:center;color:#a9b5b7;font:22px Mono,monospace}
 #lab-code canvas{display:block;margin:0 auto 10px}body:not(.limit) #lab-code{display:none}
 </style><canvas id="rails" width="1920" height="1080"></canvas><div id="mat"></div><main><div id="tag"></div><h1></h1><p></p></main>
 <figure id="lab-code"><canvas aria-label="QR code for the Ethical Tech CoLab website"></canvas><figcaption>VISIT ETHICAL TECH COLAB</figcaption></figure>`);
@@ -53,11 +53,11 @@ body.limit main{right:480px}#lab-code{position:absolute;right:76px;bottom:170px;
     await Promise.all(['Display','Text','Mono'].map(f=>document.fonts.load('36px '+f)));
     const canvas=document.querySelector('#lab-code canvas'),unit=7;
     canvas.width=canvas.height=data.length*unit;
-    const ctx=canvas.getContext('2d',{alpha:false}),purple='#5b21b6'; // Dark violet in the CoLab's official ETC icon.
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    const ctx=canvas.getContext('2d',{alpha:false}),purple='#3b1878',lavender='#bdb1d6';
+    ctx.fillStyle=lavender;ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle=purple;
     data.forEach((row,y)=>row.forEach((dark,x)=>{if(dark)ctx.fillRect(x*unit,y*unit,unit,unit);}));
-    ctx.fillStyle='#fff';ctx.fillRect(badge.x*unit,badge.y*unit,badge.w*unit,badge.h*unit);
+    ctx.fillStyle=lavender;ctx.fillRect(badge.x*unit,badge.y*unit,badge.w*unit,badge.h*unit);
     ctx.fillStyle=purple;ctx.font='800 31px Arial, Helvetica, sans-serif';ctx.textAlign='center';
     const m=ctx.measureText('ETC');
     ctx.fillText('ETC',canvas.width/2,(canvas.height+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);

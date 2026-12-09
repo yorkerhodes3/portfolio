@@ -1,6 +1,6 @@
 {
   "id": "gbv-patterns",
-  "key": "08a8d48eb0c923341a1413be4d493adf8fe62ee25d7808c25b6ac0b3a9b14e26",
+  "key": "0a130430394936b33f8e16e426580f6eaf8401903ccac8ce8d2a6cd5d18f9ca6",
   "evidence": "59aae260a3583d0126be1961ffad678c9b2b44bf1fb761808302b7f6e3f9a382",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "ac3f96ea4d61aa96e080c42a7cc544d9c7f6a75fc113d3fc5e2963867e72ffed",
+    "reel.mp4": "89317670176bf2454830f92d3ff2da0b9f4e4bb1572778bfbf9adfb3afa7c4d4",
     "reel.vtt": "0e3a088ede5fc39b2a934fc343be46c2722dd335547971f260e36260262c8074",
-    "epic.mp4": "8f32732c71c6ab6fcce88ccd4a6868fdbe72d79f71c582551a65bcb2d286ae72",
+    "epic.mp4": "b943dbbaf24e21fc2b387dd9fb0d6740d5aff4cbe0276e283193eb44d3445bbf",
     "epic.vtt": "16565c46671f352664bbeb95476e1cee820b76d537624a1c3197d38de938265c",
     "credits.txt": "d541b56985a11e0b8de9534f2863dcf01ab397738ccf77b34ee9f699d1a56f4b"
   }

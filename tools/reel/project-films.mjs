@@ -130,8 +130,16 @@ function verifyCut(dir,cut,edit) {
     const data=new Uint8ClampedArray(qrFrames.buffer,qrFrames.byteOffset+i*frameBytes,frameBytes);
     const qr=jsQR(data,w,h,{inversionAttempts:'dontInvert'});
     assert.equal(qr?.data,site.colabUrl,`${cut}: unreadable or incorrect claim QR on frame ${n}`);
-    const {topLeftCorner,bottomRightCorner}=qr.location;
+    const {topLeftCorner,bottomRightCorner,topLeftFinderPattern:finder}=qr.location;
     assert(topLeftCorner.x>w*.7 && topLeftCorner.y>h*.45 && bottomRightCorner.x<w*.97 && bottomRightCorner.y<h*.85,`${cut}: QR is outside the lower-right content area`);
+    const checkColor=(x,y,rgb,label)=>{
+      const start=4*(w*Math.round(y)+Math.round(x));
+      assert(rgb.every((value,k)=>Math.abs(data[start+k]-value)<=14),`${cut}: incorrect ${label} on claim frame ${n}`);
+    };
+    const module=(bottomRightCorner.x-topLeftCorner.x)/(17+4*qr.version);
+    checkColor(5,40,[17,21,26],'film ground');
+    checkColor(finder.x,finder.y,[59,24,120],'CoLab purple');
+    checkColor(topLeftCorner.x-2*module,finder.y,[189,177,214],'QR quiet zone');
   }
   const cues=readFileSync(join(dir,cut+'.vtt'),'utf8').trim().split(/\n\n+/).slice(1);
   const plain=cues.map(s=>s.split('\n').slice(1).join(' ')).join(' ');

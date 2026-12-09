@@ -1,6 +1,6 @@
 {
   "id": "crowddeck",
-  "key": "20bc52c2c12e0684516afb86006b333b991ff2f864d151a5e02850a1098d5dd0",
+  "key": "a02f72ab70adc3ae0857e059a35b877e1025e47705f4f3a3deff166a5990b6ad",
   "evidence": "36e87c86bbe58256ca2725696abcab6ee8a08719dd5fdd14e5cc2d485c23ce97",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "3bd2140fabbc4ef405b93181e268ce6f6f17b916784f349ddb64487cde3ae33a",
+    "reel.mp4": "007d107436e47ebdda6e2752399d38cf52663b25efb3b9e0186375e986a0a866",
     "reel.vtt": "7ff7e25f1dc7f6e5e30bb1ec13c4dfb8ec81c1cd7edc2a370e367aaa791cc675",
-    "epic.mp4": "51b0d24a3ef9413d0df3c99d7d4ec3810a20cf0730b3fe1c11dbc31b6924b21f",
+    "epic.mp4": "b174b5ea4aa864ca7181fd533a01599b35a13c31b11ac01c2317037d36df51be",
     "epic.vtt": "c465c76c932c7f16aa58c70ed3de003da36c063eb9ee3031ec83063497696349",
     "credits.txt": "9dbcc51de2ea56ec1b903f81ba8b4e6600cd42cb834a1333369debffde7aee08"
   }

@@ -1,6 +1,6 @@
 {
   "id": "nyu-violet-lab-preview",
-  "key": "5642a38ee2700e56f367988ff87888ea3f301e2e564b87c1dd2fe968567d82c3",
+  "key": "4274344ae16fd195edb550cf4b951efa9e0aa58631976914add1a9e0c7a72a41",
   "evidence": "44186b8150ebb9a1eca72c86f72d195b4da84df9730b69e8f6be95e7cb8f7385",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "1fbbe4f6358b4ffa7267ed46056fb6b9e24e1ce0125f6d25f7df8a60f5451929",
+    "reel.mp4": "55c471f277139a589ab711b9f6891c93bc5650e149fcc701512791f7f7cbef83",
     "reel.vtt": "839276e59d50c179475ec6e65a1a228b856af36f5588dfae300f23d92586b05b",
-    "epic.mp4": "113c8632745055475448876cfb7b07f546ac49ad62a49a9396c664007aad3bd9",
+    "epic.mp4": "09f4369df5f0f5de059112a8554e807c8e816b5665949a7af3d34e19a39e3f57",
     "epic.vtt": "7c403b3aa092632ad212b26b9b445a54e8ab6202a48f3e23f7a1734c6d3aac32",
     "credits.txt": "88ffff7a86fd32ab9943dc28d248359b016ce38b60d8f22502d6e107d6d5bb07"
   }

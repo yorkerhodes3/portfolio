@@ -1,6 +1,6 @@
 {
   "id": "vango",
-  "key": "d16cd3ef406d016b79945f377ca5d27aa38525ccf5e5591870a2437c764e0a83",
+  "key": "466748d2e8b3fecbf03b5705cbc93a3c71ce7ed0c52a43ef07a3c61f2d51147d",
   "evidence": "098ca0dddfc012e1e2edacea51e1155d937e5e0a086cf418c6ccb9869a5b68ad",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "cf0fbd65073dd9356ccd09e80e058fb3c73f37ca376da07811db56ba84a1192b",
+    "reel.mp4": "77219b6c87215a8c704ee84bc8f39ed4accb6aa3bff77c5a5004f54ac41fb977",
     "reel.vtt": "069bce7cc126d88d14fdb06834b8110b9197c0a0f188a709f2e3cf518a6845bf",
-    "epic.mp4": "91a78d93dba581afaabb553339223ca9ab33cc9c6ec3dc949c9716e067b248a8",
+    "epic.mp4": "aa47b14e176cac8b90628c99becc4f371365ed8544e6ac25a73095026e6eabdf",
     "epic.vtt": "98c07ee51c227cbe4705b1437b0a486181deeed5d4e0eea4a1208b257257e8d8",
     "credits.txt": "cb73d8db99bf8f59cee69cfd1c408db85274b4bfa1979a4d903398941593602c"
   }

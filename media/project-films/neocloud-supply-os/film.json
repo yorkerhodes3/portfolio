@@ -1,6 +1,6 @@
 {
   "id": "neocloud-supply-os",
-  "key": "3f0fedc2c01b2add1c9706caeb2d465616d1c93b381a5dad28b923b4536b6dae",
+  "key": "8fd104105459222400f86670667979fbec53b1b791384a54970674e20025b886",
   "evidence": "3eff7a1762430e7775b1f8f17f9e566b2c8dc9702da7f81ddf7a350e62c1922a",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "8ce5f8ca9358ade5d6b9084db8ad0785ee596ca1d8d22a113b8bbc3a13d399c2",
+    "reel.mp4": "19cb23a14d7698e8c429ca75253fef19e78e87840676e3bd2e3423d3ae7320bc",
     "reel.vtt": "8d7bf7153b8759c0311c691507bee30d97129a2a1de5eba494c0146a6e97eac4",
-    "epic.mp4": "467561d38f7eedf27aabe19cf92d0bbba57ae0755c31e4db6bcfb1cb4c2e080b",
+    "epic.mp4": "95a2d2eb05b67da70464123401283f2be2837777ab410891ac9c7c9897bb3f0b",
     "epic.vtt": "5702c0e26131c45ca44be22dd04b5ab057dabdd50a1fc68c23df0f53b5d0120a",
     "credits.txt": "f355acb911c1e94aef7e8d0fda4a95914cc8a608711f300103be62656086f66b"
   }

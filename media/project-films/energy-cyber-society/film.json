@@ -1,6 +1,6 @@
 {
   "id": "energy-cyber-society",
-  "key": "39090bff266e4e6024028b824ccec60d8ea9fd55dc7e29805a92fe726e97edfd",
+  "key": "9c6266acd7a3423e1c106f951d8f7627f17eaaef6c91c40ba2f0b8d339b44225",
   "evidence": "388bbd0c1d48bf2ab0a9b59e7c08631b9b110b6558483ff70732f84ae8ce6bba",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "378f2c527172edc1ff24cebe1183ddff93cec63af177c93225cc8c3339a8215e",
+    "reel.mp4": "5e3773b22b38218df60e726e4e9d3a4f2af94ab33318d025b2e82626ca27adae",
     "reel.vtt": "c3a2bd109c4bdd286bd343832d9585538a87b0d027151b2dabd2801f50e7d388",
-    "epic.mp4": "b58b0d219ad6b872e5b89a197314f1b08566de71e6ab417365e0c47ce3e9f925",
+    "epic.mp4": "9a0b229b851461e0cda69baeb6337efc1399bb8742e5cd3868125d8beda26cea",
     "epic.vtt": "c0effb02d727b1cbc304c6c20305f4b3d5ed7465ec0b6d362b8b535f5a3e2768",
     "credits.txt": "09c5ce0366d237aab93dcfecb7840f7235e12c22639a748e706240e8118d2f26"
   }

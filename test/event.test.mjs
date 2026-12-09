@@ -184,7 +184,7 @@ test('the home reel plays the separate 90-second cut with its own captions', bro
   await page.getByRole('link', { name: 'Play reel: The Missing Line (1:30)' }).click();
   await page.waitForFunction(() => document.querySelector('#stage video')?.currentTime > .05);
   assert.equal(await page.locator('video').evaluate(v => v.duration), 90);
-  await page.getByRole('button', { name: 'Captions off' }).click();
+  await page.getByRole('button', { name: 'Captions off' }).press('Enter');
   await page.waitForFunction(() => {
     const cues = Array.from(document.querySelector('video').textTracks[0].cues || []);
     return cues.length && cues.at(-1).endTime > 75 && cues.at(-1).endTime <= 90;
@@ -245,15 +245,97 @@ test('films start edge to edge, cut directly to the next film and retain indepen
   await menu.getByRole('button', { name: 'Sound off', pressed: false }).click();
   await cutTo('forced-labor-structural-risk-index');
   assert.deepEqual(await options(), [false, 'showing']);
-  await menu.getByRole('button', { name: 'Captions on', pressed: true }).click();
+  await menu.getByRole('button', { name: 'Captions on', pressed: true }).press('Enter');
   assert.deepEqual(await options(), [false, 'disabled']);
   await cutTo('vango');
   assert.deepEqual(await options(), [false, 'disabled']);
-  await menu.getByRole('button', { name: 'Sound on', pressed: true }).click();
+  await menu.getByRole('button', { name: 'Sound on', pressed: true }).press('Enter');
   assert.deepEqual(await options(), [true, 'disabled']);
   await page.goto(offlinePage + '?reels=absent');
   assert.match(await page.locator('[role=status]').textContent(), /Cannot start showcase/);
   assert.equal(await page.locator('#start').isVisible(), false);
+});
+
+test('real Reel/Epic end events preserve both showcase and video-element fullscreen', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
+  for (const native of [true, false]) {
+    const page = await browser.newPage({ offline: true });
+    await page.goto(offlinePage + '?reels=reel:agentic-ontology,epic:vango' + (native ? '' : ',dtsf'));
+    const film = page.locator('#stage video');
+    const playing = path => page.waitForFunction(path => {
+      const v = document.querySelector('#stage video');
+      return v?.getAttribute('src') === path && !v.paused && v.currentTime > .05;
+    }, path);
+    const start = '../media/project-films/agentic-ontology/reel.mp4';
+    await playing(start);
+    const original = await film.elementHandle();
+    if (native) {
+      await film.evaluate(v => v.addEventListener('click', () => v.requestFullscreen(), { once: true }));
+      await film.click({ position: { x: 60, y: 70 } });
+    } else {
+      await page.getByRole('button', { name: 'Full screen', exact: true }).press('Enter');
+    }
+    await page.waitForFunction(() => document.fullscreenElement);
+    for (const path of ['../media/project-films/vango/epic.mp4', start]) {
+      await film.evaluate(v => { v.currentTime = v.duration - .18; });
+      if (!native && path === start) {
+        await page.locator('#stage .highlight img').waitFor();
+        assert.equal(await page.evaluate(() => document.fullscreenElement === document.documentElement), true);
+        await page.keyboard.press('ArrowRight');
+      }
+      await playing(path);
+      assert.equal(await original.evaluate((v, native) => v === document.querySelector('#stage video') &&
+        document.fullscreenElement === (native ? v : document.documentElement), native), true);
+    }
+    await page.evaluate(() => document.exitFullscreen());
+    await page.keyboard.press('ArrowRight');
+    await playing('../media/project-films/vango/epic.mp4');
+    assert.equal(await page.evaluate(() => document.fullscreenElement === null), true, 'respect an intentional fullscreen exit');
+    await page.close();
+  }
+  const mixed = await browser.newPage({ offline: true });
+  await mixed.goto(offlinePage + '?reels=vango,dtsf');
+  await mixed.waitForFunction(() => document.querySelector('video')?.currentTime > .05);
+  const v = mixed.locator('#film');
+  await v.evaluate(el => el.addEventListener('click', () => el.requestFullscreen(), { once: true }));
+  await v.click({ position: { x: 65, y: 80 } });
+  await mixed.waitForFunction(() => document.fullscreenElement === document.querySelector('#film'));
+  await v.evaluate(el => { el.currentTime = el.duration-.18; });
+  await mixed.locator('.highlight img').waitFor();
+  assert.equal(await mixed.evaluate(() => document.fullscreenElement === null), true, 'do not leave the operator facing an empty fullscreen video on an HTML gallery');
+});
+
+test('screening fits the viewport without cropping films or overflowing gallery copy; the chooser can still scroll', browserBranch, async t => {
+  const browser = await chromium.launch({ executablePath: chromePath(), ignoreDefaultArgs: ['--hide-scrollbars'] }); t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, reducedMotion: 'reduce', viewport: { width: 640, height: 320 } });
+  await page.goto(offlinePage);
+  await page.getByText('Build a program link', { exact: true }).click();
+  assert.ok(await page.evaluate(() => {
+    const el = document.scrollingElement; window.scrollTo(0,el.scrollHeight); return window.scrollY > 0;
+  }), 'the chooser is an ordinary scrollable page');
+  const sizes = [[3840,1080],[1366,768],[1024,768],[900,1440],[320,568],[640,320],[480,240],[320,256]];
+  for (const token of ['reel:agentic-ontology','ariane-501-blind-spot-lab']) {
+    await page.goto(offlinePage + `?reels=${token}&autoplay=1`);
+    const film = token.startsWith('reel:');
+    if (film) await page.waitForFunction(() => document.querySelector('video')?.currentTime > .05);
+    else await page.locator('#stage .highlight img').waitFor();
+    await page.keyboard.press('Space');
+    await page.getByRole('button', { name: 'Resume', exact: true }).waitFor();
+    for (const [width,height] of sizes) {
+      await page.setViewportSize({width,height});
+      const result = await page.evaluate(film => {
+        const doc = document.scrollingElement, stage = document.querySelector('#stage').getBoundingClientRect();
+        const boxes = film ? ['#stage video'] : ['.highlight img','.highlight h2','.highlight-copy'];
+        const allFit = boxes.every(s => {
+          const r = document.querySelector(s).getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && r.top >= stage.top-1 && r.left >= stage.left-1 && r.right <= stage.right+1 && r.bottom <= stage.bottom+1;
+        });
+        const fullFrame = !film || (stage.width === innerWidth && stage.height === innerHeight && getComputedStyle(document.querySelector('video')).objectFit === 'contain');
+        return [doc.scrollWidth,doc.scrollHeight,allFit,fullFrame];
+      }, film);
+      assert.deepEqual(result,[width,height,true,true],`${token} at ${width}×${height}`);
+    }
+  }
 });
 
 test('mixed programs keep the gallery header and slate but can move to a film while paused without starting it', browserBranch, async t => {

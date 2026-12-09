@@ -1,6 +1,6 @@
 {
   "id": "manhattan-bridge-noise-dumbo",
-  "key": "9920e6c56fa9f62c0bb7f093582b128faddc2bca506f08306bdbdf3e86b6e305",
+  "key": "f941d699e85f81156736dfca21ab4c0003e533416b0061a0242548bfc1a243aa",
   "evidence": "61f6fe626ea911696301b74e93107d2de665f30ebd705b719426b2560a85faba",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "39340ec0bb4ae973ac946c13d489cf4ba899118cfc57f692dfd61353aba38840",
+    "reel.mp4": "7b4174c77164d16b504a91e7a58e7d70c361baefd4f6a5d74309a8655170f749",
     "reel.vtt": "6929c1724d83206984e5dd4d1f4af159c45f53545924d5637528edd6aa54ddce",
-    "epic.mp4": "ef723369ce055ff3df0a93475c4699af3151ff3f087480909afeb05d5255ee0b",
+    "epic.mp4": "8d8f6845baeeb27a447d3701f23f0de0e25df6d13b034f2330c65a2ea4f5241e",
     "epic.vtt": "62a9985f1e9f22fd13c65f35b6d6c2a2923fe53fdc941e21dc4ad514802d4092",
     "credits.txt": "b596b7cb307ec77f448dc60a222f80d1823ef36d5f420bb2170d58e625abbaa6"
   }

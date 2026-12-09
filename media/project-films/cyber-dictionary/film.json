@@ -1,6 +1,6 @@
 {
   "id": "cyber-dictionary",
-  "key": "8ecbaf2b034a44c179caed818480d76648a764732bd091fcb5ae43650f682285",
+  "key": "59b52773eedc3fae47d644cb04ee6c1bef28a637e6075a95330d0b9696dbaf1e",
   "evidence": "4e4971b624eded14ff366f7d60ac7f44c1312ec3eff1705468bbb88b1d99b6f6",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "ab671689d4bd65dca135159fb3c482e20a07adf42f238f56b089bfbb092926df",
+    "reel.mp4": "e18d11a4bce0f559bcdbbd0e9276900be4be0fc40d46eaf93b21bdae29355978",
     "reel.vtt": "fc3456e9b36359bc6917b5e003329d37c27c0f9a5167e789097a6c41932c72ad",
-    "epic.mp4": "6adb41afebc4057775afc0999c4b9276139c81a51dbe32c8c4b489983661b17d",
+    "epic.mp4": "4d2e01c27ebe9dac6b4a6139fd2010fe8b104de6ead791b847a8b15c78e24820",
     "epic.vtt": "3609ca31ccadb702e9b3fc9729b347551a15b44324e870e7ec567d179231a8b0",
     "credits.txt": "79fb6ca69d70bfd2642f65b25ef77041942ba232b7ba2164527acd9fc73049e0"
   }

@@ -1,6 +1,6 @@
 {
   "id": "war-games",
-  "key": "5ff3f184ba7492940251a59c63aa325e73c5825ce1cd826d492f7626563fa61a",
+  "key": "c7c2ab9257ed52980d9ab1115ee1de0095c8f047be5405f1f25eac75ad5da2b8",
   "evidence": "e653e8e5631dc310a9f8f62a09f73b16abe171f1839785605e43f66aa951ab6c",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "78f06b4a4c1ef750ec3ace2e5614cff17fc92a87df26881dfe604e7548a71c4e",
+    "reel.mp4": "209cbfbfe2263286d2a5104e23e560741d81c60610afbb897e7f94ed22883668",
     "reel.vtt": "6c0bebe2b298688a64cb9cb087574595be09077fa1e8c2925bc57d73be01f69c",
-    "epic.mp4": "5c37d6bd4be9069ae9bae98fd7b270826b157db19bdffa9c4437c4fd333814bd",
+    "epic.mp4": "13ef455ee6835612161f9f6d5323494b77bf0197ce754278fea837866b383d5e",
     "epic.vtt": "9639b5b4bcc46f5fa4ac9e696c4a987e4677bdafe1f0697dba58df87c1553951",
     "credits.txt": "920b94e40091b8d3de3da3417cc0952afc7c774f088cbe9be0cb402127fb450b"
   }

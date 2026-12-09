@@ -1,6 +1,6 @@
 {
   "id": "brooklyn-bridge-3d",
-  "key": "ddb92d26fdad6e2dc305aa5a35f473cdbe016f2be136150581ac43d92ed0efcc",
+  "key": "d0d7512c704df79a92c954e326315e0659e57bec75ce0a18724ad8cbc8404af5",
   "evidence": "e8b54212dcc4dd0e910d548b44a2fc299646ae71eb0c4de9354304e8733996ea",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "54427a33cd35e55029630f50794c98d763333fdd1fef5fbd0816f5b41de8fe1c",
+    "reel.mp4": "aaf66ea8b6aa5901d18c5f5b217fe53be45387f8ddce4506387fdc157f5279d8",
     "reel.vtt": "f0624db2e99cee686c66c13d010dfab8ade213461b57614cfa008c39acc64555",
-    "epic.mp4": "15b99845fd668b8a69b5275557b663d05dbd203e44e7480cd755a053093c4e29",
+    "epic.mp4": "6601ac5ebcb937080bc5b04e1f04a54b8f118f503d64092497fff13ab85bbfed",
     "epic.vtt": "e6bf0642745417b340c279c914371181e981b680803abe2a2b617ac58f101ae7",
     "credits.txt": "00e85325973f880eaffb62eb777835eee6249408c4c4b0b79d4b71201ca5b999"
   }

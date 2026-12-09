@@ -1,6 +1,6 @@
 {
   "id": "digital-3d-shared-contracts",
-  "key": "bc39df29e79b3af7ab2406306fe04a05058865494c4307f718969fe985d6f1c3",
+  "key": "a0b4d4fab6cfed013256edd83443a2457a0f0b45b0a570c5c1e4960272e127b3",
   "evidence": "6f300125f7e37b01420d6f6cff5fa683e6b48a731a8eef9d37e690c96b2b4f20",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "73abc23f1183e6e98b8a995309076957d75aa6aaf1fdd7bf73c30bcfcaa9ed53",
+    "reel.mp4": "b91e1b0e063491458834ae00bd5af6e2d2a4c5162cd14583f7420c571b62b6ed",
     "reel.vtt": "ed64ffaa817a08d27464da72ac8339ac6866d65887fb712ab825001641cb59c7",
-    "epic.mp4": "0a33e85e70baadd14d0b80046dfd880e40dc77f9a46d1dd9fcdf8bae7e0da145",
+    "epic.mp4": "bed81c55f23f86a566ace9cfb66906caccdb4db52da922455b70b789e1236cd6",
     "epic.vtt": "0d2e0398c5df5774a25287f67f4ffaaeb24abd2bedacb09a7a2d634d5562dacf",
     "credits.txt": "c90ccf181edc7416f7f554396bc503b82995ac3c45210a06f5e1b4ae44d66149"
   }

@@ -91,7 +91,7 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
 </head><body class="showcase"><main id="main" aria-label="Portfolio event showcase">
   <section id="scene" class="screen" aria-label="Currently showing" hidden>
     <div class="screen-top"><span>Portfolio <b>/</b> Field notes</span><span id="position"></span></div>
-    <div id="stage"></div>
+    <div id="stage"><video id="film" playsinline preload="auto" hidden></video><div id="gallery-stage" hidden></div></div>
     <div id="slate" class="slate" aria-hidden="true"><span class="eyebrow">Portfolio screening</span><p id="slate-count"></p><h2 id="slate-title"></h2><p id="slate-format"></p></div>
     <span id="announce-item" class="sr-only" aria-live="polite"></span>
   </section>

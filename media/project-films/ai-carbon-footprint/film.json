@@ -1,6 +1,6 @@
 {
   "id": "ai-carbon-footprint",
-  "key": "78f712ebfeedfe2b15b5f8d9f17b88c88434d2c8fe34038f8ca8ccd490ca5ad6",
+  "key": "922d8bc8627777910f2b6a9fa5169cbe23f7762f5a53635bf4314beb5aa8925e",
   "evidence": "6bd54743ec8b97d8b71533380442c725aa884adff8c95a55b362538ffd181a0d",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "c3d4eef889a78fb80e3d7dbc1e11999d4b82bfe630d6d73b1d225da5e861cc22",
+    "reel.mp4": "00dbe46f6775d453e5ea78b0e236fbacef068b744eb8bc34c8a22556aa6ececa",
     "reel.vtt": "a86bef1b226e1f11512210f6f8be4570b71f199e65a120463a6cc052b45f3893",
-    "epic.mp4": "d2fd19f6666caeee4b948c9882825999657487d98979f8bac0d73ab615bf17a3",
+    "epic.mp4": "8548dadb895fddda426910c3be284175a1b272360bb8dfb6d44d4a527275254f",
     "epic.vtt": "3e9c8bf32eb41d653367e6cfae1d1539168574f36c8ff3b3c0111c7d79d4e485",
     "credits.txt": "1b3657f7c926ec295bdd7038368e887aa48383f3699768eae70511f7f04c7ad1"
   }

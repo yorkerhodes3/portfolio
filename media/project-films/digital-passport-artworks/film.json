@@ -1,6 +1,6 @@
 {
   "id": "digital-passport-artworks",
-  "key": "2fa094cde936213913ce32d3df5a5231236e460acdb545e6ecefbe71f763f5d3",
+  "key": "6fcc52ef21dae512f0f6a16422836b813be49c3471b8a7f223f630e3c0ab752e",
   "evidence": "7d74117d5f03f9855439933bd09b58e1e775e1164d02c6c176a63ebfb7779d48",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "8bc484a7f16826ede1932d7596008e76c1ca1b8871d3ef26986de0644c94d612",
+    "reel.mp4": "4b1f852bd85a83a6db3dbc6b971dcf65c33d5f690faacb8de1d30150d9159c96",
     "reel.vtt": "3ddbbceb5332240f4a7233759f9898dbcc79f866dabf725d636cbbe057563058",
-    "epic.mp4": "90335d34e56be05588d17c7462232d75cc7b6b7b6908a04f9cbe71bc185a7ebb",
+    "epic.mp4": "9bd7f4f5d9e907e431e365bab9f357a05b41b1716a9981cea1a1de7f26a5403d",
     "epic.vtt": "59c6d67ee79776660b86a647faffd834f07e7934fa8947bbe1be852dd031fe99",
     "credits.txt": "97f7096c37c6af4c683f65b8b8cd0171d82c8c0988b2dc1f6cbcb440b4c9fc26"
   }

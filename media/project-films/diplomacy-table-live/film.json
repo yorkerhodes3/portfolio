@@ -1,6 +1,6 @@
 {
   "id": "diplomacy-table-live",
-  "key": "4474c97e37314fcfadc3cb0444a659e9c2636c61d764049106e4782d1fb3c067",
+  "key": "06bb6abdc38a640d4a6f77405715fdf260593aad59114eda331562cd203c562d",
   "evidence": "6d77f0b929b4222d3c734e200545ddce11e3dd155fe1cf1c98de4d7b0d2fd272",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "44c1cf0f964d533929a54c7e66c820052568bda994101e7c1934c755c083df69",
+    "reel.mp4": "34dc4f2f5c324a93a62bf7879f62a853ffa7fe6b7b414368f5206a951b3e1646",
     "reel.vtt": "85d9e948ae14c640473fe1d744ea95540c7c3766382c9391605f28d8e83e0eba",
-    "epic.mp4": "f5d82fe62c9661fdff0987db71db3c60685c7af1f81c80fd70c4e43604fec8ac",
+    "epic.mp4": "804606e0ad46af2e9c7f53ac39ac5e1f00f7a049634229d4b79b0abc3f8cea2f",
     "epic.vtt": "6724e362ff3b27289d82554c52c7ee473c335f7f0f32e5411be5a2299de4b8b9",
     "credits.txt": "c5ced7bb1875061791905d8bdbd609266e585ad7c6c60a45e2c1b1be7a1ad708"
   }

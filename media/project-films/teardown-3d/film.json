@@ -1,6 +1,6 @@
 {
   "id": "teardown-3d",
-  "key": "7c1e3bbd8e248d73bf6340713633e94abdc26ab1f6547c59c576333813b8ceef",
+  "key": "1af5ae9ff9deb5c8c096f4b4a384a6524abdd80930f0dbf07a5c252635e6ee6f",
   "evidence": "4a60f9ab11ff0a2e122d969e1b5a56d6df0a36312676347b78580dc36123e122",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
@@ -96,9 +96,9 @@
     }
   },
   "files": {
-    "reel.mp4": "490b560e048e99f9690a05a08a6aba4a8e9ecffd7337c9932f37174d7ac3de20",
+    "reel.mp4": "fba9077f87fe5abc9255df0c36632e36ca8c9e787c407315e5ba469b3b9e25dd",
     "reel.vtt": "3f7726f77caa36f278403ae12a3d94b1574fefbbf4c8b08c56dd85dcb1919531",
-    "epic.mp4": "b0aa708d27c9c891d74294563674d8c2b427c6c6d55c0ee4a7713db3835dc83d",
+    "epic.mp4": "251c9852f3f338b323f2ebd885fdb71f768399dcabbffcf6237158664c07e44f",
     "epic.vtt": "39771d27af6a920b92884eb8f132d5dee6b721fab007af5fb269722ae5b4ccb8",
     "credits.txt": "8a0837dc233516a9ba42035873e7e9fb70b6a88ebd952edf23beece9cc79260d"
   }
