@@ -1,0 +1,52 @@
+# AI ledger
+
+Builds the portfolio's [AI ledger page](https://yorkerhodes3.github.io/portfolio/ai-ledger/): lines of code and prose that AI models wrote at Yorke's direction since 1 January 2026, what landed in Git, what it cost at list price, and what the method cannot see. `?tone=roast` and `?tone=serious` (the default) choose the page's voice; the numbers are identical.
+
+It extends [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc)'s approach (measured beats estimated, list price is not a bill, a missing machine is a floor, not a zero) from *cost* to *lines by model*.
+
+## Three lenses, never added together
+
+| Lens | Source | Measured or inferred |
+| --- | --- | --- |
+| **Written** | Each assistant's edit telemetry: Copilot CLI `linesAdded`/`linesRemoved` per edit, create and patch call (with the issuing model, including sub-agents); VS Code Copilot Chat edit arguments (created content, replaced strings, patch hunks); Claude Code and Codex transcripts when present | Measured, per machine |
+| **Landed** | Every 2026 commit on every branch of the yorkerhodes3 and Ethical-Tech-CoLab repositories, de-duplicated by commit, authored by one of Yorke's identities or by an AI agent under his direction | Measured from GitHub |
+| **Attributed** | Landed code and docs assigned to a model by `Co-authored-by` trailer, by agent author, or by joining the commit to the same repository's telemetry in the previous `joinWindowDays` | Inferred |
+
+Data files, generated output, lockfiles and vendored code are counted but never attributed to a model. Students' and collaborators' commits are excluded even when their trailers name a model.
+
+## Run it
+
+```powershell
+# 1. On EVERY machine you code on (Python 3.8+, standard library only):
+python tools/ai-ledger/ai_ledger_export.py --out .work/ai-ledger/exports
+#    Add --scan-root D:\work for repositories outside C:\Dev, ~/Dev, ~/src, ~/source/repos ...
+#    Copy each machine's ai-ledger-export-<machine>-<date>.json into .work/ai-ledger/exports/ here.
+
+# 2. Commit history from GitHub (resumable; cached in .work/ai-ledger/github/):
+python tools/ai-ledger/collect_github.py yorkerhodes3 yorkerhodes3 Ethical-Tech-CoLab
+python tools/ai-ledger/collect_github.py yorhodes_microsoft yorhodes_microsoft   # Microsoft ledger only
+
+# 3. Merge, classify and publish the aggregates, then build the site:
+python tools/ai-ledger/build_ledger.py
+npm run build
+```
+
+Sessions are de-duplicated by ID across machines, so re-running an export or copying one twice is harmless. The exporter on another machine needs only this one file; it does not need the repository.
+
+## What stays private
+
+Everything under `.work/ai-ledger/` is Git-ignored: machine exports, the GitHub cache, `microsoft-ledger.json`/`microsoft-ledger.md` and `review.md` (the names behind every aggregated row). Only `catalog/ai-ledger.json` is published, and `build_ledger.py` refuses to write it if any private repository, local folder or Microsoft-ledger name would appear in it. A repository is named only if it is public and not withdrawn in [catalog/dispositions.json](../../catalog/dispositions.json), or is an approved case study; repositories in [catalog/exclusions.json](../../catalog/exclusions.json) are never named. Exports contain counts only: no prompts, responses, file paths or commit messages. Identity emails appear in [config/ai-ledger.json](../../config/ai-ledger.json) only as SHA-256 prefixes.
+
+## Configuration
+
+[config/ai-ledger.json](../../config/ai-ledger.json): the window start, Yorke's logins and hashed commit emails, the owners that make up each ledger, Microsoft-origin repositories and mirrors (`ledgers.microsoft.repos`), the telemetry join window and the number of machines expected (`expectedMachines`, which drives the "1 of 2 machines" note until every export is merged).
+
+## Known gaps and how to close them
+
+| Gap | Status | Next step |
+| --- | --- | --- |
+| A second machine | Pending | Run the exporter there and copy the file in. Copilot-trailed commits with no local telemetry are its fingerprint. |
+| Account-wide requests by model | Needs consent | `gh auth refresh -h github.com -s user` lets GitHub's billing API report premium requests by model across machines and the cloud agent (requests, not lines). |
+| Claude Code transcripts | Deleted after 30 days | Raise `cleanupPeriodDays` in `~/.claude/settings.json`; trailers still name Claude on commits. |
+| Copilot cloud agent | Model unknown | Commits are counted; logs don't record the model. |
+| Inline completions, files written by shell scripts, web-chat paste | Not measurable | Treat *written* as a floor; *landed* still counts the lines. |

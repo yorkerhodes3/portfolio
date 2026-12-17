@@ -7,6 +7,7 @@ import { compareProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
 import { buildFeatureCuts, buildProjectCuts, featureLink, renderShowcase, showcaseScript } from './showcase.mjs';
+import { renderLedger } from './ledger.mjs';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('config/site.json');
@@ -14,6 +15,9 @@ const vocab = read('catalog/tags.json');
 const snapshot = read('catalog/snapshot.json');
 const checks = existsSync('catalog/checks.json') ? read('catalog/checks.json') : { demos: {} };
 const career = existsSync('career/career.json') ? read('career/career.json') : null;
+// AI ledger: public aggregates written by tools/ai-ledger/build_ledger.py.
+const ledger = existsSync('catalog/ai-ledger.json') ? read('catalog/ai-ledger.json') : null;
+const ledgerConfig = existsSync('config/ai-ledger.json') ? read('config/ai-ledger.json') : null;
 const DIST = 'dist';
 const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
 const projects = [...snapshot.projects].sort(compareProjects);
@@ -240,6 +244,10 @@ out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showca
 out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p, projectFilms.filter(c => c.id === p.id)));
 out('404.html', notFound());
+if (ledger) {
+  out('ai-ledger/index.html', renderLedger({ site, snapshot, data: ledger, config: ledgerConfig }));
+  cpSync('catalog/ai-ledger.json', join(DIST, 'ai-ledger/ai-ledger.json'));
+}
 out('print/portfolio.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner }));
 out('print/portfolio-light.html', renderPrintPortfolio({ site, snapshot, projects, vocab, checks, owner, light: true }));
 if (career) {
@@ -250,6 +258,6 @@ if (career) {
 }
 writeFileSync(join(DIST, '.nojekyll'), '');
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
-writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[site.siteUrl, ...projects.map(p => abs(`p/${p.id}/`))].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[site.siteUrl, ...(ledger ? [abs('ai-ledger/')] : []), ...projects.map(p => abs(`p/${p.id}/`))].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(DIST, 'downloads.json'), JSON.stringify(DOWNLOADS, null, 2));
 console.log(`build: ${projects.length} project pages, dashboard, 404 and ${DOWNLOADS.filter(d => d.available).length} print pages in dist/`);

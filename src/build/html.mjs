@@ -71,7 +71,7 @@ export function siteHeader(prefix, current, cutoff) {
     <a class="brand" href="${prefix}./">Yorke E. <span>Rhodes III</span></a>
     <p class="site-subtitle">${esc(PORTFOLIO_TITLE)} · work since ${esc(monthLabel(cutoff.slice(0, 7)))}</p>
   </div>
-  <nav class="nav" aria-label="Site">${link('./#framework', 'Framework', 'framework')}${link('./#work', 'Work', 'work')}${link('./#downloads', 'Downloads', 'downloads')}<a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a><a href="https://github.com/yorkerhodes3">GitHub</a></nav>
+  <nav class="nav" aria-label="Site">${link('./#framework', 'Framework', 'framework')}${link('./#work', 'Work', 'work')}${link('./#downloads', 'Downloads', 'downloads')}${link('ai-ledger/', 'AI ledger', 'ledger')}<a href="https://www.linkedin.com/in/yorkerhodes">LinkedIn</a><a href="https://github.com/yorkerhodes3">GitHub</a></nav>
 </div></header>`;
 }
 
@@ -89,6 +89,7 @@ export function siteFooter(snapshot, colabUrl, prefix = '') {
         <li><a href="${prefix}./#framework">Framework</a></li>
         <li><a href="${prefix}./#work">Work</a></li>
         <li><a href="${prefix}./#downloads">Downloads</a></li>
+        <li><a href="${prefix}ai-ledger/">AI ledger</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="footer-connect-h">

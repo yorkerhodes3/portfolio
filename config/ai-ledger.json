@@ -1,0 +1,23 @@
+{
+  "$comment": "AI ledger settings. tools/ai-ledger/build_ledger.py reads this with the private inputs in .work/ai-ledger/ and writes catalog/ai-ledger.json. Identity emails are stored only as the first 16 hex characters of SHA-256(lowercase email); this repository is public.",
+  "since": "2026-01-01",
+  "identity": {
+    "logins": ["yorkerhodes3", "yorhodes_microsoft", "yorhodes"],
+    "emailSha256": ["8f4354c74305c3a5", "7eeda8d186da5dc6", "c27b38bcddcdc7a6", "2fd9d1a48ad0ea77", "d27fcccc6d3ca546"]
+  },
+  "ledgers": {
+    "main": {
+      "label": "Personal projects and Ethical Tech CoLab",
+      "owners": ["yorkerhodes3", "Ethical-Tech-CoLab"]
+    },
+    "microsoft": {
+      "label": "Microsoft",
+      "$comment": "Work whose origin is a Microsoft account or organization, and mirrors of it. Tallied privately in .work/ai-ledger/microsoft-ledger.json and never written to the public ledger.",
+      "owners": ["yorhodes_microsoft", "gim-home", "azure-management-and-platforms", "ms-copilot", "microsoft", "Azure-Samples", "MicrosoftDocs"],
+      "repos": ["yorkerhodes3/dtsf", "yorkerhodes3/genome-e2e"],
+      "publish": false
+    }
+  },
+  "joinWindowDays": 3,
+  "expectedMachines": 2
+}
