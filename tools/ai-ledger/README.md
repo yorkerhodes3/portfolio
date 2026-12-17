@@ -33,20 +33,31 @@ npm run build
 
 Sessions are de-duplicated by ID across machines, so re-running an export or copying one twice is harmless. The exporter on another machine needs only this one file; it does not need the repository.
 
+### Receipts from a machine you can't export
+
+A [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc) receipt is a fallback for a machine where the exporter can't run (or whose logs are gone). Copy it into `.work/ai-ledger/receipts/`; it can be a project receipt (`usage-data.json`, schema `copilot-usage/1`) or a per-session `usage-calc export` file (`usage-calc-contribution` or the older `mbd-usage-contribution`). The builder adds that session's requests and list price by model and uses its model mix to attribute the same repository's landed lines on those days (basis *receipt join*). A receipt records no lines, so it never adds to *written*. Sessions already present in an export are skipped, and project receipts already merged across machines (`fleet` set) are refused, so nothing is counted twice. The Manhattan Bridge noise study's committed receipt is the first: its main session ran on the second machine.
+
 ## What stays private
 
-Everything under `.work/ai-ledger/` is Git-ignored: machine exports, the GitHub cache, `microsoft-ledger.json`/`microsoft-ledger.md` and `review.md` (the names behind every aggregated row). Only `catalog/ai-ledger.json` is published, and `build_ledger.py` refuses to write it if any private repository, local folder or Microsoft-ledger name would appear in it. A repository is named only if it is public and not withdrawn in [catalog/dispositions.json](../../catalog/dispositions.json), or is an approved case study; repositories in [catalog/exclusions.json](../../catalog/exclusions.json) are never named. Exports contain counts only: no prompts, responses, file paths or commit messages. Identity emails appear in [config/ai-ledger.json](../../config/ai-ledger.json) only as SHA-256 prefixes.
+Everything under `.work/ai-ledger/` is Git-ignored: machine exports, receipts, the GitHub cache, `microsoft-ledger.json`/`microsoft-ledger.md` and `review.md` (the names behind every aggregated row). Only `catalog/ai-ledger.json` is published, and `build_ledger.py` refuses to write it if any private repository, local folder or Microsoft-ledger name would appear in it. A repository is named only if it is public and not withdrawn in [catalog/dispositions.json](../../catalog/dispositions.json), or is an approved case study; repositories in [catalog/exclusions.json](../../catalog/exclusions.json) are never named. Exports contain counts only: no prompts, responses, file paths or commit messages. Only model totals and daily counts are read from receipts, never their turn labels. Identity emails appear in [config/ai-ledger.json](../../config/ai-ledger.json) only as SHA-256 prefixes.
 
 ## Configuration
 
 [config/ai-ledger.json](../../config/ai-ledger.json): the window start, Yorke's logins and hashed commit emails, the owners that make up each ledger, Microsoft-origin repositories and mirrors (`ledgers.microsoft.repos`), the telemetry join window and the number of machines expected (`expectedMachines`, which drives the "1 of 2 machines" note until every export is merged).
 
+## Counting rules worth knowing
+
+- **Squash merges:** a branch commit whose pull request was squash- or rebase-merged into the default branch is dropped; the merged commit carries its lines and inherits the agent if an agent wrote the branch.
+- **Web uploads:** files added with GitHub's *Add files via upload* were written elsewhere, so their lines count as data and are never attributed to a model.
+- **Unmerged branches:** pushed commits that never reached the default branch are counted and reported separately.
+- **Machine fingerprints don't work here:** commit identities are configured per repository and shared between machines, so the builder does not guess a commit's machine from its author email.
+
 ## Known gaps and how to close them
 
 | Gap | Status | Next step |
 | --- | --- | --- |
-| A second machine | Pending | Run the exporter there and copy the file in. Copilot-trailed commits with no local telemetry are its fingerprint. |
+| A second machine | Partly recovered | Its noise-study receipt is imported. Run the exporter there for everything else; Copilot-trailed commits with no telemetry or receipt are what remains. |
 | Account-wide requests by model | Needs consent | `gh auth refresh -h github.com -s user` lets GitHub's billing API report premium requests by model across machines and the cloud agent (requests, not lines). |
 | Claude Code transcripts | Deleted after 30 days | Raise `cleanupPeriodDays` in `~/.claude/settings.json`; trailers still name Claude on commits. |
-| Copilot cloud agent | Model unknown | Commits are counted; logs don't record the model. |
+| Copilot cloud agent and remote sessions | Model unknown | Commits are counted; their logs are prose summaries without the model or diffs. |
 | Inline completions, files written by shell scripts, web-chat paste | Not measurable | Treat *written* as a floor; *landed* still counts the lines. |

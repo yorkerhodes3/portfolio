@@ -3,6 +3,7 @@
 
 Inputs (private, gitignored):
   .work/ai-ledger/exports/*.json   one file per machine, from ai_ledger_export.py
+  .work/ai-ledger/receipts/*.json  Usage Calc receipts from machines that were not exported (optional)
   .work/ai-ledger/github/          2026 commit history, from collect_github.py
   .work/ai-ledger/aux/             contribution counts and cloud-agent task list
 Inputs (public): config/ai-ledger.json, catalog/snapshot.json,
@@ -17,7 +18,8 @@ Three lenses, never added together:
   written   lines models wrote through edit tools (measured on each machine)
   landed    lines added in 2026 commits Yorke made or directed (GitHub + local Git)
   inferred  landed lines assigned to a model: by commit trailer, by agent author,
-            or by joining the commit to the same repository's telemetry that week
+            by joining the commit to the same repository's telemetry that week, or
+            by a published receipt from a machine that was not exported
 """
 import collections
 import datetime as dt
@@ -139,6 +141,8 @@ def model_label(m):
 # ------------------------------------------------------------------ naming policy
 
 REPO_META = {}
+PR_AGENTS = {}
+SQUASHED = collections.Counter()
 
 
 def nameable(repo):
@@ -234,6 +238,74 @@ def skey(r, d):
     return (r["source"], sid)
 
 
+# ------------------------------------------------------------------ published receipts
+
+CONTRIB_FORMATS = ("usage-calc-contribution", "mbd-usage-contribution")
+
+
+def receipt_repo(repo, project):
+    """Usage Calc receipts name a repository, or only a project folder; match the latter to a crawled repo."""
+    if repo and "/" in repo:
+        return canon(repo)
+    names = [m["nameWithOwner"] for k, m in REPO_META.items() if k.split("/", 1)[1] == (project or "").lower()]
+    return canon(names[0]) if len(names) == 1 else "unknown"
+
+
+def load_receipts(measured_sessions):
+    """Usage Calc receipts from machines that have not been exported: requests, tokens and list price
+    by model and day (no lines). Sessions already measured by an export are skipped, so a receipt
+    can never double-count work this ledger has already seen."""
+    out, info = [], {"files": 0, "sessions": 0, "skipped_measured": 0, "skipped_merged": 0}
+    for f in sorted(glob.glob(os.path.join(WORK, "receipts", "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        if d.get("contains_prompt_text") is True:
+            raise SystemExit("refusing %s: it says it contains prompt text" % f)
+        info["files"] += 1
+        if d.get("schema") == "copilot-usage/1":
+            sid = (d.get("session") or {}).get("id")
+            if d.get("fleet"):  # a project-wide receipt already merged across machines: totals are not one session's
+                info["skipped_merged"] += 1
+                continue
+            if not sid or sid in measured_sessions:
+                info["skipped_measured"] += 1
+                continue
+            repo = receipt_repo((d.get("project") or {}).get("repository"), (d.get("project") or {}).get("name"))
+            models = [m for m in d.get("models") or [] if m.get("requests")]
+            total_req = sum(m["requests"] for m in models) or 1
+            total_nano = sum(m.get("nano_aiu", 0) for m in models) or 1
+            # Days carry requests and price but not the model mix, so each day takes the session's mix.
+            for day in (d.get("days") or {}).get("rows") or []:
+                if not (SINCE <= day["date"]):
+                    continue
+                for m in models:
+                    rs, ns = m["requests"] / total_req, m.get("nano_aiu", 0) / total_nano
+                    out.append({"session": sid, "day": day["date"], "model": clean_model(m["model"]), "repo": repo,
+                                "requests": day["requests"] * rs, "nano_aiu": day.get("nano_aiu", 0) * ns,
+                                **{k: m.get(k, 0) * day["requests"] / total_req
+                                   for k in ("input", "output", "cache_read", "cache_write", "reasoning", "duration_ms")}})
+            info["sessions"] += 1
+        elif d.get("format") in CONTRIB_FORMATS:
+            sid = d.get("session_id")
+            if not sid or sid in measured_sessions:
+                info["skipped_measured"] += 1
+                continue
+            repo = receipt_repo(d.get("repository"), d.get("project"))
+            col = {name: i for i, name in enumerate(d.get("columns") or [])}
+            for row in d.get("requests") or []:
+                day = dt.datetime.fromtimestamp(row[col["ts"]]).astimezone().date().isoformat()
+                if not (SINCE <= day):
+                    continue
+                out.append({"session": sid, "day": day, "model": clean_model(row[col["model"]]), "repo": repo,
+                            "requests": 1, "nano_aiu": row[col["nano"]],
+                            **{k: row[col[k]] for k in ("input", "output", "cache_read", "cache_write", "reasoning",
+                                                        "duration_ms") if k in col}})
+            info["sessions"] += 1
+        else:
+            print("skip receipt %s: unknown format" % os.path.basename(f))
+    return out, info
+
+
 # ------------------------------------------------------------------ GitHub history
 
 TRAILER = re.compile(r"^\s*co-authored-by:\s*(.+?)\s*<([^>]*)>\s*$", re.I | re.M)
@@ -287,14 +359,27 @@ def load_github():
         REPO_META[meta["nameWithOwner"].lower()] = meta
         name = meta["nameWithOwner"]
         repo = canon(name)
+        default = meta.get("default_branch")
         for c in d["commits"]:
             if c["parents"] > 1 or not (SINCE <= c["authoredDate"][:10]):
+                continue
+            an, ae, al = ident(c["author"])
+            # A branch-only commit whose pull request was merged into the default branch reached it through
+            # a squash or rebase commit with a new SHA. Count that commit, not the original, but remember
+            # if an agent wrote the original.
+            merged = [p for p in c.get("prs") or [] if p.get("mergedAt") and p.get("baseRefName") == default]
+            if default and default not in (c.get("branches") or []) and merged:
+                a = agent_of(an, ae, al)
+                for p in merged:
+                    if a:
+                        PR_AGENTS.setdefault((repo.lower(), p.get("number")), a)
+                SQUASHED[repo.lower()] += 1
                 continue
             prev = commits.get(c["oid"])
             if prev and (prev["fetched_from"].lower() == repo.lower() or name.lower() != repo.lower()):
                 continue  # keep the copy fetched from the canonical repository
-            commits[c["oid"]] = {"repo": repo, "fetched_from": name, "c": c}
-            an, ae, al = ident(c["author"])
+            commits[c["oid"]] = {"repo": repo, "fetched_from": name, "c": c,
+                                 "on_default": not default or default in (c.get("branches") or [])}
             if not is_me(an, ae, al) and not agent_of(an, ae, al) and not BOTS.search(an + ae + al):
                 humans[repo.lower()].add(h16(ae) or an)
     return commits, humans
@@ -334,25 +419,43 @@ def classify_commit(repo, c, humans):
     else:
         return None
     agent = a_agent or c_agent or (t_agents[0][0] if t_agents else None)
+    if not agent:
+        for pr in c.get("prs") or []:
+            inherited = PR_AGENTS.get((repo.lower(), pr.get("number")))
+            if inherited:
+                agent = inherited
+                label = "ai-coauthored" if label == "self" else label
+                break
     models = sorted({m for a, m in t_agents if m})
-    return {"label": label, "agent": agent, "trailer_models": models}
+    return {"label": label, "agent": agent, "trailer_models": models, "via_github": cn == "GitHub"}
+
+
+UPLOAD = re.compile(r"^(add files via upload|upload(ed)? files?)\b", re.I)
 
 
 def commit_lines(rec):
     files = commit_files(rec["fetched_from"], rec["c"]["oid"])
     cats = {k: [0, 0] for k in CATS}
     exts = collections.Counter()
+    # Files added through GitHub's web uploader were written elsewhere (here, mostly converted SEC filings):
+    # they landed, but as material, so they count as data and are never attributed to a model.
+    uploaded = bool(UPLOAD.match(rec["c"].get("message") or "")) and \
+        ((rec["c"].get("committer") or {}).get("name") == "GitHub")
     if files is None:
         cats["other"] = [rec["c"].get("additions") or 0, rec["c"].get("deletions") or 0]
-        return cats, exts, True
+        return cats, exts, True, 0
+    up = 0
     for f in files:
         ex = ext_of(f["f"])
         k = category(f["f"], ex)
+        if uploaded and k != "generated":
+            k = "data"
+            up += f["a"]
         cats[k][0] += f["a"]
         cats[k][1] += f["d"]
         if k != "generated":
             exts[ex] += f["a"]
-    return cats, exts, False
+    return cats, exts, False, up
 
 
 # ------------------------------------------------------------------ build
@@ -368,8 +471,13 @@ def days_between(a, b):
 def build():
     rows, machines = load_exports()
     gh_commits, humans = load_github()
+    measured = {r["session"] for key in ("edits", "usage", "vscode_requests") for r in rows[key]}
+    receipts, receipt_info = load_receipts(measured)
     today = dt.date.today().isoformat()
     window = {"since": SINCE, "until": today}
+    receipts = [r for r in receipts if r["day"] <= today]
+    for r in receipts:
+        r["ledger"] = ledger_of(r["repo"])
 
     # ---- lens 1: lines written (telemetry)
     edits = []
@@ -456,7 +564,13 @@ def build():
             for f in ("requests", "multiplier", "credits", "credits_known", "prompt_tokens", "output_tokens",
                       "elapsed_ms", "tool_rounds"):
                 vs[m][f] += r.get(f, 0) or 0
-        return cli, vs
+        rc = collections.defaultdict(collections.Counter)
+        for r in receipts:
+            if r["ledger"] != led:
+                continue
+            for f in ("requests", "nano_aiu", "input", "output", "cache_read", "cache_write", "reasoning", "duration_ms"):
+                rc[r["model"]][f] += r.get(f, 0) or 0
+        return cli, vs, rc
 
     # ---- lens 2: lines landed (GitHub + local-only commits)
     landed = []
@@ -468,9 +582,10 @@ def build():
         cls = classify_commit(rec["repo"], c, humans)
         if not cls:
             continue
-        cats, exts, approx = commit_lines(rec)
+        cats, exts, approx, uploaded = commit_lines(rec)
         landed.append({"sha": sha, "repo": rec["repo"], "ledger": ledger_of(rec["repo"]), "day": day,
-                       "cats": cats, "exts": exts, "approx": approx, "where": "github", **cls})
+                       "cats": cats, "exts": exts, "approx": approx, "where": "github",
+                       "uploaded": uploaded, "on_default": rec["on_default"], **cls})
     gh_shas = set(gh_commits)
     last_gh_day = collections.defaultdict(str)
     for rec in gh_commits.values():
@@ -492,7 +607,8 @@ def build():
         dup = (not c["pushed"]) and repo.lower() in REPO_META and c["day"] <= last_gh_day[repo.lower()]
         landed.append({"sha": c["sha"], "repo": repo, "ledger": ledger_of(repo), "day": c["day"],
                        "cats": cats, "exts": collections.Counter(), "approx": False, "dup": dup,
-                       "where": "github" if c["pushed"] else "local",
+                       "where": "github" if c["pushed"] else "local", "uploaded": 0, "on_default": True,
+                       "via_github": False,
                        "label": "self" if me and not c.get("agent") else ("ai-coauthored" if me else "agent"),
                        "agent": c.get("agent"), "trailer_models": []})
 
@@ -501,6 +617,10 @@ def build():
     for e in edits:
         if e["cat"] in ATTRIBUTABLE:
             tele[(e["repo"].lower(), e["day"])][e["model"]] += e["added"]
+    # Published receipts from machines that were not exported: request share by model, per repository-day.
+    rpool = collections.defaultdict(collections.Counter)
+    for r in receipts:
+        rpool[(r["repo"].lower(), r["day"])][r["model"]] += r["requests"]
 
     def attribute(cm):
         L = sum(cm["cats"][k][0] for k in ATTRIBUTABLE)
@@ -520,6 +640,11 @@ def build():
         if pool:
             tot = sum(pool.values())
             return {m: L * v / tot for m, v in pool.items()}, "joined"
+        for k in range(JOIN_DAYS + 1):
+            pool.update(rpool.get((cm["repo"].lower(), (d0 - dt.timedelta(days=k)).isoformat()), {}))
+        if pool:
+            tot = sum(pool.values())
+            return {m: L * v / tot for m, v in pool.items()}, "receipt"
         if cm["agent"] == "claude":
             return {"claude-unrecorded": L}, "trailer"
         if cm["agent"] in ("copilot",):
@@ -544,6 +669,7 @@ def build():
         attr_month = collections.defaultdict(collections.Counter)
         agents = collections.Counter()
         exts = collections.Counter()
+        uploaded, unmerged = 0, [0, 0]
         for c in cs:
             add = sum(v[0] for k, v in c["cats"].items() if k != "generated")
             rem = sum(v[1] for k, v in c["cats"].items() if k != "generated")
@@ -574,9 +700,14 @@ def build():
             if c["agent"]:
                 agents[c["agent"]] += 1
             exts.update(c["exts"])
+            uploaded += c.get("uploaded", 0)
+            if not c.get("on_default", True):
+                unmerged[0] += 1
+                unmerged[1] += add
         return {"commits": cs, "tot": tot, "by_month": by_month, "by_label": by_label, "by_basis": by_basis,
                 "by_where": by_where, "by_repo": by_repo, "attr": attr, "attr_month": attr_month,
-                "agents": agents, "exts": exts,
+                "agents": agents, "exts": exts, "uploaded": uploaded, "unmerged": unmerged,
+                "squashed": sum(n for r, n in SQUASHED.items() if ledger_of(r) == led),
                 "local": {"commits": sum(1 for c in local if not c.get("dup")),
                           "added": sum(sum(v[0] for k, v in c["cats"].items() if k != "generated")
                                        for c in local if not c.get("dup")),
@@ -587,8 +718,10 @@ def build():
     L = {led: landed_summary(led) for led in ("main", "microsoft", "offgithub", "external")}
 
     return {"rows": rows, "machines": machines, "W": W, "L": L, "spend": spend, "window": window,
-            "landed": landed, "telemetry_months": {month(e["day"]) for e in edits} |
-            {month(r["day"]) for r in rows["usage"] + rows["vscode_requests"] if SINCE <= r["day"] <= today}}
+            "landed": landed, "receipts": receipts, "receipt_info": receipt_info,
+            "telemetry_months": {month(e["day"]) for e in edits} |
+            {month(r["day"]) for r in rows["usage"] + rows["vscode_requests"] if SINCE <= r["day"] <= today} |
+            {month(r["day"]) for r in receipts}}
 
 
 # ------------------------------------------------------------------ serialise
@@ -612,7 +745,7 @@ def usd(nano):
 def public_ledger(B, led="main"):
     W, Lg, window = B["W"][led], B["L"][led], B["window"]
     months = months_in(window)
-    cli, vs = B["spend"](led)
+    cli, vs, rc = B["spend"](led)
 
     models = []
     for m, v in sorted(W["by_model"].items(), key=lambda kv: -kv[1]["added"]):
@@ -665,11 +798,20 @@ def public_ledger(B, led="main"):
                 "written": W["by_model"].get(m, {}).get("sources", {}).get("vscode", 0) if m in W["by_model"] else 0}
                for m, v in sorted(vs.items(), key=lambda kv: -kv[1]["requests"])]
 
+    rc_rows = [{"id": m, "label": model_label(m), "vendor": vendor_of(m), "requests": round(v["requests"]),
+                "usd": round(usd(v["nano_aiu"]), 2), "cache_read": round(v["cache_read"])}
+               for m, v in sorted(rc.items(), key=lambda kv: -kv[1]["nano_aiu"])]
+    rc_requests = sum(r["requests"] for r in rc_rows)
+    rc_usd = round(sum(usd(v["nano_aiu"]) for v in rc.values()), 2)
+    rc_days = sorted({r["day"] for r in B["receipts"] if r["ledger"] == led})
+    vs_credits = sum(v["credits"] for v in vs.values())
+    model_requests = cli_requests + rc_requests
+
     resources = []
     for name, wh, dc, grid in OPENAI_STUDY:
-        resources.append({"scenario": name, "wh_per_request": wh, "kwh": round(cli_requests * wh / 1000, 1),
-                          "dc_water_l": round(cli_requests * dc / 1000, 1),
-                          "grid_water_l": round(cli_requests * grid / 1000, 1)})
+        resources.append({"scenario": name, "wh_per_request": wh, "kwh": round(model_requests * wh / 1000, 1),
+                          "dc_water_l": round(model_requests * dc / 1000, 1),
+                          "grid_water_l": round(model_requests * grid / 1000, 1)})
 
     # landed
     tot = Lg["tot"]
@@ -713,7 +855,7 @@ def public_ledger(B, led="main"):
         })
 
     sources_written = dict(W["by_source"])
-    explained = sum(v for k, v in Lg["by_basis"].items() if k in ("trailer", "agent", "joined"))
+    explained = sum(v for k, v in Lg["by_basis"].items() if k in ("trailer", "agent", "joined", "receipt"))
     return {
         "written": {
             "added": W["total"], "removed": W["removed"], "net": W["total"] - W["removed"],
@@ -740,6 +882,9 @@ def public_ledger(B, led="main"):
             "local_only_commits": Lg["local"]["commits"],
             "local_only_repos": Lg["local"]["repos"],
             "local_duplicate_commits": Lg["local"]["dup_commits"],
+            "uploaded_added": Lg["uploaded"],
+            "unmerged_commits": Lg["unmerged"][0], "unmerged_added": Lg["unmerged"][1],
+            "squashed_commits": Lg["squashed"],
             "agents": dict(Lg["agents"]),
             "by_model": attr_rows,
             "by_repo": land_repo_rows[:16], "repos": len(Lg["by_repo"]), "repos_named": len(land_repo_rows),
@@ -758,6 +903,11 @@ def public_ledger(B, led="main"):
                        "premium": round(sum(r["premium"] for r in vs_rows), 1), "models": vs_rows},
             "claude_code_stats": [{"id": m, "label": model_label(m), "output_tokens": int(v["output"]),
                                    "messages": int(v["requests"])} for m, v in claude_stats.items()],
+            "receipts": {"requests": rc_requests, "usd": rc_usd, "models": rc_rows,
+                         "sessions": len({r["session"] for r in B["receipts"] if r["ledger"] == led}),
+                         "first": rc_days[0] if rc_days else None, "last": rc_days[-1] if rc_days else None},
+            "total_usd": round(cli_usd + rc_usd + vs_credits / 100, 2),
+            "model_requests": model_requests,
             "resources": resources, "household_kwh_year": HOUSEHOLD_KWH_YEAR,
         },
     }
@@ -798,12 +948,23 @@ def gaps_and_coverage(B, pub):
                 trailer_vendor[vendor_of(m)] += v
     agent_commits = sum(1 for c in main_gh if c["agent"] == "copilot-coding-agent")
     pre_telemetry = [r for r in pub["months"] if r["month"] < (first_written or "9999")]
+    # Commits Yorke made through GitHub itself (web merges, uploads, pull requests from remote sessions):
+    # the machine, if any, that wrote their content is unknown.
+    via_github = {"commits": 0, "added": 0}
+    for c in main_gh:
+        if c["label"] != "agent" and c.get("via_github"):
+            via_github["commits"] += 1
+            via_github["added"] += sum(v[0] for k, v in c["cats"].items() if k != "generated")
+    ri = B["receipt_info"]
     return {
         "sources": cov,
         "first_written_month": first_written,
         "landed_without_telemetry_months": zero_months,
         "pre_telemetry_landed": sum(r["landed_attributable"] for r in pre_telemetry),
         "pre_telemetry_commits": sum(r["commits"] for r in pre_telemetry),
+        "via_github": via_github,
+        "receipts": {"files": ri["files"], "sessions": ri["sessions"], "skipped_measured": ri["skipped_measured"],
+                     "skipped_merged": ri["skipped_merged"]},
         "cloud_agent_sessions": len([t for t in tasks if (t.get("createdAt") or "") >= SINCE]),
         "cloud_agent_prs": len([t for t in tasks if t.get("pullRequestNumber")]),
         "cloud_agent_commits": agent_commits,

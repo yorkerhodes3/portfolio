@@ -36,7 +36,7 @@ html[data-tone="roast"] [data-tone="serious"] { display: none !important; }
 .v-google { background: var(--v-google); } .v-mai { background: var(--v-mai); } .v-mistral { background: var(--v-mistral); }
 .v-unrecorded { background: var(--v-unrecorded); } .v-none { background: var(--v-none); } .v-other { background: var(--v-other); }
 .c-code { background: var(--accent); } .c-docs { background: var(--glow); } .c-data { background: var(--info); } .c-other { background: var(--v-unrecorded); }
-.b-trailer { background: var(--v-anthropic); } .b-agent { background: var(--v-xai); } .b-joined { background: var(--accent); } .b-none { background: var(--v-none); }
+.b-trailer { background: var(--v-anthropic); } .b-agent { background: var(--v-xai); } .b-joined { background: var(--accent); } .b-receipt { background: var(--info); } .b-none { background: var(--v-none); }
 .s-0 { background: var(--accent); } .s-1 { background: var(--glow); } .s-2 { background: var(--info); } .s-3 { background: var(--v-xai); }
 .ledger-bars .fill.v-anthropic { background: var(--v-anthropic); } .ledger-bars .fill.v-openai { background: var(--v-openai); }
 .ledger-bars .fill.v-xai { background: var(--v-xai); } .ledger-bars .fill.v-google { background: var(--v-google); }
