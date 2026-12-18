@@ -10,7 +10,7 @@ It extends [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc)'s appr
 | --- | --- | --- |
 | **Written** | Each assistant's edit telemetry: Copilot CLI `linesAdded`/`linesRemoved` per edit, create and patch call (with the issuing model, including sub-agents); VS Code Copilot Chat edit arguments (created content, replaced strings, patch hunks); Claude Code and Codex transcripts when present | Measured, per machine |
 | **Landed** | Every 2026 commit on every branch of the yorkerhodes3 and Ethical-Tech-CoLab repositories, de-duplicated by commit, authored by one of Yorke's identities or by an AI agent under his direction | Measured from GitHub |
-| **Attributed** | Landed code and docs assigned to a model by `Co-authored-by` trailer, by agent author, or by joining the commit to the same repository's telemetry in the previous `joinWindowDays` | Inferred |
+| **Attributed** | Landed code and docs assigned to a model by `Co-authored-by` trailer, by agent author, or by joining the commit to the same repository's telemetry in the previous `joinWindowDays`. A trailer that names only "Claude" takes the model with the most output in Claude Code's statistics cache (`~/.claude/stats-cache.json`, which outlives the transcripts) over the same days (basis *Claude statistics*) | Inferred |
 
 Data files, generated output, lockfiles and vendored code are counted but never attributed to a model. Students' and collaborators' commits are excluded even when their trailers name a model.
 
@@ -42,7 +42,7 @@ Run it **on that machine itself**. A Copilot cloud agent or Codespace asked to r
 
 ### Receipts from a machine you can't export
 
-A [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc) receipt is a fallback for a machine where the exporter can't run (or whose logs are gone). Copy it into `.work/ai-ledger/receipts/`; it can be a project receipt (`usage-data.json`, schema `copilot-usage/1`) or a per-session `usage-calc export` file (`usage-calc-contribution` or the older `mbd-usage-contribution`). The builder adds that session's requests and list price by model and uses its model mix to attribute the same repository's landed lines on those days (basis *receipt join*). A receipt records no lines, so it never adds to *written*. Sessions already present in an export are skipped, and project receipts already merged across machines (`fleet` set) are refused, so nothing is counted twice. The Manhattan Bridge noise study's committed receipt is the first: its main session ran on the second machine.
+A [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc) receipt is a fallback for a machine where the exporter can't run (or whose logs are gone). Copy it into `.work/ai-ledger/receipts/`; it can be a project receipt (`usage-data.json`, schema `copilot-usage/1`) or a per-session `usage-calc export` file (`usage-calc-contribution` or the older `mbd-usage-contribution`). The builder adds that session's requests and list price by model and uses its model mix to attribute the same repository's landed lines on those days (basis *receipt join*). A receipt records no lines, so it never adds to *written*. Sessions already present in an export are skipped, and project receipts already merged across machines (`fleet` set) are refused, so nothing is counted twice. The Manhattan Bridge noise study's committed receipt was the first; its main session ran on the second machine, so now that machine's export is merged the receipt is skipped as measured.
 
 ## What stays private
 
@@ -63,8 +63,8 @@ Everything under `.work/ai-ledger/` is Git-ignored: machine exports, receipts, t
 
 | Gap | Status | Next step |
 | --- | --- | --- |
-| A second machine | Partly recovered | Its noise-study receipt is imported. Run the exporter there for everything else; Copilot-trailed commits with no telemetry or receipt are what remains. |
+| A second machine | Merged | Both known machines are exported and merged, and the published receipts are skipped as already measured. Copilot-trailed commits with no telemetry are what remains; re-export every machine before each rebuild. |
 | Account-wide requests by model | Needs consent | `gh auth refresh -h github.com -s user` lets GitHub's billing API report premium requests by model across machines and the cloud agent (requests, not lines). |
-| Claude Code transcripts | Deleted after 30 days | Raise `cleanupPeriodDays` in `~/.claude/settings.json`; trailers still name Claude on commits. |
+| Claude Code transcripts | Deleted after 30 days | Raise `cleanupPeriodDays` in `~/.claude/settings.json`. The statistics cache survives and names the model behind bare "Claude" trailers, but records no repository or lines. |
 | Copilot cloud agent and remote sessions | Model unknown | Commits are counted; their logs are prose summaries without the model or diffs. |
 | Inline completions, files written by shell scripts, web-chat paste | Not measurable | Treat *written* as a floor; *landed* still counts the lines. |

@@ -54,6 +54,17 @@ test('ledger page speaks in one voice from the measured numbers', { skip: !hasLe
   assert.ok(html.includes(`${data.coverage.found_commits.toLocaleString('en-US')} / ${data.coverage.github_graph_commits}`));
 });
 
+test('early-year gap card follows the merged telemetry, not fixed months', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
+  const data = read('catalog/ai-ledger.json');
+  const render = coverage => renderLedger({ site: read('config/site.json'), snapshot: read('catalog/snapshot.json'), data: { ...data, coverage: { ...data.coverage, ...coverage } }, config: read('config/ai-ledger.json') });
+  const covered = render({ pre_telemetry_commits: 0, pre_telemetry_landed: 0, first_landed_day: '2026-02-14' });
+  assert.match(covered, /<h3>The start of the year<\/h3>/);
+  assert.doesNotMatch(covered, /in 0 commits before the first telemetry/);
+  const early = render({ pre_telemetry_commits: 54, pre_telemetry_landed: 22576, first_telemetry_day: '2026-03-03' });
+  assert.match(early, /<h3>January to March<\/h3>/);
+  assert.match(early, /22,576 code and docs lines landed in 54 commits before the first telemetry/);
+});
+
 test('machine exports and the private ledger stay out of Git', () => {
   const ignored = path => {
     try { execFileSync('git', ['check-ignore', '-q', path], { cwd: ROOT }); return true; } catch { return false; }

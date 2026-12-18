@@ -498,6 +498,7 @@ def build():
                                                     "sources": collections.Counter(), "days": set(), "sessions": set(),
                                                     "first": None, "last": None})
         by_month = collections.defaultdict(collections.Counter)
+        by_month_src = collections.defaultdict(collections.Counter)
         by_cat, by_ext, by_source = collections.Counter(), collections.Counter(), collections.Counter()
         by_repo = collections.defaultdict(collections.Counter)
         by_day = collections.Counter()
@@ -517,6 +518,7 @@ def build():
             m["first"] = min(m["first"] or e["day"], e["day"])
             m["last"] = max(m["last"] or e["day"], e["day"])
             by_month[month(e["day"])][e["model"]] += e["added"]
+            by_month_src[month(e["day"])][e["source"]] += e["added"]
             by_cat[e["cat"]] += e["added"]
             if e["cat"] != "generated":
                 by_ext[e["ext"]] += e["added"]
@@ -528,7 +530,8 @@ def build():
             ranges += e.get("range_added", 0)
             removed += e["removed"]
         total = sum(v["added"] for v in by_model.values())
-        return {"rows": es, "by_model": by_model, "by_month": by_month, "by_cat": by_cat, "by_ext": by_ext,
+        return {"rows": es, "by_model": by_model, "by_month": by_month, "by_month_src": by_month_src,
+                "by_cat": by_cat, "by_ext": by_ext,
                 "by_source": by_source, "by_repo": by_repo, "by_day": by_day, "total": total,
                 "removed": removed, "sub": sub, "undone": undone, "ranges": ranges, "generated": gen,
                 "sessions": {(e["source"], e["session"]) for e in es}}
@@ -621,11 +624,30 @@ def build():
     rpool = collections.defaultdict(collections.Counter)
     for r in receipts:
         rpool[(r["repo"].lower(), r["day"])][r["model"]] += r["requests"]
+    # Claude Code's statistics cache outlives its transcripts: output tokens by model and day, no repository.
+    cstats, cmsgs = collections.defaultdict(collections.Counter), collections.Counter()
+    for r in rows["usage"]:
+        if r["source"] != "claude-code" or r["session"] != "stats-cache" or not (SINCE <= r["day"] <= today):
+            continue
+        m = clean_model(r["model"])
+        if m == "unknown":
+            cmsgs[r["day"]] += r.get("requests", 0) or 0
+        elif r.get("output"):
+            cstats[r["day"]][m] += r["output"]
 
     def attribute(cm):
         L = sum(cm["cats"][k][0] for k in ATTRIBUTABLE)
         if not L:
             return {}, "empty"
+        if cm["trailer_models"] == ["claude-unrecorded"]:
+            # A bare "Claude" trailer comes from Claude Code: take the model that produced most of its output
+            # in the same join window.
+            pool = collections.Counter()
+            d0 = dt.date.fromisoformat(cm["day"])
+            for k in range(JOIN_DAYS + 1):
+                pool.update(cstats.get((d0 - dt.timedelta(days=k)).isoformat(), {}))
+            if pool:
+                return {pool.most_common(1)[0][0]: L}, "stats"
         if cm["trailer_models"]:
             share = L / len(cm["trailer_models"])
             return {m: share for m in cm["trailer_models"]}, "trailer"
@@ -719,6 +741,7 @@ def build():
 
     return {"rows": rows, "machines": machines, "W": W, "L": L, "spend": spend, "window": window,
             "landed": landed, "receipts": receipts, "receipt_info": receipt_info,
+            "claude_stats": {"by_day": cstats, "messages": cmsgs},
             "telemetry_months": {month(e["day"]) for e in edits} |
             {month(r["day"]) for r in rows["usage"] + rows["vscode_requests"] if SINCE <= r["day"] <= today} |
             {month(r["day"]) for r in receipts}}
@@ -845,6 +868,7 @@ def public_ledger(B, led="main"):
             avend[vendor_of(m)] += n
         month_rows.append({
             "month": mo, "written": sum(wm.values()), "written_by_vendor": dict(vend),
+            "written_by_source": dict(W["by_month_src"].get(mo, {})),
             "telemetry": mo in B["telemetry_months"],
             "top_model": (lambda t: {"id": t[0], "label": model_label(t[0])} if t else None)(wm.most_common(1)[0] if wm else None),
             "landed": lm["added"] if lm else 0, "landed_attributable": lm["attributable"] if lm else 0,
@@ -855,7 +879,7 @@ def public_ledger(B, led="main"):
         })
 
     sources_written = dict(W["by_source"])
-    explained = sum(v for k, v in Lg["by_basis"].items() if k in ("trailer", "agent", "joined", "receipt"))
+    explained = sum(v for k, v in Lg["by_basis"].items() if k in ("trailer", "agent", "joined", "receipt", "stats"))
     return {
         "written": {
             "added": W["total"], "removed": W["removed"], "net": W["total"] - W["removed"],
@@ -888,6 +912,7 @@ def public_ledger(B, led="main"):
             "agents": dict(Lg["agents"]),
             "by_model": attr_rows,
             "by_repo": land_repo_rows[:16], "repos": len(Lg["by_repo"]), "repos_named": len(land_repo_rows),
+            "repos_scanned": sum(1 for m in REPO_META.values() if ledger_of(canon(m["nameWithOwner"])) == led),
             "unlisted": land_unlisted,
             "by_language": [{"ext": e, "added": n} for e, n in Lg["exts"].most_common(12)],
         },
@@ -937,7 +962,12 @@ def gaps_and_coverage(B, pub):
         cc = json.load(open(os.path.join(aux, "gh-contrib-yorkerhodes3.json"), encoding="utf-8"))["data"]["user"]["contributionsCollection"]
         contrib = {"commits": cc["totalCommitContributions"], "restricted": cc["restrictedContributionsCount"]}
     landed_self = pub["landed"]["by_label"].get("self", 0)
-    cl = (machines[0]["coverage"].get("copilot-cli") if machines else {}) or {}
+    cli_cov = [m["coverage"].get("copilot-cli") or {} for m in machines]
+
+    def cli_total(key):
+        vals = [c[key] for c in cli_cov if isinstance(c.get(key), (int, float))]
+        return sum(vals) if vals else None
+
     main_gh = [c for c in B["landed"] if c["ledger"] == "main" and c["where"] == "github"]
     by_attr = collections.Counter()
     trailer_vendor = collections.Counter()
@@ -947,7 +977,21 @@ def gaps_and_coverage(B, pub):
             if c["basis"] == "trailer":
                 trailer_vendor[vendor_of(m)] += v
     agent_commits = sum(1 for c in main_gh if c["agent"] == "copilot-coding-agent")
-    pre_telemetry = [r for r in pub["months"] if r["month"] < (first_written or "9999")]
+    # Before the first line-level telemetry on any machine (UTC days; statistics caches do not count).
+    tele_first = min((row["first"] for src, row in cov.items()
+                      if src in ("copilot-cli", "vscode", "claude-code", "codex") and row["first"]), default=None)
+    pre_telemetry = [c for c in main_gh if not tele_first or c["day"] < tele_first]
+    cs = B["claude_stats"]
+    c_days = sorted(set(cs["by_day"]) | {d for d, v in cs["messages"].items() if v})
+    c_out = collections.Counter()
+    for v in cs["by_day"].values():
+        c_out.update(v)
+    c_top = c_out.most_common(1)
+    claude_stats = {"days": len(c_days), "first": c_days[0] if c_days else None, "last": c_days[-1] if c_days else None,
+                    "messages": sum(cs["messages"].values()),
+                    "top_model": {"id": c_top[0][0], "label": model_label(c_top[0][0])} if c_top else None,
+                    "machines": sum(1 for m in machines if (m["coverage"].get("claude-code") or {}).get("stats_cache_days")),
+                    "added": round(sum(sum(c["attr"].values()) for c in main_gh if c["basis"] == "stats"))}
     # Commits Yorke made through GitHub itself (web merges, uploads, pull requests from remote sessions):
     # the machine, if any, that wrote their content is unknown.
     via_github = {"commits": 0, "added": 0}
@@ -960,8 +1004,11 @@ def gaps_and_coverage(B, pub):
         "sources": cov,
         "first_written_month": first_written,
         "landed_without_telemetry_months": zero_months,
-        "pre_telemetry_landed": sum(r["landed_attributable"] for r in pre_telemetry),
-        "pre_telemetry_commits": sum(r["commits"] for r in pre_telemetry),
+        "pre_telemetry_landed": sum(sum(c["cats"][k][0] for k in ATTRIBUTABLE) for c in pre_telemetry),
+        "pre_telemetry_commits": len(pre_telemetry),
+        "first_telemetry_day": tele_first,
+        "first_landed_day": min((c["day"] for c in main_gh), default=None),
+        "claude_stats": claude_stats,
         "via_github": via_github,
         "receipts": {"files": ri["files"], "sessions": ri["sessions"], "skipped_measured": ri["skipped_measured"],
                      "skipped_merged": ri["skipped_merged"]},
@@ -977,9 +1024,9 @@ def gaps_and_coverage(B, pub):
         "restricted_contributions": contrib.get("restricted"),
         "found_commits": len(main_gh),
         "landed_self_added": landed_self,
-        "cli_failed_edits": cl.get("failed_edit_calls"),
-        "cli_usage_db_rows": cl.get("usage_rows_db"),
-        "cli_usage_event_rows": cl.get("usage_rows_events"),
+        "cli_failed_edits": cli_total("failed_edit_calls"),
+        "cli_usage_db_rows": cli_total("usage_rows_db"),
+        "cli_usage_event_rows": cli_total("usage_rows_events"),
     }
 
 

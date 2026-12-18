@@ -22,10 +22,12 @@ const BASIS = {
   agent: ['Agent author', 'The commit was authored by an AI agent working in Yorke’s repository, or merged from its pull request.'],
   joined: ['Telemetry join', `Inferred: the same repository's edit telemetry from that day or the previous days, split by model.`],
   receipt: ['Receipt join', 'Inferred: a published Usage Calc receipt from a machine not yet exported, for the same repository and days, split by its models’ share of requests.'],
+  stats: ['Claude statistics', 'Inferred: a trailer naming only “Claude”, matched to the model with the most output in Claude Code’s own statistics cache that day or in the previous days.'],
   none: ['No AI evidence', 'No trailer, no agent author, no telemetry and no receipt. Could be typed by hand, or by a machine this ledger cannot see.'],
 };
-const BASIS_ORDER = ['trailer', 'agent', 'joined', 'receipt', 'none'];
+const BASIS_ORDER = ['trailer', 'agent', 'joined', 'receipt', 'stats', 'none'];
 const SOURCE_LABEL = { 'copilot-cli': 'Copilot CLI', vscode: 'VS Code Copilot Chat', 'claude-code': 'Claude Code', codex: 'Codex' };
+const monthName = ym => new Date(`${ym.slice(0, 7)}-01T00:00:00Z`).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
 
 function barRows(rows, { value = r => r.added, label, color = r => vclass(r.vendor), max, title = r => r.title || r.label || r.name } = {}) {
   const top = max || Math.max(1, ...rows.map(value));
@@ -102,24 +104,42 @@ export function renderLedger({ site, snapshot, data, config }) {
   const catW = ['code', 'docs', 'data', 'other'].map(k => ({ name: CAT_LABEL[k], value: w.by_category[k] || 0, cls: `c-${k}` }));
   const catL = ['code', 'docs', 'data', 'other'].map(k => ({ name: CAT_LABEL[k], value: l.by_category[k] || 0, cls: `c-${k}` }));
   const srcRows = Object.entries(w.by_source).sort((a, b) => b[1] - a[1]);
+  const cliOf = m => m.written_by_source?.['copilot-cli'] || 0;
+  const writtenMonths = data.months.filter(m => m.written);
+  let cliSince = null;
+  for (let i = writtenMonths.length - 1; i >= 0 && cliOf(writtenMonths[i]) * 2 >= writtenMonths[i].written; i--) cliSince = writtenMonths[i].month;
+  const beforeCli = writtenMonths.filter(m => cliSince && m.month < cliSince);
+  const beforeW = beforeCli.reduce((a, m) => a + m.written, 0);
+  const beforeVs = beforeCli.reduce((a, m) => a + (m.written_by_source?.vscode || 0), 0);
+  const cliMonth = cliSince ? monthName(cliSince) : '';
+  const toolNote = `Copilot CLI recorded ${pct(w.by_source['copilot-cli'] || 0, W)} of the measured lines${cliSince ? ` and has led every month since ${esc(cliMonth)}` : ''}.${beforeW && beforeVs * 2 >= beforeW ? ` Before ${esc(cliMonth)}, VS Code Chat recorded ${pct(beforeVs, beforeW)}.` : ''}`;
+  const teleFrom = Object.entries(SOURCE_LABEL).filter(([k]) => cov.sources[k]?.first)
+    .sort((a, b) => cov.sources[a[0]].first.localeCompare(cov.sources[b[0]].first))
+    .map(([k, label]) => `${label} from ${esc(longDate(cov.sources[k].first))}`).join(', ') || 'none recorded';
+  const ccFirst = cov.sources['claude-code']?.first;
+  const cst = cov.claude_stats || {};
 
   const gaps = [
     { status: missingMachines ? (rc.sessions ? 'partial' : 'pending') : 'recovered',
       label: missingMachines ? (rc.sessions ? 'Partly recovered' : 'Pending export') : 'Merged',
       title: missingMachines ? 'A second machine' : 'Every known machine',
-      fact: `${missingMachines ? '' : `Exports from all ${n(exported)} known machines are merged. `}${rc.sessions ? `A published Usage Calc receipt from a machine not yet exported (${rc.sessions === 1 ? 'one session' : `${n(rc.sessions)} sessions`}, ${esc(longDate(rc.first))} – ${esc(longDate(rc.last))}) recovers ${n(rc.requests)} requests and ${usd(rc.usd)} at list price, now in the totals, and splits ${n(l.by_basis.receipt || 0)} landed lines in that repository by model. ${n(cov.receipts.skipped_measured)} more sessions in the same receipts were already in an export and were skipped. ` : ''}${n(cov.copilot_unrecorded_added)} landed lines still carry a Copilot trailer with no telemetry or receipt behind them.`,
+      fact: `${missingMachines ? '' : `Exports from all ${n(exported)} known machines are merged. `}${rc.sessions ? `A published Usage Calc receipt from a machine not yet exported (${rc.sessions === 1 ? 'one session' : `${n(rc.sessions)} sessions`}, ${esc(longDate(rc.first))} – ${esc(longDate(rc.last))}) recovers ${n(rc.requests)} requests and ${usd(rc.usd)} at list price, now in the totals, and splits ${n(l.by_basis.receipt || 0)} landed lines in that repository by model. ${n(cov.receipts.skipped_measured)} more sessions in the same receipts were already in an export and were skipped. ` : cov.receipts.skipped_measured ? `${cov.receipts.skipped_measured === cov.receipts.files ? `All ${n(cov.receipts.files)}` : `${n(cov.receipts.skipped_measured)} of ${n(cov.receipts.files)}`} published Usage Calc receipts describe sessions already in an export, so they were skipped rather than counted twice. ` : ''}${n(cov.copilot_unrecorded_added)} landed lines still carry a Copilot trailer with no telemetry or receipt behind them.`,
       fix: missingMachines
         ? 'Run <code>tools/ai-ledger/ai_ledger_export.py</code> on that machine itself and copy its file into <code>.work/ai-ledger/exports/</code>, or drop any Usage Calc receipt or <code>usage-calc export</code> file into <code>.work/ai-ledger/receipts/</code>. A Copilot cloud agent or Codespace can only export its own fresh sandbox. Sessions are de-duplicated by ID.'
         : 'Re-export every machine before each rebuild; sessions are de-duplicated by ID.' },
-    { status: 'partial', label: 'Commits only', title: 'January to March',
-      fact: `No commits in January. ${n(cov.pre_telemetry_landed)} code and docs lines landed in ${n(cov.pre_telemetry_commits)} commits before the first telemetry (VS Code from ${esc(longDate(cov.sources.vscode?.first || data.window.since))}, Copilot CLI from ${esc(longDate(cov.sources['copilot-cli']?.first || data.window.since))}).`,
-      fix: "Only commit trailers and agent authors can attribute this period, unless another machine's VS Code history reaches back further." },
+    cov.pre_telemetry_commits
+      ? { status: 'partial', label: 'Commits only', title: `${monthName(data.window.since)} to ${monthName(cov.first_telemetry_day || data.window.until)}`,
+        fact: `${n(cov.pre_telemetry_landed)} code and docs lines landed in ${n(cov.pre_telemetry_commits)} commits before the first telemetry (${teleFrom}).`,
+        fix: "Only commit trailers and agent authors can attribute this period, unless another machine's history reaches back further." }
+      : { status: 'recovered', label: 'Covered', title: 'The start of the year',
+        fact: `The first commit of the year landed on ${esc(longDate(cov.first_landed_day || data.window.since))}, and none predates the first telemetry (${teleFrom}).`,
+        fix: 'Nothing to recover. Keep exporting every machine so the record stays continuous.' },
     { status: 'partial', label: 'Counted, model unknown', title: 'Copilot cloud agent and GitHub merges',
       fact: `${n(cov.cloud_agent_commits)} commits (${n(cov.cloud_agent_added)} code and docs lines) came from the Copilot coding agent; ${n(cov.cloud_agent_sessions)} remote sessions were started this year. They are counted, but their logs do not record a model. In all, ${n(cov.via_github.commits)} of Yorke’s commits (${n(cov.via_github.added)} lines) were made through GitHub itself, as squash merges and web uploads, so no local log can say which machine wrote them.`,
       fix: 'Not recoverable from logs. GitHub’s premium-request usage report lists requests by model, not lines.' },
     { status: 'partial', label: 'Partly recovered', title: 'Claude Code transcripts',
-      fact: `Claude Code deletes local transcripts after 30 days; only a March statistics cache survived here. Commit trailers still name Claude on ${n(cov.claude_unrecorded_added)} landed lines. Trailers that name a model in Ethical Tech CoLab repositories belong to students, and are excluded.`,
-      fix: 'Raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>. Another machine may still hold transcripts; the exporter reads them.' },
+      fact: `Claude Code deletes local transcripts after 30 days${ccFirst ? `; those from ${esc(longDate(ccFirst))} onward survived and are measured.` : `, and none survived on ${exported === 1 ? 'this machine' : exported === 2 ? 'either machine' : `any of the ${n(exported)} machines`}.`} ${cst.days ? `${cst.machines > 1 ? 'Their statistics caches did' : 'Its statistics cache did'}, for ${cst.days === 1 ? 'one day' : `${n(cst.days)} days`} between ${esc(longDate(cst.first))} and ${esc(longDate(cst.last))}: ${n(cst.messages)} messages, mostly ${esc(cst.top_model?.label || 'an unrecorded model')}, with no repository or line counts. ` : ''}${cst.added ? `${cst.machines > 1 ? 'They name' : 'It names'} the model behind ${n(cst.added)} landed lines whose trailers say only “Claude”. ` : ''}${cov.claude_unrecorded_added ? `Trailers still name Claude without a model on ${n(cov.claude_unrecorded_added)} landed lines. ` : ''}Trailers that name a model in Ethical Tech CoLab repositories belong to students, and are excluded.`,
+      fix: 'Raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code> so future transcripts survive; the exporter reads them.' },
     { status: 'recovered', label: 'Recovered', title: 'An unlinked commit email',
       fact: `GitHub’s contribution graph credits ${n(cov.github_graph_commits)} commits (plus ${n(cov.restricted_contributions)} private). Scanning all repositories against five known commit identities found ${n(cov.found_commits)}.`,
       fix: 'Add the work email to the GitHub account, or use the noreply address for personal repositories.' },
@@ -127,7 +147,7 @@ export function renderLedger({ site, snapshot, data, config }) {
       fact: `${n(l.local_only_commits)} commits (${n(l.local_only_added)} lines) made after their repository’s last push exist only on a local disk and are not in the landed total. Another ${n(l.local_duplicate_commits)} local-only commits predate the last push; they look like squash-merged or rebased copies of work already counted, and are ignored.`,
       fix: 'Push or prune local branches; the exporter re-checks them on every run.' },
     { status: 'unknown', label: 'Unexplained', title: 'Landed lines with no AI evidence',
-      fact: `${n(cov.no_marker_added)} code and docs lines landed with no trailer, agent, telemetry or receipt behind them. They could have been typed by hand, or written on a machine this ledger cannot see.${l.uploaded_added ? ` Separately, ${n(l.uploaded_added)} lines arrived through GitHub’s web uploader, mostly SEC filings converted to Markdown; they count as data and are never attributed to a model.` : ''}`,
+      fact: `${n(cov.no_marker_added)} code and docs lines landed with no trailer, agent, telemetry or receipt behind them. They could have been typed by hand, written by Claude Code before its transcripts were deleted, or written on a machine this ledger cannot see.${l.uploaded_added ? ` Separately, ${n(l.uploaded_added)} lines arrived through GitHub’s web uploader, mostly SEC filings converted to Markdown; they count as data and are never attributed to a model.` : ''}`,
       fix: missingMachines ? 'The second machine’s export is the likeliest explanation; rebuild after merging it.' : 'Remaining explanations: hand-written code, web-chat paste, or a remote session.' },
     { status: 'missing', label: 'Not measurable', title: 'Inline completions and next-edit suggestions',
       fact: 'Ghost-text completions accepted in the editor are not written to any local log.', fix: 'Copilot’s organization metrics API covers this only for managed seats with admin access.' },
@@ -171,7 +191,7 @@ ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
       <p class="note">Bars show lines added. Lines removed by all models: ${n(w.removed)} (net ${n(w.net)}).</p></article>
     <article class="panel"><h3>Vendors</h3>${stack(vendors.map(v => ({ name: v.vendor, value: v.added, cls: vclass(v.vendor) })), W, 'Share of measured lines by vendor')}
       <h3 style="margin-top:22px">Tools</h3>${stack(srcRows.map(([k, v], i) => ({ name: SOURCE_LABEL[k] || k, value: v, cls: `s-${i}` })), W, 'Share of measured lines by tool')}
-      <p class="note">Copilot CLI recorded ${pct(w.by_source['copilot-cli'] || 0, W)} of the measured lines. VS Code Chat covers the spring, before the CLI log begins.</p></article>
+      <p class="note">${toolNote}</p></article>
   </div>
   <div class="table-wrap"><table class="ledger-table"><caption class="sr-only">Lines written by model</caption><thead><tr><th scope="col">Model</th><th scope="col">Vendor</th><th scope="col">Added</th><th scope="col">Removed</th><th scope="col">Edit calls</th><th scope="col">Sessions</th><th scope="col">Active</th></tr></thead><tbody>${modelRows.map(m => `<tr><th scope="row"><span class="dot ${vclass(m.vendor)}" aria-hidden="true"></span>${esc(m.label)}</th><td>${esc(m.vendor)}</td><td>${n(m.added)}</td><td>${n(m.removed)}</td><td>${n(m.calls)}</td><td>${n(m.sessions)}</td><td>${esc(longDate(m.first))} – ${esc(longDate(m.last))}</td></tr>`).join('')}</tbody></table></div>
 </div></section>
@@ -199,10 +219,10 @@ ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
 
 <section class="band" id="landed" aria-labelledby="landed-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">04 · What landed</span><h2 id="landed-h">From the editor <span class="display-em">into git</span></h2>
-  <p class="lede">Every 2026 commit in the 96 repositories of yorkerhodes3 and Ethical Tech CoLab, on every branch, de-duplicated by commit. A commit counts if Yorke authored it, or if an agent authored it under his direction. Students’ and collaborators’ work is excluded, even when their trailers name a Claude model. ${pct((l.by_basis.trailer || 0) + (l.by_basis.agent || 0) + (l.by_basis.joined || 0) + (l.by_basis.receipt || 0), l.attributable)} of the landed code and docs can be tied to an assistant; the rest is labelled.</p></div>
+  <p class="lede">Every 2026 commit in the ${n(l.repos_scanned)} repositories of yorkerhodes3 and Ethical Tech CoLab pushed this year, on every branch, de-duplicated by commit. A commit counts if Yorke authored it, or if an agent authored it under his direction. Students’ and collaborators’ work is excluded, even when their trailers name a Claude model. ${pct(l.explained_share || 0, 1)} of the landed code and docs can be tied to an assistant; the rest is labelled.</p></div>
   <div class="model-grid">
     <article class="panel"><h3>How each line was attributed</h3>${stack(basisParts, l.attributable, 'Landed code and docs by attribution basis')}
-      <dl class="basis">${BASIS_ORDER.map(k => `<div><dt><span class="dot b-${k}" aria-hidden="true"></span>${esc(BASIS[k][0])}</dt><dd>${esc(BASIS[k][1])}</dd></div>`).join('')}</dl></article>
+      <dl class="basis">${BASIS_ORDER.filter(k => l.by_basis[k]).map(k => `<div><dt><span class="dot b-${k}" aria-hidden="true"></span>${esc(BASIS[k][0])}</dt><dd>${esc(BASIS[k][1])}</dd></div>`).join('')}</dl></article>
     <article class="panel"><h3>Landed code and docs, by model</h3>${barRows(landedModels.slice(0, 14), { label: r => `<span class="dot ${vclass(r.vendor)}" aria-hidden="true"></span>${esc(r.label)}` })}
       <p class="note">Telemetry joins split a commit’s lines by the models that edited the same repository within ${n(config?.joinWindowDays ?? 3)} days. They are inferences, not measurements.</p></article>
   </div>
@@ -235,7 +255,7 @@ ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
 <section class="band" id="method" aria-labelledby="method-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">07 · Inspector’s notes</span><h2 id="method-h">How this was <span class="display-em">counted</span></h2></div>
   <div class="method panel"><ol>
-    <li><b>Three lenses, never added together.</b> <i>Written</i> is measured on each machine from the assistants’ own edit telemetry. <i>Landed</i> is every 2026 commit Yorke authored or directed, read from GitHub on every branch and de-duplicated by commit. <i>Attributed</i> assigns landed code and docs to a model by commit trailer or agent author, or else by joining the commit to the same repository’s telemetry in the preceding ${n(config?.joinWindowDays ?? 3)} days, or to a published receipt from a machine not yet exported. Attribution is an inference.</li>
+    <li><b>Three lenses, never added together.</b> <i>Written</i> is measured on each machine from the assistants’ own edit telemetry. <i>Landed</i> is every 2026 commit Yorke authored or directed, read from GitHub on every branch and de-duplicated by commit. <i>Attributed</i> assigns landed code and docs to a model by commit trailer or agent author, or else by joining the commit to the same repository’s telemetry in the preceding ${n(config?.joinWindowDays ?? 3)} days, or to a published receipt from a machine not yet exported. A trailer that names only “Claude” takes the model with the most output in Claude Code’s statistics cache over the same days. Attribution is an inference.</li>
     <li><b>Written.</b> Copilot CLI records <code>linesAdded</code> and <code>linesRemoved</code> on every successful edit, create and patch call, with the issuing model; sub-agents carry their own model. VS Code Copilot Chat lines are counted from the edit arguments the model sent (created content, replaced strings, patch hunks), not from editor ranges, which inflate whole-file rewrites. Claude Code and Codex transcripts are read the same way when present.</li>
     <li><b>Landed.</b> Merge commits, bots and generated or vendored files (lockfiles, bundles, build output) are excluded, and so are ${n(l.squashed_commits)} branch commits of pull requests that were squash-merged, because the merged commit already carries their lines. ${n(l.unmerged_commits)} pushed commits (${n(l.unmerged_added)} lines) sit on branches never merged and are counted. A commit counts if one of Yorke’s five commit identities authored it, or if an AI agent authored it in his repository or under his direction (a trailer, a pull request or no other human author). Data and asset lines, including files added through GitHub’s web uploader, are counted but not attributed to a model.</li>
     <li><b>Scope.</b> Repositories owned by yorkerhodes3 and Ethical Tech CoLab, ${esc(longDate(data.window.since))} to ${esc(untilLabel)}, local midnight. Microsoft work is tallied in a separate private ledger. A repository is named only if it is public and not withdrawn from the portfolio, or is an approved case study; others are counted without names.</li>
