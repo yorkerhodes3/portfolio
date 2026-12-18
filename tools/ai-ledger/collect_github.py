@@ -1,8 +1,11 @@
 """Collect 2026 commit history (all branches) for every repository in scope, with
 per-commit file stats, into .work/ai-ledger/github/ (private, gitignored).
 Resumable: each repository and each commit detail is cached; delete the cache to refresh.
+Also saves the Copilot billing reports (premium requests and AI credits by month) billed to the
+login and to each owner organization, into .work/ai-ledger/aux/billing.json. They need the token's
+`user` scope (`gh auth refresh -h github.com -s user`) and, for an organization, its admin role.
 
-Usage: python collect_github.py <gh-login-for-token> <owner-or-owner/repo> [...]
+Usage: python collect_github.py [--billing-only] <gh-login-for-token> <owner-or-owner/repo> [...]
   python tools/ai-ledger/collect_github.py yorkerhodes3 yorkerhodes3 Ethical-Tech-CoLab
 """
 import concurrent.futures as cf
@@ -20,18 +23,20 @@ OUT = os.path.join(ROOT, ".work", "ai-ledger", "github")
 os.makedirs(os.path.join(OUT, "repos"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "commits"), exist_ok=True)
 
-LOGIN = sys.argv[1]
-OWNERS = sys.argv[2:]
+FLAGS = {a for a in sys.argv[1:] if a.startswith("--")}
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+LOGIN = ARGS[0]
+OWNERS = ARGS[1:]
 TOKEN = subprocess.run(["gh", "auth", "token", "-u", LOGIN], capture_output=True,
                        text=True, check=True).stdout.strip()
 
 
-def http(url, body=None, tries=6):
+def http(url, body=None, tries=6, headers=None):
     for attempt in range(tries):
         req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
                                      headers={"Authorization": "bearer " + TOKEN,
                                               "Accept": "application/vnd.github+json",
-                                              "User-Agent": "ai-ledger"})
+                                              "User-Agent": "ai-ledger", **(headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return json.loads(resp.read().decode())
@@ -161,7 +166,48 @@ def commit_files(full, sha):
     return files
 
 
+def collect_billing():
+    """Premium requests and AI credits billed to the login and to each owner organization, month by month.
+    Usage billed through another organization's Copilot licence never appears here: GitHub reports it
+    only to that organization's admins and billing managers."""
+    now = time.gmtime()
+    months, y, m = [], int(SINCE[:4]), int(SINCE[5:7])
+    while (y, m) <= (now.tm_year, now.tm_mon):
+        months.append((y, m))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    accounts = []
+    for owner in [o for o in OWNERS if "/" not in o]:
+        is_user = owner.lower() == LOGIN.lower()
+        base = "https://api.github.com/%s/%s/settings/billing" % ("users" if is_user else "organizations", owner)
+        acct = {"owner": owner, "kind": "user" if is_user else "organization", "reports": {}}
+        for kind in ("premium_request", "ai_credit"):
+            rep = {"status": 200, "items": []}
+            for y, m in months:
+                try:
+                    d = http("%s/%s/usage?year=%d&month=%d" % (base, kind, y, m), tries=1,
+                             headers={"X-GitHub-Api-Version": "2026-03-10"})
+                except urllib.error.HTTPError as e:
+                    d = {"__error__": e.code}
+                except (urllib.error.URLError, TimeoutError):
+                    d = {"__error__": 0}
+                if "__error__" in d:  # 404 means a missing scope or role; the report stays unread
+                    rep = {"status": d["__error__"], "items": []}
+                    break
+                rep["items"] += [dict(it, month="%04d-%02d" % (y, m)) for it in d.get("usageItems") or []]
+            acct["reports"][kind] = rep
+        accounts.append(acct)
+        print("billing %s: %s" % (owner, ", ".join("%s HTTP %d, %d rows" % (k, r["status"], len(r["items"]))
+                                                   for k, r in acct["reports"].items())), flush=True)
+    path = os.path.join(ROOT, ".work", "ai-ledger", "aux", "billing.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"checked": time.strftime("%Y-%m-%d"), "accounts": accounts}, fh, indent=1)
+
+
 def main():
+    if "--billing-only" in FLAGS:
+        collect_billing()
+        return
     repos = []
     for owner in OWNERS:
         if "/" in owner:
@@ -186,6 +232,7 @@ def main():
             done += 1
             if done % 200 == 0:
                 print("details", done, "/", len(jobs), flush=True)
+    collect_billing()
     print("DONE", flush=True)
 
 

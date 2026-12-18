@@ -25,6 +25,8 @@ python tools/ai-ledger/ai_ledger_export.py --out .work/ai-ledger/exports
 # 2. Commit history from GitHub (resumable; cached in .work/ai-ledger/github/):
 python tools/ai-ledger/collect_github.py yorkerhodes3 yorkerhodes3 Ethical-Tech-CoLab
 python tools/ai-ledger/collect_github.py yorhodes_microsoft yorhodes_microsoft   # Microsoft ledger only
+#    It also saves GitHub's Copilot billing reports for those accounts (needs the `user` scope:
+#    gh auth refresh -h github.com -s user). Refresh only those with --billing-only.
 
 # 3. Merge, classify and publish the aggregates, then build the site:
 python tools/ai-ledger/build_ledger.py
@@ -64,7 +66,7 @@ Everything under `.work/ai-ledger/` is Git-ignored: machine exports, receipts, t
 | Gap | Status | Next step |
 | --- | --- | --- |
 | A second machine | Merged | Both known machines are exported and merged, and the published receipts are skipped as already measured. Copilot-trailed commits with no telemetry are what remains; re-export every machine before each rebuild. |
-| Account-wide requests by model | Needs consent | `gh auth refresh -h github.com -s user` lets GitHub's billing API report premium requests by model across machines and the cloud agent (requests, not lines). |
+| Account-wide requests by model | Billed elsewhere | The `user` scope is granted and `collect_github.py` saves GitHub's premium-request and AI-credit reports, but they are empty for yorkerhodes3 and Ethical-Tech-CoLab: the Copilot licence is managed through another organization. Only that organization's owners or billing managers (enterprise reports also need `manage_billing:enterprise`) can export a per-user report, which counts requests, not lines. |
 | Claude Code transcripts | Deleted after 30 days | Raise `cleanupPeriodDays` in `~/.claude/settings.json`. The statistics cache survives and names the model behind bare "Claude" trailers, but records no repository or lines. |
 | Copilot cloud agent and remote sessions | Model unknown | Commits are counted; their logs are prose summaries without the model or diffs. |
 | Inline completions, files written by shell scripts, web-chat paste | Not measurable | Treat *written* as a floor; *landed* still counts the lines. |

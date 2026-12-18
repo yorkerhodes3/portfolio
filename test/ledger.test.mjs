@@ -65,6 +65,20 @@ test('early-year gap card follows the merged telemetry, not fixed months', { ski
   assert.match(early, /22,576 code and docs lines landed in 54 commits before the first telemetry/);
 });
 
+test('billing gap card follows what GitHub’s billing reports returned', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
+  const data = read('catalog/ai-ledger.json');
+  const badge = billing => {
+    const html = renderLedger({ site: read('config/site.json'), snapshot: read('catalog/snapshot.json'), data: { ...data, coverage: { ...data.coverage, billing } }, config: read('config/ai-ledger.json') });
+    return html.match(/<h3>Account-wide billing<\/h3><span class="badge st-(\w+)">([^<]+)<\/span><\/div><p>([^<]*)/).slice(1);
+  };
+  assert.deepEqual(badge(null).slice(0, 2), ['pending', 'Needs consent']);
+  const checked = { checked: '2026-12-17', accounts: 2, readable: 2, premium_requests: 0, ai_credits: 0, by_model: [] };
+  assert.deepEqual(badge(checked).slice(0, 2), ['missing', 'Billed elsewhere']);
+  const [status, label, fact] = badge({ ...checked, premium_requests: 1234, by_model: [{ id: 'claude-opus-5', label: 'Claude Opus 5', requests: 1000 }] });
+  assert.deepEqual([status, label], ['recovered', 'Recovered']);
+  assert.match(fact, /1,234 premium requests .*mostly Claude Opus 5/);
+});
+
 test('machine exports and the private ledger stay out of Git', () => {
   const ignored = path => {
     try { execFileSync('git', ['check-ignore', '-q', path], { cwd: ROOT }); return true; } catch { return false; }

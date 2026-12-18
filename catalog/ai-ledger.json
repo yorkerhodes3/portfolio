@@ -2127,6 +2127,14 @@
   },
   "github_graph_commits": 403,
   "restricted_contributions": 59,
+  "billing": {
+   "checked": "2026-12-17",
+   "accounts": 2,
+   "readable": 2,
+   "premium_requests": 0,
+   "ai_credits": 0,
+   "by_model": []
+  },
   "found_commits": 1149,
   "landed_self_added": 465141,
   "cli_failed_edits": 140,

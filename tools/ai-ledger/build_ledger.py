@@ -961,6 +961,22 @@ def gaps_and_coverage(B, pub):
     if os.path.exists(os.path.join(aux, "gh-contrib-yorkerhodes3.json")):
         cc = json.load(open(os.path.join(aux, "gh-contrib-yorkerhodes3.json"), encoding="utf-8"))["data"]["user"]["contributionsCollection"]
         contrib = {"commits": cc["totalCommitContributions"], "restricted": cc["restrictedContributionsCount"]}
+    # GitHub's own billing reports for the main ledger's accounts (collect_github.py); only counts are published.
+    billing = None
+    if os.path.exists(os.path.join(aux, "billing.json")):
+        bd = json.load(open(os.path.join(aux, "billing.json"), encoding="utf-8"))
+        accts = [a for a in bd.get("accounts", []) if ledger_of(a["owner"] + "/-") == "main"]
+        b_models, b_requests, b_credits = collections.Counter(), 0, 0
+        for a in accts:
+            for it in a["reports"].get("premium_request", {}).get("items", []):
+                b_requests += it.get("grossQuantity") or 0
+                b_models[clean_model(it.get("model") or "unknown")] += it.get("grossQuantity") or 0
+            for it in a["reports"].get("ai_credit", {}).get("items", []):
+                b_credits += it.get("grossQuantity") or 0
+        billing = {"checked": bd.get("checked"), "accounts": len(accts),
+                   "readable": sum(1 for a in accts if a["reports"] and all(r.get("status") == 200 for r in a["reports"].values())),
+                   "premium_requests": round(b_requests), "ai_credits": round(b_credits, 1),
+                   "by_model": [{"id": m, "label": model_label(m), "requests": round(v)} for m, v in b_models.most_common(8)]}
     landed_self = pub["landed"]["by_label"].get("self", 0)
     cli_cov = [m["coverage"].get("copilot-cli") or {} for m in machines]
 
@@ -1022,6 +1038,7 @@ def gaps_and_coverage(B, pub):
         "trailer_added_by_vendor": {k: round(v) for k, v in trailer_vendor.items()},
         "github_graph_commits": contrib.get("commits"),
         "restricted_contributions": contrib.get("restricted"),
+        "billing": billing,
         "found_commits": len(main_gh),
         "landed_self_added": landed_self,
         "cli_failed_edits": cli_total("failed_edit_calls"),

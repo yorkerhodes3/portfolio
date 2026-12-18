@@ -118,6 +118,19 @@ export function renderLedger({ site, snapshot, data, config }) {
     .map(([k, label]) => `${label} from ${esc(longDate(cov.sources[k].first))}`).join(', ') || 'none recorded';
   const ccFirst = cov.sources['claude-code']?.first;
   const cst = cov.claude_stats || {};
+  const bill = cov.billing;
+  const billUsed = bill && (bill.premium_requests || bill.ai_credits);
+  const billingCard = !bill || !bill.readable
+    ? { status: 'pending', label: 'Needs consent', title: 'Account-wide billing',
+      fact: 'GitHub’s billing API can report premium requests by model across every machine and surface, including the cloud agent.',
+      fix: 'Run <code>gh auth refresh -h github.com -s user</code>, then <code>tools/ai-ledger/collect_github.py --billing-only</code>. It counts requests, not lines.' }
+    : billUsed
+      ? { status: 'recovered', label: 'Recovered', title: 'Account-wide billing',
+        fact: `GitHub billed ${n(bill.premium_requests)} premium requests${bill.ai_credits ? ` and ${n(bill.ai_credits)} AI credits` : ''} to Yorke’s own accounts in 2026${bill.by_model[0] ? `, mostly ${esc(bill.by_model[0].label)}` : ''}, across every machine and surface (checked ${esc(longDate(bill.checked))}).`,
+        fix: 'These are requests, not lines. Compare them with the Copilot CLI ledger above.' }
+      : { status: 'missing', label: 'Billed elsewhere', title: 'Account-wide billing',
+        fact: `GitHub’s billing API reports no premium requests or AI credits billed to Yorke’s own account or to Ethical Tech CoLab in 2026 (checked ${esc(longDate(bill.checked))}). His Copilot licence is managed through another organization, and GitHub reports that usage only to that organization.`,
+        fix: 'Only an owner or billing manager of the licensing organization can export a per-user report. It would list requests by model across every machine and the cloud agent, not lines.' };
 
   const gaps = [
     { status: missingMachines ? (rc.sessions ? 'partial' : 'pending') : 'recovered',
@@ -159,8 +172,7 @@ export function renderLedger({ site, snapshot, data, config }) {
       fact: `${n(data.other_ledgers.offgithub.added)} lines written in local folders without a GitHub remote, and ${n(data.other_ledgers.scratch.added)} in agent scratch space, are measured but not counted here.`, fix: 'Publish a folder to GitHub and the next build counts it.' },
     { status: 'excluded', label: 'Separate ledger', title: 'Microsoft work',
       fact: 'Work in Microsoft accounts and organizations, and in repositories that mirror it, is tallied in a private ledger and excluded from every figure on this page.', fix: 'Kept off the public site by design.' },
-    { status: 'pending', label: 'Needs consent', title: 'Account-wide billing',
-      fact: 'GitHub’s billing API can report premium requests by model across every machine and surface, including the cloud agent.', fix: 'Run <code>gh auth refresh -h github.com -s user</code>; the collector can then fetch the report. It counts requests, not lines.' },
+    billingCard,
   ];
 
   const tableMonths = data.months.map(m => `<tr><th scope="row">${esc(monthLabel(m.month))}</th><td>${n(m.written)}</td><td>${m.top_model ? esc(m.top_model.label) : '—'}</td><td>${n(m.landed_attributable)}</td><td>${n(m.commits)}</td></tr>`).join('');
