@@ -1,7 +1,8 @@
-// AI ledger: the published aggregates must never name private, withdrawn or Microsoft work,
-// and the page must switch tone from the URL and its buttons while staying accessible.
+// AI ledger: the published aggregates must never name private, withdrawn or Microsoft work, the raw
+// machine exports must never reach Git, and the page must render accessibly in a browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -44,44 +45,41 @@ test('published ledger names no withdrawn, hash-excluded or Microsoft-ledger rep
   assert.ok(!all.some(s => /@|\\|local:/.test(s)), 'no emails, local paths or local folder names');
 });
 
-test('ledger page renders both tones from the same numbers', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
+test('ledger page speaks in one voice from the measured numbers', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
   const data = read('catalog/ai-ledger.json');
   const html = renderLedger({ site: read('config/site.json'), snapshot: read('catalog/snapshot.json'), data, config: read('config/ai-ledger.json') });
-  const serious = (html.match(/<(span|p)[^>]*data-tone="serious"/g) || []).length;
-  const roast = (html.match(/<(span|p)[^>]*data-tone="roast"/g) || []).length;
-  assert.ok(serious > 10 && serious === roast, 'every toned passage has both voices');
-  assert.match(html, /<html lang="en" data-tone="serious">/, 'serious is the default without JavaScript');
+  assert.doesNotMatch(html, /data-tone|tone-switch|js\/ledger\.js/, 'no second voice or tone switch');
+  assert.match(html, /<h1>Wow, that’s <span class="display-em">a lot of code<\/span>\.<\/h1>/);
   assert.ok(html.includes(data.written.added.toLocaleString('en-US')), 'headline uses the measured total');
   assert.ok(html.includes(`${data.coverage.found_commits.toLocaleString('en-US')} / ${data.coverage.github_graph_commits}`));
 });
 
-test('ledger tone follows ?tone= and the buttons, and passes axe in both tones', { skip: !ready && 'run npm run build first' }, async () => {
+test('machine exports and the private ledger stay out of Git', () => {
+  const ignored = path => {
+    try { execFileSync('git', ['check-ignore', '-q', path], { cwd: ROOT }); return true; } catch { return false; }
+  };
+  for (const path of ['.work/ai-ledger/exports/ai-ledger-export-host-20260101.json', '.work/ai-ledger/microsoft-ledger.json', '.work/ai-ledger/review.md', '.work/ai-ledger/receipts/usage-data.json']) {
+    assert.ok(ignored(path), `${path} is ignored`);
+  }
+  assert.equal(execFileSync('git', ['ls-files', '.work'], { cwd: ROOT, encoding: 'utf8' }).trim(), '', 'nothing under .work/ is tracked');
+});
+
+test('ledger page works in a browser, is linked from the site and passes axe', { skip: !ready && 'run npm run build first' }, async () => {
   const server = await startServer(resolve(ROOT, 'dist'), 0);
   const browser = await chromium.launch({ executablePath: chromePath() });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const origin = `http://127.0.0.1:${server.address().port}`;
-    await page.goto(`${origin}/ai-ledger/?tone=roast`, { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('html').getAttribute('data-tone'), 'roast');
-    assert.equal(await page.locator('[data-set-tone="roast"]').getAttribute('aria-pressed'), 'true');
-    assert.match(await page.locator('h1').innerText(), /APPROVED/);
-    await page.click('[data-set-tone="serious"]');
-    assert.equal(await page.locator('html').getAttribute('data-tone'), 'serious');
-    assert.equal(new URL(page.url()).searchParams.get('tone'), null, 'the default tone keeps a clean URL');
-    assert.match(await page.locator('h1').innerText(), /HOLY COW/);
-    await page.click('[data-set-tone="roast"]');
-    assert.equal(new URL(page.url()).searchParams.get('tone'), 'roast', 'the roast is shareable by URL');
+    await page.goto(`${origin}/ai-ledger/`, { waitUntil: 'networkidle' });
+    assert.match(await page.locator('h1').innerText(), /^WOW, THAT’S A LOT OF CODE\.$/);
     assert.equal(await page.locator('.site-head a[aria-current="page"]').innerText(), 'AI ledger');
     assert.equal(await page.locator('section[aria-labelledby="glance-h"] .glance-item').count(), 8);
     assert.ok(await page.locator('.month-chart rect.nodata').count() >= 1, 'months without telemetry are marked');
 
     const axe = readFileSync(resolve(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
-    for (const tone of ['serious', 'roast']) {
-      await page.goto(`${origin}/ai-ledger/?tone=${tone}`, { waitUntil: 'networkidle' });
-      await page.addScriptTag({ content: axe });
-      const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
-      assert.deepEqual(r.violations.map(v => `${v.id}: ${v.nodes[0].target}`), [], `axe on the ${tone} ledger`);
-    }
+    await page.addScriptTag({ content: axe });
+    const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }));
+    assert.deepEqual(r.violations.map(v => `${v.id}: ${v.nodes[0].target}`), [], 'axe on the ledger');
 
     await page.goto(`${origin}/`);
     assert.equal(new URL(await page.locator('.site-head a', { hasText: 'AI ledger' }).getAttribute('href'), page.url()).pathname, '/ai-ledger/');

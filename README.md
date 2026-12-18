@@ -27,7 +27,7 @@ The portfolio and showcase links open the live site. **Alt+G capture and the can
 | Full-length epic | [Play *The Missing Line* (3:00)][epic] · [MP4][epic-mp4] · [English captions (VTT)][epic-vtt] | Watch the complete film rather than the short-reel loop. |
 | Showcase credits | [Gallery credits][gallery-credits] · [Short-reel credits][reel-credits] · [Epic credits][epic-credits] | Expand **Gallery credits** in the chooser, or open the film credit sheets directly. |
 | PDF downloads | [Downloads section][downloads] · [Dark portfolio][portfolio-pdf] · [Light portfolio][portfolio-light-pdf] · [CV][cv-pdf] · [Full Bio][full-bio-pdf] · [Speaker Bio][speaker-bio-pdf] | Open or save any of the five PDFs. |
-| AI ledger | [Holy cow edition][ai-ledger] · [Roast edition][ai-ledger-roast] · [Data (JSON)][ai-ledger-json] | Lines written by each AI model in 2026, commits landed, list-price cost and the gaps the method cannot see. `?tone=roast` or `?tone=serious` picks the voice; [tools/ai-ledger](tools/ai-ledger/README.md) rebuilds it. |
+| AI ledger | [AI ledger page][ai-ledger] · [Data (JSON)][ai-ledger-json] | Lines written by each AI model in 2026, commits landed, list-price cost and the gaps the method cannot see. [tools/ai-ledger](tools/ai-ledger/README.md) rebuilds it. |
 | Live capture (**Alt+G** or **F8**) | [Capture instructions][capture-guide] · [Control room source][capture-source] | **Local only.** Run `npm run media:live -- --from vango`. Each grab saves a full-resolution PNG and three seconds of animated WebP, up to 1,600 px on the long side. |
 | Candidate review page (**Media desk**) | [Review and approval instructions][desk-guide] · [Page template][desk-template] | **Local only.** Ask Copilot to open the project autosave desk (`npm run media:review -- session`). Compare candidates and **Approve for batch**; no downloads or manual imports. |
 | Offline event kit | [Packing and playback instructions][offline-kit] | **Local export.** Run `npm run build`, then `npm run showcase:pack`. Extract the ZIP and open `showcase/index.html` without Wi-Fi. |
@@ -162,7 +162,6 @@ Code: Apache-2.0. Fonts: Bebas Neue, Space Mono and Inter under the SIL Open Fon
 [dtsf]: https://yorkerhodes3.github.io/portfolio/p/dtsf/
 [chooser]: https://yorkerhodes3.github.io/portfolio/showcase/
 [ai-ledger]: https://yorkerhodes3.github.io/portfolio/ai-ledger/
-[ai-ledger-roast]: https://yorkerhodes3.github.io/portfolio/ai-ledger/?tone=roast
 [ai-ledger-json]: https://yorkerhodes3.github.io/portfolio/ai-ledger/ai-ledger.json
 [all-loop]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=all&autoplay=1
 [single-gallery]: https://yorkerhodes3.github.io/portfolio/showcase/?reels=williamsburg-bridge-3d&autoplay=1

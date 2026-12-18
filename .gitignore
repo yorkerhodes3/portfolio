@@ -8,12 +8,9 @@ test-results/
 playwright-report/
 __pycache__/
 
-# Local working files (repository context, captures in progress)
+# Local working files (repository context, captures in progress). This includes .work/ai-ledger/:
+# machine exports and the private Microsoft ledger name private repositories, so they are never committed.
 .work/
-!.work/
-!.work/ai-ledger/
-!.work/ai-ledger/exports/
-!.work/ai-ledger/exports/*.json
 
 # Owner-supplied DTSF originals; publish only reviewed WebP derivatives.
 media/dtsf/*.png

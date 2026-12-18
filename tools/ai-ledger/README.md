@@ -1,6 +1,6 @@
 # AI ledger
 
-Builds the portfolio's [AI ledger page](https://yorkerhodes3.github.io/portfolio/ai-ledger/): lines of code and prose that AI models wrote at Yorke's direction since 1 January 2026, what landed in Git, what it cost at list price, and what the method cannot see. `?tone=roast` and `?tone=serious` (the default) choose the page's voice; the numbers are identical.
+Builds the portfolio's [AI ledger page](https://yorkerhodes3.github.io/portfolio/ai-ledger/): lines of code and prose that AI models wrote at Yorke's direction since 1 January 2026, what landed in Git, what it cost at list price, and what the method cannot see.
 
 It extends [Usage Calc](https://github.com/Ethical-Tech-CoLab/usage-calc)'s approach (measured beats estimated, list price is not a bill, a missing machine is a floor, not a zero) from *cost* to *lines by model*.
 
@@ -31,7 +31,14 @@ python tools/ai-ledger/build_ledger.py
 npm run build
 ```
 
-Sessions are de-duplicated by ID across machines, so re-running an export or copying one twice is harmless. The exporter on another machine needs only this one file; it does not need the repository.
+Sessions are de-duplicated by ID across machines, so re-running an export or copying one twice is harmless. The exporter on another machine needs only this one file; it does not need the repository:
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/yorkerhodes3/portfolio/main/tools/ai-ledger/ai_ledger_export.py
+python ai_ledger_export.py
+```
+
+Run it **on that machine itself**. A Copilot cloud agent or Codespace asked to run it exports only its own fresh sandbox (no history), not the machine you work on. Move the file back by OneDrive, a USB stick or any private channel, never by committing it: exports name private repositories and local folders, so `.work/` stays Git-ignored in this public repository.
 
 ### Receipts from a machine you can't export
 

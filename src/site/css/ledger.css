@@ -4,17 +4,10 @@
   --v-mai: #2dd4bf; --v-mistral: #fb923c; --v-unrecorded: #8f82aa; --v-none: #4a3d5e; --v-other: #94a3b8;
 }
 
-/* Tone: both voices are in the page; <html data-tone> shows one. */
-html:not([data-tone="roast"]) [data-tone="roast"],
-html[data-tone="roast"] [data-tone="serious"] { display: none !important; }
-
 .ledger-hero h1 { font-size: clamp(44px, 7.5vw, 104px); max-width: 16ch; margin: 6px 0 22px; }
 .ledger-hero .lede { font-size: 16.5px; }
 .ledger-hero .lede strong { color: var(--fg); }
 .ledger-hero .note a { margin-left: 4px; }
-.tone-switch { display: inline-flex; gap: 6px; margin: 0 0 14px 14px; vertical-align: top; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: rgba(0, 0, 0, 0.2); }
-.tone-switch .chip { border-color: transparent; min-height: 30px; }
-.tone-switch .chip[aria-pressed="true"]::before { content: ""; }
 
 .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .glance.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 18px; }
@@ -107,6 +100,5 @@ html[data-tone="roast"] [data-tone="serious"] { display: none !important; }
 }
 @media (max-width: 480px) {
   .glance { grid-template-columns: minmax(0, 1fr); }
-  .tone-switch { margin-left: 0; display: flex; width: max-content; }
   .ledger-bars .bar { grid-template-columns: minmax(92px, 44%) 1fr 46px; }
 }
