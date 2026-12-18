@@ -73,7 +73,7 @@ test('billing gap card follows what GitHub’s billing reports returned', { skip
   };
   assert.deepEqual(badge(null).slice(0, 2), ['pending', 'Needs consent']);
   const checked = { checked: '2026-12-17', accounts: 2, readable: 2, premium_requests: 0, ai_credits: 0, by_model: [] };
-  assert.deepEqual(badge(checked).slice(0, 2), ['missing', 'Billed elsewhere']);
+  assert.deepEqual(badge(checked).slice(0, 2), ['missing', 'Billed usage']);
   const [status, label, fact] = badge({ ...checked, premium_requests: 1234, by_model: [{ id: 'claude-opus-5', label: 'Claude Opus 5', requests: 1000 }] });
   assert.deepEqual([status, label], ['recovered', 'Recovered']);
   assert.match(fact, /1,234 premium requests .*mostly Claude Opus 5/);

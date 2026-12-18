@@ -128,7 +128,7 @@ export function renderLedger({ site, snapshot, data, config }) {
       ? { status: 'recovered', label: 'Recovered', title: 'Account-wide billing',
         fact: `GitHub billed ${n(bill.premium_requests)} premium requests${bill.ai_credits ? ` and ${n(bill.ai_credits)} AI credits` : ''} to Yorke’s own accounts in 2026${bill.by_model[0] ? `, mostly ${esc(bill.by_model[0].label)}` : ''}, across every machine and surface (checked ${esc(longDate(bill.checked))}).`,
         fix: 'These are requests, not lines. Compare them with the Copilot CLI ledger above.' }
-      : { status: 'missing', label: 'Billed elsewhere', title: 'Account-wide billing',
+      : { status: 'missing', label: 'Billed usage', title: 'Account-wide billing',
         fact: `GitHub’s billing API reports no premium requests or AI credits billed to Yorke’s own account or to Ethical Tech CoLab in 2026 (checked ${esc(longDate(bill.checked))}). His Copilot licence is managed through another organization, and GitHub reports that usage only to that organization.`,
         fix: 'Only an owner or billing manager of the licensing organization can export a per-user report. It would list requests by model across every machine and the cloud agent, not lines.' };
 
