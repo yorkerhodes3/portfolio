@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ai-research-question-assistant",
-  "title": "AI-Powered Assistance in Formulating Research Questions",
+  "title": "AI-Powered Research",
   "repo": "Ethical-Tech-CoLab/ai-research-question-assistant",
   "summary": "A plain-language paper, reusable prompt and journal-credibility rubric on how AI can help researchers form answerable research questions, and the guardrails that use requires.",
   "kind": "research",

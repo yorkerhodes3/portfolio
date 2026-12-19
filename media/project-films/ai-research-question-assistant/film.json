@@ -1,7 +1,7 @@
 {
   "id": "ai-research-question-assistant",
-  "key": "66b7ebebf3a36066bd03b33b3e0a9cd7a0ea256da291e60b00f5bef8302c597f",
-  "evidence": "6bab23776d9b8099bd58b36d9639a7e78c3f585a3d8095dd37d6177cdad1a900",
+  "key": "9fcc2d67e955d9ba84204aef82124bcbcc81f26921bfd79b29299492a587c4a6",
+  "evidence": "0964628f3a35b120f1ffa8a8a6eb02c3bb3441e81917f8f93184f088e4d40744",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
@@ -96,10 +96,10 @@
     }
   },
   "files": {
-    "reel.mp4": "a54c058a2e91ece24f686288d76877c1808b04b70b7aec0b109d9ada849961a4",
-    "reel.vtt": "c71f7ef0ccb6fe9e57a76e8396e4ce2828173d718c92424348bbf95a781f59b6",
-    "epic.mp4": "e1e97f55dabb08ecf7b0d759ad1b699c89639eec6400cae5c63dabc8d4c0529a",
-    "epic.vtt": "7d84fe45bc40db2f42355f4fa81b95800fa22ffaa6174c9e01ac1c15cae40ba5",
-    "credits.txt": "a3c1282c658d160cda4a9a24a6c874ba79a0dc5845dc061b2013a66417c756ce"
+    "reel.mp4": "efcb49513d37e642232d0f5ec364bb54500081267753cd795ff4dcc960174f84",
+    "reel.vtt": "1c2ea8e2f6d5be7fe5175facaf9876b1a863c2e404c505b26bd8d9c06078fe98",
+    "epic.mp4": "3264f527eb8f045140a9fa3fdf53308f656bd813ed61e39eb5339f7a132a2652",
+    "epic.vtt": "7908c9d1d819138d1314d67ec3925b0652992e19a2fda157f9f4640e5116aa32",
+    "credits.txt": "1351606f110b0197ae4219857d3e8e8f8d6876762cfbc369d8812ae35c5fc08f"
   }
 }

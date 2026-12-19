@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "india-evacsimulation",
-  "title": "Evacuation Readiness & Uncertainty Simulator",
+  "title": "Evac Uncertainty Model",
   "repo": "Ethical-Tech-CoLab/India-EvacSimulation",
   "summary": "A browser-based research instrument that models how uncertain field intelligence degrades decisions about where to evacuate civilians in armed conflict, built for doctoral research on civilian protection.",
   "kind": "decision-model",

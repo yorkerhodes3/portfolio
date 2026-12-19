@@ -32,7 +32,9 @@ function writeUrl() {
   try { sessionStorage.setItem('portfolio:catalog', search); } catch { /* storage disabled */ }
 }
 const matches = p => Object.entries(FACETS).every(([f, key]) => !state[f].size || p[key].some(t => state[f].has(t)));
-const order = (a, b) => compareProjects(a, b, state.sort);
+// The embedded catalog is already in the default order, including curated placements.
+const defaultRank = new Map(data.projects.map((p, i) => [p.id, i]));
+const order = (a, b) => state.sort === 'title' ? compareProjects(a, b, 'title') : defaultRank.get(a.id) - defaultRank.get(b.id);
 
 function render() {
   const shown = data.projects.filter(matches).sort(order);

@@ -1,7 +1,7 @@
 {
   "id": "forced-labor-structural-risk-index",
-  "key": "2a9e5971aa1d7842f6f4b18fa3a7b5116f83a40d12d4a5476618bff1bbe2bc73",
-  "evidence": "8a747b6969ad4a38560ccd38b158e9f6bae124bc70e109be87d3f4bdb6110722",
+  "key": "446ef0ada4dd6a935b9652adf8bf1f591e5782f74669debc92e70c594ea8bee1",
+  "evidence": "81527847457c41838fd301371c27e3075c426a1a4f22d9c056afda2a1c831d49",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
@@ -96,10 +96,10 @@
     }
   },
   "files": {
-    "reel.mp4": "032fe8040d0607181db5d6e4d21863935f42386bb1a5a94ba272f0149a691b60",
-    "reel.vtt": "840bb27d6d5a4828b397b9340b120ab6e022fb7e9c37e45040bf8f74bad6a755",
-    "epic.mp4": "9555763f8c0f478d171d06375e9a185c86c3e5f2f911fc988adb5adf17e07bde",
-    "epic.vtt": "a7f7cf70cf9c0b6905fce4460d7c2894926e0529080f2649f10e1fe37ec60742",
-    "credits.txt": "c94040f1366b2ac4cc755801de6b88641cf405899f9798d7aa97eb3eaa6d3e0a"
+    "reel.mp4": "836015efc6fb681dc8cbf57772f8eb2e1c580ae7fbe8f6865fb9ddc0be369bd1",
+    "reel.vtt": "b57a023a74bbcb53ca4fcc83c9f7ec2654e5091874625203ab682471667de3eb",
+    "epic.mp4": "73338be5d11396a85f9f69852436e2f805ebac9b4c0c8a391e976a06a2100a10",
+    "epic.vtt": "12eb771a1832fe38e8b7ad00dc481fab012fb7f2203f299ab87a39a3dba04e2e",
+    "credits.txt": "a8cc2df48291dd6ccd888e3a873f2b6c9744874e0d2e5c2bac928b475e56709e"
   }
 }

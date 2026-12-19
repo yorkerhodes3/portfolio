@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ercf",
-  "title": "ERCF — Evacuation Risk and Cost Framework",
+  "title": "Evacuation Risk & Cost Model",
   "repo": "Ethical-Tech-CoLab/ercf",
-  "summary": "A decision-support tool for humanitarian planners that estimates the human and financial cost of civilian evacuation in armed conflict from a seven-dimension risk score and historical cases.",
+  "summary": "ERCF: a decision-support tool for humanitarian planners that estimates the human and financial cost of civilian evacuation in armed conflict from a seven-dimension risk score and historical cases.",
   "kind": "decision-model",
   "methodTags": [
     "decision-models",

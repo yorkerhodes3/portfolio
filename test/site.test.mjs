@@ -8,7 +8,7 @@ import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
 import { featuredProjects, depthRoles, frameworkSummaries } from '../src/build/html.mjs';
 import { renderCv } from '../src/build/print.mjs';
-import { compareProjects } from '../src/site/js/project-order.js';
+import { compareProjects, orderProjects } from '../src/site/js/project-order.js';
 import sharp from 'sharp';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -63,6 +63,19 @@ test('project sorting keeps builders first even when advisory work is newer or a
   ];
   assert.deepEqual([...projects].sort(compareProjects).map(p => p.id), ['co-built', 'built', 'advisor', 'directed']);
   assert.deepEqual([...projects].sort((a, b) => compareProjects(a, b, 'title')).map(p => p.id), ['built', 'co-built', 'advisor', 'directed']);
+});
+
+test('default order places curated projects directly after their anchor within its role group', () => {
+  const projects = [
+    { id: 'anchor', title: 'Anchor', contribution: { role: 'built', date: '2026-11-10' } },
+    { id: 'newer', title: 'Newer', contribution: { role: 'built', date: '2026-11-20' } },
+    { id: 'middle', title: 'Middle', contribution: { role: 'co-built', date: '2026-11-01' } },
+    { id: 'old-a', title: 'Old A', contribution: { role: 'built', date: '2026-09-01' } },
+    { id: 'old-b', title: 'Old B', contribution: { role: 'built', date: '2026-07-01' } },
+    { id: 'advisor', title: 'Advisor', contribution: { role: 'advisor-prof', date: '2026-12-01' } },
+  ];
+  assert.deepEqual(orderProjects(projects, { anchor: ['old-b', 'missing', 'advisor', 'old-a'] }).map(p => p.id),
+    ['newer', 'anchor', 'old-b', 'old-a', 'middle', 'advisor']);
 });
 
 test('Depth combines builder counts and omits empty roles without changing project credits', () => {
@@ -202,6 +215,7 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
   process.chdir(ROOT);
   const snap = JSON.parse(readFileSync('catalog/snapshot.json', 'utf8'));
   const byId = new Map(snap.projects.map(p => [p.id, p]));
+  const defaultRank = new Map(orderProjects(snap.projects, JSON.parse(readFileSync('config/project-order.json', 'utf8')).placeAfter).map((p, i) => [p.id, i]));
   const assertOrder = (ids, sort = 'newest') => {
     const rank = p => ['built', 'co-built'].includes(p.contribution.role) ? 0 : p.contribution.role === 'advisor-prof' ? 1 : 2;
     const projects = ids.map(id => byId.get(id));
@@ -210,7 +224,7 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
       assert.ok(rank(a) <= rank(b), 'builders precede advisors in every list');
       if (rank(a) !== rank(b)) continue;
       if (sort === 'title') assert.ok(a.title.localeCompare(b.title) <= 0, 'titles ascend within each role group');
-      else assert.ok(a.contribution.date >= b.contribution.date, 'dates descend within each role group');
+      else assert.ok(defaultRank.get(a.id) < defaultRank.get(b.id), 'lists follow the default order, including curated placements');
     }
   };
   const server = await startServer('dist', 0);
@@ -238,10 +252,11 @@ test('dashboard filters, groups and project gallery work in a browser', { skip: 
     const downloadLabels = await page.locator('[data-download]').allTextContents();
     assert.equal(downloadLabels.length, 7);
     assert.ok(downloadLabels.every(label => !label.includes('(PDF)')), 'download buttons omit the PDF suffix');
-    const portfolioDownload = page.locator('.download').filter({ has: page.getByRole('heading', { name: 'Full portfolio', exact: true }) });
+    const portfolioDownload = page.locator('.download').filter({ has: page.getByRole('heading', { name: 'Full portfolio – Dark', exact: true }) });
     assert.equal(await portfolioDownload.locator('p:not(.edition)').textContent(), 'Every published project, its credits, evidence and default picture.');
     assert.equal(await page.locator('.download p:not(.edition)').count(), 5, 'all download descriptions remain');
-    assert.equal(await page.getByRole('link', { name: 'Download Full portfolio (light)', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-portfolio-light.pdf');
+    assert.equal(await page.getByRole('link', { name: 'Download dark portfolio', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-portfolio.pdf');
+    assert.equal(await page.getByRole('link', { name: 'Download light portfolio', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-portfolio-light.pdf');
     assert.equal(await page.locator('.hero').getByRole('link', { name: 'Download CV', exact: true }).getAttribute('href'), 'downloads/yorke-rhodes-cv.pdf');
     assert.deepEqual(await page.locator('.featured-item').evaluateAll(links => links.map(a => a.getAttribute('href'))), [
       'p/agentic-language-development/', 'p/agentic-ontology/', 'p/neocloud-supply-os/',

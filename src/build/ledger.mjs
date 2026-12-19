@@ -93,11 +93,15 @@ export function renderLedger({ site, snapshot, data, config }) {
     { k: 'List-price equivalent', v: usd(s.total_usd), s: `Copilot CLI ${usd(cli.usd)} on ${machinesLabel}${rc.usd ? `, ${usd(rc.usd)} recovered from a published receipt` : ''} and ${usd(vs.credits / 100)} in VS Code credits where recorded. Not an invoice.` },
     { k: 'Context re-read from cache', v: `${compact(cli.cache_read)} tokens`, small: true, s: 'Cache reads, billed at a fraction of fresh input. They are why the bill is not ten times larger.' },
     { k: 'Busiest day', v: esc(longDate(w.peak_day.day)), small: true, s: `${n(w.peak_day.added)} lines written in one day.` },
-    { k: 'Commits found vs. GitHub graph', v: `${n(cov.found_commits)} / ${n(cov.github_graph_commits)}`, small: true, s: `Commits found by scanning every repository, against the ${n(cov.github_graph_commits)} GitHub's contribution graph credits. Most were authored with an unlinked work email.` },
+    { k: 'Commits found vs. GitHub graph', v: `${n(cov.found_commits)} / ${n(cov.github_graph_commits)}`, small: true, s: `Commits found by scanning every repository, against the ${n(cov.github_graph_commits)} GitHub's contribution graph credits.` },
   ];
 
   const modelRows = w.by_model.filter(m => m.added > 0);
-  const repoRows = w.by_repo.map(r => ({ ...r, link: r.project ? `${prefix}p/${esc(r.project)}/` : r.url }));
+  // Public project names follow the approved snapshot, so retitles do not require regenerating private ledger inputs.
+  const projectTitle = new Map(snapshot.projects.map(p => [p.id, p.title]));
+  const titled = r => (r.project && projectTitle.has(r.project) ? { ...r, title: projectTitle.get(r.project) } : r);
+  const startupGuide = snapshot.projects.find(p => p.id === 'project-startup-guide')?.links.source || 'https://github.com/Ethical-Tech-CoLab/project-startup-guide';
+  const repoRows = w.by_repo.map(r => ({ ...titled(r), link: r.project ? `${prefix}p/${esc(r.project)}/` : r.url }));
   const unlistedW = w.unlisted;
   const landedModels = l.by_model.filter(m => m.added > 0);
   const basisParts = BASIS_ORDER.map(k => ({ name: BASIS[k][0], value: l.by_basis[k] || 0, cls: `b-${k}` }));
@@ -219,7 +223,7 @@ ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
 
 <section class="band" id="what" aria-labelledby="what-h"><div class="wrap">
   <div class="section-head"><span class="eyebrow">03 · What and where</span><h2 id="what-h">Code, prose and <span class="display-em">data</span></h2>
-  <p class="lede">Of the measured lines, ${pct(w.by_category.code, W)} are code and ${pct(w.by_category.docs, W)} are prose, mostly Markdown. The landed lens is heavier in data: datasets, source documents and 3D geometry that a model did not type line by line. That is why model attribution below covers only code and docs.</p></div>
+  <p class="lede">Of the measured lines, ${pct(w.by_category.code, W)} are code and ${pct(w.by_category.docs, W)} are prose, mostly Markdown. These files and effort are directly related to the diligence used in the method defined in the <a href="${esc(startupGuide)}">project-startup-guide</a> to define documents up front: <code>CONCEPT-IDEA.md</code>, <code>SPECIFICATION.md</code>, <code>PLAN.md</code> and <code>BACKLOG.md</code>, before starting development. Additionally, many projects employ multiple sets of these Markdown files when new ideas arise during the build. The landed lens is heavier in data: datasets, source documents and 3D geometry that a model did not type line by line. That is why model attribution below covers only code and docs.</p></div>
   <div class="model-grid">
     <article class="panel"><h3>Written, by kind</h3>${stack(catW, null, 'Measured lines by file kind')}<h3 style="margin-top:22px">Landed, by kind</h3>${stack(catL, null, 'Landed lines by file kind')}<p class="note">Generated and vendored files (bundles, lockfiles, build output) are excluded from both: ${n(w.generated_added)} written and ${n(l.generated_added)} landed.</p></article>
     <article class="panel"><h3>Languages written</h3>${barRows(w.by_language.slice(0, 12), { label: r => esc(lang(r.ext)), color: () => 'c-code' })}</article>
@@ -239,7 +243,7 @@ ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
       <p class="note">Telemetry joins split a commit’s lines by the models that edited the same repository within ${n(config?.joinWindowDays ?? 3)} days. They are inferences, not measurements.</p></article>
   </div>
   <article class="panel" style="margin-top:18px"><h3>Projects, by lines landed</h3>
-    ${barRows(l.by_repo.map(r => ({ ...r, link: r.project ? `${prefix}p/${esc(r.project)}/` : r.url, vendor: r.top_model?.vendor })), { label: r => (r.link ? `<a href="${r.link}">${esc(r.title || r.name)}</a>` : esc(r.title || r.name)), color: r => vclass(r.vendor) })}
+    ${barRows(l.by_repo.map(r => ({ ...titled(r), link: r.project ? `${prefix}p/${esc(r.project)}/` : r.url, vendor: r.top_model?.vendor })), { label: r => (r.link ? `<a href="${r.link}">${esc(r.title || r.name)}</a>` : esc(r.title || r.name)), color: r => vclass(r.vendor) })}
     <p class="note">Non-generated lines added, including data. ${n(l.unlisted.repos)} unnamed repositories add ${n(l.unlisted.added)} lines in ${n(l.unlisted.commits)} commits.</p></article>
 </div></section>
 

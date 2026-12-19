@@ -1,7 +1,7 @@
 {
   "id": "williamsburg-bridge-3d",
-  "key": "646246d8280e4b43c3f2f9683daec0e88b3775ad0b36bcdbfcc87b5e5d791b67",
-  "evidence": "c150609d3cadeda7ec429ebefcf8cd0c98c5c609eae8036ca22bbce4328d880f",
+  "key": "c51439d0d9f415ac234ee8545a43aafbf92198fbf0a23967f09b0ac8c61373e8",
+  "evidence": "9beadbc7c99c040cb442ffc2f03b3b498f5128634b2d06877f67e1a8ac163b77",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
@@ -96,10 +96,10 @@
     }
   },
   "files": {
-    "reel.mp4": "3ce8f4099ef959c8cd7cb87dab807aa86286aa874e1d2bb4e81f9d2a3b45bde4",
-    "reel.vtt": "a7e25ca20bf3bce4dce2e3c5c3c6916957b7abd4e4dd5a4a783b0f305f3db24d",
-    "epic.mp4": "92e8d20062a1f3740fd27bc2e3d3492b598e57838143b475f218ed0aaed4e6c1",
-    "epic.vtt": "6f63e762d82b22a6359360f9a35ad16cef5c74abf50c38a5b169be77dffc196b",
-    "credits.txt": "eafe142c896dc6a0c59b3c421134633c6d0eb07f4e72a49c23949a1178053455"
+    "reel.mp4": "b505ba98b4d1e2ddfc09aa4e5b3a06b439198c712252cb41a5542765158e4c05",
+    "reel.vtt": "5e6f2ee29465fe719a2bae7f9c5f07b1fde6a8a975a1972622be51fe15abb995",
+    "epic.mp4": "8d1fae9bae90402be7b13184d27989754c88c6047621009db4a48ee19a412d16",
+    "epic.vtt": "9841736b881e36aecd0b57f220cfb734c358f4752b201cda9b8ff4c09bc323fd",
+    "credits.txt": "1b33e40b988bb7f260214fa63dc16186b0c287b595a753a312b3f7ef904e5688"
   }
 }

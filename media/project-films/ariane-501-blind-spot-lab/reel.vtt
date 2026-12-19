@@ -1,26 +1,26 @@
 WEBVTT
 
-00:00:05.650 --> 00:00:10.070
+00:00:05.650 --> 00:00:10.067
 When can many passing tests still
 miss the important assumption?
 
-00:00:19.650 --> 00:00:22.817
+00:00:19.650 --> 00:00:22.816
 The example lets a
 learner inspect a failed
 
-00:00:22.817 --> 00:00:26.633
+00:00:22.816 --> 00:00:26.629
 assumption separately from
 the size of a test suite.
 
-00:00:34.650 --> 00:00:40.018
+00:00:34.650 --> 00:00:40.016
 The opening identifies the conversion at
 the center of the historical case study.
 
-00:00:49.650 --> 00:00:53.045
+00:00:49.650 --> 00:00:53.043
 The percentage belongs to
 a chosen model of testing,
 
-00:00:53.045 --> 00:00:56.311
+00:00:53.043 --> 00:00:56.308
 not a guarantee that a
 real failure will be found.
 

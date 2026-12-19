@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, frameworkSummaries, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
-import { compareProjects } from '../site/js/project-order.js';
+import { compareProjects, orderProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
 import { buildFeatureCuts, buildProjectCuts, featureLink, renderShowcase, showcaseScript } from './showcase.mjs';
@@ -20,10 +20,14 @@ const ledger = existsSync('catalog/ai-ledger.json') ? read('catalog/ai-ledger.js
 const ledgerConfig = existsSync('config/ai-ledger.json') ? read('config/ai-ledger.json') : null;
 const DIST = 'dist';
 const METHOD = vocab.facets.method.tags, DOMAIN = vocab.facets.domain.tags, KIND = vocab.kinds, ROLE = vocab.roles, EVIDENCE = vocab.evidenceLevels;
-const projects = [...snapshot.projects].sort(compareProjects);
+const projectOrder = existsSync('config/project-order.json') ? read('config/project-order.json') : {};
+for (const [anchor, ids] of Object.entries(projectOrder.placeAfter || {})) {
+  for (const id of [anchor, ...ids]) if (!snapshot.projects.some(p => p.id === id)) console.warn(`project order: ${id} is not in the approved snapshot`);
+}
+const projects = orderProjects(snapshot.projects, projectOrder.placeAfter);
 export const DOWNLOADS = [
-  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', text: 'Every published project, its credits, evidence and default picture.', edition: snapshot.inventoryDate, available: projects.length > 0 },
-  { key: 'portfolio-light', file: 'yorke-rhodes-portfolio-light.pdf', title: 'Full portfolio (light)', text: 'The same portfolio on warm ivory pages, with the original dark cover and dark page footers.', edition: snapshot.inventoryDate, available: projects.length > 0 },
+  { key: 'portfolio', file: 'yorke-rhodes-portfolio.pdf', title: 'Full portfolio', variant: 'Dark', button: 'Download dark portfolio', text: 'Every published project, its credits, evidence and default picture.', edition: snapshot.inventoryDate, available: projects.length > 0 },
+  { key: 'portfolio-light', file: 'yorke-rhodes-portfolio-light.pdf', title: 'Full portfolio', variant: 'Light', button: 'Download light portfolio', text: 'Every published project, on a warm ivory page.', edition: snapshot.inventoryDate, available: projects.length > 0 },
   { key: 'cv', file: 'yorke-rhodes-cv.pdf', title: 'CV', text: 'A traditional, single-column CV: profile, experience, selected work, education.', edition: career?.edition.revised, available: !!career },
   { key: 'full-bio', file: 'yorke-rhodes-full-bio.pdf', title: 'Full Bio', text: 'A one-page third-person biography.', edition: career?.edition.revised, available: !!career?.fullBio },
   { key: 'speaker-bio', file: 'yorke-rhodes-speaker-bio.pdf', title: 'Speaker Bio', text: 'A short introduction to read aloud before a talk or panel.', edition: career?.edition.revised, available: !!career?.speakerBio },
@@ -66,6 +70,8 @@ const abs = path => new URL(path, site.siteUrl).href;
 // Record URLs come from other repositories: only http(s) links are rendered as links.
 const href = v => /^https?:\/\//i.test(String(v || '')) ? esc(v) : '#';
 const bioHtml = esc(site.bioLine).replace(/^(I make complex decisions testable)/, '<em>$1</em>');
+// Start the second headline line at the academic role when there is room; narrow screens still wrap normally.
+const headlineHtml = esc(site.headline).replace(/ · (Adjunct Professor\b)/, ' ·<br>$1');
 
 function card(p) {
   const m = defaultMedia(p), img = defaultImage(p), d = demoState(p);
@@ -111,7 +117,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 <section class="hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
   <h1 class="sr-only">${esc(site.name)} · ${esc(PORTFOLIO_TITLE)}</h1>
   <p class="bio-line">${bioHtml}</p>
-  <p class="lede">${esc(site.headline)}.</p>
+  <p class="lede headline">${headlineHtml}.</p>
   <p class="note">${esc(PORTFOLIO_SCOPE)}</p>
   <div class="row" style="margin-top:22px"><a class="btn primary" href="#work">Explore the work</a>${features.map(cut => featureLink(cut, 'showcase/index.html')).join('')}${hasProjectFilms ? '<a class="btn" href="showcase/?reels=project-reels">Play project reels</a><a class="btn" href="showcase/?reels=project-epics">Play project epics</a>' : ''}<a class="btn" href="showcase/">Event showcase</a><a class="btn" href="downloads/${DOWNLOADS[0].file}" data-download>Download full portfolio</a><a class="btn" href="downloads/${DOWNLOADS.find(d => d.key === 'cv').file}" data-download>Download CV</a></div>
   <p class="meta">${plural(c.projects, 'project')} · ${plural(c.withDemo, 'demo link')} · ${Object.keys(c.byOwner).length} GitHub accounts · inventory as of ${esc(longDate(snapshot.inventoryDate))}</p>
@@ -122,32 +128,30 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
   <p class="lede">Volume, depth, domains, methods and type all read from the same reviewed records. Select any bar to filter the work below.</p></div>
   <div class="lenses">
     <article class="panel lens"><h3><span class="k">01</span>Volume</h3><p class="q">How much, and where it lives.</p>
-      <div class="stat-row"><div class="stat"><b>${c.projects}</b><span>distinct projects</span></div><div class="stat"><b>${c.withDemo}</b><span>with a demo link${liveDemos ? ` (${liveDemos} verified live)` : ''}</span></div>${Object.entries(c.byOwner).map(([o, n]) => `<div class="stat"><b>${n}</b><span>${esc(site.accounts[o] || o)}</span></div>`).join('')}</div>
-      <p class="note">A mirror or second copy of a repository counts once.</p></article>
+      <div class="stat-row"><div class="stat"><b>${c.projects}</b><span>distinct projects</span></div><div class="stat"><b>${c.withDemo}</b><span>with a demo link${liveDemos ? ` (${liveDemos} verified live)` : ''}</span></div>${Object.entries(c.byOwner).map(([o, n]) => `<div class="stat"><b>${n}</b><span>${esc(site.accounts[o] || o)}</span></div>`).join('')}</div></article>
     <article class="panel lens"><h3><span class="k">02</span>Depth</h3><p class="q">What the evidence shows, and who did the work.</p>
       <div class="ladder">${Object.entries(EVIDENCE).map(([k, l]) => `<div><b>${c.byEvidence[k] || 0}</b><span>${esc(l)}</span></div>`).join('')}</div>
-      <div class="bars">${depthRoles(c.byRole, ROLE).map(([label, count]) => `<div class="bar"><span>${esc(label)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * count / c.projects).toFixed(1)}%"></div></div><span class="v">${count}</span></div>`).join('')}</div>
-      <p class="note">Every project page states the problem, a consequential decision and its trade-off, dated evidence and a known limitation.</p></article>
+      <div class="bars">${depthRoles(c.byRole, ROLE).map(([label, count]) => `<div class="bar"><span>${esc(label)}</span><div class="track" aria-hidden="true"><div class="fill" style="width:${(100 * count / c.projects).toFixed(1)}%"></div></div><span class="v">${count}</span></div>`).join('')}</div></article>
     <article class="panel lens"><h3><span class="k">03</span>Domains</h3><p class="q">The domain problems the work serves.</p>
       ${bars(sorted(summaries.domains.counts), 'd', summaries.domains.labels)}
-      <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
+      <p class="note">Projects carry several tags, so these counts overlap.</p></article>
     <article class="panel lens"><h3><span class="k">04</span>Methods</h3><p class="q">Methods used across the work.</p>
       ${bars(sorted(summaries.methods.counts), 'm', summaries.methods.labels)}
-      <p class="note">Projects carry several tags, so these counts overlap and do not add up to the total.</p></article>
+      <p class="note">Projects carry several tags, so these counts overlap.</p></article>
     <article class="panel lens"><h3><span class="k">05</span>Type</h3><p class="q">Research, models, tools, infrastructure and applications.</p>${bars(sorted(c.byKind), 'k', KIND)}</article>
   </div>
 </div></section>
 
 <section class="band" id="work" aria-labelledby="work-h"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">The work</span><h2 id="work-h">Filter by <span class="display-em">method, domain or type</span></h2>
+  <div class="section-head wide"><span class="eyebrow">The work</span><h2 id="work-h">Filter by <span class="display-em">method, domain or type</span></h2>
   <p class="lede">Built and co-built projects appear first, then Advisor/Prof work. Choose any tags: projects match any selected tag within a group and every group you use.</p></div>
   <div id="filters" class="filters panel" hidden>
     <fieldset class="facet"><legend>Methods</legend><div class="chips">${chips('m', METHOD, c.byMethod)}</div></fieldset>
     <fieldset class="facet"><legend>Domains</legend><div class="chips">${chips('d', DOMAIN, c.byDomain)}</div></fieldset>
     <fieldset class="facet"><legend>Type</legend><div class="chips">${chips('k', KIND, c.byKind)}</div></fieldset>
     <div class="controls">
-      <label>Sort within roles<select id="sort"><option value="newest">Newest contribution first</option><option value="title">Title A–Z</option></select></label>
-      <label>Group<select id="group"><option value="none">No grouping</option><option value="method">By method</option><option value="domain">By domain</option><option value="kind">By type</option></select></label>
+      <label>Sort within roles<select id="sort"><option value="newest">Default order</option><option value="title">Title A–Z</option></select></label>
+      <label>Group<select id="group"><option value="none">Default</option><option value="method">By method</option><option value="domain">By domain</option><option value="kind">By type</option></select></label>
     </div>
   </div>
   <div class="status"><span id="status-text" tabindex="-1" aria-live="polite">Showing <strong>${projects.length}</strong> of ${projects.length} projects</span><button type="button" class="btn sm" id="clear" hidden>Clear filters</button></div>
@@ -157,8 +161,8 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 </div></section>
 
 <section class="band" id="downloads" aria-labelledby="downloads-h"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Take it with you</span><h2 id="downloads-h">Downloads</h2><p class="lede">PDFs for offline reading. Text is selectable, and pictures are embedded.</p></div>
-  <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>Download ${esc(d.title)}</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
+  <div class="section-head wide"><span class="eyebrow">Take it with you</span><h2 id="downloads-h">Downloads</h2><p class="lede">PDFs for offline reading. Text is selectable, and pictures are embedded.</p></div>
+  <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}${d.variant ? ` <span class="variant">– ${esc(d.variant)}</span>` : ''}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>${esc(d.button || `Download ${d.title}`)}</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
 </div></section>
 </main>
 ${siteFooter(snapshot, site.colabUrl)}

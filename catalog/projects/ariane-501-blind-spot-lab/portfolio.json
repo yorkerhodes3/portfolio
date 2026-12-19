@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ariane-501-blind-spot-lab",
-  "title": "The 37-Second Blind Spot: A Million Green Tests, One Missing Assumption",
+  "title": "The 37-Second Blind Spot",
   "repo": "Ethical-Tech-CoLab/ariane-501-blind-spot-lab",
-  "summary": "A reproducible Ariane 501 study that uses seeded Monte Carlo experiments to show what must be true for testing or AI evaluations to uncover a failure, for people who design evaluations.",
+  "summary": "A million green tests, one missing assumption: a reproducible Ariane 501 study using seeded Monte Carlo experiments to show what testing or AI evaluations need to uncover a failure.",
   "kind": "research",
   "methodTags": [
     "decision-models",

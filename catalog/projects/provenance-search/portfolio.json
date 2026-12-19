@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "provenance-search",
-  "title": "Arts & Artifacts — Provenance Intelligence",
+  "title": "Arts & Artifacts Provenance",
   "repo": "Ethical-Tech-CoLab/provenance-search",
   "summary": "A research prototype that looks up an artwork's ownership history across free public sources and emits a provenance passport with a confidence score computed by a fixed algorithm, not by the AI.",
   "kind": "tool",

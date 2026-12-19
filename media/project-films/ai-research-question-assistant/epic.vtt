@@ -1,6 +1,6 @@
 WEBVTT
 
-00:00:08.650 --> 00:00:13.331
+00:00:08.650 --> 00:00:13.334
 How can a researcher use suggested
 questions without outsourcing judgment?
 
@@ -12,21 +12,21 @@ question-formulation tasks
 from checks on sources,
 citations and claims.
 
-00:00:43.650 --> 00:00:46.717
+00:00:43.650 --> 00:00:46.720
 The overview identifies
 the research question
 
-00:00:46.717 --> 00:00:49.383
+00:00:46.720 --> 00:00:49.389
 and where to read the argument in full.
 
-00:01:05.650 --> 00:01:08.775
+00:01:05.650 --> 00:01:08.776
 The cards distinguish
 several ways an assistant
 
-00:01:08.775 --> 00:01:11.509
+00:01:08.776 --> 00:01:11.512
 might contribute to question formulation.
 
-00:01:27.650 --> 00:01:32.601
+00:01:27.650 --> 00:01:32.605
 These checks tell a researcher what
 still needs independent verification.
 
@@ -42,21 +42,21 @@ enforces it: its value
 depends on researchers
 independently checking sources,
 
-00:02:00.491 --> 00:02:03.662
+00:02:00.491 --> 00:02:03.663
 and the red-team agent
 remains a proposal.
 
-00:02:09.650 --> 00:02:13.300
+00:02:09.650 --> 00:02:13.299
 An assistant's plausible
 suggestion is neither a
 
-00:02:13.300 --> 00:02:17.024
+00:02:13.299 --> 00:02:17.023
 verified research gap nor
 a supported conclusion.
 
-00:02:18.650 --> 00:02:21.551
+00:02:18.650 --> 00:02:21.552
 Trace a proposed question
 to the literature
 
-00:02:21.551 --> 00:02:24.122
+00:02:21.552 --> 00:02:24.124
 and ask what evidence could answer it.

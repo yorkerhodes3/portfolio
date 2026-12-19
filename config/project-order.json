@@ -1,0 +1,6 @@
+{
+  "$comment": "Default catalog order: Built/Co-built first, then Advisor/Prof, newest contribution first within each role group. placeAfter moves the listed projects, in order, directly after an anchor in the same role group. Title sorting ignores these placements.",
+  "placeAfter": {
+    "reverse-stress": ["agentic-language-development", "dtsf"]
+  }
+}

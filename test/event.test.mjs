@@ -353,7 +353,7 @@ test('mixed programs keep the gallery header and slate but can move to a film wh
   await page.waitForFunction(() => document.querySelector('video')?.currentTime > .05);
   await page.keyboard.press('ArrowRight');
   await page.locator('#slate.is-visible').waitFor();
-  assert.match(await page.locator('#slate-title').textContent(), /DTSF/);
+  assert.match(await page.locator('#slate-title').textContent(), /Digital Twin Systems Factory/);
   await page.locator('#stage .highlight img').waitFor();
   assert.equal(await page.locator('.screen-top').isVisible(), true);
   await page.mouse.move(30, 40);
@@ -371,7 +371,7 @@ test('missing films skip with a notice; an entirely broken program stops for the
   });
   await page.goto(offlinePage + '?reels=vango,dtsf&autoplay=1');
   await page.waitForFunction(() => document.getElementById('screen-status').textContent.includes('Skipped unavailable film'));
-  assert.match(await page.locator('#slate-title').textContent(), /DTSF/);
+  assert.match(await page.locator('#slate-title').textContent(), /Digital Twin Systems Factory/);
   await page.locator('#stage .highlight img').waitFor();
   assert.match(await page.locator('.highlight').textContent(), /Gallery highlight · Source not yet public/);
   await page.goto(offlinePage + '?reels=vango&autoplay=1');

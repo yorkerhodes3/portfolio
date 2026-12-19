@@ -1,14 +1,14 @@
 WEBVTT
 
-00:00:08.650 --> 00:00:13.747
+00:00:08.650 --> 00:00:13.751
 How can one organization check an agent's
 authority without taking its word for it?
 
-00:00:24.650 --> 00:00:28.603
+00:00:24.650 --> 00:00:28.602
 The research prototype ties
 authority claims to explicit
 
-00:00:28.603 --> 00:00:32.834
+00:00:28.602 --> 00:00:32.832
 checks and documents which
 boundary should reject a failure.
 
@@ -19,22 +19,22 @@ The introduction separates the ability to
 exchange messages from
 the authority to act.
 
-00:01:05.650 --> 00:01:08.679
+00:01:05.650 --> 00:01:08.680
 The table connects
 specific project claims to
 
-00:01:08.679 --> 00:01:12.102
+00:01:08.680 --> 00:01:12.104
 tests rather than implying
 general trustworthiness.
 
-00:01:27.650 --> 00:01:33.157
+00:01:27.650 --> 00:01:33.163
 The architecture describes where checks
 belong when trust conditions are not met.
 
-00:01:49.650 --> 00:01:52.490
+00:01:49.650 --> 00:01:52.488
 The project record cites Specification.
 
-00:01:52.490 --> 00:01:55.968
+00:01:52.488 --> 00:01:55.965
 Compare its scope with
 the trade-off shown here.
 
@@ -42,9 +42,9 @@ the trade-off shown here.
 Passing the project's tests is not proof
 of trust across every real organization.
 
-00:02:18.650 --> 00:02:21.284
+00:02:18.650 --> 00:02:21.282
 Choose one stated claim and compare its
 
-00:02:21.284 --> 00:02:24.379
+00:02:21.282 --> 00:02:24.375
 evidence with the boundary
 it actually covers.

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "ethical-ai-field-guide",
-  "title": "The Human Choice: AI, Power & Dignity Field Guide",
+  "title": "The Human Choice",
   "repo": "yorkerhodes3/ethical-ai-field-guide",
-  "summary": "A source-grounded briefing and teaching package on AI, power and human dignity, with a static dashboard, course map, event briefs and interactive demos for classes, salons and policy discussions.",
+  "summary": "AI, Power & Dignity Field Guide: a source-grounded briefing and teaching package with a static dashboard, course map, event briefs and interactive demos for classes, salons and policy discussions.",
   "kind": "research",
   "methodTags": [
     "provenance"

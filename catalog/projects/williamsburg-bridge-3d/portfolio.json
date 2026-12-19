@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "williamsburg-bridge-3d",
-  "title": "Williamsburg Bridge — source-governed digital twin",
+  "title": "Williamsburg Bridge Twin",
   "repo": "Ethical-Tech-CoLab/williamsburg-bridge-3d",
   "summary": "A browser 3D model of the Williamsburg Bridge in which every part carries its provenance, so a reader can ask of any surface how it is known and get a real answer, including 'we do not'.",
   "kind": "application",

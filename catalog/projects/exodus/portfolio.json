@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "exodus",
-  "title": "Exodus — Civilian Evacuation Risk Platform",
+  "title": "Civilian Risk Evac Model",
   "repo": "Ethical-Tech-CoLab/Exodus",
-  "summary": "A single FastAPI web platform for civilian-evacuation planning that unifies a crisis map, the ERCF scenario cost model and the CERAI risk assessment behind one backend and interface.",
+  "summary": "Exodus: a single FastAPI web platform for civilian-evacuation planning that unifies a crisis map, the ERCF scenario cost model and the CERAI risk assessment behind one backend and interface.",
   "kind": "decision-model",
   "methodTags": [
     "decision-models",

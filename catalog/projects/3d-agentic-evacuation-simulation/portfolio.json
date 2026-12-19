@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "3d-agentic-evacuation-simulation",
-  "title": "3D Agentic Evacuation Simulation",
+  "title": "Agentic Evacuation Simulation",
   "repo": "Ethical-Tech-CoLab/3d-agentic-evacuation-simulation",
   "summary": "Browser 3-D evacuation twins of Mariupol, Lower Manhattan, the Las Vegas Strip and Miami in which a synthetic population of households chooses between real road-routed exits, for planning and teaching.",
   "kind": "decision-model",

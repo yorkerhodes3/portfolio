@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "cerai-ar",
-  "title": "CERAI — Civilian Evacuation Risk Anticipation Index",
+  "title": "Civilian Evac Risk Index",
   "repo": "Ethical-Tech-CoLab/CERAI_AR",
-  "summary": "A research prototype that scores civilian risk during evacuations in armed conflict, with Monte Carlo sensitivity analysis, to support International Humanitarian Law review and humanitarian planning.",
+  "summary": "CERAI: a research prototype that scores civilian risk during evacuations in armed conflict, with Monte Carlo sensitivity analysis, to support International Humanitarian Law review and humanitarian planning.",
   "kind": "decision-model",
   "methodTags": [
     "decision-models"

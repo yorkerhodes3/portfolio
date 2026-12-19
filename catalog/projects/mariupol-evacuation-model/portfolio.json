@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mariupol-evacuation-model",
-  "title": "Humanitarian Corridors Under Siege: Mariupol 2022",
+  "title": "Mariupol Under Siege 2022",
   "repo": "Ethical-Tech-CoLab/mariupol-evacuation-model",
   "summary": "A retrospective decision-support prototype that scores daily danger and evacuation feasibility for civilians during the 2022 siege of Mariupol, anchored in international humanitarian law.",
   "kind": "decision-model",

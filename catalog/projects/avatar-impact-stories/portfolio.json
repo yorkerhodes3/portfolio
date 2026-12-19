@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "avatar-impact-stories",
-  "title": "Avatar Impact Stories — Many Voices",
+  "title": "Avatar Impact Stories",
   "repo": "Ethical-Tech-CoLab/Avatar-Impact-Stories",
   "summary": "An interactive kiosk wall that plays first-person survivor testimonies through AI-generated avatars, so accounts of trafficking and forced labour can be shown while survivors' identities stay protected.",
   "kind": "application",

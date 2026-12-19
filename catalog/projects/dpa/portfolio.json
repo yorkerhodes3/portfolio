@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "dpa",
-  "title": "DPA — Digital Passport for Artworks",
+  "title": "Digital Passport for Artworks",
   "repo": "Ethical-Tech-CoLab/DPA",
-  "summary": "A working monorepo that consolidates five AABC × SDA Bocconi provenance prototypes into one pipeline that scores an artwork's provenance and issues one signed passport with role-based views.",
+  "summary": "DPA: a working monorepo that consolidates five AABC × SDA Bocconi provenance prototypes into one pipeline that scores an artwork's provenance and issues one signed passport with role-based views.",
   "kind": "infrastructure",
   "methodTags": [
     "provenance",

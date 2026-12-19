@@ -54,6 +54,15 @@ test('ledger page speaks in one voice from the measured numbers', { skip: !hasLe
   assert.ok(html.includes(`${data.coverage.found_commits.toLocaleString('en-US')} / ${data.coverage.github_graph_commits}`));
 });
 
+test('ledger project rows use the current approved project titles', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
+  const data = read('catalog/ai-ledger.json');
+  const snapshot = read('catalog/snapshot.json');
+  const row = data.written.by_repo.find(r => r.project && snapshot.projects.some(p => p.id === r.project));
+  const projects = snapshot.projects.map(p => p.id === row.project ? { ...p, title: 'Retitled ledger project' } : p);
+  const html = renderLedger({ site: read('config/site.json'), snapshot: { ...snapshot, projects }, data, config: read('config/ai-ledger.json') });
+  assert.ok(html.includes(`<a href="../p/${row.project}/">Retitled ledger project</a>`));
+});
+
 test('early-year gap card follows the merged telemetry, not fixed months', { skip: !hasLedger && 'no catalog/ai-ledger.json' }, () => {
   const data = read('catalog/ai-ledger.json');
   const render = coverage => renderLedger({ site: read('config/site.json'), snapshot: read('catalog/snapshot.json'), data: { ...data, coverage: { ...data.coverage, ...coverage } }, config: read('config/ai-ledger.json') });

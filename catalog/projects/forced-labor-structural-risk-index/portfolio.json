@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "forced-labor-structural-risk-index",
-  "title": "Forced Labor Structural Risk Index (FLSRI)",
+  "title": "Forced Labor Risk Index",
   "repo": "Ethical-Tech-CoLab/forced-labor-structural-risk-index",
-  "summary": "A country-level index, scored 0–1, of the structural conditions under which forced labor becomes more likely, published as an interactive site with uncertainty bands for researchers and policymakers.",
+  "summary": "FLSRI: a country-level index, scored 0–1, of the structural conditions under which forced labor becomes more likely, published as an interactive site with uncertainty bands for researchers and policymakers.",
   "kind": "decision-model",
   "methodTags": [
     "decision-models",

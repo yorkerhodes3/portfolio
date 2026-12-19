@@ -19,10 +19,10 @@ from plan to simulated run.
 The plan is visible before the model
 starts, providing a baseline for the run.
 
-00:01:05.650 --> 00:01:08.689
+00:01:05.650 --> 00:01:08.687
 The running view shows a simulated event
 
-00:01:08.689 --> 00:01:12.469
+00:01:08.687 --> 00:01:12.465
 unfolding rather than a
 record of an actual crowd.
 
@@ -30,11 +30,11 @@ record of an actual crowd.
 The transition connects the
 plan to its simulated execution.
 
-00:01:49.650 --> 00:01:53.297
+00:01:49.650 --> 00:01:53.296
 The project record cites
 Design record (RFC).
 
-00:01:53.297 --> 00:01:57.181
+00:01:53.296 --> 00:01:57.180
 Compare its scope with
 the trade-off shown here.
 
@@ -42,7 +42,7 @@ the trade-off shown here.
 Moving markers represent
 simulated agents,
 
-00:02:12.973 --> 00:02:16.374
+00:02:12.973 --> 00:02:16.372
 not measured crowd
 behavior or safe routes.
 

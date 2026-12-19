@@ -1,34 +1,34 @@
 WEBVTT
 
-00:00:08.650 --> 00:00:13.070
+00:00:08.650 --> 00:00:13.067
 When can many passing tests still
 miss the important assumption?
 
-00:00:24.650 --> 00:00:28.404
+00:00:24.650 --> 00:00:28.347
 The lab separates a historical
 conversion failure from
 
-00:00:28.404 --> 00:00:32.021
+00:00:28.347 --> 00:00:31.910
 a controlled experiment
 about what tests can detect.
 
-00:00:43.650 --> 00:00:46.817
+00:00:43.650 --> 00:00:46.816
 The example lets a
 learner inspect a failed
 
-00:00:46.817 --> 00:00:50.633
+00:00:46.816 --> 00:00:50.629
 assumption separately from
 the size of a test suite.
 
-00:01:05.650 --> 00:01:11.018
+00:01:05.650 --> 00:01:11.016
 The opening identifies the conversion at
 the center of the historical case study.
 
-00:01:27.650 --> 00:01:31.045
+00:01:27.650 --> 00:01:31.043
 The percentage belongs to
 a chosen model of testing,
 
-00:01:31.045 --> 00:01:34.311
+00:01:31.043 --> 00:01:34.308
 not a guarantee that a
 real failure will be found.
 
@@ -48,10 +48,10 @@ apply to the chosen
 sampling model, not
 to all future systems.
 
-00:02:18.650 --> 00:02:21.982
+00:02:18.650 --> 00:02:21.980
 Change the test distribution
 while holding the
 
-00:02:21.982 --> 00:02:25.739
+00:02:21.980 --> 00:02:25.736
 failure condition fixed and
 compare detection rates.

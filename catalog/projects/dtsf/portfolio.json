@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "dtsf",
-  "title": "DTSF - Digital Twin Systems Framework",
+  "title": "Digital Twin Systems Factory",
   "repo": "yorkerhodes3/dtsf",
   "sourceVisibility": "private",
-  "summary": "A framework for stateful behavioral twins of APIs, helping developers test workflows and failure scenarios without depending on live services.",
+  "summary": "DTSF: a framework for stateful behavioral twins of APIs, helping developers test workflows and failure scenarios without depending on live services.",
   "kind": "infrastructure",
   "methodTags": ["digital-twins", "decision-models"],
   "domainTags": ["education"],

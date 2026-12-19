@@ -1,17 +1,17 @@
 WEBVTT
 
-00:00:08.650 --> 00:00:10.950
+00:00:08.650 --> 00:00:10.948
 What is gained by reading several
 
-00:00:10.950 --> 00:00:14.331
+00:00:10.948 --> 00:00:14.327
 civilian-protection research
 models in one place?
 
-00:00:24.650 --> 00:00:28.551
+00:00:24.650 --> 00:00:28.554
 Exodus brings risk inputs,
 scenario assessment and a
 
-00:00:28.551 --> 00:00:32.598
+00:00:28.554 --> 00:00:32.604
 readiness simulation into a
 shared research interface.
 
@@ -19,7 +19,7 @@ shared research interface.
 The displayed risk value
 belongs to the configured
 
-00:00:47.001 --> 00:00:50.089
+00:00:47.001 --> 00:00:50.090
 prototype assessment,
 not a field measurement.
 
@@ -27,7 +27,7 @@ not a field measurement.
 The interface exposes
 assumptions that a reader
 
-00:01:08.930 --> 00:01:11.869
+00:01:08.930 --> 00:01:11.868
 can change before
 interpreting the output.
 
@@ -35,7 +35,7 @@ interpreting the output.
 The matrix compares
 possible assignments within
 
-00:01:30.885 --> 00:01:33.986
+00:01:30.885 --> 00:01:33.984
 a model rather than
 prescribing a real route.
 
@@ -47,26 +47,26 @@ its component models that must be
 re-synced when their upstream
 repositories change, and its live
 
-00:01:58.640 --> 00:02:03.518
+00:01:58.640 --> 00:02:03.519
 features depend on several third-party
 services (INFORM/ACAPS, ACLED,
 
-00:02:03.518 --> 00:02:08.047
+00:02:03.519 --> 00:02:08.049
 Tavily, GDELT, Anthropic), with
 fallbacks when keys are missing.
 
-00:02:09.650 --> 00:02:13.723
+00:02:09.650 --> 00:02:13.720
 Its gauges and assignment
 matrices are modeled comparisons,
 
-00:02:13.723 --> 00:02:17.050
+00:02:13.720 --> 00:02:17.044
 not field measurements
 or route recommendations.
 
-00:02:18.650 --> 00:02:22.111
+00:02:18.650 --> 00:02:22.109
 Trace one dashboard value
 back to its component
 
-00:02:22.111 --> 00:02:25.500
+00:02:22.109 --> 00:02:25.496
 model and check which
 assumptions it inherits.

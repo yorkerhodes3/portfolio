@@ -1,29 +1,29 @@
 WEBVTT
 
-00:00:08.650 --> 00:00:12.540
+00:00:08.650 --> 00:00:12.544
 What changes when the same household
 model is placed in another city?
 
-00:00:24.650 --> 00:00:27.897
+00:00:24.650 --> 00:00:27.891
 The browser model places
 synthetic households on
 
-00:00:27.897 --> 00:00:31.674
+00:00:27.891 --> 00:00:31.661
 different city networks and
 compares simulated movement.
 
-00:00:43.650 --> 00:00:47.164
+00:00:43.650 --> 00:00:47.165
 The teaching model shows
 synthetic household movement,
 
-00:00:47.164 --> 00:00:50.167
+00:00:47.165 --> 00:00:50.169
 not the tracked movements
 of actual residents.
 
 00:01:05.650 --> 00:01:08.329
 Switching the setting changes the road
 
-00:01:08.329 --> 00:01:11.282
+00:01:08.329 --> 00:01:11.283
 network that simulated
 households can use.
 
@@ -35,19 +35,19 @@ so the agent count sets resolution rather
 than population size; the tests
 assert results do not depend on it.
 
-00:01:49.650 --> 00:01:54.002
+00:01:49.650 --> 00:01:54.003
 Buildings are extruded
 columns whose heights exist
 
-00:01:54.002 --> 00:01:57.927
+00:01:54.003 --> 00:01:57.930
 only where OpenStreetMap
 records them (96% in
 
-00:01:57.927 --> 00:02:01.937
+00:01:57.930 --> 00:02:01.942
 Lower Manhattan, 0% in
 Mariupol), and the 10 m
 
-00:02:01.937 --> 00:02:06.289
+00:02:01.942 --> 00:02:06.295
 Sentinel-2 mosaic softens
 when zoomed to a street.
 
@@ -59,10 +59,10 @@ model outputs, not field
 observations or directions
 for a real evacuation.
 
-00:02:18.650 --> 00:02:22.140
+00:02:18.650 --> 00:02:22.137
 Repeat a teaching scenario
 with one assumption
 
-00:02:22.140 --> 00:02:26.001
+00:02:22.137 --> 00:02:25.995
 changed. Which results stay
 stable across settings?

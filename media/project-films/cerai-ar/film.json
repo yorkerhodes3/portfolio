@@ -1,7 +1,7 @@
 {
   "id": "cerai-ar",
-  "key": "49752238f74343d99bee6aa95872d03adf44b8cbd69106b94c6397dfe37570ce",
-  "evidence": "25e4a96d7ecaf9d9517ad4cf0d94c0e34221431d8d45cd80e1493809aeff6523",
+  "key": "d0e22f75dac0111bc932849a6a49b8dd89a020c576d7634fabb151f486b1c688",
+  "evidence": "662647c448be62e158691ab2248291e8dba151bf7224b0703cef27e7dc66c87f",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
@@ -96,10 +96,10 @@
     }
   },
   "files": {
-    "reel.mp4": "5caabdfe2bfe30bc096bbbc131e675b80a96d562cfcfee523935ccac171ba5d4",
-    "reel.vtt": "587fef693125c437531510bc644a6ed865917e5a9aa45484779582d8add58a47",
-    "epic.mp4": "474e44c8681c3cb16063d314ecf788bca541a0772c8c3e38b0d35f699e223627",
-    "epic.vtt": "b7b2b7812c81b1fa107b5137c4903c03b57ced0a637669bab6f35b3860dd5413",
-    "credits.txt": "de32b93c4341b2f09ee3e8c001eb37138fbda6432319db7b9d87737b6a5cb1d6"
+    "reel.mp4": "6918bff11a6830bc0bc045caf627fe7f86efe7d451b92fab31a75f7bc38c95ab",
+    "reel.vtt": "c9ff3a5cd2ac7958262b73dc3f1502a69ebd662aad8448df091ce503c6a4c73e",
+    "epic.mp4": "878439d9b25b70bd91b4ed895a3d54cd26202eeb11d73a6d4418f3f1e309276e",
+    "epic.vtt": "7e5cb40e0440bcd7d6535e03150ec9481239d50ca6e1718427aeabf70bc8b52b",
+    "credits.txt": "f94977ab807e802bae079157d1d3e26d5171a8f04d1eba1862a21ee2c83fcbf2"
   }
 }

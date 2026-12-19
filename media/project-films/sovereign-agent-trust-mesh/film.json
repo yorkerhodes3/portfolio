@@ -1,7 +1,7 @@
 {
   "id": "sovereign-agent-trust-mesh",
-  "key": "aca9468dce3faa95cf773e0abc47d891cc9beb9f4d6dcff049d11df64e99a740",
-  "evidence": "100f98fd1b05ba8f9da8965f30357cda6ef193b95e98b53404ade1d4dd35f632",
+  "key": "5f214723bc3bbaabd5435ff84db23b1eccb1ac9d881975ae84497a7880eb384a",
+  "evidence": "7bad4877c6582c38918962c59498032ea783e9b7c9b5fbda6cbda0210204ec83",
   "caseStudy": false,
   "claimUrl": "https://ethical-tech-colab.github.io/website/",
   "cuts": {
@@ -96,10 +96,10 @@
     }
   },
   "files": {
-    "reel.mp4": "0333dce3bd4d435f9c0ec1644e497945ddefb4cc4ce753a0d2cbb2d4649ab03e",
-    "reel.vtt": "84d7d6d2a0f131367f3af30619fc1fa73c705f9e9629f437ef5d7fbdc95ed79c",
-    "epic.mp4": "9b96ea2e78fca6888be80203f00572c4808b598cfa02830ebbf7b372573fa9ca",
-    "epic.vtt": "e30f2fb12cc99009c4723da31307486f7331f5ed900cb647cd39ccab0ed024b7",
-    "credits.txt": "98d8e6b7dcb7671cd46e86d7d92c265b1cc3e461a0fd397ab72a801a9fb67b34"
+    "reel.mp4": "cfe1565076d6f516655da109d9259052483fe1a061174cae9ec46683915929f0",
+    "reel.vtt": "b9a046a5126f42f936ef883a5eb140c219a1adb6e300364b60537ece29684df1",
+    "epic.mp4": "99fe1ed7df17c24cff1082a8f40e871ff6aa1a228d8b8f6689057065e5f86b45",
+    "epic.vtt": "f77c0a6b86aa1ee215562dbfb3afa2a823fed26015729143e0d16768c303a7ed",
+    "credits.txt": "ea1eb3543f5f933c06a9fca74e6e915183a554c4b76e21ab1ca2b1cb45958a74"
   }
 }

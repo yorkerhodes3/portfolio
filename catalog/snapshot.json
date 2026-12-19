@@ -73,7 +73,7 @@
     {
       "schemaVersion": 1,
       "id": "3d-agentic-evacuation-simulation",
-      "title": "3D Agentic Evacuation Simulation",
+      "title": "Agentic Evacuation Simulation",
       "repo": "Ethical-Tech-CoLab/3d-agentic-evacuation-simulation",
       "summary": "Browser 3-D evacuation twins of Mariupol, Lower Manhattan, the Las Vegas Strip and Miami in which a synthetic population of households chooses between real road-routed exits, for planning and teaching.",
       "kind": "decision-model",
@@ -981,7 +981,7 @@
     {
       "schemaVersion": 1,
       "id": "ai-research-question-assistant",
-      "title": "AI-Powered Assistance in Formulating Research Questions",
+      "title": "AI-Powered Research",
       "repo": "Ethical-Tech-CoLab/ai-research-question-assistant",
       "summary": "A plain-language paper, reusable prompt and journal-credibility rubric on how AI can help researchers form answerable research questions, and the guardrails that use requires.",
       "kind": "research",
@@ -1145,9 +1145,9 @@
     {
       "schemaVersion": 1,
       "id": "ariane-501-blind-spot-lab",
-      "title": "The 37-Second Blind Spot: A Million Green Tests, One Missing Assumption",
+      "title": "The 37-Second Blind Spot",
       "repo": "Ethical-Tech-CoLab/ariane-501-blind-spot-lab",
-      "summary": "A reproducible Ariane 501 study that uses seeded Monte Carlo experiments to show what must be true for testing or AI evaluations to uncover a failure, for people who design evaluations.",
+      "summary": "A million green tests, one missing assumption: a reproducible Ariane 501 study using seeded Monte Carlo experiments to show what testing or AI evaluations need to uncover a failure.",
       "kind": "research",
       "methodTags": [
         "decision-models",
@@ -1392,7 +1392,7 @@
     {
       "schemaVersion": 1,
       "id": "avatar-impact-stories",
-      "title": "Avatar Impact Stories — Many Voices",
+      "title": "Avatar Impact Stories",
       "repo": "Ethical-Tech-CoLab/Avatar-Impact-Stories",
       "summary": "An interactive kiosk wall that plays first-person survivor testimonies through AI-generated avatars, so accounts of trafficking and forced labour can be shown while survivors' identities stay protected.",
       "kind": "application",
@@ -1742,9 +1742,9 @@
     {
       "schemaVersion": 1,
       "id": "cerai-ar",
-      "title": "CERAI — Civilian Evacuation Risk Anticipation Index",
+      "title": "Civilian Evac Risk Index",
       "repo": "Ethical-Tech-CoLab/CERAI_AR",
-      "summary": "A research prototype that scores civilian risk during evacuations in armed conflict, with Monte Carlo sensitivity analysis, to support International Humanitarian Law review and humanitarian planning.",
+      "summary": "CERAI: a research prototype that scores civilian risk during evacuations in armed conflict, with Monte Carlo sensitivity analysis, to support International Humanitarian Law review and humanitarian planning.",
       "kind": "decision-model",
       "methodTags": [
         "decision-models"
@@ -2690,9 +2690,9 @@
     {
       "schemaVersion": 1,
       "id": "dpa",
-      "title": "DPA — Digital Passport for Artworks",
+      "title": "Digital Passport for Artworks",
       "repo": "Ethical-Tech-CoLab/DPA",
-      "summary": "A working monorepo that consolidates five AABC × SDA Bocconi provenance prototypes into one pipeline that scores an artwork's provenance and issues one signed passport with role-based views.",
+      "summary": "DPA: a working monorepo that consolidates five AABC × SDA Bocconi provenance prototypes into one pipeline that scores an artwork's provenance and issues one signed passport with role-based views.",
       "kind": "infrastructure",
       "methodTags": [
         "provenance",
@@ -2819,10 +2819,10 @@
     {
       "schemaVersion": 1,
       "id": "dtsf",
-      "title": "DTSF - Digital Twin Systems Framework",
+      "title": "Digital Twin Systems Factory",
       "repo": "yorkerhodes3/dtsf",
       "sourceVisibility": "private",
-      "summary": "A framework for stateful behavioral twins of APIs, helping developers test workflows and failure scenarios without depending on live services.",
+      "summary": "DTSF: a framework for stateful behavioral twins of APIs, helping developers test workflows and failure scenarios without depending on live services.",
       "kind": "infrastructure",
       "methodTags": [
         "digital-twins",
@@ -3159,9 +3159,9 @@
     {
       "schemaVersion": 1,
       "id": "ercf",
-      "title": "ERCF — Evacuation Risk and Cost Framework",
+      "title": "Evacuation Risk & Cost Model",
       "repo": "Ethical-Tech-CoLab/ercf",
-      "summary": "A decision-support tool for humanitarian planners that estimates the human and financial cost of civilian evacuation in armed conflict from a seven-dimension risk score and historical cases.",
+      "summary": "ERCF: a decision-support tool for humanitarian planners that estimates the human and financial cost of civilian evacuation in armed conflict from a seven-dimension risk score and historical cases.",
       "kind": "decision-model",
       "methodTags": [
         "decision-models",
@@ -3289,9 +3289,9 @@
     {
       "schemaVersion": 1,
       "id": "ethical-ai-field-guide",
-      "title": "The Human Choice: AI, Power & Dignity Field Guide",
+      "title": "The Human Choice",
       "repo": "yorkerhodes3/ethical-ai-field-guide",
-      "summary": "A source-grounded briefing and teaching package on AI, power and human dignity, with a static dashboard, course map, event briefs and interactive demos for classes, salons and policy discussions.",
+      "summary": "AI, Power & Dignity Field Guide: a source-grounded briefing and teaching package with a static dashboard, course map, event briefs and interactive demos for classes, salons and policy discussions.",
       "kind": "research",
       "methodTags": [
         "provenance"
@@ -3765,9 +3765,9 @@
     {
       "schemaVersion": 1,
       "id": "exodus",
-      "title": "Exodus — Civilian Evacuation Risk Platform",
+      "title": "Civilian Risk Evac Model",
       "repo": "Ethical-Tech-CoLab/Exodus",
-      "summary": "A single FastAPI web platform for civilian-evacuation planning that unifies a crisis map, the ERCF scenario cost model and the CERAI risk assessment behind one backend and interface.",
+      "summary": "Exodus: a single FastAPI web platform for civilian-evacuation planning that unifies a crisis map, the ERCF scenario cost model and the CERAI risk assessment behind one backend and interface.",
       "kind": "decision-model",
       "methodTags": [
         "decision-models",
@@ -3990,9 +3990,9 @@
     {
       "schemaVersion": 1,
       "id": "forced-labor-structural-risk-index",
-      "title": "Forced Labor Structural Risk Index (FLSRI)",
+      "title": "Forced Labor Risk Index",
       "repo": "Ethical-Tech-CoLab/forced-labor-structural-risk-index",
-      "summary": "A country-level index, scored 0–1, of the structural conditions under which forced labor becomes more likely, published as an interactive site with uncertainty bands for researchers and policymakers.",
+      "summary": "FLSRI: a country-level index, scored 0–1, of the structural conditions under which forced labor becomes more likely, published as an interactive site with uncertainty bands for researchers and policymakers.",
       "kind": "decision-model",
       "methodTags": [
         "decision-models",
@@ -4388,7 +4388,7 @@
     {
       "schemaVersion": 1,
       "id": "india-evacsimulation",
-      "title": "Evacuation Readiness & Uncertainty Simulator",
+      "title": "Evac Uncertainty Model",
       "repo": "Ethical-Tech-CoLab/India-EvacSimulation",
       "summary": "A browser-based research instrument that models how uncertain field intelligence degrades decisions about where to evacuate civilians in armed conflict, built for doctoral research on civilian protection.",
       "kind": "decision-model",
@@ -4773,7 +4773,7 @@
     {
       "schemaVersion": 1,
       "id": "mariupol-evacuation-model",
-      "title": "Humanitarian Corridors Under Siege: Mariupol 2022",
+      "title": "Mariupol Under Siege 2022",
       "repo": "Ethical-Tech-CoLab/mariupol-evacuation-model",
       "summary": "A retrospective decision-support prototype that scores daily danger and evacuation feasibility for civilians during the 2022 siege of Mariupol, anchored in international humanitarian law.",
       "kind": "decision-model",
@@ -5486,7 +5486,7 @@
     {
       "schemaVersion": 1,
       "id": "provenance-search",
-      "title": "Arts & Artifacts — Provenance Intelligence",
+      "title": "Arts & Artifacts Provenance",
       "repo": "Ethical-Tech-CoLab/provenance-search",
       "summary": "A research prototype that looks up an artwork's ownership history across free public sources and emits a provenance passport with a confidence score computed by a fixed algorithm, not by the AI.",
       "kind": "tool",
@@ -5703,7 +5703,7 @@
     {
       "schemaVersion": 1,
       "id": "race-condition-mod",
-      "title": "Race Condition — Evacuation Twin",
+      "title": "Race Condition Evac Twin",
       "repo": "yorkerhodes3/race-condition-mod",
       "aliases": [
         "Ethical-Tech-CoLab/race-condition-mod"
@@ -5939,7 +5939,7 @@
     {
       "schemaVersion": 1,
       "id": "sovereign-agent-trust-mesh",
-      "title": "Sovereign Agent Trust Mesh (SATM)",
+      "title": "Sovereign Agent Trust Mesh",
       "repo": "yorkerhodes3/sovereign-agent-trust-mesh",
       "summary": "A prototype trust fabric that lets AI agents in different organizations verify who owns an agent, what authority it holds and what it has done, by joining Google SAM with ERC-8004 and ERC-8226 registries.",
       "kind": "infrastructure",
@@ -6765,7 +6765,7 @@
     {
       "schemaVersion": 1,
       "id": "williamsburg-bridge-3d",
-      "title": "Williamsburg Bridge — source-governed digital twin",
+      "title": "Williamsburg Bridge Twin",
       "repo": "Ethical-Tech-CoLab/williamsburg-bridge-3d",
       "summary": "A browser 3D model of the Williamsburg Bridge in which every part carries its provenance, so a reader can ask of any surface how it is known and get a real answer, including 'we do not'.",
       "kind": "application",
