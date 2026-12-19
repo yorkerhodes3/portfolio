@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -5,6 +8,15 @@ export const monthLabel = ym => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slic
 export const longDate = d => { const [y, m, day] = d.split('-'); return `${MONTHS[Number(m) - 1]} ${Number(day)}, ${y}`; };
 export const PORTFOLIO_TITLE = 'Open Source & Case Study Portfolio';
 export const PORTFOLIO_SCOPE = 'Publicly visible open-source work and explicitly approved case studies with private source. Private code and unapproved proprietary work are not published.';
+
+// GitHub Pages lets browsers cache CSS and JS for ten minutes. Versioning their URLs by content keeps a
+// freshly deployed page from rendering with a stylesheet or script cached from the previous deploy.
+const versionedSources = [
+  ...['css', 'js'].flatMap(dir => readdirSync(new URL(`../site/${dir}/`, import.meta.url)).sort().map(f => new URL(`../site/${dir}/${f}`, import.meta.url))),
+  new URL('./showcase.mjs', import.meta.url), // builds assets/js/showcase.js
+];
+export const ASSET_VERSION = versionedSources.reduce((h, f) => h.update(readFileSync(f)), createHash('sha256')).digest('hex').slice(0, 10);
+export const asset = path => `${path}?v=${ASSET_VERSION}`;
 
 export function frameworkSummaries(projects, counts, vocab) {
   const methods = { ...counts.byMethod };
@@ -58,8 +70,8 @@ export function head({ title, description, canonical, image, imageAlt, prefix, e
 <link rel="icon" href="${prefix}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${prefix}assets/brand/apple-touch-icon.png">
 <meta name="theme-color" content="#120c1a">
-<link rel="stylesheet" href="${prefix}assets/css/tokens.css">
-<link rel="stylesheet" href="${prefix}assets/css/site.css">
+<link rel="stylesheet" href="${prefix}${asset('assets/css/tokens.css')}">
+<link rel="stylesheet" href="${prefix}${asset('assets/css/site.css')}">
 ${extra}`;
 }
 

@@ -2,7 +2,7 @@
 // the career record (career/career.json) and config/site.json. Output: dist/.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, frameworkSummaries, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
+import { esc, plural, longDate, head, siteHeader, siteFooter, featuredProjects, depthRoles, frameworkSummaries, asset, PORTFOLIO_TITLE, PORTFOLIO_SCOPE } from './html.mjs';
 import { compareProjects, orderProjects } from '../site/js/project-order.js';
 import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
@@ -70,8 +70,8 @@ const abs = path => new URL(path, site.siteUrl).href;
 // Record URLs come from other repositories: only http(s) links are rendered as links.
 const href = v => /^https?:\/\//i.test(String(v || '')) ? esc(v) : '#';
 const bioHtml = esc(site.bioLine).replace(/^(I make complex decisions testable)/, '<em>$1</em>');
-// Start the second headline line at the academic role when there is room; narrow screens still wrap normally.
-const headlineHtml = esc(site.headline).replace(/ · (Adjunct Professor\b)/, ' ·<br>$1');
+// Start the second headline line at the Blockchain @Microsoft role when there is room; narrow screens still wrap normally.
+const headlineHtml = esc(site.headline).replace(/ · (Co-founder Blockchain\b)/, ' ·<br>$1');
 
 function card(p) {
   const m = defaultMedia(p), img = defaultImage(p), d = demoState(p);
@@ -167,7 +167,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 </main>
 ${siteFooter(snapshot, site.colabUrl)}
 <script type="application/json" id="catalog-data">${JSON.stringify(catalogData).replace(/</g, '\\u003c')}</script>
-<script type="module" src="assets/js/catalog.js"></script>
+<script type="module" src="${asset('assets/js/catalog.js')}"></script>
 <script type="module">
 for (const a of document.querySelectorAll('[data-download]')) fetch(a.href, { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent += ' — unavailable'; });
 </script>
@@ -227,7 +227,7 @@ ${siteHeader(prefix, 'work', snapshot.cutoff)}
   </section>
 </div></main>
 ${siteFooter(snapshot, site.colabUrl, prefix)}
-<script type="module" src="${prefix}assets/js/project.js"></script>
+<script type="module" src="${prefix}${asset('assets/js/project.js')}"></script>
 </body></html>`;
 }
 

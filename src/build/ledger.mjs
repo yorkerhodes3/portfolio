@@ -1,5 +1,5 @@
 // Renders the AI ledger page (dist/ai-ledger/index.html) from catalog/ai-ledger.json.
-import { esc, head, siteHeader, siteFooter, longDate, monthLabel } from './html.mjs';
+import { esc, head, siteHeader, siteFooter, longDate, monthLabel, asset } from './html.mjs';
 
 const n = v => Math.round(Number(v) || 0).toLocaleString('en-US');
 const usd = v => `$${(Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -182,7 +182,7 @@ export function renderLedger({ site, snapshot, data, config }) {
   const tableMonths = data.months.map(m => `<tr><th scope="row">${esc(monthLabel(m.month))}</th><td>${n(m.written)}</td><td>${m.top_model ? esc(m.top_model.label) : '—'}</td><td>${n(m.landed_attributable)}</td><td>${n(m.commits)}</td></tr>`).join('');
 
   return `<!doctype html><html lang="en"><head>
-${head({ title, description, canonical, image: new URL('assets/brand/og.png', site.siteUrl).href, imageAlt: `${site.name}: AI ledger 2026`, prefix, extra: `<link rel="stylesheet" href="${prefix}assets/css/ledger.css">` })}
+${head({ title, description, canonical, image: new URL('assets/brand/og.png', site.siteUrl).href, imageAlt: `${site.name}: AI ledger 2026`, prefix, extra: `<link rel="stylesheet" href="${prefix}${asset('assets/css/ledger.css')}">` })}
 </head><body class="ledger">
 ${siteHeader(prefix, 'ledger', snapshot.cutoff)}
 <main id="main">

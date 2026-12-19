@@ -9,7 +9,7 @@ const html = readFileSync(join(root, entry), 'utf8');
 const data = html.match(/<script id="lineup" type="application\/json">([^<]+)<\/script>/);
 if (!data) throw new Error('Missing showcase lineup. Run the site build before packaging.');
 const files = new Set([entry, 'assets/fonts']);
-for (const [, asset] of html.matchAll(/(?:href|src)="\.\.\/(assets\/(?:brand|css|js)\/[a-z0-9-]+\.[a-z0-9]+)"/g)) files.add(asset);
+for (const [, asset] of html.matchAll(/(?:href|src)="\.\.\/(assets\/(?:brand|css|js)\/[a-z0-9-]+\.[a-z0-9]+)(?:\?v=[0-9a-f]+)?"/g)) files.add(asset);
 for (const item of JSON.parse(data[1])) {
   const feature = item.format === 'epic' || item.format === 'reel';
   const media = feature ? [item.credits] : item.pictures.flatMap(p => [p.still, ...(p.motion ? [p.motion] : [])]);

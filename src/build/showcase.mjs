@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { head, esc } from './html.mjs';
+import { head, esc, asset } from './html.mjs';
 import { selectLineup } from '../site/js/lineup.js';
 import { filmEvidence, projectCuts, sha256 } from '../lib/project-film.mjs';
 
@@ -87,7 +87,7 @@ export function renderShowcase({ site, projects, vocab, films, features = [], pr
   const galleries = projects.filter(p => !films.includes(p.id));
   if (filmCount) copyFileSync('media/field-notes-credits.txt', join(dist, 'media/field-notes-credits.txt'));
   return `<!doctype html><html lang="en"><head>
-${head({ title: `Event showcase · ${site.name}`, description: 'Continuous screening of project reels and approved gallery highlights.', canonical: new URL('showcase/', site.siteUrl).href, image: new URL('assets/brand/og.png', site.siteUrl).href, imageAlt: site.name, prefix: '../', extra: '<link rel="stylesheet" href="../assets/css/showcase.css">' })}
+${head({ title: `Event showcase · ${site.name}`, description: 'Continuous screening of project reels and approved gallery highlights.', canonical: new URL('showcase/', site.siteUrl).href, image: new URL('assets/brand/og.png', site.siteUrl).href, imageAlt: site.name, prefix: '../', extra: `<link rel="stylesheet" href="../${asset('assets/css/showcase.css')}">` })}
 </head><body class="showcase"><main id="main" aria-label="Portfolio event showcase">
   <section id="scene" class="screen" aria-label="Currently showing" hidden>
     <div class="screen-top"><span>Portfolio <b>/</b> Field notes</span><span id="position"></span></div>
@@ -123,7 +123,7 @@ ${head({ title: `Event showcase · ${site.name}`, description: 'Continuous scree
     <a href="./index.html">Choose program</a>
   </div><p id="screen-status" class="screen-status" role="status" aria-live="polite"></p>
 </main><script id="lineup" type="application/json">${JSON.stringify([...items, ...features, ...projectFilms]).replace(/</g, '\\u003c')}</script>
-<script defer src="../assets/js/showcase.js"></script></body></html>`;
+<script defer src="../${asset('assets/js/showcase.js')}"></script></body></html>`;
 }
 
 export function showcaseScript() {

@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from '../src/build/serve.mjs';
 import { chromePath } from '../src/build/capture.mjs';
-import { featuredProjects, depthRoles, frameworkSummaries } from '../src/build/html.mjs';
+import { featuredProjects, depthRoles, frameworkSummaries, ASSET_VERSION } from '../src/build/html.mjs';
 import { renderCv } from '../src/build/print.mjs';
 import { compareProjects, orderProjects } from '../src/site/js/project-order.js';
 import sharp from 'sharp';
@@ -100,6 +100,18 @@ test('framework summaries merge Blockchain/Ethereum as a union and hide only the
   assert.equal(counts.byMethod.blockchain, 2, 'original tag counts remain intact');
   assert.equal(counts.byDomain.collaboration, 2, 'domain tags remain available outside the summary');
   assert.ok(!('blockchain,ethereum' in frameworkSummaries([], { byMethod: {}, byDomain: {} }, vocab).methods.counts), 'no empty merged row');
+});
+
+test('built pages request content-versioned stylesheets and scripts that exist', { skip: !ready && 'run npm run build first' }, () => {
+  for (const page of ['index.html', 'p/dtsf/index.html', 'showcase/index.html', 'ai-ledger/index.html']) {
+    const html = readFileSync(resolve(ROOT, 'dist', page), 'utf8');
+    const refs = [...html.matchAll(/(?:href|src)="((?:\.\.\/)*assets\/(?:css|js)\/[^"]+)"/g)].map(m => m[1]);
+    assert.ok(refs.length >= 2, `${page} references its CSS and JS`);
+    for (const ref of refs) {
+      assert.ok(ref.endsWith(`?v=${ASSET_VERSION}`), `${page}: ${ref} carries the current asset version`);
+      assert.ok(existsSync(resolve(ROOT, 'dist', page, '..', ref.split('?')[0])), `${page}: ${ref} exists`);
+    }
+  }
 });
 
 test('withdrawn projects are absent from pages, media, downloads data and the sitemap', { skip: !ready && 'run npm run build first' }, () => {
