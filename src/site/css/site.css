@@ -25,7 +25,7 @@ h2 { font-size: clamp(38px, 5vw, 64px); }
 h3 { font-size: 28px; line-height: 1; }
 p { margin: 0 0 1em; }
 .eyebrow { display: inline-block; font: 700 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-.lede { font-size: 17px; color: var(--muted); max-width: 72ch; }
+.lede { font-size: 17px; color: var(--muted); }
 .display-em { color: var(--accent); }
 .muted { color: var(--muted); }
 .small { font-size: 12.5px; }
@@ -74,12 +74,9 @@ a.tag:hover { color: var(--fg); }
 .hero { position: relative; padding: 32px 0 48px; overflow: hidden; }
 .hero .bio-line { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(26px, 2.9vw, 34px); line-height: 1.02; letter-spacing: 0.02em; max-width: none; margin: 22px 0 18px; color: var(--fg); }
 .hero .bio-line em { font-style: normal; color: var(--accent); }
-.hero .headline { max-width: none; }
 .hero .meta { margin-top: 26px; color: var(--muted); font-size: 13px; }
 .band { padding: 64px 0; border-top: 1px solid var(--border); }
-.section-head { margin-bottom: 30px; max-width: 80ch; }
-.section-head.wide { max-width: none; }
-.section-head.wide .lede { max-width: 96ch; }
+.section-head { margin-bottom: 30px; }
 .section-head h2 { margin-bottom: 14px; }
 .panel { background: linear-gradient(180deg, var(--card), var(--surface)); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
 

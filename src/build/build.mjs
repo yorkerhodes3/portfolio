@@ -143,7 +143,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 </div></section>
 
 <section class="band" id="work" aria-labelledby="work-h"><div class="wrap">
-  <div class="section-head wide"><span class="eyebrow">The work</span><h2 id="work-h">Filter by <span class="display-em">method, domain or type</span></h2>
+  <div class="section-head"><span class="eyebrow">The work</span><h2 id="work-h">Filter by <span class="display-em">method, domain or type</span></h2>
   <p class="lede">Built and co-built projects appear first, then Advisor/Prof work. Choose any tags: projects match any selected tag within a group and every group you use.</p></div>
   <div id="filters" class="filters panel" hidden>
     <fieldset class="facet"><legend>Methods</legend><div class="chips">${chips('m', METHOD, c.byMethod)}</div></fieldset>
@@ -161,7 +161,7 @@ ${featured.length ? `<section class="featured" aria-labelledby="featured-h"><div
 </div></section>
 
 <section class="band" id="downloads" aria-labelledby="downloads-h"><div class="wrap">
-  <div class="section-head wide"><span class="eyebrow">Take it with you</span><h2 id="downloads-h">Downloads</h2><p class="lede">PDFs for offline reading. Text is selectable, and pictures are embedded.</p></div>
+  <div class="section-head"><span class="eyebrow">Take it with you</span><h2 id="downloads-h">Downloads</h2><p class="lede">PDFs for offline reading. Text is selectable, and pictures are embedded.</p></div>
   <div class="downloads">${DOWNLOADS.map(d => `<article class="panel download"><h3>${esc(d.title)}${d.variant ? ` <span class="variant">– ${esc(d.variant)}</span>` : ''}</h3>${d.text ? `<p>${esc(d.text)}</p>` : ''}${d.available ? `<a class="btn primary" href="downloads/${d.file}" data-download download>${esc(d.button || `Download ${d.title}`)}</a><span class="edition">Edition ${esc(longDate(d.edition))}</span>` : `<p class="edition"><strong>Unavailable:</strong> this document has not been published yet.</p>`}</article>`).join('')}</div>
 </div></section>
 </main>

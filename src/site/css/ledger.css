@@ -4,7 +4,7 @@
   --v-mai: #2dd4bf; --v-mistral: #fb923c; --v-unrecorded: #8f82aa; --v-none: #4a3d5e; --v-other: #94a3b8;
 }
 
-.ledger-hero h1 { font-size: clamp(44px, 7.5vw, 104px); max-width: 16ch; margin: 6px 0 22px; }
+.ledger-hero h1 { font-size: clamp(44px, 7.5vw, 104px); margin: 6px 0 22px; }
 .ledger-hero .lede { font-size: 16.5px; }
 .ledger-hero .lede strong { color: var(--fg); }
 .ledger-hero .note a { margin-left: 4px; }
