@@ -6,7 +6,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `In review` |
+| Status | `Approved` (owner, 2026-12-20: “Approve”) |
 | Spec version | v0.4 (approved with changes, 2026-12-20) |
 | Kit version | **v0.4** (first release `0.4.0`) |
 | Author | Yorke E. Rhodes III (drafting assistance: GitHub Copilot) |
@@ -178,16 +178,16 @@ Never cut: verdict equality, the title and acronym rules, the skill in three fol
 
 ## Reviewer sign-off
 
-- [ ] Every milestone ends in something demonstrable
-- [ ] Every `Must` story from the spec appears in at least one milestone
-- [ ] Technical decisions include reasons, not just choices
-- [ ] Dependencies and blockers are identified with dates
-- [ ] Risks have mitigations that are actually actionable
-- [ ] The schedule is plausible for the stated hours per week
-- [ ] The "run out of time" cut list exists
+- [x] Every milestone ends in something demonstrable
+- [x] Every `Must` story from the spec appears in at least one milestone
+- [x] Technical decisions include reasons, not just choices
+- [x] Dependencies and blockers are identified with dates
+- [x] Risks have mitigations that are actually actionable
+- [x] The schedule is plausible for the stated hours per week
+- [x] The "run out of time" cut list exists
 
-**Verdict:** `Approved` / `Approved with changes` / `Needs rework`
+**Verdict:** `Approved`
 
 **Reviewer notes:**
 
->
+> Approved 2026-12-20 by Yorke E. Rhodes III. Work starts with K-004.
