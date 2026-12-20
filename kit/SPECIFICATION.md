@@ -7,7 +7,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `In review` |
+| Status | `Approved with changes` (owner, 2026-12-20: “Approve the PR from here if possible.”) |
 | Concept doc | [CONCEPT-IDEA.md](./CONCEPT-IDEA.md) (approved 2026-12-20) |
 | Author | Yorke E. Rhodes III (drafting assistance: GitHub Copilot) |
 | Reviewer(s) | Yorke E. Rhodes III |
@@ -43,7 +43,7 @@ Portfolio Kit lets each project write and check its own `portfolio.json` and `.p
 | Role | Can do | Cannot do |
 | --- | --- | --- |
 | Visitor | Read the published contract and skill at the portfolio's `/kit/` URLs | Change anything |
-| Project agent (Copilot or Claude in a project repository) | Create and update `portfolio.json`, `.portfolio/` pictures and the skill copy; run the check; open a pull request in that project | Publish; change ordering, films, dispositions or the vocabulary; merge |
+| Project agent (GitHub Copilot, Claude Code or OpenAI Codex in a project repository) | Create and update `portfolio.json`, `.portfolio/` pictures and the skill copy; run the check; open a pull request in that project | Publish; change ordering, films, dispositions or the vocabulary; merge |
 | Project maintainer (Yorke, a student team or a collaborator) | Review and merge record pull requests in their repository | Publish to the portfolio; approve their own claims of Yorke's role |
 | Portfolio owner (Yorke) | Release kit versions; change the vocabulary; approve the refresh pull request; open correction pull requests and temporary overrides; resolve role flags | — |
 
@@ -71,7 +71,7 @@ Portfolio Kit lets each project write and check its own `portfolio.json` and `.p
 | --- | --- | --- | --- |
 | FR-01 | The portfolio build shall publish the kit contract at `<site>/kit/`: `kit.json` (manifest), `portfolio.schema.json`, `tags.json`, `projects.json`, `title-metrics.json`, the skill and the check command. The schema shall also be served at its declared `$id` URL. | US-03, US-09 | After a build, every manifest URL resolves and is byte-identical to its source in this repository; `https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json` resolves. |
 | FR-02 | The skill shall tell an agent **when** to act: when the plan is approved, at each milestone, before a release, on a rename, and when a demo or evidence level changes. It shall tell the agent **how**: field rules from DRAFTING.md, claim and credit rules from STYLE-GUIDE.md, picture rules, presentation rules, and the evidence ladder. It shall also state what the project may **not** decide (ordering, films, publication). | US-01 | Every DRAFTING.md field rule and every row of the concept's appendix maps to a section of the skill. In a fresh agent session on a pilot repository, the agent produces a passing record using only the skill and the check. |
-| FR-03 | `portfolio-kit skill` shall install or update `.github/skills/portfolio-record/SKILL.md`, with a header carrying the kit version and source URL. | US-09 | Installing writes the published version; editing the copy then running `check` warns and names the published version; rerunning `skill` restores it. |
+| FR-03 | `portfolio-kit skill` shall install or update one skill, `portfolio-record`, in the folder each agent reads: `.github/skills/` (GitHub Copilot), `.claude/skills/` (Claude Code) and `.agents/skills/` (OpenAI Codex). All three copies are byte-identical [Agent Skills](https://agentskills.io/specification) `SKILL.md` files with a header carrying the kit version and source URL. | US-09 | Installing writes all three copies of the published version. Editing or deleting any copy, then running `check`, warns and names the copy and the published version. Rerunning `skill` restores all three. |
 | FR-04 | `portfolio-kit init` shall create `portfolio.json` from repository facts: `id` from the repository name, `repo`, the title from the README's first heading (else the repository name), `contribution.date` from the latest human commit, credits from Git authors other than Yorke's identities, `links.source`, and `evidence.level: design`. Narrative and pictures are left as marked placeholders. It shall never overwrite an existing record. | US-02 | In a repository without a record, `init` creates one, and `check` then fails only on the placeholders. A second `init` refuses and changes nothing. |
 | FR-05 | `portfolio-kit check` shall validate the record against the published schema and vocabulary, and apply the same additional rules as the portfolio's validator (distinct images, default among them, cutoff date, private-source rules). | US-03 | A test in this repository runs both the check and the refresh validator over all 56 published records and a fixture set of invalid records; their verdicts and messages agree on every one. |
 | FR-06 | The check shall verify pictures: each `src` exists (repository-relative path) or is an `https` URL; the three images are distinct by content; formats are WebP, PNG, JPEG or GIF; and the long side is at most 1,600 px (a warning above 250 KB). | US-03 | Fixtures with a missing file, a duplicate picture, an unsupported format or an oversized picture each produce the matching error or warning. |
@@ -81,7 +81,7 @@ Portfolio Kit lets each project write and check its own `portfolio.json` and `.p
 | FR-10 | The check shall print a readable report, or JSON with `--json`, and exit `0` (pass, warnings allowed), `1` (errors) or `2` (could not check). Without network, it uses the last cached contract no older than 7 days and says so; otherwise it exits `2` and never reports a pass. | US-03 | Each exit code is demonstrated. Disconnecting the network uses the cache with a notice; an empty cache exits `2`. |
 | FR-11 | A reusable workflow in this repository shall let a project run the check on pull requests touching `portfolio.json`, `.portfolio/` or the skill copy, by adding one workflow file of at most 12 lines. It needs no secrets, has read-only permissions, and writes the report to the job summary. | US-04 | On a pilot, a pull request with a wrapping title fails with the report in the summary; the fix passes. A fork pull request also runs. |
 | FR-12 | The refresh report shall show, per project: record source (`upstream`, `draft` or `override`), check verdict, skill copy (`current`, `outdated` or `missing`), and whether a draft here has been superseded by the project's record. | US-06, US-09 | After the pilots merge, each shows `upstream`, `pass` and `current`, and its old draft is listed as superseded. |
-| FR-13 | The refresh shall recompute Yorke's role from commit history (the existing rule in [roles.mjs](../src/refresh/roles.mjs)) and, when it disagrees with the record, publish the record as written and flag it for owner review with the commit counts. | US-07 | A fixture whose record says `built` while commit history yields `advisor-prof` is published as `built` and appears under “Role to review” with both values and the counts. |
+| FR-13 | The refresh shall recompute Yorke's role from commit history (the existing rule in [roles.mjs](../src/refresh/roles.mjs), with agent commits in yorkerhodes3 repositories counted as his; see §8) and, when it disagrees with the record, publish the record as written and flag it for owner review with the commit counts. | US-07 | A fixture whose record says `built` while commit history yields `advisor-prof` is published as `built` and appears under “Role to review” with both values and the counts. |
 | FR-14 | `portfolio-kit correct <id>` (run in this repository by the owner) shall open or update a pull request in the project with the corrected record. While that pull request is open, a matching entry in `catalog/overrides.json` replaces only the listed fields. Once it is merged the override is dropped; if it is closed unmerged the override stops applying and is flagged. | US-08 | The override shows on the site while the PR is open; after the merge the refresh shows source `upstream` with the fix and no override. After a close-without-merge, the report flags the expired override and the project's own text is published. |
 | FR-15 | Favicons and share images shall be generated in this repository from the project's published record and proposed to the project in its own pull request, using the existing site-layout rules. | US-12 | A pilot without a share image receives a PR adding it and the `<head>` tags; one that already has assets receives none. |
 | FR-16 | The project startup guide shall gain a short, optional “portfolio-ready” step after plan approval that links to the kit. | US-11 | A merged pull request in Ethical-Tech-CoLab/project-startup-guide; the step is marked optional and points to the published skill. |
@@ -108,7 +108,7 @@ The kit has no app screens; its interfaces are a command, a workflow, a skill an
 
 ### 6.3 Skill (`portfolio-record`)
 
-- **Purpose:** the rules an agent follows, readable by people too.
+- **Purpose:** the rules an agent follows, readable by people too. One skill, written to the three folders GitHub Copilot, Claude Code and OpenAI Codex read.
 - **Key elements:** when to act; field rules; picture rules; presentation rules; credits and roles; the evidence ladder; what the project may not decide; the commands; a worked example.
 - **Outdated state:** the check warns and names the published version.
 
@@ -123,11 +123,11 @@ The kit has no app screens; its interfaces are a command, a workflow, a skill an
 
 Unchanged: [schema v1](../catalog/schema/portfolio.schema.json), with the vocabulary in [tags.json](../catalog/tags.json). The optional `$schema` property may point to the published schema URL.
 
-### Entity: skill copy (`.github/skills/portfolio-record/SKILL.md`)
+### Entity: skill copy (`SKILL.md` in `.github/skills/portfolio-record/`, `.claude/skills/portfolio-record/` and `.agents/skills/portfolio-record/`)
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| name | string | yes | `portfolio-record` |
+| name | string | yes | `portfolio-record`; matches the folder name, as the Agent Skills standard requires |
 | description | string | yes | When an agent should load it |
 | kitVersion | string | yes | For example `0.4.0`; compared with `kit.json` |
 | source | URL | yes | The published skill URL |
@@ -177,11 +177,11 @@ Glyph advance widths of the card title font (Bebas Neue, uppercase, with the sit
 ## 8. Business rules and edge cases
 
 - **Reference layout for card fit:** a 1280 px wide window, three cards per row, card title width 334 px, Bebas Neue 30 px, uppercase, with the site's letter spacing. A title fits when its measured width is at most 334 px. Narrower windows may wrap; that is responsive behaviour, not an error.
-- **Presentation rules apply to projects, not to the refresh:** FR-07 failures block a project's pull request, but the refresh lists them as warnings and does not unpublish anything. Some current drafts would fail today (for example, “Evacuation Inform Index (EII)”).
+- **Presentation rules apply to projects, not to the refresh:** FR-07 failures block a project's pull request, but the refresh lists them as warnings and does not unpublish anything.
 - **Acronym rule:** a token of two or more consecutive capital letters in the title must also appear in the summary. Acronyms elsewhere are not checked in v0.4.
 - **Both a project record and a draft here:** the project's record wins (today's refresh behaviour); the draft is reported as superseded.
 - **Override and a later project change:** the override applies only to its listed fields while its pull request is open; all other fields come from the project.
-- **Role recomputation excludes agent and bot commits** (today's rule). In Yorke's own repositories, work done by agents under his direction could therefore be under-counted. The disagreement flag shows the counts so the owner can judge, and nothing is changed automatically.
+- **Agent commits and role:** in repositories owned by yorkerhodes3, commits authored by AI agents count toward Yorke's role, because the agents work under his direction. Elsewhere, agent and bot commits stay excluded (today's rule). The disagreement flag shows the counts so the owner can judge; nothing is changed automatically.
 - **Unknown tag:** the check fails and says the vocabulary is owner-controlled; adding a tag is a pull request to this repository.
 - **Repository outside the scanned owners**, or created before the 2026 cutoff with no 2026 work: the check passes the record but warns that the portfolio will not list it.
 - **Renamed or transferred repository:** `id` never changes; `repo` must match the new location or list the old one in `aliases`, as today.
@@ -233,32 +233,32 @@ Glyph advance widths of the card title font (Bebas Neue, uppercase, with the sit
 | Q5 CoLab access | Yorke will authorize the agent for Ethical-Tech-CoLab; Yorke or the student team merges |
 | Q6 Assets | *Proposed:* generated in this repository and proposed to projects (FR-15), keeping projects light |
 | Q7 Card fit | *Proposed:* measured with the title font's real metrics at the reference layout (§8) |
+| OQ-03 Agents | One skill for GitHub Copilot, Claude Code and OpenAI Codex, copied to each one's folder (FR-03) |
+| OQ-04 Agent commits | In yorkerhodes3 repositories, agent commits count toward Yorke's role (§8) |
 | Pilots | agentic-ontology, neocloud-supply-os, sovereign-agent-trust-mesh |
 
 ## 13. Open questions carried forward
 
 | ID | Question | Owner | Needed by |
 | --- | --- | --- | --- |
-| OQ-01 | Is the 1280 px, three-card layout the right reference for “one line”, or should a narrower window also hold? | Yorke | PLAN |
-| OQ-02 | Do projects call the workflow at `@main` (always current) or a moving `kit-v0` tag (stable until a release)? | Yorke | PLAN |
-| OQ-03 | Should a skill copy also be written for Claude Code (`.claude/skills/`) alongside `.github/skills/`? | Yorke | PLAN |
-| OQ-04 | When should agent commits in Yorke's own repositories count toward his role? | Yorke | Before CoLab rollout |
-| OQ-05 | Should the other nine stale November pull requests be closed now, or left until their projects adopt the kit? | Yorke | After the pilots |
+| OQ-01 | Is the 1280 px, three-card layout the right reference for “one line”, or should a narrower window also hold? Two measured options are under review. | Yorke | PLAN |
+| OQ-02 | Do projects call the workflow at `@main` (always current) or a moving `kit-v0` tag (stable until a release)? Impact explained for review. | Yorke | PLAN |
+| OQ-05 | What happens to the other nine stale November pull requests? To be decided together, one by one. | Yorke | PLAN |
 
 ---
 
 ## Reviewer sign-off
 
-- [ ] Every `Must` story has at least one functional requirement
-- [ ] Every functional requirement has testable acceptance criteria
-- [ ] The data model covers everything the interfaces display
-- [ ] Empty states, error states, and edge cases are specified
-- [ ] Non-functional requirements are realistic for the time and budget available
-- [ ] Nothing here contradicts the approved `CONCEPT-IDEA.md`
-- [ ] Scope still fits the stated constraints; if not, say what gets cut
+- [x] Every `Must` story has at least one functional requirement
+- [x] Every functional requirement has testable acceptance criteria
+- [x] The data model covers everything the interfaces display
+- [x] Empty states, error states, and edge cases are specified
+- [x] Non-functional requirements are realistic for the time and budget available
+- [x] Nothing here contradicts the approved `CONCEPT-IDEA.md`
+- [x] Scope still fits the stated constraints; if not, say what gets cut
 
-**Verdict:** `Approved` / `Approved with changes` / `Needs rework`
+**Verdict:** `Approved with changes`
 
 **Reviewer notes:**
 
->
+> Approved 2026-12-20 by Yorke E. Rhodes III, with these changes: one skill for GitHub Copilot, Claude Code and OpenAI Codex (FR-03); agent commits in his own repositories count toward his role (§8). OQ-01, OQ-02 and OQ-05 are decided in the plan review.
