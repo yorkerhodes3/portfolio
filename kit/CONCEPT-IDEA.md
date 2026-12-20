@@ -6,7 +6,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `In review` |
+| Status | `Approved` (owner, 2026-12-20: “Approve the markdown as is; I've reviewed it carefully.”) |
 | Version | **v0.4** |
 | Author | Yorke E. Rhodes III (drafting assistance: GitHub Copilot) |
 | Reviewer(s) | Yorke E. Rhodes III |
@@ -134,15 +134,15 @@ Targets are proposals for the reviewer to confirm.
 
 Reviewer: fill this in. Do **not** proceed to specification until the boxes are checked.
 
-- [ ] The problem is real and clearly stated, independent of the solution
-- [ ] The audience is specific (not "everyone")
-- [ ] Success criteria are measurable
-- [ ] Out-of-scope list is honest and meaningfully limits v1
-- [ ] Risky assumptions are identified
-- [ ] Open questions are captured, not hidden
+- [x] The problem is real and clearly stated, independent of the solution
+- [x] The audience is specific (not "everyone")
+- [x] Success criteria are measurable
+- [x] Out-of-scope list is honest and meaningfully limits v1
+- [x] Risky assumptions are identified
+- [x] Open questions are captured, not hidden
 
-**Verdict:** `Approved` / `Approved with changes` / `Needs rework`
+**Verdict:** `Approved`
 
 **Reviewer notes:**
 
->
+> Approved as written, 2026-12-20, by Yorke E. Rhodes III. Open questions Q1–Q7 are resolved in `SPECIFICATION.md`.
