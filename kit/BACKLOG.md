@@ -6,7 +6,7 @@
 | Field | Value |
 | --- | --- |
 | Last groomed | 2026-12-24 |
-| Current milestone | M3 (in review) → M4 |
+| Current milestone | M4 |
 | Kit version | **v0.4** (next release `0.4.0`) |
 
 ---
@@ -20,32 +20,27 @@
 
 ---
 
-## 🔥 Now: M3 an agent can do it alone (in review)
+## 🔥 Now: M4 first pilot pull request
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-027 | Owner-accepted acronyms (AI, OS, GBV, VANGO) in `config/kit.json`, published in the manifest and accepted by the acronym rule. | FR-07, Q-04 | S | review | All 56 published titles pass presentation; other acronyms, such as EII, still need a definition. |
-| K-030 | Write `SKILL.md`: triggers, field, picture and presentation rules, credits, evidence ladder, what projects may not decide, commands, worked example. | FR-02 | M | review | Valid Agent Skills file (name matches its folder, description ≤ 1,024 characters, under 500 lines and about 5,000 tokens). Tests keep its fields, vocabulary, accepted acronyms, hype words and version in step with the kit. |
-| K-031 | `skill` command: three byte-identical copies plus a freshness warning in `check`. | FR-03 | M | review | `check` names each missing or edited copy and the published version; rerunning `skill` restores them. |
-| K-032 | `init` command. | FR-04 | M | review | Drafts a record whose only `check` errors are its `TODO`s; a second `init` refuses and changes nothing. It also refuses a repository the portfolio already shows (by `repo` or `aliases`), because published projects adopt through K-041. |
-| K-033 | Fresh-agent dry runs: Copilot CLI (agent), Claude Code and Codex (Yorke). | FR-02, R-03 | M | review | Copilot: a fresh agent with only the skill took a clone of the unpublished `concert-crowd-sim` from `init` to PASS with 0 warnings, with every claim sourced and three real captures. Its 16 critique points were fixed in the skill. The pilots are already published, so `init` refuses them and their dry run is the M4 adoption. Claude Code and Codex: Q-05. |
-| K-034 | The site serves the skill in the contract and the command at `/kit/v0/portfolio-kit.mjs`, with its SHA-256 in `kit.json`. | FR-01, D-05 | S | review | Byte-identical to this tree's files. Until the `kit-v0` tag exists (K-040), `/kit/v0/` is published from `main`. |
+| K-040 | Reusable workflow plus the 12-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` is then built from the tag. | FR-11, D-05 | M | todo | A caller in a project runs `check` on its pull requests; moving the tag changes what `/kit/v0/` serves. |
+| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | todo | Films of an adopting project are re-rendered then (Q-03), and its evidence level is reviewed against the Q-06 line. |
+| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | todo | Green check; a deliberately wrapping title turns it red. |
+| K-036 | Fresh-agent dry runs in Claude Code and Codex. | FR-02, R-03 | S | todo (Yorke, Q-05) | Each harness picks up the skill and reaches a passing `check`. |
 
-## ⏭️ Next: M4 first pilot pull request
+## ⏭️ Next: M5 the refresh knows the kit
 
 | ID | Task | Ref | Size | Notes |
 | --- | --- | --- | --- | --- |
-| K-040 | Reusable workflow plus the 12-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` is then built from the tag. | FR-11, D-05 | M | |
-| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | Films of an adopting project are re-rendered then (Q-03) |
-| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | |
+| K-050 | Refresh report table: source, verdict, skill copy, superseded drafts. | FR-12 | M |  |
+| K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by commit SHA. | FR-13, D-11 | M |  |
+| K-052 | `overrides.json` and `correct.mjs`. | FR-14, D-12 | M |  |
 
 ## 🧊 Later: later milestones and out of scope for now
 
 | ID | Task | Ref | Why not now |
 | --- | --- | --- | --- |
-| K-050 | Refresh report table: source, verdict, skill copy, superseded drafts. | FR-12, M5 | M5 |
-| K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by commit SHA. | FR-13, D-11, M5 | M5 |
-| K-052 | `overrides.json` and `correct.mjs`. | FR-14, D-12, M5 | M5 |
 | K-060 | Pilots 2 and 3: neocloud-supply-os (close #2), agentic-ontology (close #6). | M6 | M6 |
 | K-061 | Complete `kit/README.md` (adoption in 10 steps or fewer); release `0.4.0`. | DoD, M6 | M6 |
 | K-070 | Roll out to the remaining yorkerhodes3 projects (at least 12 published from their own records). | Concept §5, M7 | M7 |
@@ -84,6 +79,13 @@
 | K-024 | `projects.json` carries the film inputs of filmed projects and the curated placements | FR-08, FR-09, D-08 | 2026-12-24 | #10 |
 | K-025 | Film-staleness warning naming the changed inputs | FR-08 | 2026-12-24 | #10 |
 | K-026 | Filters, default-order position, and a warning when `contribution.date` is older than the latest commit by a person | FR-09 | 2026-12-24 | #10 |
+| K-027 | Owner-accepted acronyms (AI, OS, GBV, VANGO) in `config/kit.json`, published in the manifest and accepted by the acronym rule | FR-07, Q-04 | 2026-12-24 | #11 |
+| K-030 | Write `SKILL.md`: triggers, field, picture and presentation rules, credits, evidence ladder, what projects may not decide, commands, worked example | FR-02 | 2026-12-24 | #11 |
+| K-031 | `skill` command: three byte-identical copies plus a freshness warning in `check` | FR-03 | 2026-12-24 | #11 |
+| K-032 | `init` command | FR-04 | 2026-12-24 | #11 |
+| K-033 | Fresh-agent dry run with Copilot: `concert-crowd-sim` from `init` to PASS using only the skill; its critique folded into the skill | FR-02, R-03 | 2026-12-24 | #11 |
+| K-034 | The site serves the skill in the contract and the command at `/kit/v0/portfolio-kit.mjs`, with its SHA-256 in `kit.json` | FR-01, D-05 | 2026-12-24 | #11 |
+| K-035 | M3 verified on the live site: `kit.json` lists the accepted acronyms, the skill and the command, and both served files match their digests | M3 | 2026-12-24 | #11 |
 
 ---
 
@@ -102,7 +104,7 @@
 | Q-03 | A project's reel and epic are withheld whenever any film input changes, and `contribution.date` is one of them, although no film shows the date. So the update the check recommends (K-026) holds back the film until it is re-rendered, with no visible difference. Should the date stop counting as a film input? That would mean re-binding the 52 existing films once. | 2026-12-24 | 2026-12-24: do not re-bind them at once. The date stays a film input, and each project's films are re-rendered when it adopts the kit (K-041). |
 | Q-04 | Four published titles fail the new acronym rule: Ethical AI Proxy (AI), GBV Patterns, Neocloud Supply OS and VANGO. The refresh will only report them (M5). Neocloud is a pilot: at adoption its summary will need "OS", for example "operating system (OS)". Fix the other three now, or at adoption? | 2026-12-24 | 2026-12-24: all four are accepted exceptions (K-027), so no summary changes. |
 | Q-05 | Please open a clone of a project without a record, for example `concert-crowd-sim`, in Claude Code and in Codex after installing the skill (`node portfolio-kit.mjs skill`), and ask: "Add this project to my portfolio." Does each pick up the skill and reach a passing `check` (K-033)? | 2026-12-24 | |
-| Q-06 | The dry run showed that "the README reports tests" made any project with unit tests look like an `evaluated-result`. The skill now says that passing unit tests or CI alone are `working-demo`, and that `evaluated-result` needs an evaluation of the project's claims with outcomes. Is that the line you want? | 2026-12-24 | |
+| Q-06 | The dry run showed that "the README reports tests" made any project with unit tests look like an `evaluated-result`. The skill now says that passing unit tests or CI alone are `working-demo`, and that `evaluated-result` needs an evaluation of the project's claims with outcomes. Is that the line you want? | 2026-12-24 | 2026-12-24: yes, as long as it is documented. It is in the skill and in [DRAFTING.md](../docs/DRAFTING.md). Published records keep their level until their project adopts the kit (K-041). |
 
 ---
 
