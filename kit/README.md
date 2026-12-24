@@ -8,7 +8,7 @@ Read the [concept](./CONCEPT-IDEA.md) and the [specification](./SPECIFICATION.md
 
 ## The published contract
 
-The portfolio site publishes the rules a project's record must meet. They are always current with this repository's `main` branch.
+The portfolio site publishes the rules a project's record must meet. The data is always current with this repository's `main` branch; the command and the skill are the released ones (see [Releases](#releases)).
 
 | File | URL | What it is |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ The portfolio site publishes the rules a project's record must meet. They are al
 | Record schema | <https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json> | JSON Schema for `portfolio.json` (also at `/kit/portfolio.schema.json`) |
 | Vocabulary | <https://yorkerhodes3.github.io/portfolio/kit/tags.json> | The only valid method and domain tags, kinds, roles and evidence levels |
 | Published projects | <https://yorkerhodes3.github.io/portfolio/kit/projects.json> | Public facts about each published project, in the site's default order |
-| Skill | <https://yorkerhodes3.github.io/portfolio/kit/portfolio-record-skill.md> | The `portfolio-record` agent skill that `skill` installs |
-| Command | <https://yorkerhodes3.github.io/portfolio/kit/v0/portfolio-kit.mjs> | The command below. Until the `kit-v0` release tag exists (M4), it is published from `main`. |
+| Skill | <https://yorkerhodes3.github.io/portfolio/kit/portfolio-record-skill.md> | The released `portfolio-record` agent skill that `skill` installs |
+| Command | <https://yorkerhodes3.github.io/portfolio/kit/v0/portfolio-kit.mjs> | The released command below; `kit.json` names its tag and commit |
 
 ## The command
 
@@ -58,10 +58,31 @@ The contract is cached in `%LOCALAPPDATA%\portfolio-kit\cache` on Windows or `~/
 - **Acronyms are defined:** an all-capital word of two or more letters in the title, such as "EII", must also appear in the summary. The owner's accepted acronyms (AI, OS, GBV and VANGO, from [config/kit.json](../config/kit.json)) are exempt.
 - **No hype words** in the summary: revolutionary, cutting-edge, powerful, seamless.
 
+The latest commit by a person is the latest one that changes the project itself: merges, commits that only change the record, its pictures, the skill or the check workflow, and commits with a `Portfolio-Kit: metadata` trailer don't count, so keeping the record current never moves a project up the portfolio.
+
 When the record passes the portfolio's validation, the report adds an **In the portfolio** section: the card title's width, the filters it appears under, its place in the default order, and whether its published reel and epic would be withheld by this change (and which film inputs changed). It warns when `contribution.date` is older than the latest commit by a person, ignoring bots and AI agents.
 
-### For the portfolio owner
+## Checking pull requests
+
+A project adds [templates/portfolio.yml](./templates/portfolio.yml) as `.github/workflows/portfolio.yml` (11 lines). On every pull request that touches `portfolio.json`, `.portfolio/`, a skill copy or the workflow itself, it calls [the reusable workflow](../.github/workflows/portfolio-record.yml) at the `kit-v0` tag, which runs the released `check`. Errors and warnings appear as annotations on the pull request and the full report in the job summary; exit `1` or `2` fails the run. It needs no secrets and only reads the repository.
+
+## For the portfolio owner
+
+### Adopting the kit in a published project
+
+`node kit/owner/adopt.mjs <id>` clones the project and prepares one branch, `portfolio-kit/adopt`, with two commits marked `Portfolio-Kit: metadata`:
+
+1. the portfolio's current record for the project, with its pictures renamed to `.portfolio/<picture id>.<ext>` (nothing else in the record changes, so a published film stays current), the three skill copies and the check workflow;
+2. where the project's site lacks them, a favicon and a share image with their `<head>` tags, placed by the [upstream layout rules](../src/refresh/upstream-prs.mjs).
+
+The released kit then checks the branch. With `--open`, and only if it passes, the command pushes the branch, opens the pull request with the report, and closes the project's stale `portfolio/metadata` pull request. `--contract dist/kit` checks against a local build; `--no-assets` skips the site assets; `--force` replaces an open adoption branch.
+
+### Releases
+
+Projects run the command, skill and workflow at the moving `kit-v0` tag (PLAN D-05), so merging to `main` changes nothing for them until a release. After main's build-and-deploy run has passed, `node kit/owner/release.mjs` shows what would change for projects, and `--push` moves the tag and starts a deploy so `/kit/v0/` and the published skill follow it. Approve that run if GitHub holds it. Each released major keeps its own `/kit/v<major>/` command, so a breaking `kit-v1` never removes what `kit-v0` projects download; the published skill is the newest release's.
+
+### Font metrics and accepted acronyms
 
 After the self-hosted Bebas Neue font or the card title style changes, run `node kit/owner/title-metrics.mjs` to remeasure `kit/title-metrics.json`; a test fails until it matches.
 
-The accepted acronyms live in [config/kit.json](../config/kit.json); keep the skill's list in step (a test checks it). Adopting the kit in a project will be described here in 10 steps or fewer by the v0.4.0 release (M6).
+The accepted acronyms live in [config/kit.json](../config/kit.json); keep the skill's list in step (a test checks it). A ten-step adoption guide for projects without a published record arrives with the v0.4.0 release (M6).

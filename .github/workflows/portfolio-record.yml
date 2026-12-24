@@ -1,0 +1,40 @@
+# Portfolio Kit: checks a project's portfolio.json and .portfolio/ pictures exactly as the portfolio will
+# (kit/SPECIFICATION.md FR-11). Projects call it at the moving kit-v0 tag from kit/templates/portfolio.yml
+# (PLAN D-05), so it runs the kit from the same commit as this file. No secrets; read-only.
+name: Portfolio record
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Portfolio record
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+        with:
+          # Full history without file contents, for the latest-work date; pictures are checked out as usual.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Check out Portfolio Kit at this workflow's commit
+        uses: actions/checkout@v4
+        with:
+          # The job context names this file's repository and commit; the fallbacks are the same release.
+          repository: ${{ job.workflow_repository || 'yorkerhodes3/portfolio' }}
+          ref: ${{ job.workflow_sha || 'kit-v0' }}
+          path: .portfolio-kit
+          sparse-checkout: kit/portfolio-kit.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check portfolio.json
+        # Exit 1: errors to fix. Exit 2: the published contract was unavailable, which never passes.
+        run: node .portfolio-kit/kit/portfolio-kit.mjs check

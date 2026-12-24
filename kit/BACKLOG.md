@@ -24,9 +24,11 @@
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-040 | Reusable workflow plus the 12-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` is then built from the tag. | FR-11, D-05 | M | todo | A caller in a project runs `check` on its pull requests; moving the tag changes what `/kit/v0/` serves. |
-| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | todo | Films of an adopting project are re-rendered then (Q-03), and its evidence level is reviewed against the Q-06 line. |
-| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | todo | Green check; a deliberately wrapping title turns it red. |
+| K-040 | Reusable workflow plus the 11-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` and the published skill are then built from the tag. | FR-11, D-05 | M | review | The workflow checks out the kit at its own commit (`job.workflow_sha`), is read-only and uses no secrets; `release.mjs` refuses until main's build-and-deploy run passed. Tests cover the template, the workflow shape and the tag as the source. |
+| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | review | Dry run on sovereign-agent-trust-mesh: PASS, 1 warning (a 716 KB picture), film unchanged, share preview wired into `site/index.html`. Films are re-rendered only if an adoption changes a film input (Q-03); the evidence level is reviewed in the PR (Q-06). |
+| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | todo | After this milestone merges and `kit-v0` is released: green check; a deliberately wrapping title turns it red. |
+| K-043 | The latest-work date ignores merges, record-only commits and commits marked `Portfolio-Kit: metadata`, so an adoption or a share image does not count as new work. | FR-09, Q-03 | S | review | Without it, every adoption would warn that the record's date is stale, and updating it would move the project up the portfolio and withhold its film. |
+| K-044 | In GitHub Actions, `check` annotates `portfolio.json` with each error and warning and writes the report to the job summary. | FR-11 | S | review | `--json` output is unchanged. |
 | K-036 | Fresh-agent dry runs in Claude Code and Codex. | FR-02, R-03 | S | todo (Yorke, Q-05) | Each harness picks up the skill and reaches a passing `check`. |
 
 ## ⏭️ Next: M5 the refresh knows the kit
