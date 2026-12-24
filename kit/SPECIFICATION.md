@@ -184,7 +184,7 @@ Glyph advance widths of the card title font (Bebas Neue, uppercase, with the sit
 - **Agent commits and role:** in repositories owned by yorkerhodes3, commits authored by AI agents count toward Yorke's role, because the agents work under his direction. Elsewhere, agent and bot commits stay excluded (today's rule). The disagreement flag shows the counts so the owner can judge; nothing is changed automatically.
 - **Unknown tag:** the check fails and says the vocabulary is owner-controlled; adding a tag is a pull request to this repository.
 - **Repository outside the scanned owners**, or created before the 2026 cutoff with no 2026 work: the check passes the record but warns that the portfolio will not list it.
-- **Renamed or transferred repository:** `id` never changes; `repo` must match the new location or list the old one in `aliases`, as today.
+- **Renamed or transferred repository:** `id` never changes; `repo` must match the new location or list the old one in `aliases`, as today. The refresh lets a record keep the published project of an alias only when that old name is no longer listed and either the draft here says so or GitHub redirects the old name to the new one, so an alias can never take another project's id.
 - **Private repository:** the kit does not support it. The check refuses `sourceVisibility: private` and points to the case-study process.
 - **Contract unavailable:** see FR-10. The workflow never reports a pass without a contract.
 - **Limits:** three pictures; long side ≤ 1,600 px; a warning above 250 KB; summary 20–220 characters; title ≤ 80 characters and one card line.

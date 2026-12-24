@@ -109,10 +109,6 @@
       "repo": "Ethical-Tech-CoLab/colab-board",
       "id": "colab-board",
       "disposition": "withdrawn",
-      "source": "draft",
-      "pages": true,
-      "homepage": "https://ethical-tech-colab.github.io/colab-board/",
-      "branch": "main",
       "reason": "Withdrawn by the owner."
     },
     {
@@ -175,9 +171,6 @@
       "repo": "Ethical-Tech-CoLab/dropboard",
       "id": "dropboard",
       "disposition": "withdrawn",
-      "source": "draft",
-      "pages": true,
-      "branch": "main",
       "reason": "Withdrawn by the owner."
     },
     {
@@ -235,6 +228,12 @@
       "branch": "main"
     },
     {
+      "repo": "Ethical-Tech-CoLab/event-badges",
+      "id": "event-badges",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
+    },
+    {
       "repo": "Ethical-Tech-CoLab/Exodus",
       "id": "exodus",
       "disposition": "included",
@@ -252,6 +251,12 @@
       "branch": "main"
     },
     {
+      "repo": "Ethical-Tech-CoLab/final-boss-fall-2026",
+      "id": "final-boss-fall-2026",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
+    },
+    {
       "repo": "Ethical-Tech-CoLab/forced-labor-structural-risk-index",
       "id": "forced-labor-structural-risk-index",
       "disposition": "included",
@@ -260,11 +265,10 @@
       "branch": "main"
     },
     {
-      "repo": "Ethical-Tech-CoLab/Fraternity",
-      "id": "fraternity",
-      "disposition": "included",
-      "source": "draft",
-      "branch": "main"
+      "repo": "Ethical-Tech-CoLab/frontier-half-life",
+      "id": "frontier-half-life",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
     },
     {
       "repo": "Ethical-Tech-CoLab/GBV-patterns",
@@ -278,9 +282,6 @@
       "repo": "Ethical-Tech-CoLab/grant-valuation-tool",
       "id": "grant-valuation-tool",
       "disposition": "withdrawn",
-      "source": "draft",
-      "pages": true,
-      "branch": "main",
       "reason": "Withdrawn by the owner."
     },
     {
@@ -296,6 +297,18 @@
       "source": "draft",
       "pages": true,
       "branch": "main"
+    },
+    {
+      "repo": "Ethical-Tech-CoLab/knowable-past",
+      "id": "knowable-past",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
+    },
+    {
+      "repo": "Ethical-Tech-CoLab/land",
+      "id": "land",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
     },
     {
       "repo": "Ethical-Tech-CoLab/manhattan-bridge-3d",
@@ -319,6 +332,15 @@
       "disposition": "included",
       "source": "draft",
       "pages": true,
+      "branch": "main"
+    },
+    {
+      "repo": "Ethical-Tech-CoLab/NameBridge",
+      "id": "fraternity",
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "homepage": "https://ethical-tech-colab.github.io/NameBridge/",
       "branch": "main"
     },
     {
@@ -356,9 +378,6 @@
       "repo": "Ethical-Tech-CoLab/read-as-book",
       "id": "read-as-book",
       "disposition": "withdrawn",
-      "source": "draft",
-      "homepage": "https://ethicaltechlab.org/publications",
-      "branch": "main",
       "reason": "Withdrawn by the owner."
     },
     {
@@ -394,6 +413,7 @@
       "id": "usage-calc",
       "disposition": "included",
       "source": "draft",
+      "pages": true,
       "branch": "main"
     },
     {
@@ -416,9 +436,6 @@
       "repo": "Ethical-Tech-CoLab/website",
       "id": "website",
       "disposition": "withdrawn",
-      "source": "draft",
-      "pages": true,
-      "branch": "main",
       "reason": "Withdrawn by the owner."
     },
     {
@@ -455,6 +472,12 @@
       "branch": "main"
     },
     {
+      "repo": "yorkerhodes3/concert-crowd-sim",
+      "id": "concert-crowd-sim",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
+    },
+    {
       "repo": "yorkerhodes3/crowddeck",
       "id": "crowddeck",
       "disposition": "included",
@@ -462,6 +485,18 @@
       "pages": true,
       "homepage": "https://yorkerhodes3.github.io/crowddeck/",
       "branch": "main"
+    },
+    {
+      "repo": "yorkerhodes3/dtsf",
+      "id": "dtsf",
+      "disposition": "included",
+      "source": "case-study"
+    },
+    {
+      "repo": "yorkerhodes3/earth-titans",
+      "id": "earth-titans",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
     },
     {
       "repo": "yorkerhodes3/ethical-ai-field-guide",
@@ -529,9 +564,15 @@
       "repo": "yorkerhodes3/sovereign-agent-trust-mesh",
       "id": "sovereign-agent-trust-mesh",
       "disposition": "included",
-      "source": "draft",
+      "source": "upstream",
       "pages": true,
       "branch": "main"
+    },
+    {
+      "repo": "yorkerhodes3/synthetic-intestine",
+      "id": "synthetic-intestine",
+      "disposition": "awaiting confirmation",
+      "reason": "No portfolio.json yet."
     },
     {
       "repo": "yorkerhodes3/teardown-3D",
@@ -545,15 +586,7 @@
       "repo": "yorkerhodes3/webpage-note",
       "id": "webpage-note",
       "disposition": "withdrawn",
-      "source": "draft",
-      "branch": "main",
       "reason": "Withdrawn by the owner."
-    },
-    {
-      "repo": "yorkerhodes3/dtsf",
-      "id": "dtsf",
-      "disposition": "included",
-      "source": "case-study"
     }
   ]
 }

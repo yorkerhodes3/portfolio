@@ -1,14 +1,10 @@
 # Refresh report
 
-Run 2026-12-08 (approved local case studies only). Review this with the snapshot diff; merging the PR publishes it.
+Run 2026-12-24. Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 56 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 1 |
-
-## Warnings
-
-- Case-study-only run: public records, their last inventory date and coverage status are reused without rereading repositories; explicit withdrawals still apply.
+| 56 | 0 | 6 | 50 | 0 | 0 | 8 | 54 | 1 |
 
 ## New
 
@@ -16,7 +12,12 @@ Run 2026-12-08 (approved local case studies only). Review this with the snapshot
 
 ## Changed
 
-- none
+- brooklyn-bridge-3d
+- manhattan-bridge-noise-dumbo
+- fraternity
+- usage-calc
+- williamsburg-bridge-3d
+- sovereign-agent-trust-mesh
 
 ## Blocked
 
@@ -24,16 +25,75 @@ Run 2026-12-08 (approved local case studies only). Review this with the snapshot
 
 ## Withdrawn
 
-- grant-valuation-tool
-- read-as-book
+- none
 
 ## Awaiting a record
 
-- none
+- Ethical-Tech-CoLab/event-badges
+- Ethical-Tech-CoLab/final-boss-fall-2026
+- Ethical-Tech-CoLab/frontier-half-life
+- Ethical-Tech-CoLab/knowable-past
+- Ethical-Tech-CoLab/land
+- yorkerhodes3/concert-crowd-sim
+- yorkerhodes3/earth-titans
+- yorkerhodes3/synthetic-intestine
 
 ## Pending upstream adoption (read from catalog/projects)
 
-- none
+- 3d-agentic-evacuation-simulation
+- after-the-corridor-report
+- agentic-behavior-observatory
+- agentic-language-development
+- ai-carbon-footprint
+- ai-models-research
+- ai-research-question-assistant
+- ariane-501-blind-spot-lab
+- arts-provenance-agent
+- avatar-impact-stories
+- brooklyn-bridge-3d
+- cerai-ar
+- commons-collective
+- cyber-dictionary
+- digital-3d-shared-contracts
+- digital-passport-artworks
+- diplomacy-table-live
+- diplomatic-simulator
+- dpa
+- dumbo-district-3d
+- energy-cyber-society
+- ercf
+- ethical-ai-proxy
+- evac-sim-melanie
+- evacuation-inform-index-carolina
+- exodus
+- felementum
+- forced-labor-structural-risk-index
+- gbv-patterns
+- india-evacsimulation
+- manhattan-bridge-3d
+- manhattan-bridge-noise-dumbo
+- mariupol-evacuation-model
+- fraternity
+- plumb
+- project-startup-guide
+- provenance-search
+- reverse-stress
+- turnstone
+- usage-calc
+- vango
+- war-games
+- what-is-ethical-ai
+- williamsburg-bridge-3d
+- agentic-ontology
+- bare-metal-jacket
+- crowddeck
+- ethical-ai-field-guide
+- neocloud-supply-os
+- nyu-violet-lab-preview
+- pageturn-book
+- quest-payments
+- race-condition-mod
+- teardown-3d
 
 ## Demo checks
 
@@ -69,6 +129,7 @@ Run 2026-12-08 (approved local case studies only). Review this with the snapshot
 | exodus | not checked | — |  |
 | felementum | not checked | — |  |
 | forced-labor-structural-risk-index | not checked | — |  |
+| fraternity | not checked | — |  |
 | gbv-patterns | not checked | — |  |
 | india-evacsimulation | not checked | — |  |
 | manhattan-bridge-3d | not checked | — |  |
@@ -86,6 +147,7 @@ Run 2026-12-08 (approved local case studies only). Review this with the snapshot
 | sovereign-agent-trust-mesh | not checked | — |  |
 | teardown-3d | not checked | — |  |
 | turnstone | not checked | — |  |
+| usage-calc | not checked | — |  |
 | vango | not checked | — |  |
 | war-games | not checked | — |  |
 | what-is-ethical-ai | not checked | — |  |

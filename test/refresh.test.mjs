@@ -265,3 +265,66 @@ test('Wayfinder tokens meet WCAG contrast for text and controls', () => {
   assert.ok(ratio(v('accent-ink'), v('accent')) >= 4.5, 'button text on lime');
   assert.ok(ratio(v('secondary'), '#ffffff') >= 7, 'CV plum on white');
 });
+
+test('refresh: a renamed repository keeps its project when its record lists the old name, and an alias never takes another project', async t => {
+  const f = await fixture(t);
+  f.run();
+  const state = { repos: ['alpha-next', 'beta'], files: {}, api: {} };
+  const github = () => {
+    writeFileSync(join(f.dir, 'github.json'), JSON.stringify(state));
+    writeFileSync(join(f.dir, 'src/lib/github.mjs'), `
+      import { readFileSync } from 'node:fs';
+      const state = () => JSON.parse(readFileSync('github.json', 'utf8'));
+      export async function listOwnerRepos(owner) {
+        return owner === 'yorkerhodes3' ? state().repos.map(id => ({ full_name: 'yorkerhodes3/' + id, default_branch: 'main', created_at: '2026-03-01', pushed_at: '2026-03-01' })) : [];
+      }
+      export async function fileOrNull(repo, path) {
+        const f = state().files[repo + ':' + path];
+        return f == null ? null : f.startsWith('file:') ? readFileSync(f.slice(5)) : Buffer.from(f);
+      }
+      export async function gh(path) {
+        const s = state();
+        if (path in s.api) return s.api[path];
+        throw new Error('unexpected GitHub call: ' + path);
+      }
+      export function pagesUrl(repo) { return 'https://yorkerhodes3.github.io/' + repo.split('/')[1] + '/'; }
+    `);
+  };
+  const draft = id => join(f.dir, 'catalog/projects', id, 'portfolio.json');
+  const alpha = JSON.parse(readFileSync(draft('alpha'), 'utf8'));
+
+  // The owner's draft says alpha moved: the project keeps its id, page and history under the new name.
+  writeFileSync(draft('alpha'), JSON.stringify({ ...alpha, title: 'Alpha Next', repo: 'yorkerhodes3/alpha-next', aliases: ['yorkerhodes3/alpha'], links: { source: 'https://github.com/yorkerhodes3/alpha-next' } }));
+  github();
+  f.run(['--no-links']);
+  const moved = f.snap().projects.find(p => p.id === 'alpha');
+  assert.deepEqual([moved.repo, moved.title, moved.aliases], ['yorkerhodes3/alpha-next', 'Alpha Next', ['yorkerhodes3/alpha']]);
+  assert.equal(f.snap().counts.projects, 2);
+
+  // A record cannot take a listed project's id by naming its repository as an alias.
+  mkdirSync(join(f.dir, 'catalog/projects/gamma'));
+  cpSync(join(f.dir, 'catalog/projects/beta/.portfolio'), join(f.dir, 'catalog/projects/gamma/.portfolio'), { recursive: true });
+  const beta = JSON.parse(readFileSync(draft('beta'), 'utf8'));
+  writeFileSync(draft('gamma'), JSON.stringify({ ...beta, repo: 'yorkerhodes3/gamma', aliases: ['yorkerhodes3/beta'], links: { source: 'https://github.com/yorkerhodes3/gamma' } }));
+  state.repos.push('gamma');
+  github();
+  f.run(['--no-links']);
+  assert.equal(f.snap().projects.find(p => p.id === 'beta').repo, 'yorkerhodes3/beta');
+  assert.match(readFileSync(join(f.dir, 'catalog/refresh-report.md'), 'utf8'), /yorkerhodes3\/gamma\*\*: id "beta" belongs to yorkerhodes3\/beta/);
+  rmSync(join(f.dir, 'catalog/projects/gamma'), { recursive: true });
+
+  // A project's own record needs GitHub to confirm the move: the old name must redirect to it.
+  const delta = { ...alpha, title: 'Alpha Delta', repo: 'yorkerhodes3/delta', aliases: ['yorkerhodes3/alpha-next'], links: { source: 'https://github.com/yorkerhodes3/delta' } };
+  state.repos = ['beta', 'delta'];
+  state.files['yorkerhodes3/delta:portfolio.json'] = JSON.stringify(delta);
+  for (const n of [1, 2, 3]) state.files[`yorkerhodes3/delta:.portfolio/i${n}.png`] = `file:${join(f.dir, `catalog/projects/alpha/.portfolio/i${n}.png`)}`;
+  state.api['repos/yorkerhodes3/delta/commits/main'] = { sha: 'd1' };
+  state.api['repos/yorkerhodes3/alpha-next'] = { full_name: 'yorkerhodes3/somewhere-else' };
+  github();
+  f.run(['--no-links']);
+  assert.match(readFileSync(join(f.dir, 'catalog/refresh-report.md'), 'utf8'), /yorkerhodes3\/delta\*\*: id "alpha" belongs to yorkerhodes3\/alpha-next/, 'no redirect, no claim');
+  state.api['repos/yorkerhodes3/alpha-next'] = { full_name: 'yorkerhodes3/delta' };
+  github();
+  f.run(['--no-links']);
+  assert.deepEqual([f.snap().projects.find(p => p.id === 'alpha').repo, f.snap().projects.find(p => p.id === 'alpha').source], ['yorkerhodes3/delta', 'upstream']);
+});
