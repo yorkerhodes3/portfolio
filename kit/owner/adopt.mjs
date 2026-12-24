@@ -8,17 +8,15 @@
 //   node kit/owner/adopt.mjs <id> --open [--force]                        also pushes branch portfolio-kit/adopt,
 //                                                                         opens the pull request and closes the
 //                                                                         project's stale metadata pull request
-import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CALLER_WORKFLOW, SCHEMA_URL, SKILL_DIRS, SKILL_NAME, exitCode, formatReport } from '../portfolio-kit.mjs';
+import { CALLER_WORKFLOW, SCHEMA_URL, SKILL_DIRS, SKILL_NAME, exitCode } from '../portfolio-kit.mjs';
 import { kitRelease } from '../../src/build/kit-contract.mjs';
+import { checkWithRelease, cloneProject, commit, node, openPullRequests, parseArgs, pushBranch, sh, write } from './project.mjs';
 
 export const BRANCH = 'portfolio-kit/adopt';
 const STALE_BRANCH = 'portfolio/metadata';
-// The trailer tells the kit that these commits keep the record current and are not new work on the project.
-const TRAILERS = 'Portfolio-Kit: metadata\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>';
 
 /**
  * The record, its pictures, the skill copies and the check workflow, as [path, bytes] pairs. Pictures kept
@@ -45,18 +43,6 @@ export function adoptionFiles({ draft, draftDir, release, template }) {
   };
 }
 
-const sh = (cmd, args, options = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...options }).trim();
-const node = (args, options = {}) => spawnSync(process.execPath, args, { encoding: 'utf8', ...options });
-
-function write(root, files) {
-  for (const [path, bytes] of files) { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), bytes); }
-}
-
-function commit(repoDir, files, subject, body) {
-  sh('git', ['-C', repoDir, 'add', '--', ...files.map(f => f[0])]);
-  sh('git', ['-C', repoDir, 'commit', '-q', '-m', subject, '-m', body, '-m', TRAILERS]);
-}
-
 const siteAssets = sitePart => [sitePart.assets.some(a => a[0] === 'favicon.svg') && 'favicon', sitePart.assets.some(a => a[0] === 'og-image.png') && 'share preview'].filter(Boolean).join(' and ');
 
 function pullRequestBody({ p, site, pictures, sitePart, report, film }) {
@@ -75,11 +61,10 @@ function pullRequestBody({ p, site, pictures, sitePart, report, film }) {
 }
 
 async function main(argv) {
-  const flags = new Set(argv.filter(a => a.startsWith('--')));
-  const contractAt = argv.indexOf('--contract');
-  const contract = contractAt >= 0 ? argv[contractAt + 1] : null;
-  const id = argv.find((a, i) => !a.startsWith('--') && !(contractAt >= 0 && i === contractAt + 1));
-  if (!id) { console.error('Usage: node kit/owner/adopt.mjs <id> [--contract <url|dir>] [--no-assets] [--open [--force]]'); return 2; }
+  let args;
+  try { args = parseArgs(argv, 'Usage: node kit/owner/adopt.mjs <id> [--contract <url|dir>] [--no-assets] [--open [--force]]'); }
+  catch (err) { console.error(err.message); return 2; }
+  const { id, flags, contract } = args;
   const snapshot = JSON.parse(readFileSync('catalog/snapshot.json', 'utf8'));
   const site = JSON.parse(readFileSync('config/site.json', 'utf8')).siteUrl;
   const p = snapshot.projects.find(x => x.id === id);
@@ -89,9 +74,8 @@ async function main(argv) {
   const work = resolve('.work/adopt', id), repoDir = join(work, 'repo');
   rmSync(work, { recursive: true, force: true });
   mkdirSync(work, { recursive: true });
-  sh('gh', ['repo', 'clone', p.repo, repoDir, '--', '--filter=blob:none', '-q']);
-  const base = sh('git', ['-C', repoDir, 'branch', '--show-current']);
-  const open = JSON.parse(sh('gh', ['pr', 'list', '-R', p.repo, '--head', BRANCH, '--state', 'open', '--json', 'number,url']));
+  const base = cloneProject(p.repo, repoDir);
+  const open = openPullRequests(p.repo, BRANCH);
   if (open.length && !flags.has('--force')) { console.error(`An adoption pull request is already open: ${open[0].url}. Rerun with --force to replace its branch.`); return 1; }
   if (existsSync(join(repoDir, 'portfolio.json'))) { console.error(`${p.repo} already has a portfolio.json, but the portfolio publishes its own draft; reconcile them by hand.`); return 1; }
   sh('git', ['-C', repoDir, 'switch', '-q', '-c', BRANCH]);
@@ -116,12 +100,7 @@ async function main(argv) {
   }
 
   // The released kit checks the branch exactly as the project's workflow will.
-  const kit = join(work, 'portfolio-kit.mjs');
-  writeFileSync(kit, release.command);
-  const checked = node([kit, 'check', '--json', '--repo', p.repo, ...(contract ? ['--contract', /^https?:\/\//i.test(contract) ? contract : resolve(contract)] : [])], { cwd: repoDir });
-  let report;
-  try { report = JSON.parse(checked.stdout); } catch { console.error(`The check could not run:\n${checked.stdout}${checked.stderr}`); return 1; }
-  const text = formatReport(report);
+  const { report, text } = checkWithRelease(repoDir, p.repo, { contract, work });
   writeFileSync(join(work, 'check.txt'), `${text}\n`);
   const pictures = files.map(f => f[0]).filter(f => f.startsWith('.portfolio/'));
   writeFileSync(join(work, 'plan.json'), `${JSON.stringify({ id, repo: p.repo, branch: BRANCH, base, release: { ref: release.ref, commit: release.commit }, files: [...files, ...sitePart.files].map(f => f[0]), siteNote: sitePart.note, verdict: report.verdict, film: report.portfolio?.film || null }, null, 2)}\n`);
@@ -129,13 +108,12 @@ async function main(argv) {
   if (exitCode(report) !== 0) { console.error(`\nThe adoption of ${id} does not pass the check, so nothing was pushed. The branch is in ${repoDir}.`); return 1; }
   if (!flags.has('--open')) { console.log(`\nPrepared ${BRANCH} in ${repoDir} (${files.length + sitePart.files.length} files). Rerun with --open to push it and open the pull request.`); return 0; }
 
-  // A fresh clone has no credential helper of its own; push with the same gh login that cloned it.
-  sh('git', ['-C', repoDir, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', '-q', ...(flags.has('--force') ? ['--force'] : []), '-u', 'origin', BRANCH]);
+  pushBranch(repoDir, BRANCH, { force: flags.has('--force') });
   const bodyFile = join(work, 'pull-request.md');
   writeFileSync(bodyFile, pullRequestBody({ p, site, pictures, sitePart, report: text, film: report.portfolio?.film }));
   const url = open[0]?.url || sh('gh', ['pr', 'create', '-R', p.repo, '--base', base, '--head', BRANCH, '--title', 'Adopt Portfolio Kit: keep the portfolio record here', '--body-file', bodyFile]);
   if (open[0]) sh('gh', ['pr', 'edit', open[0].url, '--body-file', bodyFile]);
-  for (const stale of JSON.parse(sh('gh', ['pr', 'list', '-R', p.repo, '--head', STALE_BRANCH, '--state', 'open', '--json', 'number,url']))) {
+  for (const stale of openPullRequests(p.repo, STALE_BRANCH)) {
     sh('gh', ['pr', 'close', stale.url, '--comment', `Replaced by ${url}, which adopts Portfolio Kit: the same record kept up to date here, its agent skill, and a check on pull requests.`]);
     console.log(`Closed the stale pull request ${stale.url}.`);
   }

@@ -45,7 +45,12 @@ career/career.json, config/site.json ┘     (validate, mirror pictures, check l
 ```
 
 - **Each project describes itself** in a `portfolio.json` at its repository root: summary, type, method and domain tags, Yorke's role and the credits, a decision and its trade-off, a known limitation, dated evidence, and three pictures with a default. See the [Williamsburg Bridge project gallery][bridge-gallery] for an example. The contract is [catalog/schema/portfolio.schema.json](catalog/schema/portfolio.schema.json); valid tags are in [catalog/tags.json](catalog/tags.json).
-- Until a repository adopts its record, the refresh reads the draft in `catalog/projects/<id>/` and reports it as *pending upstream*.
+- Until a repository adopts its record, the refresh reads the draft in `catalog/projects/<id>/` and reports it as *pending upstream*. Projects adopt it with [Portfolio Kit](kit/README.md). The refresh report then lists, per project:
+  - the record's source and check;
+  - its copies of the agent skill;
+  - whether the draft here is superseded;
+  - where Yorke's role from commit history disagrees with the record (published as written, flagged for review);
+  - temporary corrections from [catalog/overrides.json](catalog/overrides.json), which apply only while their pull requests are open.
 - **Private-source case studies are explicit exceptions, not private-repository discovery.** An owner-approved `caseStudies` entry in [catalog/dispositions.json](catalog/dispositions.json) opts in a curated record with `sourceVisibility: "private"`. Refresh reads only that local record and its approved `.portfolio/` images, never the private repository. It does not infer a demo, publish private evidence links, tag the implementation as open source, or propose metadata upstream. Hidden exclusions and withdrawals still take precedence; removing the opt-in removes the private-source case study.
 - The [DTSF case study][dtsf] is one such exception: Built, contribution dated July 15, 2026, with owner-confirmed attribution and three approved screenshots. Its Efficacy Lab capture compares twin against twin, not a live service; its AI Fix capture has no configured agent. Source buttons are replaced with **Source not yet public** in the site and PDF.
 - **Nothing publishes without review.** The refresh proposes changes to the [catalog snapshot][snapshot] and writes a [refresh report][refresh-report]; merging the PR is approval. Invalid records never replace an approved one, and withdrawals apply even if a repository is unreachable.

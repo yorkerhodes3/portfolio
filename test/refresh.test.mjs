@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { validateRecord } from '../src/lib/validate.mjs';
-import { roleFor } from '../src/refresh/roles.mjs';
+import { roleFor, roleSummary, tally } from '../src/refresh/roles.mjs';
+import { correctionFields, withOverride } from '../kit/owner/correct.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const record = (over = {}) => ({
@@ -41,6 +42,25 @@ test('roles follow commit history: only others → Advisor/Prof, ≥80% Yorke �
   assert.equal(roleFor(new Map([['yorke', 9], ['upstream', 2]])), 'built');
   assert.equal(roleFor(new Map([['yorke', 27], ['student', 71]])), 'co-built');
   assert.equal(roleFor(new Map()), 'advisor-prof');
+  // Plan D-11: AI-agent commits count as Yorke's in his own repositories; other bots never count.
+  const commits = [{ login: 'Copilot' }, { login: 'copilot-swe-agent[bot]' }, { name: 'Claude' }, { login: 'dependabot[bot]' }, { login: 'yorkerhodes3' }, { login: 'student' }];
+  const own = commits.reduce((m, c) => tally(m, c, 'yorkerhodes3/alpha'), new Map());
+  assert.deepEqual(roleSummary(own), { role: 'built', yorke: 1, agents: 3, others: 1 }, '4 of 5 counted commits');
+  const colab = commits.reduce((m, c) => tally(m, c, 'Ethical-Tech-CoLab/alpha'), new Map());
+  assert.deepEqual(roleSummary(colab), { role: 'co-built', yorke: 1, agents: 0, others: 1 });
+  // The kit's adoption and correction commits are not work on the project, even squash-merged.
+  const advised = [{ login: 'student' }, { login: 'yorkerhodes3', message: 'Adopt Portfolio Kit\n\nPortfolio-Kit: metadata' }, { login: 'yorkerhodes3', message: 'Adopt (#3)\n\n* Adopt\n\nPortfolio-Kit: metadata\n\n---------\n\nCo-authored-by: x <y>' }];
+  assert.deepEqual(roleSummary(advised.reduce((m, c) => tally(m, c, 'Ethical-Tech-CoLab/alpha'), new Map())), { role: 'advisor-prof', yorke: 0, agents: 0, others: 1 });
+});
+
+test('a correction changes top-level fields only, never the id or repository, and never removes one', () => {
+  const before = record();
+  assert.deepEqual(correctionFields(before, { ...before, title: 'Alpha Two', $schema: 'x' }), { title: 'Alpha Two' });
+  assert.deepEqual(correctionFields(before, { ...before, contribution: { ...before.contribution, role: 'co-built' } }), { contribution: { ...before.contribution, role: 'co-built' } });
+  assert.throws(() => correctionFields(before, { ...before, id: 'beta' }), /ids are stable/);
+  const { links, ...withoutLinks } = before;
+  assert.throws(() => correctionFields(before, withoutLinks), /"links" was removed/);
+  assert.deepEqual(Object.keys(withOverride({ $comment: 'c', zeta: {} }, 'alpha', { pr: 'u' })), ['$comment', 'alpha', 'zeta']);
 });
 
 test('private-source records require local media, public evidence, and no open-source claim', () => {
@@ -63,7 +83,9 @@ async function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const d of ['catalog/projects', 'src']) mkdirSync(join(dir, d), { recursive: true });
   cpSync(join(ROOT, 'src'), join(dir, 'src'), { recursive: true });
-  cpSync(join(ROOT, 'kit/portfolio-kit.mjs'), join(dir, 'kit/portfolio-kit.mjs')); // the portfolio rules live in the kit
+  cpSync(join(ROOT, 'kit'), join(dir, 'kit'), { recursive: true }); // the portfolio rules, title metrics and skill live in the kit
+  mkdirSync(join(dir, 'config'), { recursive: true });
+  cpSync(join(ROOT, 'config/kit.json'), join(dir, 'config/kit.json'));
   cpSync(join(ROOT, 'catalog/schema'), join(dir, 'catalog/schema'), { recursive: true });
   cpSync(join(ROOT, 'catalog/tags.json'), join(dir, 'catalog/tags.json'));
   symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
@@ -94,6 +116,7 @@ test('refresh: distinct counts, exclusions, and an unchanged rerun produces iden
   assert.equal(inv.privateExclusions, 1);
   assert.ok(!JSON.stringify(inv).includes('secret-thing'), 'hidden repository is never named');
   assert.equal(inv.candidates.find(c => c.repo === 'yorkerhodes3/portfolio').disposition, 'excluded');
+  assert.match(readFileSync(join(f.dir, 'catalog/refresh-report.md'), 'utf8'), /No Portfolio Kit release tag in this checkout, so the projects' skill copies were not compared/, 'never compared with an unreleased skill');
   f.run();
   assert.equal(readFileSync(join(f.dir, 'catalog/snapshot.json'), 'utf8'), first, 'rerun without input changes');
 });
@@ -327,4 +350,99 @@ test('refresh: a renamed repository keeps its project when its record lists the 
   github();
   f.run(['--no-links']);
   assert.deepEqual([f.snap().projects.find(p => p.id === 'alpha').repo, f.snap().projects.find(p => p.id === 'alpha').source], ['yorkerhodes3/delta', 'upstream']);
+});
+
+// An online refresh against a scripted GitHub: state in github.json, so a test can change it between runs.
+function scriptedGitHub(dir, state) {
+  writeFileSync(join(dir, 'github.json'), JSON.stringify(state));
+  writeFileSync(join(dir, 'src/lib/github.mjs'), `
+    import { readFileSync } from 'node:fs';
+    const state = () => JSON.parse(readFileSync('github.json', 'utf8'));
+    export async function listOwnerRepos(owner) {
+      return owner === 'yorkerhodes3' ? ['alpha', 'beta'].map(id => ({ full_name: 'yorkerhodes3/' + id, default_branch: 'main', created_at: '2026-03-01', pushed_at: '2026-03-01' })) : [];
+    }
+    export async function fileOrNull(repo, path) {
+      const f = state().files[repo + ':' + path];
+      return f == null ? null : f.startsWith('file:') ? readFileSync(f.slice(5)) : Buffer.from(f);
+    }
+    export async function gh(path) {
+      const s = state();
+      if (!(path in s.api)) throw new Error('unexpected GitHub call: ' + path);
+      (s.calls ||= []).push(path);
+      return s.api[path];
+    }
+    export function pagesUrl(repo) { return 'https://yorkerhodes3.github.io/' + repo.split('/')[1] + '/'; }
+  `);
+}
+
+test('refresh reports each record\'s source, check, skill copies and superseded draft, flags role disagreements, and applies corrections only while their pull request is open', async t => {
+  const f = await fixture(t);
+  const skill = readFileSync(join(ROOT, 'kit/skill/portfolio-record/SKILL.md'), 'utf8');
+  // Skill copies are compared with the released skill: the fixture releases its kit.
+  const git = args => execFileSync('git', ['-C', f.dir, '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', '-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Test', '-c', 'user.email=test@example.org', ...args], { stdio: 'pipe' });
+  git(['init', '-q']); git(['add', 'kit']); git(['commit', '-q', '-m', 'kit']); git(['tag', 'kit-v0']);
+  const upstream = record({ title: 'Alpha' });
+  const state = {
+    files: {
+      'yorkerhodes3/alpha:portfolio.json': JSON.stringify(upstream),
+      ...Object.fromEntries([1, 2, 3].map(n => [`yorkerhodes3/alpha:.portfolio/i${n}.png`, `file:${join(f.dir, `catalog/projects/alpha/.portfolio/i${n}.png`)}`])),
+      ...Object.fromEntries(['.github', '.claude', '.agents'].map(d => [`yorkerhodes3/alpha:${d}/skills/portfolio-record/SKILL.md`, skill.replace(/\n/g, d === '.claude' ? '\r\n' : '\n')])),
+    },
+    api: {
+      'repos/yorkerhodes3/alpha/commits/main': { sha: 'a1' },
+      'repos/yorkerhodes3/alpha/commits?per_page=100&page=1': [{ author: { login: 'student' } }, { author: { login: 'student' } }, { author: { login: 'student' } }, { author: { login: 'dependabot[bot]' } }],
+      'repos/yorkerhodes3/beta/commits/main': { sha: 'b1' },
+      'repos/yorkerhodes3/beta/commits?per_page=100&page=1': [{ author: { login: 'Copilot' } }, { author: { login: 'Copilot' } }, { author: { login: 'yorkerhodes3' } }, { commit: { author: { name: 'Claude' } } }],
+      'repos/yorkerhodes3/alpha/pulls/7': { state: 'open', merged_at: null },
+    },
+  };
+  scriptedGitHub(f.dir, state);
+  const beta = JSON.parse(readFileSync(join(f.dir, 'catalog/projects/beta/portfolio.json'), 'utf8'));
+  writeFileSync(join(f.dir, 'catalog/projects/beta/portfolio.json'), JSON.stringify({ ...beta, summary: 'A seamless test project used to check the refresh rules.' }));
+  writeFileSync(join(f.dir, 'catalog/overrides.json'), JSON.stringify({ $comment: 'fixture', alpha: { pr: 'https://github.com/yorkerhodes3/alpha/pull/7', fields: { title: 'Alpha Corrected' } } }));
+  const reportText = () => readFileSync(join(f.dir, 'catalog/refresh-report.md'), 'utf8');
+  const roles = () => JSON.parse(readFileSync(join(f.dir, 'catalog/checks.json'), 'utf8')).roles;
+
+  f.run(['--no-links']);
+  const alpha = f.snap().projects.find(p => p.id === 'alpha');
+  assert.equal(alpha.title, 'Alpha Corrected', 'the correction shows while its pull request is open');
+  assert.equal(alpha.contribution.role, 'built', 'the record is published as written');
+  let md = reportText();
+  assert.match(md, /\| alpha \| override \| pass \| current \| superseded \|/, 'a CRLF skill copy is still current');
+  assert.match(md, /\| beta \| draft \| pass · 1 presentation \| — \| — \|/);
+  assert.match(md, /- beta: \/summary uses the hype word "seamless"/, 'presentation problems are reported, not blocking');
+  assert.match(md, /\| alpha \| built \| advisor-prof \| 0 \| 0 \| 3 \|/, 'role disagreement with the counts');
+  assert.doesNotMatch(md, /\| beta \| built \|/, 'agent commits count as Yorke\'s: beta is built, as its record says');
+  assert.match(md, /- alpha: title from the correction while https:\/\/github\.com\/yorkerhodes3\/alpha\/pull\/7 is open\./);
+  assert.deepEqual(roles()['yorkerhodes3/alpha'], { commit: 'a1', role: 'advisor-prof', yorke: 0, agents: 0, others: 3 });
+  assert.deepEqual(roles()['yorkerhodes3/beta'], { commit: 'b1', role: 'built', yorke: 1, agents: 3, others: 0 });
+
+  // Unchanged branches reuse the counts, without reading commit history again.
+  delete state.api['repos/yorkerhodes3/alpha/commits?per_page=100&page=1'];
+  delete state.api['repos/yorkerhodes3/beta/commits?per_page=100&page=1'];
+  scriptedGitHub(f.dir, state);
+  f.run(['--no-links']);
+  assert.doesNotMatch(reportText(), /Role not recomputed/);
+  assert.match(reportText(), /\| alpha \| built \| advisor-prof \| 0 \| 0 \| 3 \|/);
+
+  // Merged: the project's record carries the fix, and the override is dropped.
+  state.api['repos/yorkerhodes3/alpha/pulls/7'] = { state: 'closed', merged_at: '2026-12-25T00:00:00Z' };
+  state.files['yorkerhodes3/alpha:portfolio.json'] = JSON.stringify({ ...upstream, title: 'Alpha Corrected' });
+  delete state.files['yorkerhodes3/alpha:.agents/skills/portfolio-record/SKILL.md'];
+  scriptedGitHub(f.dir, state);
+  f.run(['--no-links']);
+  assert.equal(f.snap().projects.find(p => p.id === 'alpha').title, 'Alpha Corrected');
+  assert.deepEqual(JSON.parse(readFileSync(join(f.dir, 'catalog/overrides.json'), 'utf8')), { $comment: 'fixture' });
+  md = reportText();
+  assert.match(md, /\| alpha \| upstream \| pass \| missing \| superseded \|/);
+  assert.match(md, /- alpha: dropped, because https:\/\/github\.com\/yorkerhodes3\/alpha\/pull\/7 was merged/);
+
+  // Closed without merging: the override stops applying and is flagged.
+  state.api['repos/yorkerhodes3/alpha/pulls/8'] = { state: 'closed', merged_at: null };
+  scriptedGitHub(f.dir, state);
+  writeFileSync(join(f.dir, 'catalog/overrides.json'), JSON.stringify({ alpha: { pr: 'https://github.com/yorkerhodes3/alpha/pull/8', fields: { title: 'Alpha Wrong' } } }));
+  f.run(['--no-links']);
+  assert.equal(f.snap().projects.find(p => p.id === 'alpha').title, 'Alpha Corrected');
+  assert.match(reportText(), /- alpha: \*\*expired\*\*\. https:\/\/github\.com\/yorkerhodes3\/alpha\/pull\/8 was closed without merging, so the override no longer applies\./);
+  assert.ok(JSON.parse(readFileSync(join(f.dir, 'catalog/overrides.json'), 'utf8')).alpha, 'an expired override stays until the owner removes it');
 });

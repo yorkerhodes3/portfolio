@@ -1,0 +1,3 @@
+{
+  "$comment": "Temporary corrections sent to projects by kit/owner/correct.mjs. Each entry replaces the listed fields of a project's own record while its pull request is open; the refresh drops it once merged and flags it if closed unmerged (kit/SPECIFICATION.md FR-14)."
+}
