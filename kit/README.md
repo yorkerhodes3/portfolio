@@ -19,10 +19,27 @@ The portfolio site publishes the rules a project's record must meet. They are al
 
 ## The command
 
-`portfolio-kit.mjs` is a single file that needs only Node.js 20 or later:
+`portfolio-kit.mjs` is a single file that needs only Node.js 20 or later: no `npm install`. Copy it into a project, or run it from a checkout of this repository.
 
 ```powershell
-node kit/portfolio-kit.mjs version
+node portfolio-kit.mjs check            # checks ./portfolio.json and its pictures
+node portfolio-kit.mjs check --json     # the same report as JSON
+node portfolio-kit.mjs version
 ```
 
-`check`, `init` and `skill` arrive in milestones M1 to M3. Adopting the kit in a project will be described here in 10 steps or fewer by the v0.4.0 release (M6).
+`check` reads the published contract above and applies exactly the rules the portfolio's refresh applies, with the same messages. It also checks the pictures: each one exists in the repository (or is an `https` URL), is WebP, PNG, JPEG or GIF, has a long side of at most 1,600 px, and differs from the other two. A picture over 250 KB is a warning. Each error comes with a suggested fix.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Pass. Warnings may be listed. |
+| `1` | Errors to fix before the portfolio can publish the record. |
+| `2` | Could not check: the contract was unreachable with no cached copy under 7 days old, or this kit is too old for the published schema. Never reported as a pass. |
+
+| Option | Use |
+| --- | --- |
+| `--contract <url or path>` | Another contract, such as a local `dist/kit` folder after `npm run build`. Also `PORTFOLIO_KIT_CONTRACT`. |
+| `--repo <owner/name>` | The repository the record is read from. In GitHub Actions, `GITHUB_REPOSITORY` is used. Otherwise the checkout's `origin` remote is compared, as a warning only. |
+
+The contract is cached in `%LOCALAPPDATA%\portfolio-kit\cache` on Windows or `~/.cache/portfolio-kit` elsewhere (`PORTFOLIO_KIT_CACHE` to change it). An example of a valid record is [test/fixtures/record.json](./test/fixtures/record.json).
+
+`init` and `skill` arrive in milestone M3. Adopting the kit in a project will be described here in 10 steps or fewer by the v0.4.0 release (M6).

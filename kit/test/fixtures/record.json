@@ -1,0 +1,37 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "example-field-notes",
+  "title": "Example Field Notes",
+  "repo": "yorkerhodes3/example-field-notes",
+  "summary": "A small browser tool that records site observations for students learning field methods, used here as the kit's reference record.",
+  "kind": "tool",
+  "methodTags": ["applied-ai", "open-source"],
+  "domainTags": ["education"],
+  "contribution": {
+    "date": "2026-12-20",
+    "role": "built",
+    "roleNote": "Reference fixture for the portfolio kit tests.",
+    "credits": [{ "name": "Example Student", "github": "example-student", "role": "Student researcher" }]
+  },
+  "narrative": {
+    "problem": "Field observations are often kept in scattered notebooks, so a class cannot compare them or see what was missed.",
+    "decision": "Store every observation as a dated entry with its location, so entries can be compared on one map.",
+    "tradeoff": "A shared structure makes comparison easy but leaves less room for free-form sketches.",
+    "limitation": "The data in the screenshots is synthetic; the tool has not been used in a real course.",
+    "caveat": "Synthetic example data."
+  },
+  "evidence": {
+    "level": "working-demo",
+    "links": [
+      { "label": "README", "url": "https://github.com/yorkerhodes3/example-field-notes#readme", "date": "2026-12-20" }
+    ]
+  },
+  "links": { "source": "https://github.com/yorkerhodes3/example-field-notes" },
+  "images": [
+    { "id": "overview", "src": ".portfolio/overview.webp", "alt": "A map with six dated observation pins beside a list of entries.", "caption": "The overview places every observation on one map.", "credit": "Screenshot of the example tool", "source": "screenshot" },
+    { "id": "entry", "src": ".portfolio/entry.png", "alt": "An entry form with fields for date, location and a short note.", "caption": "Adding an observation records its date and place.", "credit": "Screenshot of the example tool" },
+    { "id": "compare", "src": ".portfolio/compare.jpg", "alt": "Two observations of the same site shown side by side with their dates.", "caption": "Comparing two visits shows what changed and what was missed.", "credit": "Screenshot of the example tool" }
+  ],
+  "defaultImageId": "overview"
+}

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KIT_VERSION, SCHEMA_VERSION, REFERENCE_LAYOUT } from '../../kit/portfolio-kit.mjs';
+import { OWNERS, CUTOFF } from '../refresh/config.mjs';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const roleGroup = role => ['built', 'co-built'].includes(role) ? 'builder' : role === 'advisor-prof' ? 'advisor-prof' : 'other';
@@ -32,6 +33,7 @@ export function writeKitContract({ dist, siteUrl, projects, filmIds, published }
   writeFileSync(join(dist, 'schema', 'portfolio.schema.json'), schema);
   const manifest = {
     name: 'portfolio-kit', version: KIT_VERSION, schemaVersion: SCHEMA_VERSION, published,
+    cutoff: CUTOFF, owners: OWNERS,
     schema: new URL('schema/portfolio.schema.json', siteUrl).href,
     files: Object.fromEntries(Object.entries(files).map(([name, bytes]) => [name, { url: new URL(`kit/${name}`, siteUrl).href, sha256: sha256(bytes) }])),
     referenceLayout: REFERENCE_LAYOUT,
