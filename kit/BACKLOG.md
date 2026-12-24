@@ -5,8 +5,8 @@
 
 | Field | Value |
 | --- | --- |
-| Last groomed | 2026-12-20 |
-| Current milestone | M0 → M1 |
+| Last groomed | 2026-12-24 |
+| Current milestone | M1 (in review) → M2 |
 | Kit version | **v0.4** (next release `0.4.0`) |
 
 ---
@@ -20,21 +20,17 @@
 
 ---
 
-## 🔥 Now: M0 contract on the live site, then M1 check gives the portfolio's verdict
+## 🔥 Now: M1 check gives the portfolio's verdict
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-004 | Build step publishes the contract data under `dist/kit/`: `kit.json` (version `0.4.0`, `schemaVersion` 1, publish date, files with SHA-256, reference layout of 1280 px and 334 px), `tags.json`, `portfolio.schema.json` and `projects.json` (id, repo, title, summary, kind, tags, role group, contribution date, film flag). | FR-01, D-05 | M | review | After `npm run build`, every file in `kit.json` exists and its SHA-256 matches; `projects.json` lists the 56 published projects in the site's default order. |
-| K-005 | Serve the schema at its declared `$id` URL. | FR-01 | S | review | `dist/schema/portfolio.schema.json` is byte-identical to `catalog/schema/portfolio.schema.json` (test). |
-| K-006 | `kit/README.md` stub: what the kit is, the version v0.4.0, the contract URLs. | FR-01, DoD | S | review | The README links each contract URL and states the version. |
-| K-007 | Publish M0 and verify on the live site. | M0 | S | todo | `/portfolio/kit/kit.json`, `/portfolio/kit/tags.json` and `/portfolio/schema/portfolio.schema.json` load in the browser and show `0.4.0`. |
-| K-008 | Kit schema validator for the keywords the schema uses (`type`, `required`, `additionalProperties`, `properties`, `items`, length, item and count limits, `pattern`, `enum`, `const`, `uniqueItems`, `format` date and URI, `$ref`), plus a guard test. | FR-05, D-03, D-04 | M | todo | The guard test fails when a copy of the schema gains an unsupported keyword, and passes on the real schema. |
-| K-009 | Move the semantic rules (vocabulary, distinct images, default image, cutoff, private-source) into `kit/portfolio-kit.mjs`; [validate.mjs](../src/lib/validate.mjs) imports them. | FR-05, D-03 | M | todo | Existing tests pass unchanged; `npm run validate` output is identical on all 62 records. |
-| K-010 | Verdict-equality test: kit and portfolio validators over the 56 published records and at least 12 invalid fixtures, one per rule. | FR-05, D-04 | M | todo | Identical verdicts and messages on every record and fixture; the test runs in the deploy workflow. |
-| K-011 | Picture checks from file headers: missing file, duplicate content, unsupported format, long side over 1,600 px (error), file over 250 KB (warning), animation detected. | FR-06, D-07 | M | todo | One fixture per case produces the matching error or warning. |
-| K-012 | `check` command: readable report, `--json`, exit codes `0`, `1` and `2`; fetches the contract with a 7-day cache and says when it uses the cache. | FR-10 | M | todo | Each exit code demonstrated; with the network off, a fresh cache is used with a notice and an empty cache exits `2`. |
-| K-013 | Zero-dependency proof: run the kit file from a temporary folder with no `node_modules`. | NFR Weight | S | todo | The test passes on Linux CI; Yorke confirms one run on Windows PowerShell. |
-| K-014 | M1 demo: check a clone of sovereign-agent-trust-mesh, with its current draft copied in as `portfolio.json`. | M1 | S | todo | The report and exit code are shown in the review PR description. |
+| K-008 | Kit schema validator for the keywords the schema uses (`type`, `required`, `additionalProperties`, `properties`, `items`, length, item and count limits, `pattern`, `enum`, `const`, `uniqueItems`, `format` date and URI, `$ref`), plus a guard test. | FR-05, D-03, D-04 | M | review | The guard test fails when a copy of the schema gains an unsupported keyword, and passes on the real schema. |
+| K-009 | Move the semantic rules (vocabulary, distinct images, default image, cutoff, private-source) into `kit/portfolio-kit.mjs`; [validate.mjs](../src/lib/validate.mjs) imports them. | FR-05, D-03 | M | review | Existing tests pass unchanged; `npm run validate` output is identical on all 62 records. |
+| K-010 | Verdict-equality test: kit and portfolio validators over the 56 published records and at least 12 invalid fixtures, one per rule. | FR-05, D-04 | M | review | Identical verdicts and messages on every record and fixture; the test runs in the deploy workflow. |
+| K-011 | Picture checks from file headers: missing file, duplicate content, unsupported format, long side over 1,600 px (error), file over 250 KB (warning), animation detected. | FR-06, D-07 | M | review | One fixture per case produces the matching error or warning. |
+| K-012 | `check` command: readable report, `--json`, exit codes `0`, `1` and `2`; fetches the contract with a 7-day cache and says when it uses the cache. | FR-10 | M | review | Each exit code demonstrated; with the network off, a fresh cache is used with a notice and an empty cache exits `2`. |
+| K-013 | Zero-dependency proof: run the kit file from a temporary folder with no `node_modules`. | NFR Weight | S | review | The test passes on Linux CI; Yorke confirms one run on Windows PowerShell. |
+| K-014 | M1 demo: check a clone of sovereign-agent-trust-mesh, with its current draft copied in as `portfolio.json`. | M1 | S | review | The report and exit code are shown in the review PR description. |
 
 ## ⏭️ Next: M2 presentation is caught early
 
@@ -82,6 +78,10 @@
 | K-001 | Concept approved | CONCEPT-IDEA | 2026-12-20 | #4 |
 | K-002 | Specification approved with changes | SPECIFICATION | 2026-12-20 | #5 |
 | K-003 | The nine non-pilot November metadata PRs closed with a note | OQ-05 | 2026-12-20 | bare-metal-jacket#7, crowddeck#1, ethical-ai-field-guide#1, nyu-violet-lab-preview#1, pageturn-book#1, quest-payments#23, race-condition-mod#44, teardown-3D#2, webpage-note#3 |
+| K-004 | Build step publishes the contract data under `dist/kit/` | FR-01, D-05 | 2026-12-20 | #7 |
+| K-005 | Schema served at its declared `$id` URL | FR-01 | 2026-12-20 | #7 |
+| K-006 | `kit/README.md` stub with the contract URLs and version | FR-01, DoD | 2026-12-20 | #7 |
+| K-007 | M0 verified on the live site: `kit.json` shows 0.4.0, every file matches its digest, the schema resolves at its `$id` | M0 | 2026-12-24 | #7 |
 
 ---
 
@@ -95,7 +95,8 @@
 
 | ID | Question | Asked | Answered |
 | --- | --- | --- | --- |
-| — | None open | | |
+| Q-01 | Please run `node kit/portfolio-kit.mjs check kit/test/fixtures/record.json` once in Windows PowerShell and confirm it prints a report (K-013). It should fail only because the example's three pictures are not in the repository. | 2026-12-24 | |
+| Q-02 | The 1,600 px long-side rule (FR-06) is stricter than the portfolio's mirror, which only limits width. Turnstone's `capture-mat` (1440×2037) would need resizing when it adopts the kit; nothing changes for published pages. | 2026-12-24 | |
 
 ---
 

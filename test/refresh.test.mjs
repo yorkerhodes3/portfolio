@@ -63,6 +63,7 @@ async function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const d of ['catalog/projects', 'src']) mkdirSync(join(dir, d), { recursive: true });
   cpSync(join(ROOT, 'src'), join(dir, 'src'), { recursive: true });
+  cpSync(join(ROOT, 'kit/portfolio-kit.mjs'), join(dir, 'kit/portfolio-kit.mjs')); // the portfolio rules live in the kit
   cpSync(join(ROOT, 'catalog/schema'), join(dir, 'catalog/schema'), { recursive: true });
   cpSync(join(ROOT, 'catalog/tags.json'), join(dir, 'catalog/tags.json'));
   symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
