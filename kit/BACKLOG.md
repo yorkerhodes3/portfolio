@@ -6,7 +6,7 @@
 | Field | Value |
 | --- | --- |
 | Last groomed | 2026-12-24 |
-| Current milestone | M4 (pilot run approval) and M5 (in review) |
+| Current milestone | M5 (in review); M4 done |
 | Kit version | **v0.4** (next release `0.4.0`) |
 
 ---
@@ -20,11 +20,10 @@
 
 ---
 
-## 🔥 Now: M4 first pilot pull request, M5 the refresh knows the kit
+## 🔥 Now: M5 the refresh knows the kit
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | review | yorkerhodes3/sovereign-agent-trust-mesh#3 opened by `adopt.mjs --open`, which closed #2. The released kit passed it locally (1 warning, film unchanged); its Portfolio record run and the red demo in draft yorkerhodes3/sovereign-agent-trust-mesh#4 await run approval. |
 | K-050 | Refresh report table: source, check, skill copy, superseded draft; the kit's presentation rules reported, never blocking. | FR-12 | M | review | A fixture shows `upstream`/`override`, `pass`, `current` (a CRLF copy too), `missing` and `superseded`. The real pilots follow once yorkerhodes3/sovereign-agent-trust-mesh#3 merges. |
 | K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by the default branch's latest commit in `catalog/checks.json`. | FR-13, D-11 | M | review | A record saying `built` whose history yields `advisor-prof` is published as `built` and listed under Role to review with the counts; an unchanged branch is not reread. A GitHub error only adds a warning. |
 | K-052 | `catalog/overrides.json` and `kit/owner/correct.mjs`. | FR-14, D-12 | M | review | On a fixture: applied while the pull request is open, dropped once merged, flagged once closed unmerged. Overrides on draft-published projects are ignored and reported. |
@@ -90,6 +89,7 @@
 | K-044 | In GitHub Actions, `check` annotates `portfolio.json` with each error and warning and writes the report to the job summary | FR-11 | 2026-12-24 | #13 |
 | K-046 | First release: `kit-v0` at 972dfa7; the live `kit.json` names the tag and commit, and the served command matches its digest | D-05 | 2026-12-24 | #13 |
 | K-045 | `adopt.mjs --open` pushes with the `gh` login that cloned the project (found on the first real adoption) | FR-15 | 2026-12-24 | #14 |
+| K-042 | Pilot 1: sovereign-agent-trust-mesh adopted (yorkerhodes3/sovereign-agent-trust-mesh#3 merged, stale #2 closed). The Portfolio record check passes on its main (run 51646933460); the November title fails it with both errors (run 51645794740, demo #4 closed). The next refresh publishes it from its own record with its films unchanged (#16) | M4 | 2026-12-24 | #13, #14 |
 
 ---
 
