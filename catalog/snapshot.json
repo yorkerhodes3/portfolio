@@ -3641,7 +3641,7 @@
     {
       "schemaVersion": 1,
       "id": "evacuation-inform-index-carolina",
-      "title": "Evacuation Inform Index (EII)",
+      "title": "Evacuation Inform Index",
       "repo": "Ethical-Tech-CoLab/evacuation-inform-index-carolina",
       "summary": "A composite index and interactive world map that scores 104 INFORM Severity crises on the risk of evacuating against the risk of staying, for comparing crises at a strategic level.",
       "kind": "decision-model",
