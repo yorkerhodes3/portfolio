@@ -129,7 +129,8 @@ async function main(argv) {
   if (exitCode(report) !== 0) { console.error(`\nThe adoption of ${id} does not pass the check, so nothing was pushed. The branch is in ${repoDir}.`); return 1; }
   if (!flags.has('--open')) { console.log(`\nPrepared ${BRANCH} in ${repoDir} (${files.length + sitePart.files.length} files). Rerun with --open to push it and open the pull request.`); return 0; }
 
-  sh('git', ['-C', repoDir, 'push', '-q', ...(flags.has('--force') ? ['--force'] : []), '-u', 'origin', BRANCH]);
+  // A fresh clone has no credential helper of its own; push with the same gh login that cloned it.
+  sh('git', ['-C', repoDir, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', '-q', ...(flags.has('--force') ? ['--force'] : []), '-u', 'origin', BRANCH]);
   const bodyFile = join(work, 'pull-request.md');
   writeFileSync(bodyFile, pullRequestBody({ p, site, pictures, sitePart, report: text, film: report.portfolio?.film }));
   const url = open[0]?.url || sh('gh', ['pr', 'create', '-R', p.repo, '--base', base, '--head', BRANCH, '--title', 'Adopt Portfolio Kit: keep the portfolio record here', '--body-file', bodyFile]);
