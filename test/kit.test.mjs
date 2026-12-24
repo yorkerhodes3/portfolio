@@ -12,7 +12,11 @@ import { validateRecord as portfolioValidate } from '../src/lib/validate.mjs';
 import { writeKitContract } from '../src/build/kit-contract.mjs';
 import { startServer } from '../src/build/serve.mjs';
 import { CUTOFF, OWNERS } from '../src/refresh/config.mjs';
-import { KIT_VERSION, REFERENCE_LAYOUT, SUPPORTED_KEYWORDS, checkPictures, pictureInfo, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
+import { KIT_VERSION, REFERENCE_LAYOUT, SUPPORTED_KEYWORDS, checkPictures, defaultOrder, filmChanges, latestHumanCommitDate, pictureInfo, presentationProblems, titleWidth, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
+import { publishedProjects } from '../src/build/kit-contract.mjs';
+import { filmEvidence } from '../src/lib/project-film.mjs';
+import { chromium } from 'playwright-core';
+import { chromePath } from '../src/build/capture.mjs';
 import { INVALID, READ_FROM } from '../kit/test/fixtures/invalid.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -27,9 +31,9 @@ const base = json('kit/test/fixtures/record.json');
 const tmp = prefix => mkdtempSync(join(tmpdir(), prefix));
 
 // A contract built exactly as the site build does, in a temporary site folder.
-function contractSite() {
+function contractSite(projects = []) {
   const site = tmp('kit-site-');
-  writeKitContract({ dist: site, siteUrl: json('config/site.json').siteUrl, projects: [], filmIds: new Set(), published: '2026-12-20' });
+  writeKitContract({ dist: site, siteUrl: json('config/site.json').siteUrl, projects, filmIds: new Set(), published: '2026-12-20' });
   return site;
 }
 
@@ -84,6 +88,7 @@ test('the build publishes the kit contract with matching digests and the schema 
   assert.ok(read('dist/kit/portfolio.schema.json').equals(read('catalog/schema/portfolio.schema.json')));
   assert.ok(read('dist/schema/portfolio.schema.json').equals(read('catalog/schema/portfolio.schema.json')));
   assert.ok(read('dist/kit/tags.json').equals(read('catalog/tags.json')));
+  assert.ok(read('dist/kit/title-metrics.json').equals(read('kit/title-metrics.json')));
 });
 
 test('published projects follow the site\'s default order and flag published films', { skip: !ready && 'run npm run build first' }, () => {
@@ -302,4 +307,182 @@ test('the kit file runs alone, with only Node built-ins, from a folder without n
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.ok(!existsSync(join(alone, 'node_modules')));
   rmSync(alone, { recursive: true, force: true });
+});
+
+// ---------------------------------------------------------------- M2: presentation
+
+const metrics = json('kit/title-metrics.json');
+const fits = title => titleWidth(title, metrics).width <= REFERENCE_LAYOUT.titleWidthPx;
+
+test('title metrics come from the self-hosted card font', () => {
+  const font = readFileSync(resolve(ROOT, 'node_modules', metrics.fontFile));
+  assert.equal(createHash('sha256').update(font).digest('hex'), metrics.fontSha256, 'the font changed: rerun node kit/owner/title-metrics.mjs');
+  assert.equal(metrics.fontSizePx, REFERENCE_LAYOUT.fontSizePx);
+  assert.equal(metrics.letterSpacingEm, REFERENCE_LAYOUT.letterSpacingEm);
+  assert.ok(Object.keys(metrics.advances).length > 100 && Object.keys(metrics.kerning).length > 100);
+});
+
+test('predicted title widths match real project cards within 1 px, and the one-line verdict matches the browser', { skip: !ready && 'run npm run build first' }, async () => {
+  const snapshot = json('catalog/snapshot.json');
+  // Published titles, the specification's measured examples, and seeded titles near the 334 px limit.
+  const words = [...new Set(snapshot.projects.flatMap(p => p.title.split(/\s+/)))];
+  let seed = 7;
+  const random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const near = [];
+  while (near.length < 150) {
+    const title = Array.from({ length: 3 + Math.floor(random() * 3) }, () => words[Math.floor(random() * words.length)]).join(' ');
+    if (Math.abs(titleWidth(title, metrics).width - 334) < 40) near.push(title);
+  }
+  const titles = [...snapshot.projects.map(p => p.title), '3D Agentic Evacuation Simulation', 'DTSF - Digital Twin Systems Framework', 'Sovereign Agent Trust Mesh (SATM)', 'Evacuation Inform Index (EII)', 'Œuvre “Quoted” Title — Ünïcode & Co.', ...near];
+  const server = await startServer(resolve(ROOT, 'dist'), 0);
+  const browser = await chromium.launch({ executablePath: chromePath() });
+  try {
+    const page = await browser.newPage({ viewport: { width: REFERENCE_LAYOUT.viewportWidth, height: 900 } });
+    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(advances => { window.__advances = advances; }, metrics.advances);
+    const real = await page.evaluate(list => {
+      const h3 = document.querySelector('#cards li.card h3'), link = h3.querySelector('a'), original = link.textContent;
+      const probe = Object.assign(document.createElement('span'), { style: 'white-space:nowrap' });
+      const out = { box: h3.getBoundingClientRect().width, rows: [] };
+      for (const title of list) {
+        h3.append(probe); probe.textContent = title; const width = probe.getBoundingClientRect().width; probe.remove();
+        link.textContent = title;
+        const range = document.createRange(); range.selectNodeContents(link);
+        const lines = new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top))).size;
+        out.rows.push({ width, lines });
+      }
+      link.textContent = original;
+      // Every measured character, between two letters so a lone space is not collapsed.
+      out.chars = Object.fromEntries(Object.keys(window.__advances).map(c => { h3.append(probe); probe.textContent = `I${c}I`; const w = probe.getBoundingClientRect().width; probe.textContent = 'II'; const ii = probe.getBoundingClientRect().width; probe.remove(); return [c, w - ii]; }));
+      return out;
+    }, titles);
+    assert.equal(real.box, REFERENCE_LAYOUT.titleWidthPx, 'the card title box at the reference layout');
+    for (const [c, width] of Object.entries(real.chars)) {
+      const predicted = titleWidth(`I${c}I`, metrics).width - titleWidth('II', metrics).width;
+      assert.ok(Math.abs(predicted - width) <= 0.1, `U+${c.codePointAt(0).toString(16)} "${c}": predicted ${predicted}, real ${width} (a fallback font in either place?)`);
+    }
+    titles.forEach((title, i) => {
+      assert.deepEqual(titleWidth(title, metrics).unknown, [], `${title} uses only measured characters`);
+      const predicted = titleWidth(title, metrics).width;
+      assert.ok(Math.abs(predicted - real.rows[i].width) <= 1, `${title}: predicted ${predicted}, real ${real.rows[i].width}`);
+      if (Math.abs(predicted - 334) > 1 && /\s/.test(title)) assert.equal(fits(title), real.rows[i].lines === 1, `${title}: one line in the browser = ${real.rows[i].lines === 1}`);
+    });
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test('the specification\'s measured titles pass and fail as listed, with the acronym and hype-word rules', () => {
+  const layout = REFERENCE_LAYOUT;
+  const errors = (title, summary = base.summary) => presentationProblems({ title, summary }, { metrics, layout }).errors;
+  for (const title of ['3D Agentic Evacuation Simulation', 'DTSF - Digital Twin Systems Framework', 'Sovereign Agent Trust Mesh (SATM)']) {
+    assert.match(errors(title, `${title} spelled out.`).join(), /must fit on one line \(334 px, in windows 1280 px and wider\)/, title);
+  }
+  assert.deepEqual(errors('Agentic Evacuation Simulation'), []);
+  assert.deepEqual(errors('Digital Twin Systems Factory'), []);
+  assert.deepEqual(errors('Evacuation Inform Index (EII)'), ['/title acronym "EII" does not appear in the summary']);
+  assert.deepEqual(errors('Evacuation Inform Index (EII)', 'The Evacuation Inform Index (EII) scores crises for planners.'), []);
+  assert.deepEqual(errors('Ethical AI Proxy', 'An AI-ready proxy for demos.'), [], 'an acronym bounded by punctuation counts');
+  assert.deepEqual(errors('Example', 'A powerful, seamless tool for students in the field.'), ['/summary uses the hype word "powerful"']);
+  assert.deepEqual(presentationProblems({ title: 'Cyrillic Жар', summary: base.summary }, { metrics, layout }).warnings, ['/title uses characters the card font does not include (Ж А Р), so its width was not fully checked']);
+  // The card collapses whitespace like any HTML text, so neither a stray line break nor padding changes the verdict.
+  assert.match(errors('DTSF - Digital Twin Systems Framework\n', 'DTSF, spelled out.').join(), /must fit on one line/);
+  assert.equal(titleWidth('  Agentic Evacuation\n\tSimulations ', metrics).width, titleWidth('Agentic Evacuation Simulations', metrics).width);
+  assert.deepEqual(errors('  Agentic Evacuation Simulations '), []);
+  // Unknown characters do not hide a title that is already too wide.
+  assert.match(errors('Digital Twin Systems Framework Ж').join(), /must fit on one line/);
+});
+
+test('the kit\'s default order equals the site\'s, including curated placements, for any input order', () => {
+  const snapshot = json('catalog/snapshot.json');
+  const { placeAfter } = json('config/project-order.json');
+  const expected = orderProjects(snapshot.projects, placeAfter).map(p => p.id);
+  const entries = publishedProjects(snapshot.projects, new Set());
+  let seed = 11;
+  for (let n = 0; n < 20; n++) {
+    const shuffled = [...entries].sort(() => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; });
+    assert.deepEqual(defaultOrder(shuffled, placeAfter).map(p => p.id), expected);
+  }
+});
+
+test('film changes name exactly the inputs that make a published film stale', () => {
+  const snapshot = json('catalog/snapshot.json');
+  const site = json('config/site.json');
+  const filmed = snapshot.projects.filter(p => p.sourceVisibility !== 'private' && existsSync(resolve(ROOT, 'media/project-films', p.id, 'film.json')) && filmEvidence(p, site.siteUrl));
+  assert.ok(filmed.length > 40);
+  const digest = p => createHash('sha256').update(JSON.stringify(filmEvidence(p, site.siteUrl))).digest('hex');
+  for (const p of filmed.slice(0, 12)) {
+    const [published] = publishedProjects([p], new Set([p.id]));
+    const record = json(`catalog/projects/${p.id}/portfolio.json`);
+    const pictures = Object.fromEntries(record.images.filter(i => existsSync(resolve(ROOT, 'catalog/projects', p.id, i.src))).map(i => [i.id, createHash('sha256').update(read(`catalog/projects/${p.id}/${i.src}`)).digest('hex')]));
+    assert.deepEqual(filmChanges(record, published.film, pictures), [], `${p.id}: its own draft changes nothing`);
+    const edits = [
+      ['title', r => { r.title += ' 2'; }],
+      ['summary', r => { r.summary += ' More.'; }],
+      ['narrative.problem', r => { r.narrative.problem += ' More.'; }],
+      ['contribution.date', r => { r.contribution.date = '2026-12-31'; }],
+      ['contribution.credits', r => { r.contribution.credits = [...r.contribution.credits, { name: 'Someone New' }]; }],
+      ['evidence.level', r => { r.evidence.level = r.evidence.level === 'design' ? 'working-demo' : 'design'; }],
+      ['evidence.links', r => { r.evidence.links = [...r.evidence.links, { label: 'Paper', url: 'https://example.org/paper', date: '2026-12-01' }]; }],
+      [`images.${record.images[1].id}.caption`, r => { r.images[1].caption += ' More.'; }],
+      [`images.${record.images[2].id}.alt`, r => { r.images[2].alt += ' More.'; }],
+      ['repo', r => { r.aliases = [r.repo]; r.repo = `${r.repo.split('/')[0]}/renamed-${p.id}`; }],
+      ['auto', r => { r.images = [r.images[0], r.images[2], r.images[1]]; }],
+      ['auto', r => { r.images = [r.images[2], r.images[0], r.images[1]]; }],
+      [null, r => { const d = r.images.find(i => i.id === r.defaultImageId); r.images = [...r.images.filter(i => i !== d), d]; }],
+      [null, r => { r.methodTags = [...r.methodTags].reverse(); r.links = { ...r.links, demo: 'https://example.org/demo' }; r.kind = 'tool'; }],
+    ];
+    for (const [field, edit] of edits) {
+      const changed = structuredClone(record); edit(changed);
+      const shown = structuredClone(p); edit(shown);
+      const changes = filmChanges(changed, published.film, pictures);
+      const stale = digest(shown) !== digest(p);
+      if (field === 'auto') assert.deepEqual(changes, stale ? ['images (order)'] : [], `${p.id}: a picture reorder is reported exactly when the film receipt changes`);
+      else {
+        assert.deepEqual(changes, field ? [field] : [], `${p.id}: ${field || 'unchanged film inputs'}`);
+        assert.equal(stale, Boolean(field), `${p.id}: the film receipt agrees about ${field || 'unchanged film inputs'}`);
+      }
+    }
+    const other = structuredClone(pictures); other[record.images[0].id] = '0'.repeat(64);
+    if (Object.keys(pictures).length === 3) assert.deepEqual(filmChanges(record, published.film, other), [`images.${record.images[0].id} picture`]);
+  }
+});
+
+test('the latest commit by a person ignores bots and AI agents, and an older contribution date is a warning', async () => {
+  const dir = tmp('kit-git-');
+  // A throwaway fixture repository: no hooks, no signing, fixed authors and dates.
+  const git = (args, env = {}) => execFileSync('git', ['-C', dir, '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { env: { ...process.env, ...env }, stdio: 'pipe' });
+  git(['init', '-q']);
+  const commit = (name, date) => git(['commit', '-q', '--allow-empty', '-m', `${name} ${date}`], { GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: 'x@example.org', GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: 'x@example.org', GIT_AUTHOR_DATE: `${date}T12:00:00Z`, GIT_COMMITTER_DATE: `${date}T12:00:00Z` });
+  commit('Example Student', '2026-12-10');
+  commit('Yorke E. Rhodes III', '2026-12-21');
+  commit('copilot-swe-agent[bot]', '2026-12-22');
+  commit('Claude', '2026-12-23');
+  assert.equal(latestHumanCommitDate(dir), '2026-12-21');
+  assert.equal(latestHumanCommitDate(tmp('kit-nogit-')), null);
+  const project = await exampleProject();
+  for (const f of readdirSync(project)) execFileSync('cp', ['-r', join(project, f), dir]);
+  const contract = join(contractSite(), 'kit');
+  const r = await runKit(['check', '--contract', contract], { cwd: dir });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /! \/contribution\/date 2026-12-20 is older than the latest commit by a person \(2026-12-21\); update it so the project sorts by its latest work\./);
+  assert.match(r.out, /In the portfolio\n {2}Card title {2}\d+\.\d px of 334 px: fits on one line\n {2}Filters {5}Methods: Applied AI, Open source · Domains: Education & research methods · Type: Tools & libraries\n {2}Order {7}1 of 1 in the default order\n {2}Film {8}none published/);
+});
+
+test('a record cannot take a published project\'s id, or change its own published id', async () => {
+  const snapshot = json('catalog/snapshot.json');
+  const contract = join(contractSite(orderProjects(snapshot.projects, json('config/project-order.json').placeAfter)), 'kit');
+  const taken = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...structuredClone(base), id: 'agentic-ontology' }) });
+  assert.equal(taken.code, 1, taken.out);
+  assert.match(taken.out, /x \/id "agentic-ontology" belongs to yorkerhodes3\/agentic-ontology; choose another id/);
+  const published = snapshot.projects.find(p => p.id === 'agentic-ontology');
+  const renamed = { ...structuredClone(base), id: 'wayfinder', repo: published.repo, links: { source: `https://github.com/${published.repo}` } };
+  const changed = await runKit(['check', '--contract', contract], { cwd: await exampleProject(renamed) });
+  assert.equal(changed.code, 1, changed.out);
+  assert.match(changed.out, /x \/id changed from "agentic-ontology" to "wayfinder"; ids are stable/);
+  const own = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...renamed, id: 'agentic-ontology' }) });
+  assert.doesNotMatch(own.out, /belongs to|ids are stable/, 'the project itself may use its id');
+  assert.match(own.out, /Order {7}\d+ of 56 in the default order/, 'and replaces its published entry in the order');
 });

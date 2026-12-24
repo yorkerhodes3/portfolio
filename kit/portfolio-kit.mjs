@@ -297,15 +297,116 @@ export function checkPictures(record, dir) {
     if (found !== 'file') { errors.push(`${at} "${src}" was not found`); return; }
     const bytes = readFileSync(file), info = pictureInfo(bytes);
     if (!info) { errors.push(`${at} "${src}" is not a WebP, PNG, JPEG or GIF picture`); return; }
-    const picture = { id: image.id, src, ...info, bytes: bytes.length };
-    pictures.push(picture);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    pictures.push({ id: image.id, src, ...info, bytes: bytes.length, sha256: digest });
     if (Math.max(info.width, info.height) > PICTURE_MAX_SIDE) errors.push(`${at} "${src}" is ${info.width}×${info.height}; the long side must be at most ${PICTURE_MAX_SIDE.toLocaleString('en-US')} px`);
     if (bytes.length > PICTURE_WARN_BYTES) warnings.push(`${at} "${src}" is ${KB(bytes.length)}; pictures are normally under ${KB(PICTURE_WARN_BYTES)}`);
-    const digest = createHash('sha256').update(bytes).digest('hex');
     if (seen.has(digest)) errors.push(`${at} "${src}" is the same picture as ${seen.get(digest)}; use three distinct views`);
     else seen.set(digest, `"${src}"`);
   });
   return { errors, warnings, pictures };
+}
+
+// ---------------------------------------------------------------- presentation
+// Rules that keep a record presentable in the portfolio (spec FR-07 to FR-09). They block a project's
+// pull request; the portfolio's refresh only reports them and never unpublishes a project for them.
+
+export const HYPE_WORDS = /\b(?:revolutionar(?:y|ily)|cutting[- ]edge|powerful(?:ly)?|seamless(?:ly)?)\b/i;
+// Commit authors that are not people (same pattern as the portfolio's src/lib/github.mjs).
+export const BOT = /\[bot\]$|^(copilot|github-actions|dependabot|actions-user|claude)$/i;
+
+/** Width in CSS px of a title on a project card, from the published font metrics, and any characters it cannot measure. */
+export function titleWidth(title, metrics) {
+  // The card renders the title as HTML text: runs of spaces, tabs and line breaks collapse to one space and the ends are trimmed.
+  const chars = [...String(title).replace(/[\t\n\f\r ]+/g, ' ').trim().toUpperCase()];
+  let width = 0;
+  const unknown = new Set();
+  chars.forEach((c, i) => {
+    if (Object.hasOwn(metrics.advances, c)) width += metrics.advances[c]; else unknown.add(c);
+    if (i && Object.hasOwn(metrics.kerning, chars[i - 1] + c)) width += metrics.kerning[chars[i - 1] + c];
+  });
+  return { width, unknown: [...unknown] };
+}
+
+/** All-capital words of two or more letters in a title, such as "EII" or "VANGO". */
+export const titleAcronyms = title => [...new Set(String(title).split(/[^\p{L}\p{N}]+/u).filter(w => /^\p{Lu}{2,}$/u.test(w)))];
+const hasWord = (text, word) => new RegExp(`(?<![\\p{L}\\p{N}])${word}(?![\\p{L}\\p{N}])`, 'u').test(String(text));
+
+/** Card fit, acronym and hype-word problems. Title and summary must be strings. */
+export function presentationProblems(record, { metrics, layout } = {}) {
+  const errors = [], warnings = [];
+  if (!metrics || !layout) warnings.push('/title The contract has no title metrics, so the card fit was not checked');
+  else {
+    const { width, unknown } = titleWidth(record.title, metrics);
+    if (width > layout.titleWidthPx) errors.push(`/title "${record.title}" is ${width.toFixed(1)} px wide on a project card; it must fit on one line (${layout.titleWidthPx} px, in windows ${layout.viewportWidth} px and wider)`);
+    else if (unknown.length) warnings.push(`/title uses characters the card font does not include (${unknown.join(' ')}), so its width was not fully checked`);
+  }
+  for (const word of titleAcronyms(record.title)) if (!hasWord(record.summary, word)) errors.push(`/title acronym "${word}" does not appear in the summary`);
+  const hype = String(record.summary).match(HYPE_WORDS);
+  if (hype) errors.push(`/summary uses the hype word "${hype[0]}"`);
+  return { errors, warnings };
+}
+
+const rolePriority = role => ['built', 'co-built'].includes(role) ? 0 : role === 'advisor-prof' ? 1 : 2;
+const compareDefault = (a, b) => rolePriority(a.role) - rolePriority(b.role) || b.contributionDate.localeCompare(a.contributionDate) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+
+/** The site's default order (src/site/js/project-order.js) over published-project entries: role, newest first, curated placements. */
+export function defaultOrder(projects, placeAfter = {}) {
+  let ordered = [...projects].sort(compareDefault);
+  for (const [anchorId, ids] of Object.entries(placeAfter || {})) {
+    const anchor = ordered.find(p => p.id === anchorId);
+    if (!anchor) continue;
+    const moving = ids.map(id => ordered.find(p => p.id === id)).filter((p, i, list) => p && p !== anchor && list.indexOf(p) === i && rolePriority(p.role) === rolePriority(anchor.role));
+    ordered = ordered.filter(p => !moving.includes(p));
+    ordered.splice(ordered.indexOf(anchor) + 1, 0, ...moving);
+  }
+  return ordered;
+}
+
+/**
+ * The film inputs (see the portfolio's src/lib/project-film.mjs) that differ between a local record and the
+ * published one. Any difference withholds the project's reel and epic until they are re-rendered.
+ * `pictures` maps image id to the local file's SHA-256, when the picture is a file in the repository.
+ */
+export function filmChanges(record, film, pictures = {}) {
+  const changed = [];
+  const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const fields = (name, a = {}, b = {}) => {
+    if (same(a, b)) return;
+    const keys = [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])].filter(key => !same(a?.[key], b?.[key]));
+    changed.push(...(keys.length ? keys.map(key => `${name}.${key}`) : [`${name} (field order)`]));
+  };
+  if (film.repo !== undefined && !same(record.repo, film.repo)) changed.push('repo');
+  if (!same(record.title, film.title)) changed.push('title');
+  if (!same(record.summary, film.summary)) changed.push('summary');
+  fields('narrative', record.narrative, film.narrative);
+  fields('contribution', record.contribution, film.contribution);
+  fields('evidence', record.evidence, film.evidence);
+  const ids = list => (list || []).map(i => i.id);
+  // The film shows the default picture first and the others in record order.
+  const shown = (list, first) => [...ids(list)].sort((a, b) => Number(b === first) - Number(a === first));
+  if (!same([...ids(record.images)].sort(), [...ids(film.images)].sort())) changed.push('images (which pictures)');
+  else if (!same(shown(record.images, record.defaultImageId), shown(film.images, film.defaultImageId))) changed.push(record.defaultImageId !== film.defaultImageId ? 'defaultImageId' : 'images (order)');
+  for (const published of film.images || []) {
+    const local = (record.images || []).find(i => i.id === published.id);
+    if (!local) continue;
+    for (const key of ['alt', 'caption', 'credit', 'source']) if (!same(local[key], published[key])) changed.push(`images.${published.id}.${key}`);
+    const changedPicture = published.sourceSha256 && pictures[published.id] ? pictures[published.id] !== published.sourceSha256 : local.src !== published.src;
+    if (changedPicture) changed.push(`images.${published.id} picture`);
+  }
+  return changed;
+}
+
+/** Date of the latest commit by a person (not a bot or AI agent) in a Git checkout, or null. */
+export function latestHumanCommitDate(dir) {
+  try {
+    const log = execFileSync('git', ['-C', dir, 'log', '-n', '200', '--format=%an%x1f%as'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    for (const line of log.split('\n')) {
+      const [name, date] = line.split('\x1f');
+      if (date && !BOT.test(name)) return date;
+    }
+  } catch { /* not a Git checkout */ }
+  return null;
 }
 
 // ---------------------------------------------------------------- contract
@@ -412,6 +513,11 @@ const FIXES = [
   [/long side must be at most/, () => 'Resize the picture so its longest side is at most 1,600 px (WebP preferred).'],
   [/was not found|must be a path/, () => 'Commit the picture under .portfolio/ and use its repository-relative path.'],
   [/is not a WebP, PNG, JPEG or GIF/, () => 'Convert it to WebP (preferred), PNG, JPEG or GIF.'],
+  [/it must fit on one line/, () => 'Shorten the title: move a subtitle, a detail or an acronym into the summary.'],
+  [/acronym "([^"]+)" does not appear in the summary/, (_, m) => `Spell out ${m[1]} in the summary, for example "Full Name (${m[1]})", or drop it from the title.`],
+  [/hype word/, () => 'Say plainly what it does and for whom.'],
+  [/belongs to .+; choose another id/, () => 'Ids are unique across the portfolio; pick a new kebab-case id for this project.'],
+  [/ids are stable/, () => 'Keep the published id; it never changes, even when the project is renamed.'],
 ];
 const fixFor = (message, context) => { for (const [re, fix] of FIXES) { const m = message.match(re); if (m) return fix(context, m); } return null; };
 
@@ -419,7 +525,7 @@ const fixFor = (message, context) => { for (const [re, fix] of FIXES) { const m 
 export async function check(target = '.', { contract: source = process.env.PORTFOLIO_KIT_CONTRACT || DEFAULT_CONTRACT, repo: repoOption, cacheRoot } = {}) {
   const recordPath = existsSync(target) && statSync(target).isDirectory() ? join(target, 'portfolio.json') : resolve(target);
   const dir = dirname(resolve(recordPath));
-  const report = { kit: KIT_VERSION, record: recordPath, verdict: 'error', errors: [], warnings: [], pictures: [] };
+  const report = { kit: KIT_VERSION, record: recordPath, verdict: 'error', errors: [], warnings: [], pictures: [], portfolio: {} };
   let contract;
   try { contract = await loadContract(source, cacheRoot ? { cacheRoot } : undefined); }
   catch (err) { if (!(err instanceof ContractError)) throw err; report.error = err.message; return report; }
@@ -439,7 +545,8 @@ export async function check(target = '.', { contract: source = process.env.PORTF
   const repo = detectRepo(dir, repoOption);
   report.repo = repo;
   const strictRepo = repo.from === '--repo' || repo.from === 'GITHUB_REPOSITORY';
-  for (const message of validateRecord(record, { schema, vocab, repo: strictRepo ? repo.value : undefined, cutoff: manifest.cutoff || CUTOFF })) fail(message);
+  const problems = validateRecord(record, { schema, vocab, repo: strictRepo ? repo.value : undefined, cutoff: manifest.cutoff || CUTOFF });
+  problems.forEach(fail);
   if (isObject(record)) {
     report.id = record.id; report.title = record.title;
     if (repo.from === 'git remote' && typeof record.repo === 'string' && record.repo.toLowerCase() !== repo.value.toLowerCase() && !(record.aliases || []).some(a => String(a).toLowerCase() === repo.value.toLowerCase())) report.warnings.push({ message: `/repo "${record.repo}" differs from this checkout's remote (${repo.value}); the refresh will reject it if it reads the record from ${repo.value}.` });
@@ -450,6 +557,44 @@ export async function check(target = '.', { contract: source = process.env.PORTF
     pictures.errors.forEach(fail);
     report.warnings.push(...pictures.warnings.map(message => ({ message })));
     report.pictures = pictures.pictures.map(p => ({ ...p, default: p.id === record.defaultImageId }));
+    if (typeof record.title === 'string' && typeof record.summary === 'string') {
+      const metrics = files['title-metrics.json'] ? JSON.parse(files['title-metrics.json'].toString('utf8')) : null;
+      const layout = manifest.referenceLayout;
+      const presentation = presentationProblems(record, { metrics, layout });
+      presentation.errors.forEach(fail);
+      report.warnings.push(...presentation.warnings.map(message => ({ message })));
+      if (metrics && layout) {
+        const { width, unknown } = titleWidth(record.title, metrics);
+        report.portfolio.title = { width: Math.round(width * 10) / 10, limit: layout.titleWidthPx, fits: !unknown.length && width <= layout.titleWidthPx, ...(unknown.length ? { unknown } : {}) };
+      }
+    }
+    // What the portfolio would do with a well-formed record: filters, place in the default order, film.
+    const published = files['projects.json'] ? JSON.parse(files['projects.json'].toString('utf8')) : { projects: [] };
+    const repos = typeof record.repo === 'string' ? [record.repo, ...(Array.isArray(record.aliases) ? record.aliases : [])].map(r => String(r).toLowerCase()) : [];
+    const ours = p => repos.includes(String(p.repo).toLowerCase());
+    const sameId = published.projects.find(p => p.id === record.id);
+    if (sameId && !ours(sameId)) fail(`/id "${record.id}" belongs to ${sameId.repo}; choose another id`);
+    const sameRepo = published.projects.find(p => ours(p) && p.id !== record.id);
+    if (sameRepo && typeof record.id === 'string') fail(`/id changed from "${sameRepo.id}" to "${record.id}"; ids are stable`);
+    if (!problems.length) {
+      const label = (map, key) => map?.[key] || key;
+      report.portfolio.filters = {
+        methods: record.methodTags.map(t => label(vocab.facets.method.tags, t)),
+        domains: record.domainTags.map(t => label(vocab.facets.domain.tags, t)),
+        type: label(vocab.kinds, record.kind),
+      };
+      const entry = { id: record.id, title: record.title, role: record.contribution.role, contributionDate: record.contribution.date };
+      const order = defaultOrder([...published.projects.filter(p => !(p.id === record.id && ours(p))), entry], published.placeAfter);
+      const at = order.indexOf(entry);
+      report.portfolio.order = { position: at + 1, total: order.length, after: order[at - 1]?.title || null, before: order[at + 1]?.title || null };
+      const mine = sameId && ours(sameId) ? sameId : null;
+      const filmed = Boolean(mine?.hasFilm && mine.film);
+      const changes = filmed ? filmChanges(record, mine.film, Object.fromEntries(report.pictures.filter(p => p.sha256).map(p => [p.id, p.sha256]))) : [];
+      report.portfolio.film = { published: filmed, changes };
+      if (changes.length) report.warnings.push({ message: `This project's reel and epic will be withheld until they are re-rendered, because these film inputs changed: ${changes.join(', ')}.` });
+      const latest = latestHumanCommitDate(dir);
+      if (latest && record.contribution.date < latest) report.warnings.push({ message: `/contribution/date ${record.contribution.date} is older than the latest commit by a person (${latest}); update it so the project sorts by its latest work${filmed ? ' (this also changes a film input, so its films will need re-rendering)' : ''}.` });
+    }
   }
   report.verdict = report.errors.length ? 'fail' : 'pass';
   return report;
@@ -467,6 +612,14 @@ export function formatReport(r) {
   if (r.pictures.length) {
     lines.push('', 'Pictures');
     for (const p of r.pictures) lines.push(`  ${p.id}${p.default ? ' (default)' : ''}  ${p.src}  ${p.remote ? 'https, not downloaded' : `${p.format.toUpperCase()} ${p.width}×${p.height}, ${KB(p.bytes)}${p.animated ? ', animated' : ''}`}`);
+  }
+  const view = r.portfolio || {};
+  if (view.title || view.filters || view.order || view.film) {
+    lines.push('', 'In the portfolio');
+    if (view.title) lines.push(`  Card title  ${view.title.unknown ? 'not measured' : `${view.title.width.toFixed(1)} px of ${view.title.limit} px: ${view.title.fits ? 'fits on one line' : 'too wide for one line'}`}`);
+    if (view.filters) lines.push(`  Filters     Methods: ${view.filters.methods.join(', ')} · Domains: ${view.filters.domains.join(', ')} · Type: ${view.filters.type}`);
+    if (view.order) lines.push(`  Order       ${view.order.position} of ${view.order.total} in the default order${view.order.after ? `, after "${view.order.after}"` : ''}${view.order.before ? `${view.order.after ? ' and' : ','} before "${view.order.before}"` : ''}`);
+    if (view.film) lines.push(`  Film        ${!view.film.published ? 'none published' : view.film.changes.length ? `reel and epic published; ${view.film.changes.length} input(s) changed, so they will be withheld until re-rendered` : 'reel and epic published; unchanged by this record'}`);
   }
   if (r.errors.length) {
     lines.push('', `Errors (${r.errors.length})`);

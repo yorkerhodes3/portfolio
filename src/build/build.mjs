@@ -249,7 +249,7 @@ out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showca
 out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p, projectFilms.filter(c => c.id === p.id)));
 out('404.html', notFound());
-writeKitContract({ dist: DIST, siteUrl: site.siteUrl, projects, filmIds: new Set(projectFilms.map(c => c.id)), published: new Date().toISOString().slice(0, 10) });
+writeKitContract({ dist: DIST, siteUrl: site.siteUrl, projects, filmIds: new Set(projectFilms.map(c => c.id)), published: new Date().toISOString().slice(0, 10), placeAfter: projectOrder.placeAfter || {} });
 if (ledger) {
   out('ai-ledger/index.html', renderLedger({ site, snapshot, data: ledger, config: ledgerConfig }));
   cpSync('catalog/ai-ledger.json', join(DIST, 'ai-ledger/ai-ledger.json'));

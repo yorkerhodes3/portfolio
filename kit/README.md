@@ -42,4 +42,18 @@ node portfolio-kit.mjs version
 
 The contract is cached in `%LOCALAPPDATA%\portfolio-kit\cache` on Windows or `~/.cache/portfolio-kit` elsewhere (`PORTFOLIO_KIT_CACHE` to change it). An example of a valid record is [test/fixtures/record.json](./test/fixtures/record.json).
 
+### Presentation rules and what the portfolio will do
+
+`check` also applies rules that keep a record presentable. They block a project's pull request; the portfolio's own refresh only reports them.
+
+- **Title fits one card line:** at most 334 px in the card font (Bebas Neue, 30 px, uppercase), as in windows 1,280 px and wider. Widths come from the published `title-metrics.json`, measured in Chrome and checked against real cards to within 1 px.
+- **Acronyms are defined:** an all-capital word of two or more letters in the title, such as "EII", must also appear in the summary.
+- **No hype words** in the summary: revolutionary, cutting-edge, powerful, seamless.
+
+When the record passes the portfolio's validation, the report adds an **In the portfolio** section: the card title's width, the filters it appears under, its place in the default order, and whether its published reel and epic would be withheld by this change (and which film inputs changed). It warns when `contribution.date` is older than the latest commit by a person, ignoring bots and AI agents.
+
+### For the portfolio owner
+
+After the self-hosted Bebas Neue font or the card title style changes, run `node kit/owner/title-metrics.mjs` to remeasure `kit/title-metrics.json`; a test fails until it matches.
+
 `init` and `skill` arrive in milestone M3. Adopting the kit in a project will be described here in 10 steps or fewer by the v0.4.0 release (M6).

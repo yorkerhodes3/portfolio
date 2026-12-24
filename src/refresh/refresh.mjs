@@ -102,7 +102,8 @@ async function mirror(record, ctx) {
   for (const img of record.images) {
     const buf = await readImage(img.src, ctx);
     const picture = await mirrorPicture(record.id, img.id, buf);
-    media[img.id] = picture.media;
+    // The source file's digest lets a project's kit check tell when a picture behind a film changed.
+    media[img.id] = { ...picture.media, sourceSha256: createHash('sha256').update(buf).digest('hex') };
     writes.push(...picture.files);
   }
   if (ctx.source === 'case-study' && record.icons?.shareImage) {
