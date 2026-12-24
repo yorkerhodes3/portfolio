@@ -1,6 +1,9 @@
-// The repository refresh function (SPECIFICATION FR-01, FR-10, FR-11).
+// The repository refresh function (SPECIFICATION FR-01, FR-10, FR-11; kit/SPECIFICATION.md FR-12 to FR-14).
 // Rereads every candidate's portfolio.json, validates it, mirrors its pictures, checks demo links and
 // writes catalog/snapshot.json, catalog/inventory.json, catalog/checks.json and catalog/refresh-report.md.
+// It also reports each record's source, the kit's presentation rules and the project's skill copies,
+// recomputes Yorke's role from commit history for review, and applies correction overrides
+// (catalog/overrides.json) only while their pull requests are open.
 // Nothing is published until the resulting changes are reviewed and merged (PLAN D-05).
 //
 //   npm run refresh                  full refresh from GitHub
@@ -15,6 +18,9 @@ import { gh, listOwnerRepos, fileOrNull, pagesUrl } from '../lib/github.mjs';
 import { validateRecord } from '../lib/validate.mjs';
 import { mirrorPicture } from '../lib/picture.mjs';
 import { OWNERS, CUTOFF } from './config.mjs';
+import { commitAuthors, roleSummary } from './roles.mjs';
+import { REFERENCE_LAYOUT, SKILL_DIRS, SKILL_NAME, presentationProblems } from '../../kit/portfolio-kit.mjs';
+import { kitRelease } from '../build/kit-contract.mjs';
 
 const args = new Set(process.argv.slice(2));
 const CASE_STUDIES = args.has('--case-studies');
@@ -35,6 +41,15 @@ const previous = readJson('catalog/snapshot.json', { projects: [] });
 const priorInventory = readJson('catalog/inventory.json', { candidates: [] });
 const prevById = new Map(previous.projects.map(p => [p.id, p]));
 const checks = readJson('catalog/checks.json', { demos: {} });
+checks.roles ||= {};
+// Corrections sent to projects (kit/owner/correct.mjs): fields that replace the project's own while the PR is open.
+const overrides = readJson('catalog/overrides.json', {});
+let overridesChanged = false;
+const metrics = readJson('kit/title-metrics.json', null);
+const acceptedAcronyms = Object.keys(readJson('config/kit.json', {}).acceptedAcronyms || {});
+const text = b => b.toString('utf8').replace(/\r\n/g, '\n');
+// Skill copies are compared with the released skill only; without the release tag here, they are not compared.
+const releasedSkill = (() => { try { const release = kitRelease(); return release.commit ? text(release.skill) : null; } catch { return null; } })();
 const lower = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k.toLowerCase(), v]));
 const excluded = lower(dispositions.excluded), duplicates = lower(dispositions.duplicates), withdrawn = lower(dispositions.withdrawn);
 const caseStudies = lower(dispositions.caseStudies);
@@ -60,6 +75,7 @@ const isHttp = u => typeof u === 'string' && /^https?:\/\//i.test(u);
 
 // 1. Discover candidates.
 const warnings = [];
+if (!releasedSkill) warnings.push('No Portfolio Kit release tag in this checkout, so the projects\' skill copies were not compared (fetch the kit-v* tags).');
 let candidates = [];
 let hiddenCount = CASE_STUDIES ? priorInventory.privateExclusions || 0 : 0;
 const failedOwners = new Set();
@@ -83,6 +99,35 @@ candidates = candidates.filter(r => hidden.has(sha(r.full_name)) ? (hiddenCount 
 const inventory = CASE_STUDIES ? priorInventory.candidates.filter(c => !caseRepos.has(c.repo.toLowerCase())) : [];
 const projects = CASE_STUDIES ? previous.projects.filter(p => !caseRepos.has(p.repo.toLowerCase())) : [];
 const report = { new: [], changed: [], unchanged: [], blocked: [], withdrawn: [], pending: [], awaiting: [] };
+const rows = new Map(), presentation = [], roleReview = [], corrections = [];
+
+// The state of a correction's pull request: "open", "merged", "closed", or "unknown" offline or on error.
+async function correctionState(correction) {
+  const m = String(correction.pr || '').match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)$/);
+  if (!m) return 'invalid';
+  if (OFFLINE) return 'unknown';
+  try { const pr = await gh(`repos/${m[1]}/pulls/${m[2]}`); return pr.merged_at ? 'merged' : pr.state === 'open' ? 'open' : 'closed'; }
+  catch (err) { warnings.push(`Could not read ${correction.pr}: ${err.message}. Its override still applies.`); return 'unknown'; }
+}
+
+// The project's three skill copies against the released skill (FR-12).
+async function skillCopies(repo, ref) {
+  if (!releasedSkill) return 'unknown';
+  const states = await Promise.all(SKILL_DIRS.map(async d => {
+    const copy = await fileOrNull(repo, `${d}/${SKILL_NAME}/SKILL.md`, ref);
+    return !copy ? 'missing' : text(copy) === releasedSkill ? 'current' : 'outdated';
+  }));
+  return states.includes('missing') ? 'missing' : states.includes('outdated') ? 'outdated' : 'current';
+}
+
+// Yorke's role from commit history, recounted only when the default branch moved (FR-13, D-11).
+async function historyRole(repo, branch, ref) {
+  const key = repo.toLowerCase();
+  if (OFFLINE) return checks.roles[key] || null;
+  const head = ref || (await gh(`repos/${repo}/commits/${branch}`)).sha;
+  if (checks.roles[key]?.commit === head) return checks.roles[key];
+  return (checks.roles[key] = { commit: head, ...roleSummary(await commitAuthors(repo)) });
+}
 
 async function readImage(src, { repo, sha: ref, dir, source }) {
   if (source === 'case-study') return readFileSync(join(dir, src));
@@ -164,6 +209,22 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
     report.awaiting.push(repo);
     continue;
   }
+  // A correction replaces the listed fields of the project's own record while its pull request is open (FR-14).
+  let overridden = null;
+  const correctionId = record?.id || prev?.id;
+  const correction = record && correctionId && overrides[correctionId];
+  if (correction) {
+    const state = await correctionState(correction);
+    if (source !== 'upstream') corrections.push(`${correctionId}: ignored, because the portfolio publishes its draft; edit catalog/projects/${correctionId}/portfolio.json instead.`);
+    else if (state === 'open' || state === 'unknown') {
+      overridden = Object.keys(correction.fields || {});
+      record = { ...record, ...correction.fields };
+      corrections.push(`${correctionId}: ${overridden.join(', ')} from the correction while ${correction.pr} is ${state === 'open' ? 'open' : 'assumed open (not checked)'}.`);
+    } else if (state === 'merged') {
+      delete overrides[correctionId]; overridesChanged = true;
+      corrections.push(`${correctionId}: dropped, because ${correction.pr} was merged; the project's record carries the fix.`);
+    } else corrections.push(`${correctionId}: **expired**. ${state === 'invalid' ? `"${correction.pr}" is not a pull request URL` : `${correction.pr} was closed without merging`}, so the override no longer applies. Remove it from catalog/overrides.json, or send the correction again.`);
+  }
   if (record) problems.push(...validateRecord(record, { repo }));
   if (record?.sourceVisibility === 'private' && !caseStudies[key]) problems.push('Private-source case studies require explicit owner inclusion in dispositions.caseStudies');
   if (caseStudies[key] && record && record.sourceVisibility !== 'private') problems.push('A curated private-source case study must declare sourceVisibility: private');
@@ -183,6 +244,7 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
   if (problems.length) {
     const keep = prev && !projects.some(p => p.id === prev.id);
     report.blocked.push({ repo, problems, kept: !!keep });
+    if (keep) rows.set(prev.id, { source: prev.source, check: 'blocked; last approved version kept', skill: '—', draft: '—' });
     if (keep) projects.push(prev);
     inventory.push({ ...entry, id, disposition: prev ? 'included' : 'awaiting confirmation', reason: prev ? 'Last approved version kept; latest revision is invalid.' : 'Record is invalid.', source });
     continue;
@@ -194,6 +256,17 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
   else if (JSON.stringify(stripVolatile(prev)) !== JSON.stringify(stripVolatile(project))) report.changed.push(id);
   else report.unchanged.push(id);
   projects.push(project);
+  const shown = metrics ? presentationProblems(record, { metrics, layout: REFERENCE_LAYOUT, acceptedAcronyms }).errors : [];
+  presentation.push(...shown.map(message => `${id}: ${message}`));
+  let skill = '—';
+  if (source === 'upstream') { try { skill = await skillCopies(repo, ref); } catch (err) { skill = 'unknown'; warnings.push(`Skill copies of ${repo} not read: ${err.message}`); } }
+  rows.set(id, { source: overridden ? 'override' : source, check: shown.length ? `pass · ${shown.length} presentation` : 'pass', skill, draft: source === 'upstream' && drafts.has(key) ? 'superseded' : '—' });
+  if (source !== 'case-study') {
+    try {
+      const history = await historyRole(repo, r.default_branch, ref);
+      if (history && record.contribution.role !== 'directed' && history.role !== record.contribution.role) roleReview.push({ id, record: record.contribution.role, ...history });
+    } catch (err) { warnings.push(`Role not recomputed for ${repo}: ${err.message}`); }
+  }
   inventory.push({ ...entry, id, disposition: 'included', source, ...(source === 'case-study' ? {} : { ...(r.has_pages ? { pages: true } : {}), ...(r.homepage ? { homepage: r.homepage } : {}), branch: r.default_branch }) });
 }
 function stripVolatile(p) { const { sourceCommit, ...rest } = p; return rest; }
@@ -230,6 +303,7 @@ if (LINKS) {
   }));
 }
 for (const id of Object.keys(checks.demos)) if (!kept.some(p => p.id === id)) delete checks.demos[id];
+if (!CASE_STUDIES) for (const key of Object.keys(checks.roles)) if (!kept.some(p => p.repo.toLowerCase() === key)) delete checks.roles[key];
 
 // 4. Derived counts (FR-02): distinct projects, overlapping tags are not additive.
 const count = (fn) => kept.reduce((m, p) => { for (const k of [].concat(fn(p))) m[k] = (m[k] || 0) + 1; return m; }, {});
@@ -247,9 +321,37 @@ const snapshot = { schemaVersion: 1, inventoryDate: (complete && !CASE_STUDIES) 
 writeJson('catalog/snapshot.json', snapshot);
 writeJson('catalog/inventory.json', { $comment: 'Every candidate and its disposition. Public: reasons are neutral.', privateExclusions: hiddenCount, candidates: inventory });
 writeJson('catalog/checks.json', checks);
+if (overridesChanged) writeJson('catalog/overrides.json', overrides);
 
 const list = (xs) => xs.length ? xs.map(x => `- ${typeof x === 'string' ? x : `**${x.repo}**${x.kept ? ' (last approved version kept)' : ''}: ${x.problems.join('; ')}`}`).join('\n') : '- none';
 const demoLines = kept.filter(p => p.links.demo).map(p => { const c = checks.demos[p.id]; return `| ${p.id} | ${c?.status || 'not checked'} | ${c?.checked || '—'} | ${c?.lastAttemptResult && c.lastAttempt > (c.checked || '') ? `${c.lastAttempt}: ${c.lastAttemptResult}` : ''} |`; });
+const recordRows = kept.map(p => { const row = rows.get(p.id) || { source: p.source, check: 'not reread', skill: '—', draft: '—' }; return `| ${p.id} | ${row.source} | ${row.check} | ${row.skill} | ${row.draft} |`; });
+const roleRows = roleReview.map(x => `| ${x.id} | ${x.record} | ${x.role} | ${x.yorke} | ${x.agents} | ${x.others} |`);
+const kit = `## Records
+
+Source: the project's own record (\`upstream\`), this repository's draft (\`draft\`), or the project's record with a correction (\`override\`). Check: the portfolio's validation; the kit's presentation rules are only reported here. Skill: the project's three copies of the portfolio-record skill against the released one. A draft here is superseded once the project publishes its own record.
+
+| Project | Source | Check | Skill | Draft here |
+| --- | --- | --- | --- | --- |
+${recordRows.join('\n')}
+
+## Presentation (reported, never blocking)
+
+${list(presentation)}
+
+## Role to review
+
+${roleRows.length ? `Each record is published as written. The commit-history role counts AI-agent commits as Yorke's in yorkerhodes3 repositories.
+
+| Project | Record | Commit history | Yorke's commits | Agent commits | Others' commits |
+| --- | --- | --- | --- | --- | --- |
+${roleRows.join('\n')}` : '- none'}
+
+## Corrections
+
+${list(corrections)}
+
+`;
 const md = `# Refresh report
 
 Run ${today}${CASE_STUDIES ? ' (approved local case studies only)' : OFFLINE ? ' (offline)' : ''}. Review this with the snapshot diff; merging the PR publishes it.
@@ -258,7 +360,7 @@ Run ${today}${CASE_STUDIES ? ' (approved local case studies only)' : OFFLINE ? '
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ${kept.length} | ${report.new.length} | ${report.changed.length} | ${report.unchanged.length} | ${report.blocked.length} | ${report.withdrawn.length} | ${report.awaiting.length} | ${report.pending.length} | ${hiddenCount} |
 
-${warnings.length ? `## Warnings\n\n${warnings.map(w => `- ${w}`).join('\n')}\n\n` : ''}## New\n\n${list(report.new)}\n\n## Changed\n\n${list(report.changed)}\n\n## Blocked\n\n${list(report.blocked)}\n\n## Withdrawn\n\n${list(report.withdrawn)}\n\n## Awaiting a record\n\n${list(report.awaiting)}\n\n## Pending upstream adoption (read from catalog/projects)\n\n${list(report.pending)}\n\n## Demo checks\n\n| Project | Status | Checked | Last attempt |\n| --- | --- | --- | --- |\n${demoLines.join('\n')}\n`;
+${warnings.length ? `## Warnings\n\n${warnings.map(w => `- ${w}`).join('\n')}\n\n` : ''}## New\n\n${list(report.new)}\n\n## Changed\n\n${list(report.changed)}\n\n## Blocked\n\n${list(report.blocked)}\n\n## Withdrawn\n\n${list(report.withdrawn)}\n\n## Awaiting a record\n\n${list(report.awaiting)}\n\n## Pending upstream adoption (read from catalog/projects)\n\n${list(report.pending)}\n\n## Demo checks\n\n| Project | Status | Checked | Last attempt |\n| --- | --- | --- | --- |\n${demoLines.join('\n')}\n\n${kit.trimEnd()}\n`;
 writeFileSync('catalog/refresh-report.md', md);
 console.log(`refresh: ${kept.length} included · ${report.new.length} new · ${report.changed.length} changed · ${report.blocked.length} blocked · ${report.awaiting.length} awaiting · ${report.withdrawn.length} withdrawn${warnings.length ? ` · ${warnings.length} warning(s)` : ''}`);
 if (report.blocked.length) process.exitCode = 0;

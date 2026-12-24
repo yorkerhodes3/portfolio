@@ -77,6 +77,25 @@ A project adds [templates/portfolio.yml](./templates/portfolio.yml) as `.github/
 
 The released kit then checks the branch. With `--open`, and only if it passes, the command pushes the branch, opens the pull request with the report, and closes the project's stale `portfolio/metadata` pull request. `--contract dist/kit` checks against a local build; `--no-assets` skips the site assets; `--force` replaces an open adoption branch.
 
+### What the refresh reports
+
+The refresh report ([catalog/refresh-report.md](../catalog/refresh-report.md)) has a row per project with:
+- its source: `upstream` for the project's own record, `draft` for one kept here, or `override`;
+- the portfolio's check. The kit's presentation rules are listed separately and never block publication.
+- the state of the project's three skill copies against the released skill (from the `kit-v*` tag, which the refresh workflow fetches; without it, they aren't compared);
+- whether a draft here is superseded.
+
+**Role to review** lists records whose role disagrees with commit history, with the counts. AI-agent commits count as Yorke's in yorkerhodes3 repositories, and commits marked `Portfolio-Kit: metadata` don't count at all. Records are published as written. Counts are cached in `catalog/checks.json` by the default branch's latest commit.
+
+### Correcting a project's record
+
+`node kit/owner/correct.mjs <id>` fetches the record of a project that keeps its own to `.work/correct/<id>/portfolio.json`. Edit it, then run `node kit/owner/correct.mjs <id> --open --reason "what was wrong"`. That command:
+1. checks the edit with the released kit;
+2. opens a pull request in the project;
+3. records the changed top-level fields in [catalog/overrides.json](../catalog/overrides.json). Include that file in the next refresh pull request.
+
+The refresh applies those fields while the correction is open. It drops the entry once the project merges it. If the project closes it unmerged, the refresh stops applying the entry and flags it as expired. The id and repository can't be corrected, and fields can't be removed. Projects still published from a draft are corrected by editing their draft in `catalog/projects/`.
+
 ### Releases
 
 Projects run the command, skill and workflow at the moving `kit-v0` tag (PLAN D-05), so merging to `main` changes nothing for them until a release. After main's build-and-deploy run has passed, `node kit/owner/release.mjs` shows what would change for projects, and `--push` moves the tag and starts a deploy so `/kit/v0/` and the published skill follow it. Approve that run if GitHub holds it. Each released major keeps its own `/kit/v<major>/` command, so a breaking `kit-v1` never removes what `kit-v0` projects download; the published skill is the newest release's.
