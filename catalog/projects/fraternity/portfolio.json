@@ -1,8 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "fraternity",
-  "title": "Fraternity",
-  "repo": "Ethical-Tech-CoLab/Fraternity",
+  "title": "NameBridge",
+  "repo": "Ethical-Tech-CoLab/NameBridge",
+  "aliases": [
+    "Ethical-Tech-CoLab/Fraternity"
+  ],
   "summary": "Comparative situation research across protracted refugee and displacement crises, building a sourced evidence base to find high-leverage intervention opportunities before narrowing to one.",
   "kind": "research",
   "methodTags": [
@@ -35,38 +38,38 @@
     "links": [
       {
         "label": "Latest commit",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
         "date": "2026-11-23"
       },
       {
         "label": "README",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity#readme",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge#readme",
         "date": "2026-11-23"
       },
       {
         "label": "Research methodology (CONCEPT.md)",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/CONCEPT.md",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/CONCEPT.md",
         "date": "2026-11-23"
       },
       {
         "label": "Cross-case comparison",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/comparison.md",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/comparison.md",
         "date": "2026-11-23"
       },
       {
         "label": "NameBridge concept",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/CONCEPT-IDEA.md",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/CONCEPT-IDEA.md",
         "date": "2026-11-23"
       },
       {
         "label": "NameBridge benchmark protocol",
-        "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/BENCHMARK_PROTOCOL.md",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/BENCHMARK_PROTOCOL.md",
         "date": "2026-11-23"
       }
     ]
   },
   "links": {
-    "source": "https://github.com/Ethical-Tech-CoLab/Fraternity"
+    "source": "https://github.com/Ethical-Tech-CoLab/NameBridge"
   },
   "images": [
     {

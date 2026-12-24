@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventoryDate": "2026-11-26",
+  "inventoryDate": "2026-12-24",
   "cutoff": "2026-01-01",
   "owners": [
     "yorkerhodes3",
@@ -9,7 +9,7 @@
   "complete": true,
   "counts": {
     "projects": 56,
-    "withDemo": 51,
+    "withDemo": 53,
     "byOwner": {
       "Ethical-Tech-CoLab": 44,
       "yorkerhodes3": 12
@@ -1757,13 +1757,15 @@
           "width": 1600,
           "height": 933,
           "motion": "media/brooklyn-bridge-3d/haer-drawing.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "5dafb30c52db37cebbd324bca59da090ded439519e44bbe5bdbfd64ae8b7bd7f"
         },
         "tower-photo": {
           "full": "media/brooklyn-bridge-3d/tower-photo.webp",
           "thumb": "media/brooklyn-bridge-3d/tower-photo-640.webp",
           "width": 1024,
-          "height": 820
+          "height": 820,
+          "sourceSha256": "9c68c765a3dcd95569a9f9f7e8d94287d3a2f88c4d771b3f6154607d76222cfd"
         },
         "source-rule": {
           "full": "media/brooklyn-bridge-3d/source-rule.webp",
@@ -1771,7 +1773,8 @@
           "width": 1600,
           "height": 933,
           "motion": "media/brooklyn-bridge-3d/source-rule.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "88cd5f0ddd5e780e3e15f43d88f18e72d3f086470852ab458f26b04249e66929"
         }
       }
     },
@@ -4220,8 +4223,11 @@
     {
       "schemaVersion": 1,
       "id": "fraternity",
-      "title": "Fraternity",
-      "repo": "Ethical-Tech-CoLab/Fraternity",
+      "title": "NameBridge",
+      "repo": "Ethical-Tech-CoLab/NameBridge",
+      "aliases": [
+        "Ethical-Tech-CoLab/Fraternity"
+      ],
       "summary": "Comparative situation research across protracted refugee and displacement crises, building a sourced evidence base to find high-leverage intervention opportunities before narrowing to one.",
       "kind": "research",
       "methodTags": [
@@ -4254,38 +4260,39 @@
         "links": [
           {
             "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
             "date": "2026-11-23"
           },
           {
             "label": "README",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity#readme",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge#readme",
             "date": "2026-11-23"
           },
           {
             "label": "Research methodology (CONCEPT.md)",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/CONCEPT.md",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/CONCEPT.md",
             "date": "2026-11-23"
           },
           {
             "label": "Cross-case comparison",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/comparison.md",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/comparison.md",
             "date": "2026-11-23"
           },
           {
             "label": "NameBridge concept",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/CONCEPT-IDEA.md",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/CONCEPT-IDEA.md",
             "date": "2026-11-23"
           },
           {
             "label": "NameBridge benchmark protocol",
-            "url": "https://github.com/Ethical-Tech-CoLab/Fraternity/blob/main/docs/BENCHMARK_PROTOCOL.md",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/BENCHMARK_PROTOCOL.md",
             "date": "2026-11-23"
           }
         ]
       },
       "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/Fraternity"
+        "source": "https://github.com/Ethical-Tech-CoLab/NameBridge",
+        "demo": "https://ethical-tech-colab.github.io/NameBridge/"
       },
       "images": [
         {
@@ -4860,13 +4867,15 @@
           "width": 1600,
           "height": 933,
           "motion": "media/manhattan-bridge-noise-dumbo/span-overview.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "4dd892f017c200041f7557ddc5dc5c61e373d760b4a678f03635999364080fbb"
         },
         "field-visit": {
           "full": "media/manhattan-bridge-noise-dumbo/field-visit.webp",
           "thumb": "media/manhattan-bridge-noise-dumbo/field-visit-640.webp",
           "width": 1600,
-          "height": 2134
+          "height": 2134,
+          "sourceSha256": "551642183fa0e018c8b80cd67762574599a5ea562213e150aab96eb38e502bf4"
         },
         "procurement-comparison": {
           "full": "media/manhattan-bridge-noise-dumbo/procurement-comparison.webp",
@@ -4874,7 +4883,8 @@
           "width": 1600,
           "height": 933,
           "motion": "media/manhattan-bridge-noise-dumbo/procurement-comparison.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "8124ef67fde42b6dab27c1a12e3c2c204fdbb6dce3c0a52a19d4ccb9e90bb9c5"
         }
       }
     },
@@ -6075,6 +6085,7 @@
       }
     },
     {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
       "schemaVersion": 1,
       "id": "sovereign-agent-trust-mesh",
       "title": "Sovereign Agent Trust Mesh",
@@ -6144,7 +6155,7 @@
       "images": [
         {
           "id": "missing-joint",
-          "src": ".portfolio/pick-3cf8c40afd8d6f5969dc.webp",
+          "src": ".portfolio/missing-joint.webp",
           "alt": "A white overview page asks how agents can trust one another above a table comparing three standards.",
           "caption": "The introduction separates the ability to exchange messages from the authority to act.",
           "credit": "Screen recording: Sovereign Agent Trust Mesh",
@@ -6152,7 +6163,7 @@
         },
         {
           "id": "binding",
-          "src": ".portfolio/pick-006417dd963c47c9b87f.webp",
+          "src": ".portfolio/binding.webp",
           "alt": "The evidence page lists automated-test counts above a table of claims and what each test demonstrates.",
           "caption": "The table connects specific project claims to tests rather than implying general trustworthiness.",
           "credit": "Screen recording: Sovereign Agent Trust Mesh",
@@ -6160,7 +6171,7 @@
         },
         {
           "id": "revocation",
-          "src": ".portfolio/pick-3a78ac905e4178ecb38f.webp",
+          "src": ".portfolio/revocation.webp",
           "alt": "A two-column table headed What must fail, and where pairs failure cases with their expected point of rejection.",
           "caption": "The architecture describes where checks belong when trust conditions are not met.",
           "credit": "Screen recording: Sovereign Agent Trust Mesh",
@@ -6168,7 +6179,8 @@
         }
       ],
       "defaultImageId": "missing-joint",
-      "source": "draft",
+      "source": "upstream",
+      "sourceCommit": "4ac35b566fbd59f28fa9c3affb0acf1d4fed8fdd",
       "media": {
         "missing-joint": {
           "full": "media/sovereign-agent-trust-mesh/missing-joint.webp",
@@ -6489,7 +6501,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/Ethical-Tech-CoLab/usage-calc"
+        "source": "https://github.com/Ethical-Tech-CoLab/usage-calc",
+        "demo": "https://ethical-tech-colab.github.io/usage-calc/"
       },
       "images": [
         {
@@ -7020,7 +7033,8 @@
           "full": "media/williamsburg-bridge-3d/haer-aerial.webp",
           "thumb": "media/williamsburg-bridge-3d/haer-aerial-640.webp",
           "width": 1024,
-          "height": 800
+          "height": 800,
+          "sourceSha256": "8317240e242e808758e0eb9dc45ff4c0fdc08329041ee9f717fa4839bc68ac4f"
         },
         "one-rule": {
           "full": "media/williamsburg-bridge-3d/one-rule.webp",
@@ -7028,7 +7042,8 @@
           "width": 1600,
           "height": 933,
           "motion": "media/williamsburg-bridge-3d/one-rule.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "e397acd8c348320591e7f8f4b82d4768f6909b3d329056b328bdeb4e23bac36a"
         },
         "bridge-disappears": {
           "full": "media/williamsburg-bridge-3d/bridge-disappears.webp",
@@ -7036,7 +7051,8 @@
           "width": 1600,
           "height": 933,
           "motion": "media/williamsburg-bridge-3d/bridge-disappears.motion.webp",
-          "motionMs": 3000
+          "motionMs": 3000,
+          "sourceSha256": "0270e34a923d28772517ce8c874641ac1dac8a131b16ea1b58ee807017848a99"
         }
       }
     }

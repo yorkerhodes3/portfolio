@@ -95,6 +95,12 @@ async function readImage(src, { repo, sha: ref, dir, source }) {
   return buf;
 }
 
+// Whether GitHub redirects a former repository name to this repository (a rename or transfer).
+async function movedTo(alias, repo) {
+  if (OFFLINE) return false;
+  try { return (await gh(`repos/${alias}`)).full_name.toLowerCase() === repo.toLowerCase(); } catch { return false; }
+}
+
 // Reads and encodes all three pictures before writing any, so a failure never leaves media half-replaced.
 async function mirror(record, ctx) {
   const media = {}, writes = [];
@@ -121,7 +127,7 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
   if (excluded[key]) { inventory.push({ ...entry, disposition: 'excluded', reason: excluded[key] }); continue; }
   if (duplicates[key]) { inventory.push({ ...entry, disposition: 'duplicate', reason: `Same project as ${duplicates[key]}.` }); continue; }
 
-  const prev = prevByRepo.get(key);
+  let prev = prevByRepo.get(key);
   let record, source, ref, problems = [], dir;
   const draftError = draftErrors.get(prev?.id) || draftErrors.get(entry.id);
   if (draftError) problems.push(draftError);
@@ -136,6 +142,15 @@ for (const r of candidates.sort((a, b) => a.full_name.localeCompare(b.full_name)
     }
   } catch (err) {
     problems.push(`could not read the repository: ${err.message}`);
+  }
+  // A renamed or moved repository keeps its project when its record lists the old name in aliases, that name is
+  // no longer listed, and either the draft here says so (the owner's word) or GitHub redirects the old name here.
+  if (!prev && Array.isArray(record?.aliases)) {
+    for (const alias of record.aliases) {
+      const old = prevByRepo.get(String(alias).toLowerCase());
+      if (!old || candidates.some(c => c.full_name.toLowerCase() === String(alias).toLowerCase())) continue;
+      if (source === 'draft' || await movedTo(alias, repo)) { prev = old; break; }
+    }
   }
   if (!record && !problems.length) {
     if (prev && !withdrawn[key] && !withdrawn[prev.id]) {
