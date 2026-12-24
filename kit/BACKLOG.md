@@ -6,7 +6,7 @@
 | Field | Value |
 | --- | --- |
 | Last groomed | 2026-12-24 |
-| Current milestone | M2 (in review) → M3 |
+| Current milestone | M3 (in review) → M4 |
 | Kit version | **v0.4** (next release `0.4.0`) |
 
 ---
@@ -20,34 +20,29 @@
 
 ---
 
-## 🔥 Now: M2 presentation is caught early (in review)
+## 🔥 Now: M3 an agent can do it alone (in review)
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-020 | `title-metrics.json`: glyph advances and kerning pairs of Bebas Neue at 30 px with the site's letter spacing, measured in Chrome (plan D-06, amended). | FR-07, D-06 | M | review | Every measured character within 0.1 px and every published, example and seeded near-limit title within 1 px of real cards; the one-line verdict matches the browser. |
-| K-021 | Title-fit rule: at most 334 px. | FR-07 | S | review | The specification's measured examples pass and fail as listed. |
-| K-022 | Acronym and hype-word rules. | FR-07 | S | review | "Evacuation Inform Index (EII)" fails until its summary contains EII; a hype word fails. |
-| K-023 | The refresh records each picture's source SHA-256 in the snapshot. | FR-08, D-08 | M | review | 159 of 168 published pictures fingerprinted; the three bridge projects whose pictures live in their repositories get theirs on the next online refresh. |
-| K-024 | `projects.json` carries the film inputs of filmed projects and the curated placements. | FR-08, FR-09, D-08 | S | review | 52 filmed projects published with their film inputs. |
-| K-025 | Film-staleness warning naming the changed inputs. | FR-08 | M | review | For 12 filmed projects, each named change agrees with the real film receipt, and changes outside the film report none. |
-| K-026 | Filters, default-order position, and a warning when `contribution.date` is older than the latest commit by a person. | FR-09 | M | review | The kit's order equals the site's for shuffled inputs; bots and AI agents are ignored. |
+| K-027 | Owner-accepted acronyms (AI, OS, GBV, VANGO) in `config/kit.json`, published in the manifest and accepted by the acronym rule. | FR-07, Q-04 | S | review | All 56 published titles pass presentation; other acronyms, such as EII, still need a definition. |
+| K-030 | Write `SKILL.md`: triggers, field, picture and presentation rules, credits, evidence ladder, what projects may not decide, commands, worked example. | FR-02 | M | review | Valid Agent Skills file (name matches its folder, description ≤ 1,024 characters, under 500 lines and about 5,000 tokens). Tests keep its fields, vocabulary, accepted acronyms, hype words and version in step with the kit. |
+| K-031 | `skill` command: three byte-identical copies plus a freshness warning in `check`. | FR-03 | M | review | `check` names each missing or edited copy and the published version; rerunning `skill` restores them. |
+| K-032 | `init` command. | FR-04 | M | review | Drafts a record whose only `check` errors are its `TODO`s; a second `init` refuses and changes nothing. It also refuses a repository the portfolio already shows (by `repo` or `aliases`), because published projects adopt through K-041. |
+| K-033 | Fresh-agent dry runs: Copilot CLI (agent), Claude Code and Codex (Yorke). | FR-02, R-03 | M | review | Copilot: a fresh agent with only the skill took a clone of the unpublished `concert-crowd-sim` from `init` to PASS with 0 warnings, with every claim sourced and three real captures. Its 16 critique points were fixed in the skill. The pilots are already published, so `init` refuses them and their dry run is the M4 adoption. Claude Code and Codex: Q-05. |
+| K-034 | The site serves the skill in the contract and the command at `/kit/v0/portfolio-kit.mjs`, with its SHA-256 in `kit.json`. | FR-01, D-05 | S | review | Byte-identical to this tree's files. Until the `kit-v0` tag exists (K-040), `/kit/v0/` is published from `main`. |
 
-## ⏭️ Next: M3 an agent can do it alone
+## ⏭️ Next: M4 first pilot pull request
 
 | ID | Task | Ref | Size | Notes |
 | --- | --- | --- | --- | --- |
-| K-030 | Write `SKILL.md` (triggers, field, picture and presentation rules, credits, evidence ladder, what projects may not decide, commands, worked example). | FR-02 | M | Grounded in DRAFTING.md and STYLE-GUIDE.md |
-| K-031 | `skill` command: three byte-identical copies plus a freshness warning in `check`. | FR-03 | M | `.github/skills`, `.claude/skills`, `.agents/skills` |
-| K-032 | `init` command. | FR-04 | M | Never overwrites a record |
-| K-033 | Fresh-agent dry runs: Copilot CLI (agent), Claude Code and Codex (Yorke). | FR-02, R-03 | M | |
+| K-040 | Reusable workflow plus the 12-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` is then built from the tag. | FR-11, D-05 | M | |
+| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | Films of an adopting project are re-rendered then (Q-03) |
+| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | |
 
 ## 🧊 Later: later milestones and out of scope for now
 
 | ID | Task | Ref | Why not now |
 | --- | --- | --- | --- |
-| K-040 | Reusable workflow plus the 12-line caller template; `release.mjs` moves `kit-v0`. | FR-11, D-05, M4 | M4 |
-| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10, M4 | M4 |
-| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M4 |
 | K-050 | Refresh report table: source, verdict, skill copy, superseded drafts. | FR-12, M5 | M5 |
 | K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by commit SHA. | FR-13, D-11, M5 | M5 |
 | K-052 | `overrides.json` and `correct.mjs`. | FR-14, D-12, M5 | M5 |
@@ -82,6 +77,13 @@
 | K-012 | `check` command with exit codes 0, 1 and 2 and a 7-day cache | FR-10 | 2026-12-24 | #9 |
 | K-013 | Zero-dependency proof (Linux CI; Windows run pending Q-01) | NFR Weight | 2026-12-24 | #9 |
 | K-014 | M1 demo on a clone of sovereign-agent-trust-mesh: PASS with one size warning | M1 | 2026-12-24 | #9 |
+| K-020 | `title-metrics.json`: glyph advances and kerning pairs of Bebas Neue at 30 px with the site's letter spacing, measured in Chrome (plan D-06, amended) | FR-07, D-06 | 2026-12-24 | #10 |
+| K-021 | Title-fit rule: at most 334 px | FR-07 | 2026-12-24 | #10 |
+| K-022 | Acronym and hype-word rules | FR-07 | 2026-12-24 | #10 |
+| K-023 | The refresh records each picture's source SHA-256 in the snapshot | FR-08, D-08 | 2026-12-24 | #10 |
+| K-024 | `projects.json` carries the film inputs of filmed projects and the curated placements | FR-08, FR-09, D-08 | 2026-12-24 | #10 |
+| K-025 | Film-staleness warning naming the changed inputs | FR-08 | 2026-12-24 | #10 |
+| K-026 | Filters, default-order position, and a warning when `contribution.date` is older than the latest commit by a person | FR-09 | 2026-12-24 | #10 |
 
 ---
 
@@ -96,9 +98,11 @@
 | ID | Question | Asked | Answered |
 | --- | --- | --- | --- |
 | Q-01 | Please run `node kit/portfolio-kit.mjs check kit/test/fixtures/record.json` once in Windows PowerShell and confirm it prints a report (K-013). It should fail only because the example's three pictures are not in the repository. | 2026-12-24 | |
-| Q-02 | The 1,600 px long-side rule (FR-06) is stricter than the portfolio's mirror, which only limits width. Turnstone's `capture-mat` (1440×2037) would need resizing when it adopts the kit; nothing changes for published pages. | 2026-12-24 | |
-| Q-03 | A project's reel and epic are withheld whenever any film input changes, and `contribution.date` is one of them, although no film shows the date. So the update the check recommends (K-026) holds back the film until it is re-rendered, with no visible difference. Should the date stop counting as a film input? That would mean re-binding the 52 existing films once. | 2026-12-24 | |
-| Q-04 | Four published titles fail the new acronym rule: Ethical AI Proxy (AI), GBV Patterns, Neocloud Supply OS and VANGO. The refresh will only report them (M5). Neocloud is a pilot: at adoption its summary will need "OS", for example "operating system (OS)". Fix the other three now, or at adoption? | 2026-12-24 | |
+| Q-02 | The 1,600 px long-side rule (FR-06) is stricter than the portfolio's mirror, which only limits width. Turnstone's `capture-mat` (1440×2037) would need resizing when it adopts the kit; nothing changes for published pages. | 2026-12-24 | Noted; resize at adoption. |
+| Q-03 | A project's reel and epic are withheld whenever any film input changes, and `contribution.date` is one of them, although no film shows the date. So the update the check recommends (K-026) holds back the film until it is re-rendered, with no visible difference. Should the date stop counting as a film input? That would mean re-binding the 52 existing films once. | 2026-12-24 | 2026-12-24: do not re-bind them at once. The date stays a film input, and each project's films are re-rendered when it adopts the kit (K-041). |
+| Q-04 | Four published titles fail the new acronym rule: Ethical AI Proxy (AI), GBV Patterns, Neocloud Supply OS and VANGO. The refresh will only report them (M5). Neocloud is a pilot: at adoption its summary will need "OS", for example "operating system (OS)". Fix the other three now, or at adoption? | 2026-12-24 | 2026-12-24: all four are accepted exceptions (K-027), so no summary changes. |
+| Q-05 | Please open a clone of a project without a record, for example `concert-crowd-sim`, in Claude Code and in Codex after installing the skill (`node portfolio-kit.mjs skill`), and ask: "Add this project to my portfolio." Does each pick up the skill and reach a passing `check` (K-033)? | 2026-12-24 | |
+| Q-06 | The dry run showed that "the README reports tests" made any project with unit tests look like an `evaluated-result`. The skill now says that passing unit tests or CI alone are `working-demo`, and that `evaluated-result` needs an evaluation of the project's claims with outcomes. Is that the line you want? | 2026-12-24 | |
 
 ---
 
