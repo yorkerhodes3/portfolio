@@ -24,11 +24,8 @@
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-040 | Reusable workflow plus the 11-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` and the published skill are then built from the tag. | FR-11, D-05 | M | review | The workflow checks out the kit at its own commit (`job.workflow_sha`), is read-only and uses no secrets; `release.mjs` refuses until main's build-and-deploy run passed. Tests cover the template, the workflow shape and the tag as the source. |
-| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets. | FR-15, D-10 | M | review | Dry run on sovereign-agent-trust-mesh: PASS, 1 warning (a 716 KB picture), film unchanged, share preview wired into `site/index.html`. Films are re-rendered only if an adoption changes a film input (Q-03); the evidence level is reviewed in the PR (Q-06). |
-| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | todo | After this milestone merges and `kit-v0` is released: green check; a deliberately wrapping title turns it red. |
-| K-043 | The latest-work date ignores merges, record-only commits and commits marked `Portfolio-Kit: metadata`, so an adoption or a share image does not count as new work. | FR-09, Q-03 | S | review | Without it, every adoption would warn that the record's date is stale, and updating it would move the project up the portfolio and withhold its film. |
-| K-044 | In GitHub Actions, `check` annotates `portfolio.json` with each error and warning and writes the report to the job summary. | FR-11 | S | review | `--json` output is unchanged. |
+| K-042 | Pilot 1: sovereign-agent-trust-mesh adoption PR; close stale #2. | M4 | M | review | yorkerhodes3/sovereign-agent-trust-mesh#3 opened by `adopt.mjs --open`, which closed #2. The released kit passed it locally (1 warning, film unchanged); its Portfolio record run and the red demo in draft yorkerhodes3/sovereign-agent-trust-mesh#4 await run approval. |
+| K-045 | `adopt.mjs --open` pushes with the `gh` login that cloned the project. | FR-15 | S | review | Found on the first real adoption: a fresh clone has no credential helper. |
 | K-036 | Fresh-agent dry runs in Claude Code and Codex. | FR-02, R-03 | S | todo (Yorke, Q-05) | Each harness picks up the skill and reaches a passing `check`. |
 
 ## ⏭️ Next: M5 the refresh knows the kit
@@ -88,6 +85,11 @@
 | K-033 | Fresh-agent dry run with Copilot: `concert-crowd-sim` from `init` to PASS using only the skill; its critique folded into the skill | FR-02, R-03 | 2026-12-24 | #11 |
 | K-034 | The site serves the skill in the contract and the command at `/kit/v0/portfolio-kit.mjs`, with its SHA-256 in `kit.json` | FR-01, D-05 | 2026-12-24 | #11 |
 | K-035 | M3 verified on the live site: `kit.json` lists the accepted acronyms, the skill and the command, and both served files match their digests | M3 | 2026-12-24 | #11 |
+| K-040 | Reusable workflow plus the 11-line caller template; `release.mjs` moves `kit-v0`, and `/kit/v0/` and the published skill are then built from the tag | FR-11, D-05 | 2026-12-24 | #13 |
+| K-041 | `adopt.mjs`: adoption PR with the record, pictures, skills, workflow and missing share assets | FR-15, D-10 | 2026-12-24 | #13 |
+| K-043 | The latest-work date ignores merges, record-only commits and commits marked `Portfolio-Kit: metadata`, so an adoption or a share image does not count as new work | FR-09, Q-03 | 2026-12-24 | #13 |
+| K-044 | In GitHub Actions, `check` annotates `portfolio.json` with each error and warning and writes the report to the job summary | FR-11 | 2026-12-24 | #13 |
+| K-046 | First release: `kit-v0` at 972dfa7; the live `kit.json` names the tag and commit, and the served command matches its digest | D-05 | 2026-12-24 | #13 |
 
 ---
 
