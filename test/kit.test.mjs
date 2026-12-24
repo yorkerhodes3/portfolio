@@ -3,16 +3,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { orderProjects } from '../src/site/js/project-order.js';
 import { validateRecord as portfolioValidate } from '../src/lib/validate.mjs';
-import { writeKitContract } from '../src/build/kit-contract.mjs';
+import { RELEASE_TAG, kitRelease, kitReleases, writeKitContract } from '../src/build/kit-contract.mjs';
+import { adoptionFiles } from '../kit/owner/adopt.mjs';
+import { releaseProblems } from '../kit/owner/release.mjs';
 import { startServer } from '../src/build/serve.mjs';
 import { CUTOFF, OWNERS } from '../src/refresh/config.mjs';
-import { HYPE_WORDS, KIT_VERSION, REFERENCE_LAYOUT, SKILL_DIRS, SKILL_FILE, SUPPORTED_KEYWORDS, checkPictures, readmeTitle, defaultOrder, filmChanges, latestHumanCommitDate, pictureInfo, presentationProblems, titleWidth, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
+import { CALLER_WORKFLOW, HYPE_WORDS, KIT_VERSION, RECORD_PATHS, REFERENCE_LAYOUT, SKILL_DIRS, SKILL_FILE, SUPPORTED_KEYWORDS, checkPictures, readmeTitle, defaultOrder, filmChanges, latestHumanCommitDate, pictureInfo, presentationProblems, titleWidth, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
 import { publishedProjects } from '../src/build/kit-contract.mjs';
 import { filmEvidence } from '../src/lib/project-film.mjs';
 import { chromium } from 'playwright-core';
@@ -31,9 +33,9 @@ const base = json('kit/test/fixtures/record.json');
 const tmp = prefix => mkdtempSync(join(tmpdir(), prefix));
 
 // A contract built exactly as the site build does, in a temporary site folder.
-function contractSite(projects = []) {
+function contractSite(projects = [], { filmIds = new Set() } = {}) {
   const site = tmp('kit-site-');
-  writeKitContract({ dist: site, siteUrl: json('config/site.json').siteUrl, projects, filmIds: new Set(), published: '2026-12-20' });
+  writeKitContract({ dist: site, siteUrl: json('config/site.json').siteUrl, projects, filmIds, published: '2026-12-20' });
   return site;
 }
 
@@ -56,9 +58,8 @@ async function exampleProject(record = base, { skill = true } = {}) {
 // Asynchronous, so a contract server running in this test process can answer the child.
 function runKit(args, { cwd, cache = tmp('kit-cache-'), env = {} } = {}) {
   const childEnv = { ...process.env, PORTFOLIO_KIT_CACHE: cache, ...env };
-  delete childEnv.GITHUB_REPOSITORY;
-  delete childEnv.PORTFOLIO_KIT_CONTRACT;
-  if (env.GITHUB_REPOSITORY) childEnv.GITHUB_REPOSITORY = env.GITHUB_REPOSITORY;
+  // Only what a test sets: in CI these would otherwise add annotations and job summaries to every run.
+  for (const name of ['GITHUB_REPOSITORY', 'PORTFOLIO_KIT_CONTRACT', 'GITHUB_ACTIONS', 'GITHUB_STEP_SUMMARY']) if (!(name in env)) delete childEnv[name];
   return new Promise((done, fail) => {
     const child = spawn(process.execPath, [KIT, ...args], { cwd, env: childEnv });
     let out = '';
@@ -93,9 +94,12 @@ test('the build publishes the kit contract with matching digests and the schema 
   assert.ok(read('dist/schema/portfolio.schema.json').equals(read('catalog/schema/portfolio.schema.json')));
   assert.ok(read('dist/kit/tags.json').equals(read('catalog/tags.json')));
   assert.ok(read('dist/kit/title-metrics.json').equals(read('kit/title-metrics.json')));
-  assert.ok(read(`dist/kit/${SKILL_FILE}`).equals(read('kit/skill/portfolio-record/SKILL.md')));
-  assert.ok(read('dist/kit/v0/portfolio-kit.mjs').equals(read('kit/portfolio-kit.mjs')), 'the downloadable command is this tree\'s kit until the kit-v0 tag (M4)');
-  assert.equal(manifest.command.sha256, createHash('sha256').update(read('kit/portfolio-kit.mjs')).digest('hex'));
+  // The command and skill come from the release tag (this tree's copies before the first release).
+  const release = kitRelease();
+  assert.ok(read(`dist/kit/${SKILL_FILE}`).equals(release.skill));
+  assert.ok(read('dist/kit/v0/portfolio-kit.mjs').equals(release.command));
+  assert.deepEqual({ ...manifest.command, url: undefined }, { url: undefined, sha256: createHash('sha256').update(release.command).digest('hex'), ref: release.ref, ...(release.commit ? { commit: release.commit } : {}) });
+  assert.deepEqual(Object.keys(manifest.channels), kitReleases().map(r => `v${r.version.split('.')[0]}`));
   assert.deepEqual(manifest.acceptedAcronyms, json('config/kit.json').acceptedAcronyms);
 });
 
@@ -535,8 +539,11 @@ function fixtureRepo(remote) {
   if (remote) git(['remote', 'add', 'origin', `https://github.com/${remote}.git`]);
   writeFileSync(join(dir, 'README.md'), '# Field Notes [Demo](https://example.org) ![badge](x.svg)\n\nA demo.\n');
   git(['add', 'README.md']);
-  const commit = (name, email, date) => git(['commit', '-q', '--allow-empty', '-m', `${name} ${date}`], { GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email, GIT_AUTHOR_DATE: `${date}T12:00:00Z`, GIT_COMMITTER_DATE: `${date}T12:00:00Z` });
-  return { dir, commit };
+  const commit = (name, email, date, message = `${name} ${date}`, files = []) => {
+    for (const [path, bytes] of files) { mkdirSync(join(dir, path, '..'), { recursive: true }); writeFileSync(join(dir, path), bytes); git(['add', '--', path]); }
+    git(['commit', '-q', '--allow-empty', '-m', message], { GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email, GIT_AUTHOR_DATE: `${date}T12:00:00Z`, GIT_COMMITTER_DATE: `${date}T12:00:00Z` });
+  };
+  return { dir, commit, git };
 }
 
 test('init drafts a record from the repository, never overwrites it, and check then fails only on its TODOs', async () => {
@@ -688,4 +695,137 @@ test('skill installs three identical copies, and check names a missing or edited
   assert.equal(refused.code, 1, refused.out);
   assert.match(refused.out, /refused {3}\.claude\/skills\/portfolio-record\/SKILL\.md \(\.claude\/skills\/portfolio-record\/SKILL\.md is a symbolic link; replace it/);
   assert.equal(readFileSync(outside, 'utf8'), 'keep', 'nothing outside the project was written');
+});
+
+// ---------------------------------------------------------------- M4: workflow, release and adoption
+
+const YORKE_ID = ['Yorke E. Rhodes III', '17415717+yorkerhodes3@users.noreply.github.com'];
+
+test('the latest-work date ignores merges, record-only commits and commits marked as portfolio metadata', () => {
+  const f = fixtureRepo('yorkerhodes3/field-notes');
+  f.commit(...YORKE_ID, '2026-12-01', 'Start', [['src/app.js', 'one']]);
+  assert.equal(latestHumanCommitDate(f.dir), '2026-12-01');
+  f.commit(...YORKE_ID, '2026-12-05', 'Update the portfolio record', [['portfolio.json', '{}'], ['.portfolio/overview.webp', 'x'], ['.github/skills/portfolio-record/SKILL.md', 's'], [CALLER_WORKFLOW, 'w']]);
+  f.commit(...YORKE_ID, '2026-12-06', 'Add a share preview\n\nPortfolio-Kit: metadata\nCo-authored-by: Someone <a@example.org>', [['site/og-image.png', 'p'], ['site/index.html', '<head></head>']]);
+  f.git(['switch', '-q', '-c', 'side']);
+  f.commit('Ada Student', '99+ada-s@users.noreply.github.com', '2026-12-07', 'Side work', [['src/side.js', 's']]);
+  f.git(['switch', '-q', '-']);
+  f.git(['merge', '-q', '--no-ff', '-m', 'Merge side', 'side'], { GIT_AUTHOR_NAME: YORKE_ID[0], GIT_AUTHOR_EMAIL: YORKE_ID[1], GIT_COMMITTER_NAME: YORKE_ID[0], GIT_COMMITTER_EMAIL: YORKE_ID[1], GIT_AUTHOR_DATE: '2026-12-09T12:00:00Z', GIT_COMMITTER_DATE: '2026-12-09T12:00:00Z' });
+  assert.equal(latestHumanCommitDate(f.dir), '2026-12-07', 'the merged work counts at its own date, not the merge');
+  f.commit(...YORKE_ID, '2026-12-10', 'Record and code together', [['portfolio.json', '{"a":1}'], ['src/app.js', 'two']]);
+  assert.equal(latestHumanCommitDate(f.dir), '2026-12-10', 'a commit that also changes the project counts');
+  // GitHub's squash message lists each commit, and moves co-author lines below a rule.
+  f.commit(...YORKE_ID, '2026-12-12', 'Adopt Portfolio Kit (#3)\n\n* Adopt Portfolio Kit\n\nPortfolio-Kit: metadata\n\n* Add a share preview\n\nPortfolio-Kit: metadata\n\n---------\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>', [['portfolio.json', '{"b":1}'], ['site/index.html', '<head>x</head>']]);
+  assert.equal(latestHumanCommitDate(f.dir), '2026-12-10', 'a squash-merged adoption is still metadata');
+  f.commit(...YORKE_ID, '2026-12-13', 'Explain the Portfolio-Kit: metadata trailer', [['docs/notes.md', 'n']]);
+  assert.equal(latestHumanCommitDate(f.dir), '2026-12-13', 'only a line of its own marks metadata');
+});
+
+test('the caller template is at most 12 lines, read-only, and runs the released workflow on every record path', () => {
+  const uncommented = text => text.replace(/^\s*#.*\n/gm, '').replace(/\s+#\s.*$/gm, '');
+  const caller = readFileSync('kit/templates/portfolio.yml', 'utf8');
+  assert.ok(caller.trimEnd().split('\n').length <= 12, 'spec FR-11');
+  assert.match(caller, new RegExp(`^ {4}uses: yorkerhodes3/portfolio/\\.github/workflows/portfolio-record\\.yml@${RELEASE_TAG}$`, 'm'));
+  assert.match(caller, /^permissions:\n {2}contents: read$/m);
+  assert.doesNotMatch(uncommented(caller), /secrets|pull_request_target|write/);
+  assert.deepEqual(JSON.parse(caller.match(/^ {4}paths: (\[.*\])$/m)[1].replace(/'/g, '"')), RECORD_PATHS);
+
+  const reusable = readFileSync('.github/workflows/portfolio-record.yml', 'utf8');
+  assert.match(reusable, /^on:\n {2}workflow_call:\n/m);
+  assert.match(reusable, /^permissions:\n {2}contents: read\n/m);
+  assert.doesNotMatch(uncommented(reusable), /secrets|write|pull_request_target/);
+  assert.match(reusable, /repository: \$\{\{ job\.workflow_repository \|\| 'yorkerhodes3\/portfolio' \}\}\n {10}ref: \$\{\{ job\.workflow_sha \|\| 'kit-v0' \}\}/, 'the kit comes from the same commit as the workflow');
+  assert.match(reusable, /sparse-checkout: kit\/portfolio-kit\.mjs\n/);
+  assert.match(reusable, /run: node \.portfolio-kit\/kit\/portfolio-kit\.mjs check\n/);
+});
+
+test('in GitHub Actions, check annotates the record and writes the report to the job summary', async () => {
+  const contract = join(contractSite(), 'kit');
+  const summary = join(tmp('kit-summary-'), 'summary.md');
+  const actions = { GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: summary };
+  const project = await exampleProject({ ...structuredClone(base), title: 'Sovereign Agent Trust Mesh (SATM)' });
+  const failed = await runKit(['check', '--contract', contract], { cwd: project, env: actions });
+  assert.equal(failed.code, 1);
+  assert.match(failed.out, /^::error file=portfolio\.json,title=Portfolio record::\/title "Sovereign Agent Trust Mesh \(SATM\)" is 369\.4 px wide on a project card; .+%0AFix: Shorten the title/m);
+  const written = readFileSync(summary, 'utf8');
+  assert.match(written, /^### Portfolio record: FAIL\n\n2 errors · 0 warnings\n\n```text\nPortfolio Kit /);
+  assert.match(written, /FAIL · 2 errors · 0 warnings\n```\n$/);
+  const json = await runKit(['check', '--json', '--contract', contract], { cwd: project, env: actions });
+  assert.doesNotThrow(() => JSON.parse(json.out), '--json output stays JSON');
+  const unavailable = await runKit(['check', '--contract', join(project, 'missing')], { cwd: project, env: actions });
+  assert.equal(unavailable.code, 2);
+  assert.match(unavailable.out, /^::error title=Portfolio record%3A could not check::No contract at /m);
+  assert.match(readFileSync(summary, 'utf8'), /### Portfolio record: COULD NOT CHECK\n\nthe portfolio contract was not available, so nothing was passed/);
+});
+
+test('projects get the command and skill from the release tag, and main only after a passing build', () => {
+  const repo = tmp('kit-release-');
+  const git = args => execFileSync('git', ['-C', repo, '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', '-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Test', '-c', 'user.email=test@example.org', ...args], { stdio: 'pipe' });
+  const put = (command, skill) => { mkdirSync(join(repo, 'kit/skill/portfolio-record'), { recursive: true }); writeFileSync(join(repo, 'kit/portfolio-kit.mjs'), command); writeFileSync(join(repo, 'kit/skill/portfolio-record/SKILL.md'), skill); };
+  git(['init', '-q']);
+  put("export const KIT_VERSION = '0.4.1';\n", 'skill one');
+  assert.equal(kitRelease({ cwd: repo }).ref, 'working tree', 'before the first release');
+  git(['add', '-A']); git(['commit', '-q', '-m', 'one']); git(['tag', RELEASE_TAG]);
+  put("export const KIT_VERSION = '0.5.0';\n", 'skill two');
+  const release = kitRelease({ cwd: repo });
+  assert.deepEqual({ ...release, command: release.command.toString(), skill: release.skill.toString() }, { ref: RELEASE_TAG, major: 0, commit: execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), version: '0.4.1', command: "export const KIT_VERSION = '0.4.1';\n", skill: 'skill one' });
+  const siteUrl = json('config/site.json').siteUrl;
+  const site = tmp('kit-site-');
+  const manifest = writeKitContract({ dist: site, siteUrl, projects: [], filmIds: new Set(), published: '2026-12-24', releases: kitReleases({ cwd: repo }) });
+  assert.equal(readFileSync(join(site, 'kit/v0/portfolio-kit.mjs'), 'utf8'), "export const KIT_VERSION = '0.4.1';\n");
+  assert.equal(readFileSync(join(site, `kit/${SKILL_FILE}`), 'utf8'), 'skill one');
+  assert.equal(manifest.version, '0.4.1');
+  assert.equal(manifest.command.ref, RELEASE_TAG);
+
+  // A new major on main changes nothing until it is released, and its release keeps the old channel.
+  put("export const KIT_VERSION = '1.0.0';\n", 'skill three');
+  git(['add', '-A']); git(['commit', '-q', '-m', 'three']);
+  assert.deepEqual(kitReleases({ cwd: repo }).map(r => [r.ref, r.version]), [[RELEASE_TAG, '0.4.1']]);
+  git(['tag', 'kit-v1']);
+  put("export const KIT_VERSION = '1.1.0';\n", 'skill four');
+  assert.deepEqual(kitReleases({ cwd: repo }).map(r => [r.ref, r.version]), [[RELEASE_TAG, '0.4.1'], ['kit-v1', '1.0.0']]);
+  const both = tmp('kit-site-');
+  const next = writeKitContract({ dist: both, siteUrl, projects: [], filmIds: new Set(), published: '2026-12-24', releases: kitReleases({ cwd: repo }) });
+  assert.equal(readFileSync(join(both, 'kit/v0/portfolio-kit.mjs'), 'utf8'), "export const KIT_VERSION = '0.4.1';\n", 'v0 projects keep their command');
+  assert.equal(readFileSync(join(both, 'kit/v1/portfolio-kit.mjs'), 'utf8'), "export const KIT_VERSION = '1.0.0';\n");
+  assert.equal(readFileSync(join(both, `kit/${SKILL_FILE}`), 'utf8'), 'skill three', 'the newest released skill, never main\'s');
+  assert.deepEqual([next.version, next.command.ref, Object.keys(next.channels)], ['1.0.0', 'kit-v1', ['v0', 'v1']]);
+
+  const ok = { branch: 'main', clean: true, head: 'a'.repeat(40), originMain: 'a'.repeat(40), ci: { status: 'completed', conclusion: 'success', url: 'u' } };
+  assert.deepEqual(releaseProblems(ok), []);
+  assert.deepEqual(releaseProblems({ ...ok, branch: 'kit/m4', clean: false }), ['Switch to main (this checkout is on kit/m4).', 'Commit or stash the local changes first.']);
+  assert.match(releaseProblems({ ...ok, originMain: 'b'.repeat(40) })[0], /differs from origin\/main/);
+  assert.match(releaseProblems({ ...ok, ci: undefined })[0], /No build-and-deploy run/);
+  assert.match(releaseProblems({ ...ok, ci: { ...ok.ci, conclusion: 'failure' } })[0], /ended "failure", so nothing is released: u/);
+  assert.match(releaseProblems({ ...ok, ci: { ...ok.ci, status: 'action_required', conclusion: '' } })[0], /is action_required; wait for it to pass/);
+});
+
+test('an adoption carries the published record, its pictures, the skill and the workflow, and passes with its film current', async () => {
+  const id = 'sovereign-agent-trust-mesh', draftDir = `catalog/projects/${id}`;
+  const snapshot = json('catalog/snapshot.json');
+  const published = snapshot.projects.find(p => p.id === id);
+  const draft = json(`${draftDir}/portfolio.json`);
+  const release = { command: read('kit/portfolio-kit.mjs'), skill: read('kit/skill/portfolio-record/SKILL.md') };
+  const { files, record } = adoptionFiles({ draft, draftDir, release, template: read('kit/templates/portfolio.yml') });
+  assert.deepEqual(files.map(f => f[0]), ['portfolio.json', ...draft.images.map(im => `.portfolio/${im.id}.webp`), ...SKILL_DIRS.map(d => `${d}/portfolio-record/SKILL.md`), CALLER_WORKFLOW]);
+  draft.images.forEach((im, i) => assert.ok(files[1 + i][1].equals(read(join(draftDir, im.src))), im.id));
+  assert.deepEqual({ ...record, $schema: undefined, images: record.images.map(im => ({ ...im, src: undefined })) }, { ...draft, $schema: undefined, images: draft.images.map(im => ({ ...im, src: undefined })) }, 'only picture paths change');
+  assert.equal(Object.keys(record)[0], '$schema');
+  const usage = spawnSync(process.execPath, ['kit/owner/adopt.mjs', 'zz-not-published', '--contract', 'https://example.org/kit/kit.json'], { encoding: 'utf8' });
+  assert.equal(usage.status, 1);
+  assert.match(usage.stderr, /"zz-not-published" is not a published project\./, 'the id is read whatever the options');
+
+  // A clone of the project: its last work, then the adoption and a share preview, both marked as metadata.
+  const project = fixtureRepo(published.repo);
+  project.commit(...YORKE_ID, draft.contribution.date, 'Phase 2 work', [['src/mesh.js', 'work']]);
+  project.commit(...YORKE_ID, '2026-12-24', 'Adopt Portfolio Kit\n\nPortfolio-Kit: metadata', files);
+  project.commit(...YORKE_ID, '2026-12-24', 'Add a share preview\n\nPortfolio-Kit: metadata', [['site/og-image.png', 'png'], ['site/index.html', '<head></head>']]);
+  const contract = join(contractSite(orderProjects(snapshot.projects, json('config/project-order.json').placeAfter), { filmIds: new Set([id]) }), 'kit');
+  const checked = await runKit(['check', '--json', '--repo', published.repo, '--contract', contract], { cwd: project.dir });
+  const report = JSON.parse(checked.out);
+  assert.equal(checked.code, 0, checked.out);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.warnings.map(w => w.message), ['/images/1/src ".portfolio/binding.webp" is 716 KB; pictures are normally under 250 KB'], 'no date warning: the adoption is not new work');
+  assert.deepEqual(report.portfolio.film, { published: true, changes: [] }, 'the published reel and epic stay current');
+  assert.deepEqual(report.skill.copies.map(c => c.status), ['current', 'current', 'current']);
 });

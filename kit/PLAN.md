@@ -113,7 +113,7 @@ M0 ──> M1 ──> M2 ──> M3 ──> M4 ──> M6 ──> M7
 | Contract data | https://yorkerhodes3.github.io/portfolio/kit/ | `main`, via the existing deploy workflow | Yorke (merge plus run approval) |
 | Check code | https://yorkerhodes3.github.io/portfolio/kit/v0/ and `…@kit-v0` | the `kit-v0` tag | Yorke (`kit/owner/release.mjs`) |
 
-**Release steps:** merge to `main`; run `node kit/owner/release.mjs`. It runs the tests, moves `kit-v0` and pushes the tag. Then approve the deploy run so `/kit/v0/` follows the tag.
+**Release steps:** merge to `main` and let its build-and-deploy run (which runs every test) pass; run `node kit/owner/release.mjs --push`. It refuses unless that run passed, moves `kit-v0`, pushes the tag and starts a deploy; approve that run so `/kit/v0/` follows the tag. *Amended in M4:* the published skill also comes from the tag, because it describes the released command; the contract data stays live from `main`.
 
 ## 8. Quality bar
 

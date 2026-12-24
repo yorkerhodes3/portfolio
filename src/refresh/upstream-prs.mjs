@@ -6,6 +6,7 @@
 //   node src/refresh/upstream-prs.mjs --open     creates or updates branch portfolio/metadata and the PR
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gh, fileOrNull } from '../lib/github.mjs';
 
 const OPEN = process.argv.includes('--open');
@@ -64,7 +65,8 @@ async function layoutFor(p, needs) {
   return { dir: dir === '.' ? '' : dir, html: entry, url: f => new URL(join2(served, f), base).href };
 }
 
-async function sitePlan(p, needs) {
+// Also used by kit/owner/adopt.mjs, which proposes the same assets in a project's adoption pull request.
+export async function sitePlan(p, needs) {
   if (!needs.favicon && !needs.share) return { files: [], assets: [], note: null };
   const up = join('.work/upstream', p.id);
   const assets = [];
@@ -111,37 +113,39 @@ async function commitFiles(repo, files, message) {
   return r.default_branch;
 }
 
-const results = [];
-for (const p of snapshot.projects.filter(p => p.sourceVisibility !== 'private' && (!only.length || only.includes(p.id)))) {
-  const draftDir = join('catalog/projects', p.id);
-  const needs = existsSync(join('.work/upstream', p.id, 'needs.json')) ? JSON.parse(readFileSync(join('.work/upstream', p.id, 'needs.json'), 'utf8')) : { favicon: false, share: false };
-  const files = [];
-  if (p.source === 'draft') {
-    files.push(['portfolio.json', readFileSync(join(draftDir, 'portfolio.json'))]);
-    const media = join(draftDir, '.portfolio');
-    if (existsSync(media)) for (const f of readdirSync(media)) files.push([`.portfolio/${f}`, readFileSync(join(media, f))]);
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const results = [];
+  for (const p of snapshot.projects.filter(p => p.sourceVisibility !== 'private' && (!only.length || only.includes(p.id)))) {
+    const draftDir = join('catalog/projects', p.id);
+    const needs = existsSync(join('.work/upstream', p.id, 'needs.json')) ? JSON.parse(readFileSync(join('.work/upstream', p.id, 'needs.json'), 'utf8')) : { favicon: false, share: false };
+    const files = [];
+    if (p.source === 'draft') {
+      files.push(['portfolio.json', readFileSync(join(draftDir, 'portfolio.json'))]);
+      const media = join(draftDir, '.portfolio');
+      if (existsSync(media)) for (const f of readdirSync(media)) files.push([`.portfolio/${f}`, readFileSync(join(media, f))]);
+    }
+    const sitePart = await sitePlan(p, needs);
+    files.push(...sitePart.files);
+    const plan = { id: p.id, repo: p.repo, files: files.map(f => f[0]), wired: !sitePart.note && sitePart.assets.length > 0, note: sitePart.note };
+    mkdirSync(join('.work/upstream', p.id), { recursive: true });
+    writeFileSync(join('.work/upstream', p.id, 'plan.json'), JSON.stringify(plan, null, 2));
+    if (!files.length) { results.push({ ...plan, status: 'nothing to propose' }); continue; }
+    if (!OPEN) { results.push({ ...plan, status: 'dry run' }); continue; }
+    const changed = [needs.favicon && 'favicon', needs.share && 'share preview'].filter(Boolean);
+    const message = `Add portfolio metadata${changed.length ? ` and ${changed.join(' and ')}` : ''}\n\nportfolio.json describes this project for ${site.siteUrl}; tags in it drive the portfolio's filters.\n\n${TRAILER}`;
+    try {
+      // Never reset a branch under an open PR: a maintainer may have pushed corrections to it.
+      const existing = await gh(`repos/${p.repo}/pulls?state=open&head=${p.repo.split('/')[0]}:${encodeURIComponent(BRANCH)}`);
+      if (existing[0] && !FORCE) { results.push({ ...plan, status: 'skipped: PR already open (rerun with --force to replace its branch)', pr: existing[0].html_url }); continue; }
+      const base = await commitFiles(p.repo, files, message);
+      const body = `This adds **\`portfolio.json\`**, the record that describes this project in [Yorke Rhodes's portfolio](${site.siteUrl}p/${p.id}/)${files.some(f => f[0].startsWith('.portfolio/')) ? ', plus the pictures it uses in `.portfolio/`' : ''}.${changed.length ? (plan.wired ? ` It also adds a ${changed.join(' and a ')} for this project's site, with the matching \`<head>\` tags.` : ` It also adds a generated ${changed.join(' and ')} in \`.portfolio/\`.`) : ''}\n\n- Edit \`methodTags\` / \`domainTags\` to change how the project is filtered; valid tags are listed in [catalog/tags.json](https://github.com/yorkerhodes3/portfolio/blob/main/catalog/tags.json).\n- Credits and roles come from the commit history and README. Please correct anything inaccurate before merging.\n- The portfolio reads this file on its next refresh. Nothing here changes how the project runs.\n${needs.share ? `\nOptional: upload the share image (${plan.wired ? files.find(f => /og-image\.png$/.test(f[0]))[0] : '.portfolio/og-image.png'}) under **Settings → General → Social preview** so GitHub links show it too.\n` : ''}${sitePart.note ? `\nNot included: ${sitePart.note}\n` : ''}`;
+      const pr = existing[0] || await gh(`repos/${p.repo}/pulls`, { method: 'POST', body: { title: `Add portfolio metadata${changed.length ? `, ${changed.join(' and ')}` : ''}`, head: BRANCH, base, body } });
+      results.push({ ...plan, status: existing[0] ? 'updated' : 'opened', pr: pr.html_url });
+    } catch (err) {
+      results.push({ ...plan, status: `failed: ${err.message}` });
+    }
   }
-  const sitePart = await sitePlan(p, needs);
-  files.push(...sitePart.files);
-  const plan = { id: p.id, repo: p.repo, files: files.map(f => f[0]), wired: !sitePart.note && sitePart.assets.length > 0, note: sitePart.note };
-  mkdirSync(join('.work/upstream', p.id), { recursive: true });
-  writeFileSync(join('.work/upstream', p.id, 'plan.json'), JSON.stringify(plan, null, 2));
-  if (!files.length) { results.push({ ...plan, status: 'nothing to propose' }); continue; }
-  if (!OPEN) { results.push({ ...plan, status: 'dry run' }); continue; }
-  const changed = [needs.favicon && 'favicon', needs.share && 'share preview'].filter(Boolean);
-  const message = `Add portfolio metadata${changed.length ? ` and ${changed.join(' and ')}` : ''}\n\nportfolio.json describes this project for ${site.siteUrl}; tags in it drive the portfolio's filters.\n\n${TRAILER}`;
-  try {
-    // Never reset a branch under an open PR: a maintainer may have pushed corrections to it.
-    const existing = await gh(`repos/${p.repo}/pulls?state=open&head=${p.repo.split('/')[0]}:${encodeURIComponent(BRANCH)}`);
-    if (existing[0] && !FORCE) { results.push({ ...plan, status: 'skipped: PR already open (rerun with --force to replace its branch)', pr: existing[0].html_url }); continue; }
-    const base = await commitFiles(p.repo, files, message);
-    const body = `This adds **\`portfolio.json\`**, the record that describes this project in [Yorke Rhodes's portfolio](${site.siteUrl}p/${p.id}/)${files.some(f => f[0].startsWith('.portfolio/')) ? ', plus the pictures it uses in `.portfolio/`' : ''}.${changed.length ? (plan.wired ? ` It also adds a ${changed.join(' and a ')} for this project's site, with the matching \`<head>\` tags.` : ` It also adds a generated ${changed.join(' and ')} in \`.portfolio/\`.`) : ''}\n\n- Edit \`methodTags\` / \`domainTags\` to change how the project is filtered; valid tags are listed in [catalog/tags.json](https://github.com/yorkerhodes3/portfolio/blob/main/catalog/tags.json).\n- Credits and roles come from the commit history and README. Please correct anything inaccurate before merging.\n- The portfolio reads this file on its next refresh. Nothing here changes how the project runs.\n${needs.share ? `\nOptional: upload the share image (${plan.wired ? files.find(f => /og-image\.png$/.test(f[0]))[0] : '.portfolio/og-image.png'}) under **Settings → General → Social preview** so GitHub links show it too.\n` : ''}${sitePart.note ? `\nNot included: ${sitePart.note}\n` : ''}`;
-    const pr = existing[0] || await gh(`repos/${p.repo}/pulls`, { method: 'POST', body: { title: `Add portfolio metadata${changed.length ? `, ${changed.join(' and ')}` : ''}`, head: BRANCH, base, body } });
-    results.push({ ...plan, status: existing[0] ? 'updated' : 'opened', pr: pr.html_url });
-  } catch (err) {
-    results.push({ ...plan, status: `failed: ${err.message}` });
-  }
+  writeFileSync('.work/upstream-results.json', JSON.stringify(results, null, 2));
+  const tally = results.reduce((t, r) => (t[r.status.split(':')[0]] = (t[r.status.split(':')[0]] || 0) + 1, t), {});
+  console.log('upstream:', tally);
 }
-writeFileSync('.work/upstream-results.json', JSON.stringify(results, null, 2));
-const tally = results.reduce((t, r) => (t[r.status.split(':')[0]] = (t[r.status.split(':')[0]] || 0) + 1, t), {});
-console.log('upstream:', tally);

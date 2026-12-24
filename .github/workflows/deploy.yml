@@ -20,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch the Portfolio Kit release (published at /kit/v0/)
+        run: |
+          if git ls-remote --exit-code --tags origin 'refs/tags/kit-v*' > /dev/null; then
+            git fetch --no-tags --depth=1 origin '+refs/tags/kit-v*:refs/tags/kit-v*'
+          else echo "No kit release tag yet: /kit/v0/ is published from this commit."; fi
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

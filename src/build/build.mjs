@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { renderPrintPortfolio, renderCv, renderFullBio, renderSpeakerBio } from './print.mjs';
 import { buildFeatureCuts, buildProjectCuts, featureLink, renderShowcase, showcaseScript } from './showcase.mjs';
 import { renderLedger } from './ledger.mjs';
-import { writeKitContract } from './kit-contract.mjs';
+import { kitReleases, writeKitContract } from './kit-contract.mjs';
 
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('config/site.json');
@@ -249,7 +249,9 @@ out('showcase/index.html', renderShowcase({ site, projects, vocab, films: showca
 out('assets/js/showcase.js', showcaseScript());
 for (const p of projects) out(`p/${p.id}/index.html`, projectPage(p, projectFilms.filter(c => c.id === p.id)));
 out('404.html', notFound());
-writeKitContract({ dist: DIST, siteUrl: site.siteUrl, projects, filmIds: new Set(projectFilms.map(c => c.id)), published: new Date().toISOString().slice(0, 10), placeAfter: projectOrder.placeAfter || {} });
+const releases = kitReleases();
+if (!releases[0].commit) console.warn('build: no kit-v* release tag in this checkout, so /kit/ publishes this tree\'s command and skill');
+writeKitContract({ dist: DIST, siteUrl: site.siteUrl, projects, filmIds: new Set(projectFilms.map(c => c.id)), published: new Date().toISOString().slice(0, 10), placeAfter: projectOrder.placeAfter || {}, releases });
 if (ledger) {
   out('ai-ledger/index.html', renderLedger({ site, snapshot, data: ledger, config: ledgerConfig }));
   cpSync('catalog/ai-ledger.json', join(DIST, 'ai-ledger/ai-ledger.json'));

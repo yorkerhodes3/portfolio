@@ -10,9 +10,9 @@
 // 1 = errors, 2 = could not check. See kit/SPECIFICATION.md and kit/README.md.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const KIT_VERSION = '0.4.0';
@@ -397,13 +397,22 @@ export function filmChanges(record, film, pictures = {}) {
   return changed;
 }
 
-/** Date of the latest commit by a person (not a bot or AI agent) in a Git checkout, or null. */
+/**
+ * Date of the latest commit by a person (not a bot or AI agent) that changes the project itself, or null.
+ * Merges do not count, nor do commits that only change the portfolio record, its pictures, the skill copies
+ * or the check workflow, nor commits marked with a "Portfolio-Kit: metadata" trailer (such as an adoption's
+ * share image): keeping the record current is not new work, so it must not move the project up the portfolio.
+ */
 export function latestHumanCommitDate(dir) {
   try {
-    const log = execFileSync('git', ['-C', dir, 'log', '-n', '200', '--format=%an%x1f%as'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    for (const line of log.split('\n')) {
-      const [name, date] = line.split('\x1f');
-      if (date && !BOT.test(name)) return date;
+    const log = execFileSync('git', ['-C', dir, '-c', 'core.quotePath=false', 'log', '--no-merges', '-n', '200', '--name-only', '--format=%x1e%an%x1f%as%x1f%B%x1f'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    for (const entry of log.split('\x1e').slice(1)) {
+      const [name, date, message = '', files = ''] = entry.split('\x1f');
+      // Anywhere in the message, not only the trailer block: a squash merge lists each commit's message.
+      if (!date || BOT.test(name) || /^Portfolio-Kit:[ \t]*metadata[ \t]*$/mi.test(message)) continue;
+      const changed = files.split('\n').filter(Boolean);
+      if (changed.length && changed.every(isRecordPath)) continue;
+      return date;
     }
   } catch { /* not a Git checkout */ }
   return null;
@@ -490,7 +499,12 @@ export const SKILL_NAME = 'portfolio-record';
 export const SKILL_FILE = 'portfolio-record-skill.md';
 // One Agent Skills file, in the folder each agent reads: GitHub Copilot, Claude Code, OpenAI Codex.
 export const SKILL_DIRS = ['.github/skills', '.claude/skills', '.agents/skills'];
-const SCHEMA_URL = 'https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json';
+// The workflow a project adds (kit/templates/portfolio.yml) to run the check on its pull requests.
+export const CALLER_WORKFLOW = '.github/workflows/portfolio.yml';
+// Everything a project keeps for the portfolio; the caller workflow runs when any of it changes.
+export const RECORD_PATHS = ['portfolio.json', '.portfolio/**', ...SKILL_DIRS.map(d => `${d}/${SKILL_NAME}/**`), CALLER_WORKFLOW];
+export const isRecordPath = file => RECORD_PATHS.some(p => p.endsWith('/**') ? file.startsWith(p.slice(0, -2)) : file === p);
+export const SCHEMA_URL = 'https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json';
 const YORKE = { name: /^yorke (e\.? )?rhodes/i, logins: ['yorkerhodes3', 'yorhodes'] };
 const AGENT = /copilot|claude|codex/i;
 
@@ -637,7 +651,7 @@ export function init(target = '.', { repo: repoOption, id: idOption, published =
   try { history = gitHistory(dir, repo); }
   catch (err) { unknown = String(err.stderr || err.message).trim().split('\n')[0].replace(/^fatal: /, ''); history = { latest: null, latestHuman: null, role: 'TODO: built, co-built, advisor-prof or directed, from the commit history', credits: [] }; }
   const name = repo.split('/')[1];
-  const date = history.latestHuman?.date || history.latest?.date || 'TODO: the date of the latest commit by a person (YYYY-MM-DD)';
+  const date = (!unknown && (latestHumanCommitDate(dir) || history.latestHuman?.date || history.latest?.date)) || 'TODO: the date of the latest commit by a person (YYYY-MM-DD)';
   const id = (idOption || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '')) || 'TODO: a lowercase kebab-case id';
   const todoImage = (id, what) => ({ id, src: `TODO: .portfolio/${id}.webp`, alt: `TODO: what is visible in the ${what}.`, caption: `TODO: what the ${what} shows and why it matters.`, credit: 'TODO: for example "Screenshot of the project site"' });
   const record = {
@@ -812,6 +826,25 @@ export async function check(target = '.', { contract: source = process.env.PORTF
 
 export const exitCode = report => report.verdict === 'pass' ? 0 : report.verdict === 'fail' ? 1 : 2;
 
+/**
+ * GitHub Actions output: each error and warning as an annotation on the record, and the full report in the
+ * job summary, so a project's pull request shows what to fix without opening the log.
+ */
+export function actionsOutput(report, root = process.cwd()) {
+  const data = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const property = s => data(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  const file = report.record ? relative(root, report.record).split(sep).join('/') : 'portfolio.json';
+  const where = existsSync(report.record || '') && !file.startsWith('..') ? `file=${property(file)},` : '';
+  const annotations = report.verdict === 'error'
+    ? [`::error title=${property('Portfolio record: could not check')}::${data(report.error)}`]
+    : [...report.errors.map(e => ['error', e]), ...report.warnings.map(w => ['warning', w])]
+      .map(([level, { message, fix }]) => `::${level} ${where}title=${property('Portfolio record')}::${data(fix ? `${message}\nFix: ${fix}` : message)}`);
+  const verdict = { pass: 'PASS', fail: 'FAIL', error: 'COULD NOT CHECK' }[report.verdict];
+  const counts = report.verdict === 'error' ? 'the portfolio contract was not available, so nothing was passed' : `${report.errors.length} error${report.errors.length === 1 ? '' : 's'} · ${report.warnings.length} warning${report.warnings.length === 1 ? '' : 's'}`;
+  const summary = `### Portfolio record: ${verdict}\n\n${counts}\n\n\`\`\`text\n${formatReport(report).replace(/\`\`\`/g, '\`\`\u200b\`')}\n\`\`\`\n`;
+  return { annotations, summary };
+}
+
 export function formatReport(r) {
   const lines = [`Portfolio Kit ${r.kit}`];
   if (r.contract) lines.push(`Contract ${r.contract.version} · published ${r.contract.published} · ${r.contract.origin} · ${r.contract.location}`);
@@ -893,6 +926,11 @@ async function main(argv) {
     }
     const report = await check(positional[0] || '.', options);
     console.log(json ? JSON.stringify(report, null, 2) : formatReport(report));
+    if (process.env.GITHUB_ACTIONS === 'true' && !json) {
+      const { annotations, summary } = actionsOutput(report);
+      for (const line of annotations) console.log(line);
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+    }
     return exitCode(report);
   }
   console.error(USAGE);
