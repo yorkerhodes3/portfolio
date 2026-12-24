@@ -178,7 +178,7 @@ Glyph advance widths of the card title font (Bebas Neue, uppercase, with the sit
 
 - **Reference layout for card fit:** a 1280 px wide window, three cards per row, card title width 334 px, Bebas Neue 30 px, uppercase, with the site's letter spacing. A title fits when its measured width is at most 334 px. Narrower windows may wrap; that is responsive behaviour, not an error.
 - **Presentation rules apply to projects, not to the refresh:** FR-07 failures block a project's pull request, but the refresh lists them as warnings and does not unpublish anything.
-- **Acronym rule:** a token of two or more consecutive capital letters in the title must also appear in the summary. Acronyms elsewhere are not checked in v0.4.
+- **Acronym rule:** a token of two or more consecutive capital letters in the title must also appear in the summary, unless the owner lists it as an accepted acronym in `config/kit.json`, published in `kit.json` (Q-04: AI, OS, GBV and VANGO). Acronyms elsewhere are not checked in v0.4.
 - **Both a project record and a draft here:** the project's record wins (today's refresh behaviour); the draft is reported as superseded.
 - **Override and a later project change:** the override applies only to its listed fields while its pull request is open; all other fields come from the project.
 - **Agent commits and role:** in repositories owned by yorkerhodes3, commits authored by AI agents count toward Yorke's role, because the agents work under his direction. Elsewhere, agent and bot commits stay excluded (today's rule). The disagreement flag shows the counts so the owner can judge; nothing is changed automatically.

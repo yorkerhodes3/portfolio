@@ -333,7 +333,7 @@ export const titleAcronyms = title => [...new Set(String(title).split(/[^\p{L}\p
 const hasWord = (text, word) => new RegExp(`(?<![\\p{L}\\p{N}])${word}(?![\\p{L}\\p{N}])`, 'u').test(String(text));
 
 /** Card fit, acronym and hype-word problems. Title and summary must be strings. */
-export function presentationProblems(record, { metrics, layout } = {}) {
+export function presentationProblems(record, { metrics, layout, acceptedAcronyms = [] } = {}) {
   const errors = [], warnings = [];
   if (!metrics || !layout) warnings.push('/title The contract has no title metrics, so the card fit was not checked');
   else {
@@ -341,7 +341,7 @@ export function presentationProblems(record, { metrics, layout } = {}) {
     if (width > layout.titleWidthPx) errors.push(`/title "${record.title}" is ${width.toFixed(1)} px wide on a project card; it must fit on one line (${layout.titleWidthPx} px, in windows ${layout.viewportWidth} px and wider)`);
     else if (unknown.length) warnings.push(`/title uses characters the card font does not include (${unknown.join(' ')}), so its width was not fully checked`);
   }
-  for (const word of titleAcronyms(record.title)) if (!hasWord(record.summary, word)) errors.push(`/title acronym "${word}" does not appear in the summary`);
+  for (const word of titleAcronyms(record.title)) if (!acceptedAcronyms.includes(word) && !hasWord(record.summary, word)) errors.push(`/title acronym "${word}" does not appear in the summary`);
   const hype = String(record.summary).match(HYPE_WORDS);
   if (hype) errors.push(`/summary uses the hype word "${hype[0]}"`);
   return { errors, warnings };
@@ -484,14 +484,205 @@ export async function loadContract(source = DEFAULT_CONTRACT, { cacheRoot = defa
   }
 }
 
+// ---------------------------------------------------------------- skill and init
+
+export const SKILL_NAME = 'portfolio-record';
+export const SKILL_FILE = 'portfolio-record-skill.md';
+// One Agent Skills file, in the folder each agent reads: GitHub Copilot, Claude Code, OpenAI Codex.
+export const SKILL_DIRS = ['.github/skills', '.claude/skills', '.agents/skills'];
+const SCHEMA_URL = 'https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json';
+const YORKE = { name: /^yorke (e\.? )?rhodes/i, logins: ['yorkerhodes3', 'yorhodes'] };
+const AGENT = /copilot|claude|codex/i;
+
+// Walks a skill copy's path from the project root without following links, so a copy can never
+// read or write outside the project: "file", "missing", or why it is refused.
+function skillPath(root, path) {
+  let current = root;
+  const names = path.split('/');
+  for (const [i, name] of names.entries()) {
+    current = join(current, name);
+    let stat;
+    try { stat = lstatSync(current); } catch (err) { if (err.code === 'ENOENT') return { state: 'missing' }; throw err; }
+    const at = names.slice(0, i + 1).join('/');
+    if (stat.isSymbolicLink()) return { state: 'blocked', reason: `${at} is a symbolic link` };
+    if (i < names.length - 1 ? !stat.isDirectory() : !stat.isFile()) return { state: 'blocked', reason: `${at} is not a ${i < names.length - 1 ? 'folder' : 'file'}` };
+  }
+  return { state: 'file' };
+}
+
+// Git for Windows checks text files out with CRLF line endings by default; that is still the published skill.
+const sameText = (a, b) => a.toString('utf8').replace(/\r\n/g, '\n') === b.toString('utf8').replace(/\r\n/g, '\n');
+
+/** Status of each copy of the skill in a project: "current", "outdated", "missing" or "blocked" (with a reason). */
+export function skillCopies(root, published) {
+  return SKILL_DIRS.map(dir => {
+    const path = `${dir}/${SKILL_NAME}/SKILL.md`, found = skillPath(root, path);
+    if (found.state === 'blocked') return { path, status: 'blocked', reason: found.reason };
+    return { path, status: found.state === 'missing' ? 'missing' : sameText(readFileSync(join(root, path)), published) ? 'current' : 'outdated' };
+  });
+}
+
+/** Writes the published skill to all three folders; returns each path and whether it changed. Never writes through a link. */
+export function writeSkill(root, published) {
+  return skillCopies(root, published).map(copy => {
+    if (copy.status === 'blocked') return { ...copy, status: 'refused' };
+    if (copy.status !== 'current') {
+      const file = join(root, copy.path), temporary = `${file}.${process.pid}.tmp`;
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(temporary, published, { flag: 'wx' });
+      renameSync(temporary, file);
+    }
+    return { path: copy.path, status: copy.status === 'current' ? 'unchanged' : copy.status === 'missing' ? 'installed' : 'updated' };
+  });
+}
+
+// "TODO" strings are what `init` could not know; the check reports each one.
+export function placeholders(record, at = '') {
+  if (typeof record === 'string') return /^TODO\b/.test(record) ? [at] : [];
+  if (record && typeof record === 'object') return Object.entries(record).flatMap(([key, value]) => placeholders(value, `${at}/${Array.isArray(record) ? key : String(key).replace(/~/g, '~0').replace(/\//g, '~1')}`));
+  return [];
+}
+
+const loginFromEmail = email => (String(email).match(/^(?:\d+\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com$/i) || [])[1] || null;
+
+const git = (dir, args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+
+/** Commit facts for `init`: latest commit, latest commit by a person, and commit counts by author (after .mailmap). */
+export function gitHistory(dir, repo) {
+  if (git(dir, ['rev-parse', '--is-shallow-repository']).trim() === 'true') throw new Error('this clone is shallow, so its history is incomplete; run `git fetch --unshallow` first');
+  const log = git(dir, ['log', '--format=%H%x1f%aN%x1f%aE%x1f%as']);
+  const ownRepo = String(repo).split('/')[0].toLowerCase() === YORKE.logins[0];
+  const people = new Map();
+  let yorke = 0, latest = null, latestHuman = null;
+  for (const line of log.split('\n').filter(Boolean)) {
+    const [sha, name, email, date] = line.split('\x1f');
+    latest ??= { sha, date };
+    const login = loginFromEmail(email);
+    const isYorke = YORKE.name.test(name) || YORKE.logins.includes(String(login).toLowerCase());
+    if (BOT.test(name) || /\[bot\]/i.test(email)) {
+      // In Yorke's own repositories, AI agents work under his direction (plan D-11).
+      if (ownRepo && AGENT.test(name)) yorke++;
+      continue;
+    }
+    latestHuman ??= { sha, date };
+    if (isYorke) { yorke++; continue; }
+    const key = login ? `@${login.toLowerCase()}` : name;
+    const person = people.get(key) || { name, ...(login ? { github: login } : {}), commits: 0 };
+    person.commits++;
+    people.set(key, person);
+  }
+  // A person who committed both with and without a GitHub no-reply address is one contributor.
+  for (const [key, person] of people) {
+    if (person.github) continue;
+    const same = [...people.values()].find(p => p.github && p.name.toLowerCase() === person.name.toLowerCase());
+    if (same) { same.commits += person.commits; people.delete(key); }
+  }
+  const others = [...people.values()].reduce((n, p) => n + p.commits, 0);
+  const role = !yorke ? 'advisor-prof' : yorke / (yorke + others) >= 0.8 ? 'built' : 'co-built';
+  return { latest, latestHuman, role, credits: [...people.values()].sort((a, b) => b.commits - a.commits).map(({ name, github }) => ({ name, ...(github ? { github } : {}), role: 'Contributor' })) };
+}
+
+// The README's first level-one heading in document order (# Title, Title over ===, or <h1>), outside
+// front matter, code blocks and HTML comments, as plain text.
+export function readmeTitle(dir) {
+  const name = ['README.md', 'readme.md', 'Readme.md', 'README.markdown'].find(n => existsSync(join(dir, n)));
+  if (!name) return null;
+  let lines = readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+  if (/^---\s*$/.test(lines[0])) { const end = lines.findIndex((l, i) => i > 0 && /^(---|\.\.\.)\s*$/.test(l)); if (end > 0) lines = lines.slice(end + 1); }
+  let fence = null, comment = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (comment) { comment = !line.includes('-->'); continue; }
+    if (fence) { if (new RegExp(`^ {0,3}${fence[0] === '`' ? '`' : '~'}{${fence.length},}\\s*$`).test(line)) fence = null; continue; }
+    const opens = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (opens) { fence = opens[1]; continue; }
+    if (/^\s*<!--/.test(line) && !line.includes('-->')) { comment = true; continue; }
+    let heading = line.match(/^ {0,3}#[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/)?.[1];
+    if (heading === undefined && line.trim() && !/^ {0,3}[-*+>|#<]/.test(line) && /^ {0,3}=+\s*$/.test(lines[i + 1] || '')) heading = line;
+    if (heading === undefined && /<h1[\s>]/i.test(line)) {
+      const block = lines.slice(i, i + 10).join(' ');
+      heading = block.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+    }
+    if (heading === undefined) continue;
+    const text = plainHeading(heading);
+    if (text) return text;
+  }
+  return null;
+}
+
+const plainHeading = heading => heading
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, '').replace(/`([^`]*)`/g, '$1')
+  .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, '$2').replace(/(^|[^\w*])\*(?=\S)(.+?)(?<=\S)\*(?!\w)/g, '$1$2').replace(/(^|[^\w])_(?=\S)(.+?)(?<=\S)_(?!\w)/g, '$1$2')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
+  .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+  .replace(/\s+/g, ' ').trim();
+
+/**
+ * Drafts a portfolio.json from the repository's own facts; never overwrites an existing record.
+ * `published` (the contract's projects, when reachable) stops it from drafting over a project the portfolio
+ * already shows: that project adopts the kit through the owner's adoption pull request instead.
+ */
+export function init(target = '.', { repo: repoOption, id: idOption, published = [] } = {}) {
+  const dir = resolve(target), path = join(dir, 'portfolio.json');
+  if (existsSync(path)) return { verdict: 'fail', message: `${path} already exists; init never overwrites a record. Edit it, then run check.` };
+  const repo = detectRepo(dir, repoOption).value;
+  if (!repo) return { verdict: 'fail', message: 'Could not tell which GitHub repository this is. Run init with --repo owner/name.' };
+  if (!REPO.test(repo)) return { verdict: 'fail', message: `"${repo}" is not a GitHub repository; give --repo as owner/name.` };
+  const same = r => typeof r === 'string' && r.toLowerCase() === repo.toLowerCase();
+  const shown = published.find(p => same(p.repo) || (p.aliases || []).some(same));
+  if (shown) return { verdict: 'fail', message: `${repo} is already in the portfolio as "${shown.id}" ("${shown.title}"). Do not draft a new record: ask the portfolio owner for this project's adoption pull request, which brings the published record, its pictures and the skill copies. Open an issue in yorkerhodes3/portfolio if there is none.` };
+  // Without the full history, role, credits and date would be guesses, so they are left to a person.
+  let history, unknown = null;
+  try { history = gitHistory(dir, repo); }
+  catch (err) { unknown = String(err.stderr || err.message).trim().split('\n')[0].replace(/^fatal: /, ''); history = { latest: null, latestHuman: null, role: 'TODO: built, co-built, advisor-prof or directed, from the commit history', credits: [] }; }
+  const name = repo.split('/')[1];
+  const date = history.latestHuman?.date || history.latest?.date || 'TODO: the date of the latest commit by a person (YYYY-MM-DD)';
+  const id = (idOption || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '')) || 'TODO: a lowercase kebab-case id';
+  const todoImage = (id, what) => ({ id, src: `TODO: .portfolio/${id}.webp`, alt: `TODO: what is visible in the ${what}.`, caption: `TODO: what the ${what} shows and why it matters.`, credit: 'TODO: for example "Screenshot of the project site"' });
+  const record = {
+    $schema: SCHEMA_URL,
+    schemaVersion: SCHEMA_VERSION,
+    id,
+    title: readmeTitle(dir) || name,
+    repo,
+    summary: 'TODO: one plain sentence (20 to 220 characters): what it is and for whom.',
+    kind: 'TODO',
+    methodTags: ['TODO'],
+    domainTags: ['TODO'],
+    contribution: { date, role: history.role, credits: history.credits },
+    narrative: {
+      problem: 'TODO: the problem as it exists today, without the solution.',
+      decision: 'TODO: one consequential design choice the repository evidences.',
+      tradeoff: 'TODO: what that choice costs or rules out.',
+      limitation: 'TODO: an honest current limitation.',
+    },
+    evidence: {
+      level: 'design',
+      links: [
+        { label: 'README', url: `https://github.com/${repo}#readme`, date },
+        ...(history.latest ? [{ label: 'Latest commit', url: `https://github.com/${repo}/commit/${history.latest.sha}`, date: history.latest.date }] : []),
+      ],
+    },
+    links: { source: `https://github.com/${repo}` },
+    images: [todoImage('overview', 'overview'), todoImage('action', 'key interaction'), todoImage('result', 'result or limitation')],
+    defaultImageId: 'overview',
+  };
+  writeFileSync(path, `${JSON.stringify(record, null, 2)}\n`);
+  return { verdict: 'pass', path, record, todo: placeholders(record).length, ...(unknown ? { historyUnreadable: unknown } : {}) };
+}
+
 // ---------------------------------------------------------------- check
 
+const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const GITHUB_URL = /github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/i;
+
 function detectRepo(dir, explicit) {
-  if (explicit) return { value: explicit, from: '--repo' };
+  if (explicit) return { value: explicit.match(GITHUB_URL)?.[1] || explicit, from: '--repo' };
   if (process.env.GITHUB_REPOSITORY) return { value: process.env.GITHUB_REPOSITORY, from: 'GITHUB_REPOSITORY' };
   try {
     const url = execFileSync('git', ['-C', dir, 'config', '--get', 'remote.origin.url'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    const m = url.match(/github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/i);
+    const m = url.match(GITHUB_URL);
     if (m) return { value: m[1], from: 'git remote' };
   } catch { /* not a Git checkout */ }
   return { value: null, from: null };
@@ -516,6 +707,9 @@ const FIXES = [
   [/it must fit on one line/, () => 'Shorten the title: move a subtitle, a detail or an acronym into the summary.'],
   [/acronym "([^"]+)" does not appear in the summary/, (_, m) => `Spell out ${m[1]} in the summary, for example "Full Name (${m[1]})", or drop it from the title.`],
   [/hype word/, () => 'Say plainly what it does and for whom.'],
+  [/is still a TODO from init/, () => 'Replace it with facts from the README, CONCEPT-IDEA.md or SPECIFICATION.md (see the skill\'s Fields section).'],
+  [/skills\/portfolio-record\/SKILL\.md (is missing|differs)/, () => 'Run `node portfolio-kit.mjs skill` and commit the three copies.'],
+  [/skill copy is refused/, () => 'Replace it with a regular folder and file inside the repository (delete it, then run `node portfolio-kit.mjs skill`).'],
   [/belongs to .+; choose another id/, () => 'Ids are unique across the portfolio; pick a new kebab-case id for this project.'],
   [/ids are stable/, () => 'Keep the published id; it never changes, even when the project is renamed.'],
 ];
@@ -539,14 +733,28 @@ export async function check(target = '.', { contract: source = process.env.PORTF
   const context = { tagsUrl: manifest.files['tags.json'].url || 'the published tags.json' };
   const fail = message => report.errors.push({ message, fix: fixFor(message, context) });
   report.verdict = 'fail';
-  if (!existsSync(recordPath)) { fail(`No record at ${recordPath}. Run \`node portfolio-kit.mjs init\` (arrives in M3), or start from the example at https://github.com/yorkerhodes3/portfolio/blob/main/kit/test/fixtures/record.json.`); return report; }
+  // The skill copies are checked even before a record exists.
+  if (files[SKILL_FILE]) {
+    const copies = skillCopies(dir, files[SKILL_FILE]);
+    report.skill = { version: manifest.version, copies };
+    for (const copy of copies) {
+      if (copy.status === 'current') continue;
+      const message = copy.status === 'blocked' ? `${copy.path} skill copy is refused: ${copy.reason}` : `${copy.path} ${copy.status === 'missing' ? 'is missing' : `differs from the published ${manifest.version} (${manifest.published})`}`;
+      report.warnings.push({ message, fix: fixFor(copy.status === 'blocked' ? message : `skills/portfolio-record/SKILL.md ${copy.status === 'missing' ? 'is missing' : 'differs'}`, context) });
+    }
+  }
+  if (!existsSync(recordPath)) { fail(`No record at ${recordPath}. Run \`node portfolio-kit.mjs init\` to draft one from this repository.`); return report; }
   let record;
   try { record = JSON.parse(readFileSync(recordPath, 'utf8')); } catch (err) { fail(`portfolio.json is not valid JSON: ${err.message}`); return report; }
   const repo = detectRepo(dir, repoOption);
   report.repo = repo;
   const strictRepo = repo.from === '--repo' || repo.from === 'GITHUB_REPOSITORY';
   const problems = validateRecord(record, { schema, vocab, repo: strictRepo ? repo.value : undefined, cutoff: manifest.cutoff || CUTOFF });
-  problems.forEach(fail);
+  const todos = placeholders(record);
+  // A field that is still a TODO reports only that, not also the schema or vocabulary errors it causes.
+  const fromTodo = message => todos.length > 0 && (/"TODO\b/.test(message) || todos.some(at => message.startsWith(`${at} `)));
+  todos.forEach(at => fail(`${at} is still a TODO from init`));
+  problems.filter(m => !fromTodo(m)).forEach(fail);
   if (isObject(record)) {
     report.id = record.id; report.title = record.title;
     if (repo.from === 'git remote' && typeof record.repo === 'string' && record.repo.toLowerCase() !== repo.value.toLowerCase() && !(record.aliases || []).some(a => String(a).toLowerCase() === repo.value.toLowerCase())) report.warnings.push({ message: `/repo "${record.repo}" differs from this checkout's remote (${repo.value}); the refresh will reject it if it reads the record from ${repo.value}.` });
@@ -554,14 +762,15 @@ export async function check(target = '.', { contract: source = process.env.PORTF
     if (typeof record.repo === 'string' && owners.length && !owners.some(o => o.toLowerCase() === record.repo.split('/')[0].toLowerCase())) report.warnings.push({ message: `/repo The portfolio scans repositories owned by ${owners.join(' and ')}; ${record.repo.split('/')[0]} is not one of them, so this record will not be listed.` });
     if (record.sourceVisibility === 'private') fail('/sourceVisibility private-source projects are curated as case studies in the portfolio repository; the kit does not support them.');
     const pictures = checkPictures(record, dir);
-    pictures.errors.forEach(fail);
+    pictures.errors.filter(m => !fromTodo(m)).forEach(fail);
     report.warnings.push(...pictures.warnings.map(message => ({ message })));
     report.pictures = pictures.pictures.map(p => ({ ...p, default: p.id === record.defaultImageId }));
-    if (typeof record.title === 'string' && typeof record.summary === 'string') {
+    if (typeof record.title === 'string' && typeof record.summary === 'string' && !todos.includes('/title')) {
       const metrics = files['title-metrics.json'] ? JSON.parse(files['title-metrics.json'].toString('utf8')) : null;
       const layout = manifest.referenceLayout;
-      const presentation = presentationProblems(record, { metrics, layout });
-      presentation.errors.forEach(fail);
+      const presentation = presentationProblems(record, { metrics, layout, acceptedAcronyms: Object.keys(manifest.acceptedAcronyms || {}) });
+      // Acronym and hype-word rules need a real summary.
+      presentation.errors.filter(m => !(todos.includes('/summary') && m.startsWith('/title acronym'))).forEach(fail);
       report.warnings.push(...presentation.warnings.map(message => ({ message })));
       if (metrics && layout) {
         const { width, unknown } = titleWidth(record.title, metrics);
@@ -571,7 +780,8 @@ export async function check(target = '.', { contract: source = process.env.PORTF
     // What the portfolio would do with a well-formed record: filters, place in the default order, film.
     const published = files['projects.json'] ? JSON.parse(files['projects.json'].toString('utf8')) : { projects: [] };
     const repos = typeof record.repo === 'string' ? [record.repo, ...(Array.isArray(record.aliases) ? record.aliases : [])].map(r => String(r).toLowerCase()) : [];
-    const ours = p => repos.includes(String(p.repo).toLowerCase());
+    // Like the refresh, a published project is matched by its repository or any of its aliases.
+    const ours = p => [p.repo, ...(p.aliases || [])].some(r => repos.includes(String(r).toLowerCase()));
     const sameId = published.projects.find(p => p.id === record.id);
     if (sameId && !ours(sameId)) fail(`/id "${record.id}" belongs to ${sameId.repo}; choose another id`);
     const sameRepo = published.projects.find(p => ours(p) && p.id !== record.id);
@@ -609,6 +819,7 @@ export function formatReport(r) {
   if (r.verdict === 'error') { lines.push('', `COULD NOT CHECK: ${r.error}`); return lines.join('\n'); }
   lines.push(`Record ${r.record}${r.id ? ` · ${r.id} · "${r.title}"` : ''}`);
   if (r.repo) lines.push(`Repository ${r.repo.value || 'unknown (not a GitHub checkout; pass --repo owner/name to check it)'}${r.repo.from ? ` (from ${r.repo.from})` : ''}`);
+  if (r.skill) lines.push(`Skill ${SKILL_NAME} ${r.skill.version}: current in ${r.skill.copies.filter(c => c.status === 'current').length} of ${r.skill.copies.length} folders`);
   if (r.pictures.length) {
     lines.push('', 'Pictures');
     for (const p of r.pictures) lines.push(`  ${p.id}${p.default ? ' (default)' : ''}  ${p.src}  ${p.remote ? 'https, not downloaded' : `${p.format.toUpperCase()} ${p.width}×${p.height}, ${KB(p.bytes)}${p.animated ? ', animated' : ''}`}`);
@@ -623,11 +834,12 @@ export function formatReport(r) {
   }
   if (r.errors.length) {
     lines.push('', `Errors (${r.errors.length})`);
-    for (const e of r.errors) lines.push(`  x ${e.message}`, ...(e.fix ? [`    Fix: ${e.fix}`] : []));
+    // A fix shared by consecutive errors (such as several TODOs) is printed once, after the last of them.
+    r.errors.forEach((e, i) => lines.push(`  x ${e.message}`, ...(e.fix && e.fix !== r.errors[i + 1]?.fix ? [`    Fix: ${e.fix}`] : [])));
   }
   if (r.warnings.length) {
     lines.push('', `Warnings (${r.warnings.length})`);
-    for (const w of r.warnings) lines.push(`  ! ${w.message}`);
+    r.warnings.forEach((w, i) => lines.push(`  ! ${w.message}`, ...(w.fix && w.fix !== r.warnings[i + 1]?.fix ? [`    Fix: ${w.fix}`] : [])));
   }
   lines.push('', `${r.verdict === 'pass' ? 'PASS' : 'FAIL'} · ${r.errors.length} error${r.errors.length === 1 ? '' : 's'} · ${r.warnings.length} warning${r.warnings.length === 1 ? '' : 's'}`);
   return lines.join('\n');
@@ -638,20 +850,46 @@ export function formatReport(r) {
 const USAGE = `Portfolio Kit ${KIT_VERSION}
 Usage:
   node portfolio-kit.mjs check [path] [--json] [--contract <url|path>] [--repo <owner/name>]
+  node portfolio-kit.mjs init [path] [--repo <owner/name>] [--id <id>] [--contract <url|path>]
+  node portfolio-kit.mjs skill [path] [--contract <url|path>]
   node portfolio-kit.mjs version
 Exit codes: 0 pass (warnings allowed) · 1 errors · 2 could not check`;
 
 async function main(argv) {
   const [command, ...rest] = argv;
   if (command === 'version' || command === '--version') { console.log(`portfolio-kit ${KIT_VERSION} (schema v${SCHEMA_VERSION})`); return 0; }
-  if (command === 'check') {
+  if (['check', 'init', 'skill'].includes(command)) {
     const options = {}, positional = [];
+    const allowed = { check: ['--contract', '--repo'], init: ['--repo', '--id', '--contract'], skill: ['--contract'] }[command];
     let json = false;
     for (let i = 0; i < rest.length; i++) {
-      if (rest[i] === '--json') json = true;
-      else if (rest[i] === '--contract' || rest[i] === '--repo') { if (!rest[i + 1]) { console.error(`${rest[i]} needs a value\n\n${USAGE}`); return 2; } options[rest[i].slice(2)] = rest[++i]; }
-      else if (rest[i].startsWith('--')) { console.error(`Unknown option ${rest[i]}\n\n${USAGE}`); return 2; }
+      if (rest[i] === '--json' && command === 'check') json = true;
+      else if (allowed.includes(rest[i])) { if (!rest[i + 1]) { console.error(`${rest[i]} needs a value\n\n${USAGE}`); return 2; } options[rest[i].slice(2)] = rest[++i]; }
+      else if (rest[i].startsWith('--')) { console.error(`Unknown option ${rest[i]} for ${command}\n\n${USAGE}`); return 2; }
       else positional.push(rest[i]);
+    }
+    if (command === 'init') {
+      // The contract only tells init whether the project is already published, so init still works offline.
+      let published = [];
+      try { published = JSON.parse((await loadContract(options.contract || process.env.PORTFOLIO_KIT_CONTRACT || DEFAULT_CONTRACT)).files['projects.json'] || '{}').projects || []; }
+      catch (err) { if (!(err instanceof ContractError)) throw err; console.error(`Note: could not load the portfolio contract (${err.message}), so init cannot tell whether this project is already published.`); }
+      const result = init(positional[0] || '.', { ...options, published });
+      if (result.verdict !== 'pass') { console.error(result.message); return 1; }
+      if (result.historyUnreadable) console.log(`Could not read the full commit history (${result.historyUnreadable}), so the role, contributors and date are left as TODOs.`);
+      console.log(`Drafted ${result.path} for ${result.record.repo} (role ${result.record.contribution.role.startsWith('TODO') ? 'TODO' : result.record.contribution.role}, ${result.record.contribution.credits.length} other contributor(s)).\n${result.todo} TODO fields remain: replace them, add three pictures under .portfolio/, then run check.`);
+      return 0;
+    }
+    if (command === 'skill') {
+      let contract;
+      try { contract = await loadContract(options.contract || process.env.PORTFOLIO_KIT_CONTRACT || DEFAULT_CONTRACT); }
+      catch (err) { if (!(err instanceof ContractError)) throw err; console.error(`COULD NOT INSTALL: ${err.message}`); return 2; }
+      const published = contract.files[SKILL_FILE];
+      if (!published) { console.error(`COULD NOT INSTALL: the contract at ${contract.location} does not publish the skill.`); return 2; }
+      const results = writeSkill(resolve(positional[0] || '.'), published);
+      for (const { path, status, reason } of results) console.log(`${status.padEnd(9)} ${path}${reason ? ` (${reason}; replace it with a regular folder and file, then run skill again)` : ''}`);
+      if (results.some(r => r.status === 'refused')) return 1;
+      console.log(`portfolio-record ${contract.manifest.version}: commit these copies so GitHub Copilot, Claude Code and OpenAI Codex all read the same skill.`);
+      return 0;
     }
     const report = await check(positional[0] || '.', options);
     console.log(json ? JSON.stringify(report, null, 2) : formatReport(report));

@@ -1,0 +1,9 @@
+{
+  "$comment": "Owner settings for Portfolio Kit, published in /kit/kit.json. acceptedAcronyms: all-capital title words the check accepts without a definition in the summary (spec §8; owner decision Q-04, 2026-12-24). Reasons are public; keep them neutral.",
+  "acceptedAcronyms": {
+    "AI": "Artificial intelligence; widely known.",
+    "OS": "Operating system; widely known.",
+    "GBV": "Gender-based violence; the project's summary spells it out.",
+    "VANGO": "The project's name, not an acronym."
+  }
+}

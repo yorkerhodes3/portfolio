@@ -12,7 +12,7 @@ import { validateRecord as portfolioValidate } from '../src/lib/validate.mjs';
 import { writeKitContract } from '../src/build/kit-contract.mjs';
 import { startServer } from '../src/build/serve.mjs';
 import { CUTOFF, OWNERS } from '../src/refresh/config.mjs';
-import { KIT_VERSION, REFERENCE_LAYOUT, SUPPORTED_KEYWORDS, checkPictures, defaultOrder, filmChanges, latestHumanCommitDate, pictureInfo, presentationProblems, titleWidth, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
+import { HYPE_WORDS, KIT_VERSION, REFERENCE_LAYOUT, SKILL_DIRS, SKILL_FILE, SUPPORTED_KEYWORDS, checkPictures, readmeTitle, defaultOrder, filmChanges, latestHumanCommitDate, pictureInfo, presentationProblems, titleWidth, unsupportedKeywords, validateRecord as kitValidate } from '../kit/portfolio-kit.mjs';
 import { publishedProjects } from '../src/build/kit-contract.mjs';
 import { filmEvidence } from '../src/lib/project-film.mjs';
 import { chromium } from 'playwright-core';
@@ -37,10 +37,14 @@ function contractSite(projects = []) {
   return site;
 }
 
-// A project folder holding the example record and three distinct pictures.
-async function exampleProject(record = base) {
+// An adopted project: a record, its pictures and, unless skill is false, the three skill copies.
+async function exampleProject(record = base, { skill = true } = {}) {
   const dir = tmp('kit-project-');
   mkdirSync(join(dir, '.portfolio'));
+  if (skill) for (const folder of SKILL_DIRS) {
+    mkdirSync(join(dir, folder, 'portfolio-record'), { recursive: true });
+    writeFileSync(join(dir, folder, 'portfolio-record/SKILL.md'), read('kit/skill/portfolio-record/SKILL.md'));
+  }
   const picture = (r, g, b) => sharp({ create: { width: 800, height: 450, channels: 3, background: { r, g, b } } });
   await picture(30, 20, 60).webp().toFile(join(dir, '.portfolio/overview.webp'));
   await picture(200, 240, 75).png().toFile(join(dir, '.portfolio/entry.png'));
@@ -89,6 +93,10 @@ test('the build publishes the kit contract with matching digests and the schema 
   assert.ok(read('dist/schema/portfolio.schema.json').equals(read('catalog/schema/portfolio.schema.json')));
   assert.ok(read('dist/kit/tags.json').equals(read('catalog/tags.json')));
   assert.ok(read('dist/kit/title-metrics.json').equals(read('kit/title-metrics.json')));
+  assert.ok(read(`dist/kit/${SKILL_FILE}`).equals(read('kit/skill/portfolio-record/SKILL.md')));
+  assert.ok(read('dist/kit/v0/portfolio-kit.mjs').equals(read('kit/portfolio-kit.mjs')), 'the downloadable command is this tree\'s kit until the kit-v0 tag (M4)');
+  assert.equal(manifest.command.sha256, createHash('sha256').update(read('kit/portfolio-kit.mjs')).digest('hex'));
+  assert.deepEqual(manifest.acceptedAcronyms, json('config/kit.json').acceptedAcronyms);
 });
 
 test('published projects follow the site\'s default order and flag published films', { skip: !ready && 'run npm run build first' }, () => {
@@ -485,4 +493,199 @@ test('a record cannot take a published project\'s id, or change its own publishe
   const own = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...renamed, id: 'agentic-ontology' }) });
   assert.doesNotMatch(own.out, /belongs to|ids are stable/, 'the project itself may use its id');
   assert.match(own.out, /Order {7}\d+ of 56 in the default order/, 'and replaces its published entry in the order');
+  const moved = snapshot.projects.find(p => p.id === 'reverse-stress');
+  const fromAlias = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...structuredClone(base), id: moved.id, repo: moved.aliases[0], links: { source: `https://github.com/${moved.aliases[0]}` } }) });
+  assert.doesNotMatch(fromAlias.out, /belongs to|ids are stable/, 'a published alias is the same project, as in the refresh');
+});
+
+// ---------------------------------------------------------------- M3: skill and init
+
+const skillText = read('kit/skill/portfolio-record/SKILL.md').toString('utf8');
+
+test('the skill is a valid Agent Skills file whose version, links and lists match the kit and the vocabulary', () => {
+  const [, front, body] = skillText.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const field = key => front.match(new RegExp(`^${key}: (.+)$`, 'm'))?.[1];
+  const meta = Object.fromEntries([...front.matchAll(/^ {2}([a-z-]+): "([^"]*)"$/gm)].map(m => [m[1], m[2]]));
+  assert.equal(field('name'), 'portfolio-record', 'name matches the folder, as the Agent Skills standard requires');
+  assert.match(field('name'), /^[a-z0-9]+(-[a-z0-9]+)*$/);
+  assert.ok(field('description').length <= 1024 && field('compatibility').length <= 500);
+  assert.equal(meta['kit-version'], KIT_VERSION);
+  assert.equal(meta.source, new URL(`kit/${SKILL_FILE}`, json('config/site.json').siteUrl).href);
+  assert.ok(body.split('\n').length < 500 && body.length < 20000, 'within the recommended size (about 5,000 tokens)');
+  // Every drafting-guide field and every vocabulary value is covered, so the skill cannot silently drift from them.
+  const drafting = readFileSync('docs/DRAFTING.md', 'utf8');
+  for (const [, name] of drafting.slice(drafting.indexOf('## Fields'), drafting.indexOf('## Pictures')).matchAll(/^\| `([^`]+)` \|/gm)) assert.ok(skillText.includes(`\`${name.split('.').pop()}\``) || skillText.includes(name), `the skill covers ${name}`);
+  for (const values of [vocab.facets.method.tags, vocab.facets.domain.tags, vocab.kinds, vocab.roles, vocab.evidenceLevels]) for (const key of Object.keys(values)) assert.ok(skillText.includes(`\`${key}\``), `the skill lists ${key}`);
+  assert.equal(body.match(/unless the owner accepts it \(currently ([^)]+)\)/)[1], Object.keys(json('config/kit.json').acceptedAcronyms).join(', '));
+  for (const word of body.match(/No hype words: ([^.]+)\./)[1].split(/, /)) assert.match(word, HYPE_WORDS, `"${word}" is a hype word the check catches`);
+  assert.match(body, /334 px/);
+});
+
+test('accepted acronyms pass the acronym rule, so every published title passes presentation', () => {
+  const acceptedAcronyms = Object.keys(json('config/kit.json').acceptedAcronyms);
+  for (const p of json('catalog/snapshot.json').projects) assert.deepEqual(presentationProblems(p, { metrics, layout: REFERENCE_LAYOUT, acceptedAcronyms }).errors, [], p.id);
+  assert.deepEqual(presentationProblems({ title: 'Neocloud Supply OS', summary: base.summary }, { metrics, layout: REFERENCE_LAYOUT, acceptedAcronyms }).errors, []);
+  assert.deepEqual(presentationProblems({ title: 'Evacuation Inform Index (EII)', summary: base.summary }, { metrics, layout: REFERENCE_LAYOUT, acceptedAcronyms }).errors, ['/title acronym "EII" does not appear in the summary'], 'other acronyms still need a definition');
+});
+
+function fixtureRepo(remote) {
+  const dir = tmp('kit-repo-');
+  const git = (args, env = {}) => execFileSync('git', ['-C', dir, '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { env: { ...process.env, ...env }, stdio: 'pipe' });
+  git(['init', '-q']);
+  if (remote) git(['remote', 'add', 'origin', `https://github.com/${remote}.git`]);
+  writeFileSync(join(dir, 'README.md'), '# Field Notes [Demo](https://example.org) ![badge](x.svg)\n\nA demo.\n');
+  git(['add', 'README.md']);
+  const commit = (name, email, date) => git(['commit', '-q', '--allow-empty', '-m', `${name} ${date}`], { GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email, GIT_AUTHOR_DATE: `${date}T12:00:00Z`, GIT_COMMITTER_DATE: `${date}T12:00:00Z` });
+  return { dir, commit };
+}
+
+test('init drafts a record from the repository, never overwrites it, and check then fails only on its TODOs', async () => {
+  const history = repo => {
+    const f = fixtureRepo(repo);
+    f.commit('Yorke E. Rhodes III', '17415717+yorkerhodes3@users.noreply.github.com', '2026-12-01');
+    f.commit('Ada Student', '99+ada-s@users.noreply.github.com', '2026-12-02');
+    f.commit('Yorke Rhodes', 'yorke@example.org', '2026-12-03');
+    f.commit('Copilot', '198982749+Copilot@users.noreply.github.com', '2026-12-04');
+    f.commit('copilot-swe-agent[bot]', '198982749+Copilot@users.noreply.github.com', '2026-12-05');
+    f.commit('dependabot[bot]', '49699333+dependabot[bot]@users.noreply.github.com', '2026-12-06');
+    f.commit('Yorke E. Rhodes III', '17415717+yorkerhodes3@users.noreply.github.com', '2026-12-07');
+    return f.dir;
+  };
+  const shown = { ...base, id: 'shown-notes', title: 'Shown Notes', repo: 'yorkerhodes3/shown-notes', aliases: ['yorkerhodes3/old-notes'] };
+  const contract = join(contractSite([shown]), 'kit');
+  const init = (cwd, ...args) => runKit(['init', ...args, '--contract', contract], { cwd });
+  const own = history('yorkerhodes3/field-notes');
+  const drafted = await init(own);
+  assert.equal(drafted.code, 0, drafted.out);
+  const record = JSON.parse(readFileSync(join(own, 'portfolio.json'), 'utf8'));
+  assert.equal(record.id, 'field-notes');
+  assert.equal(record.title, 'Field Notes Demo', 'from the README heading, without links or images');
+  assert.equal(record.repo, 'yorkerhodes3/field-notes');
+  assert.equal(record.contribution.date, '2026-12-07', 'the latest commit by a person');
+  assert.equal(record.contribution.role, 'built', 'in Yorke\'s own repository, agent commits count as his: 5 of 6');
+  assert.deepEqual(record.contribution.credits, [{ name: 'Ada Student', github: 'ada-s', role: 'Contributor' }]);
+  assert.equal(record.evidence.level, 'design');
+  assert.match(record.evidence.links[1].url, /^https:\/\/github\.com\/yorkerhodes3\/field-notes\/commit\/[0-9a-f]{40}$/);
+  const bytes = readFileSync(join(own, 'portfolio.json'));
+  const again = await init(own);
+  assert.equal(again.code, 1);
+  assert.match(again.out, /already exists; init never overwrites a record/);
+  assert.ok(readFileSync(join(own, 'portfolio.json')).equals(bytes), 'the second init changed nothing');
+
+  const checked = await runKit(['check', '--json', '--contract', contract], { cwd: own });
+  assert.equal(checked.code, 1);
+  const report = JSON.parse(checked.out);
+  assert.ok(report.errors.length >= 15);
+  assert.deepEqual(report.errors.filter(e => !/ is still a TODO from init$/.test(e.message)), [], 'the only errors are the TODOs');
+
+  const colab = history('Ethical-Tech-CoLab/field-notes');
+  assert.equal((await init(colab)).code, 0);
+  assert.equal(JSON.parse(readFileSync(join(colab, 'portfolio.json'), 'utf8')).contribution.role, 'co-built', 'elsewhere agent commits do not count: 3 of 4');
+
+  const unknown = fixtureRepo(null);
+  const refused = await init(unknown.dir);
+  assert.equal(refused.code, 1);
+  assert.match(refused.out, /Run init with --repo owner\/name/);
+  for (const repo of ['yorkerhodes3/Shown-Notes', 'yorkerhodes3/old-notes']) {
+    const adopted = await init(unknown.dir, '--repo', repo);
+    assert.equal(adopted.code, 1, 'a published project adopts through the owner\'s pull request, not init');
+    assert.match(adopted.out, /is already in the portfolio as "shown-notes" \("Shown Notes"\)\. Do not draft a new record/);
+  }
+  const notRepo = await init(unknown.dir, '--repo', 'field-notes');
+  assert.equal(notRepo.code, 1);
+  assert.match(notRepo.out, /"field-notes" is not a GitHub repository; give --repo as owner\/name/);
+  const fromUrl = await init(unknown.dir, '--repo', 'https://github.com/yorkerhodes3/shown-notes.git');
+  assert.match(fromUrl.out, /already in the portfolio as "shown-notes"/, 'a repository URL is read as owner/name');
+  const offline = await runKit(['init', '--repo', 'yorkerhodes3/field-notes', '--id', 'notes', '--contract', join(unknown.dir, 'no-contract')], { cwd: unknown.dir });
+  assert.equal(offline.code, 0, 'init still works without the contract');
+  assert.match(offline.out, /could not load the portfolio contract .* cannot tell whether this project is already published/);
+  assert.equal(JSON.parse(readFileSync(join(unknown.dir, 'portfolio.json'), 'utf8')).id, 'notes');
+
+  // One person with two addresses is one credit; partial history leaves role, credits and date to a person.
+  const two = fixtureRepo('yorkerhodes3/two-addresses');
+  two.commit('Yorke E. Rhodes III', '17415717+yorkerhodes3@users.noreply.github.com', '2026-12-01');
+  two.commit('Ada Student', 'ada@school.example', '2026-12-02');
+  two.commit('Ada Student', '99+ada-s@users.noreply.github.com', '2026-12-03');
+  assert.equal((await init(two.dir)).code, 0);
+  const merged = JSON.parse(readFileSync(join(two.dir, 'portfolio.json'), 'utf8')).contribution;
+  assert.deepEqual(merged.credits, [{ name: 'Ada Student', github: 'ada-s', role: 'Contributor' }]);
+  assert.equal(merged.role, 'co-built', 'both of her commits count: 1 of 3 is Yorke\'s');
+  const shallow = tmp('kit-shallow-');
+  execFileSync('git', ['clone', '-q', '--depth', '1', `file://${two.dir}`, shallow], { stdio: 'pipe' });
+  execFileSync('git', ['-C', shallow, 'remote', 'set-url', 'origin', 'https://github.com/yorkerhodes3/two-addresses.git']);
+  const partial = await init(shallow);
+  assert.equal(partial.code, 0, partial.out);
+  assert.match(partial.out, /Could not read the full commit history \(this clone is shallow, so its history is incomplete; run `git fetch --unshallow` first\), so the role, contributors and date are left as TODOs\./);
+  const guessed = JSON.parse(readFileSync(join(shallow, 'portfolio.json'), 'utf8'));
+  assert.match(guessed.contribution.role, /^TODO/);
+  assert.match(guessed.contribution.date, /^TODO/);
+  const todoReport = JSON.parse((await runKit(['check', '--json', '--contract', contract], { cwd: shallow })).out);
+  assert.deepEqual(todoReport.errors.filter(e => /^\/contribution\//.test(e.message)).map(e => e.message), ['/contribution/date is still a TODO from init', '/contribution/role is still a TODO from init']);
+  assert.deepEqual(todoReport.errors.filter(e => !/ is still a TODO from init$/.test(e.message)), [], 'a TODO date reports only that, not also its format');
+
+  for (const [name, id] of [[`${'a'.repeat(60)}-b`, 'a'.repeat(60)], [`${'a'.repeat(59)}-bc`, 'a'.repeat(59)], ['___', null]]) {
+    const odd = fixtureRepo(`yorkerhodes3/${name}`);
+    odd.commit('Yorke E. Rhodes III', '17415717+yorkerhodes3@users.noreply.github.com', '2026-12-01');
+    assert.equal((await init(odd.dir)).code, 0);
+    const drafted = JSON.parse(readFileSync(join(odd.dir, 'portfolio.json'), 'utf8')).id;
+    if (id) assert.equal(drafted, id); else assert.match(drafted, /^TODO/, 'a name without letters or digits leaves the id to a person');
+  }
+});
+
+test('init takes the title from the README\'s first level-one heading, skipping code, comments and front matter', () => {
+  const title = text => { const dir = tmp('kit-readme-'); writeFileSync(join(dir, 'README.md'), text); return readmeTitle(dir); };
+  assert.equal(title('Field Notes\n===\n\n```bash\n# clone the repository\n```\n'), 'Field Notes');
+  assert.equal(title('<p>logo</p>\n<h1 align="center">\n  <img src="x.svg"> Field &amp; Notes\n</h1>\n\n```\n# Install\n```\n'), 'Field & Notes');
+  assert.equal(title('---\ntitle: x\n# yaml comment\n---\n# Real Title\n'), 'Real Title');
+  assert.equal(title('<!--\n# hidden\n-->\n# field_notes_tool\n'), 'field_notes_tool');
+  assert.equal(title('# F#\n'), 'F#');
+  assert.equal(title('# 🚀 **Rocket** _Notes_ [docs](https://example.org) ##\n'), 'Rocket Notes docs');
+  assert.equal(title('~~~\n# not this\n~~~\nSecond\n======\n# Third\n'), 'Second', 'the earliest heading wins');
+  assert.equal(title('No heading at all.\n'), null);
+});
+
+test('skill installs three identical copies, and check names a missing or edited copy until skill restores it', async () => {
+  const site = contractSite();
+  const contract = join(site, 'kit');
+  const project = await exampleProject(base, { skill: false });
+  const bare = await runKit(['check', '--contract', contract], { cwd: project });
+  assert.match(bare.out, /current in 0 of 3 folders/);
+  assert.equal(bare.out.match(/Fix: Run `node portfolio-kit\.mjs skill`/g).length, 1, 'a shared fix is printed once');
+  const installed = await runKit(['skill', '--contract', contract], { cwd: project });
+  assert.equal(installed.code, 0, installed.out);
+  for (const dir of SKILL_DIRS) assert.ok(readFileSync(join(project, dir, 'portfolio-record/SKILL.md')).equals(read('kit/skill/portfolio-record/SKILL.md')), dir);
+  const current = await runKit(['check', '--contract', contract], { cwd: project });
+  assert.match(current.out, /Skill portfolio-record 0\.4\.0: current in 3 of 3 folders/);
+  assert.match(current.out, /PASS · 0 errors · 0 warnings/);
+
+  writeFileSync(join(project, '.claude/skills/portfolio-record/SKILL.md'), 'edited');
+  rmSync(join(project, '.agents/skills/portfolio-record/SKILL.md'));
+  const drifted = await runKit(['check', '--contract', contract], { cwd: project });
+  assert.equal(drifted.code, 0, 'a stale skill is a warning, not an error');
+  assert.match(drifted.out, /! \.claude\/skills\/portfolio-record\/SKILL\.md differs from the published 0\.4\.0 \(2026-12-20\)/);
+  assert.match(drifted.out, /! \.agents\/skills\/portfolio-record\/SKILL\.md is missing\n {4}Fix: Run `node portfolio-kit\.mjs skill`/);
+  assert.match(drifted.out, /current in 1 of 3 folders/);
+  writeFileSync(join(project, '.github/skills/portfolio-record/SKILL.md'), read('kit/skill/portfolio-record/SKILL.md').toString('utf8').replace(/\n/g, '\r\n'));
+  const restored = await runKit(['skill', '--contract', contract], { cwd: project });
+  assert.match(restored.out, /unchanged \.github\/skills\/portfolio-record\/SKILL\.md\nupdated {3}\.claude\/skills\/portfolio-record\/SKILL\.md\ninstalled \.agents\/skills\/portfolio-record\/SKILL\.md/);
+  assert.match((await runKit(['check', '--contract', contract], { cwd: project })).out, /current in 3 of 3 folders/, 'a CRLF checkout is still current');
+
+  // Never through a link, and never over something that is not a regular file.
+  const outside = join(tmp('kit-outside-'), 'victim.txt');
+  writeFileSync(outside, 'keep');
+  rmSync(join(project, '.claude/skills/portfolio-record/SKILL.md'));
+  symlinkSync(outside, join(project, '.claude/skills/portfolio-record/SKILL.md'));
+  rmSync(join(project, '.agents/skills/portfolio-record'), { recursive: true });
+  writeFileSync(join(project, '.agents/skills/portfolio-record'), 'a file');
+  rmSync(join(project, '.github/skills/portfolio-record/SKILL.md'));
+  mkdirSync(join(project, '.github/skills/portfolio-record/SKILL.md'));
+  const blocked = await runKit(['check', '--contract', contract], { cwd: project });
+  assert.equal(blocked.code, 0, blocked.out);
+  assert.match(blocked.out, /! \.claude\/skills\/portfolio-record\/SKILL\.md skill copy is refused: \.claude\/skills\/portfolio-record\/SKILL\.md is a symbolic link/);
+  assert.match(blocked.out, /! \.agents\/skills\/portfolio-record\/SKILL\.md skill copy is refused: \.agents\/skills\/portfolio-record is not a folder/);
+  assert.match(blocked.out, /! \.github\/skills\/portfolio-record\/SKILL\.md skill copy is refused: \.github\/skills\/portfolio-record\/SKILL\.md is not a file/);
+  const refused = await runKit(['skill', '--contract', contract], { cwd: project });
+  assert.equal(refused.code, 1, refused.out);
+  assert.match(refused.out, /refused {3}\.claude\/skills\/portfolio-record\/SKILL\.md \(\.claude\/skills\/portfolio-record\/SKILL\.md is a symbolic link; replace it/);
+  assert.equal(readFileSync(outside, 'utf8'), 'keep', 'nothing outside the project was written');
 });
