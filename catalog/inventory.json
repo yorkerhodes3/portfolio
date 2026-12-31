@@ -211,6 +211,14 @@
       "reason": "Organization redirect page; no project content."
     },
     {
+      "repo": "Ethical-Tech-CoLab/ethical-tech-game-summit",
+      "id": "ethical-tech-game-summit",
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "branch": "main"
+    },
+    {
       "repo": "Ethical-Tech-CoLab/Evac-Sim-Melanie",
       "id": "evac-sim-melanie",
       "disposition": "included",

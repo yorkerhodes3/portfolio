@@ -4,20 +4,15 @@ Run 2026-12-31. Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 61 | 4 | 4 | 53 | 0 | 0 | 3 | 58 | 1 |
+| 62 | 1 | 2 | 59 | 0 | 0 | 3 | 59 | 1 |
 
 ## New
 
-- event-badges
-- frontier-half-life
-- concert-crowd-sim
-- earth-titans
+- ethical-tech-game-summit
 
 ## Changed
 
-- fraternity
 - usage-calc
-- agentic-ontology
 - teardown-3d
 
 ## Blocked
@@ -59,6 +54,7 @@ Run 2026-12-31. Review this with the snapshot diff; merging the PR publishes it.
 - energy-cyber-society
 - ercf
 - ethical-ai-proxy
+- ethical-tech-game-summit
 - evac-sim-melanie
 - evacuation-inform-index-carolina
 - event-badges
@@ -126,6 +122,7 @@ Run 2026-12-31. Review this with the snapshot diff; merging the PR publishes it.
 | energy-cyber-society | not checked | — |  |
 | ercf | not checked | — |  |
 | ethical-ai-field-guide | not checked | — |  |
+| ethical-tech-game-summit | not checked | — |  |
 | evac-sim-melanie | not checked | — |  |
 | evacuation-inform-index-carolina | not checked | — |  |
 | event-badges | not checked | — |  |
@@ -194,6 +191,7 @@ Source: the project's own record (`upstream`), this repository's draft (`draft`)
 | ercf | draft | pass | — | — |
 | ethical-ai-field-guide | draft | pass | — | — |
 | ethical-ai-proxy | draft | pass | — | — |
+| ethical-tech-game-summit | draft | pass | — | — |
 | evac-sim-melanie | draft | pass | — | — |
 | evacuation-inform-index-carolina | draft | pass | — | — |
 | event-badges | draft | pass | — | — |

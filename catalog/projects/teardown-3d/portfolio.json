@@ -3,7 +3,7 @@
   "id": "teardown-3d",
   "title": "teardown",
   "repo": "yorkerhodes3/teardown-3D",
-  "summary": "A Claude Code skill that builds any machine as an offline 3D simulator you can take apart, extended here with an AMD Ryzen AI Halo desktop and a BOM-driven Lenovo AI rack that highlights parts named by risk signals.",
+  "summary": "A Claude Code, OpenAI and Copilot skill that builds any machine as an offline 3D simulator to take apart, extended with an AMD Ryzen AI Halo desktop and a BOM-driven Lenovo AI rack flagging parts named by risk signals.",
   "kind": "tool",
   "methodTags": [
     "digital-twins",

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "ethical-tech-game-summit",
+  "title": "Ethical Tech Game Summit",
+  "repo": "Ethical-Tech-CoLab/ethical-tech-game-summit",
+  "summary": "A public shelf of a student cohort's games about trade, technology and supply chains, in four audience editions, plus Cutting Room: local tools that let a producer review, cut and score the summit recording.",
+  "kind": "tool",
+  "methodTags": [
+    "collaboration-tools",
+    "provenance"
+  ],
+  "domainTags": [
+    "creative-media",
+    "education"
+  ],
+  "contribution": {
+    "date": "2026-12-10",
+    "role": "built",
+    "credits": []
+  },
+  "narrative": {
+    "problem": "The two-hour summit recording alternates between the classroom and live game demonstrations. Even a screen share can contain tabs, an address bar or a small camera view of the room, and a timestamp alone cannot tell the next editor what was safe to show.",
+    "decision": "Each cut is saved as an included source interval with its crop, matte or opaque cover, tied to the original file's bytes. Production refuses pending, stale or mismatched decisions and renders only approved cuts, so a second editor can reproduce the same picture.",
+    "tradeoff": "Any change to a cut's timing or treatment sends it back to pending, the editing desk needs the original recording on the same workstation, and there is no automatic browser storage or undo yet. It is deliberately not a general-purpose nonlinear editor.",
+    "limitation": "Version 0.4 handles one local, square-pixel, unrotated recording at a time; revision history, long-form assembly, captions and sound approval are proposals awaiting review. The Cutting Room is not deployed, and the concept, specification and plan sign-offs are still pending.",
+    "caveat": "The public site is the game shelf only; the Cutting Room runs locally and is not deployed. Each game opens in a new tab on its creator's own site, and some address forced labour, child labour or conflict."
+  },
+  "evidence": {
+    "level": "working-demo",
+    "links": [
+      {
+        "label": "README",
+        "url": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit#readme",
+        "date": "2026-12-10"
+      },
+      {
+        "label": "Latest commit",
+        "url": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit/commit/7f652f12762feaaba3e231ace6503572bcac1e7f",
+        "date": "2026-12-10"
+      },
+      {
+        "label": "Cutting Room concept and human gate",
+        "url": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit/blob/main/CONCEPT-IDEA.md",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "Cutting Room specification (v0.4 contract)",
+        "url": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit/blob/main/SPECIFICATION.md",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "Cutting Room delivery plan",
+        "url": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit/blob/main/PLAN.md",
+        "date": "2026-12-08"
+      }
+    ]
+  },
+  "links": {
+    "source": "https://github.com/Ethical-Tech-CoLab/ethical-tech-game-summit"
+  },
+  "images": [
+    {
+      "id": "overview",
+      "src": ".portfolio/overview.webp",
+      "alt": "The Games in Ethical Tech homepage: a large title, a Browse 12 game cards button, five lens buttons from Everyone to Trade practitioner, and a first-move card for Heads of Supply beside an illustrated decision board.",
+      "caption": "The Open Table edition introduces the cohort's games for the summit's first look. A lens suggests a starting point; every edition keeps every game and creator.",
+      "credit": "Screenshot of the Ethical Tech Game Summit site",
+      "source": "screenshot of docs/games/index.html"
+    },
+    {
+      "id": "shelf",
+      "src": ".portfolio/shelf.webp",
+      "alt": "The game shelf: six numbered cards with line icons, each giving a game's format, title, creator and the player's decision, with the first card's After your turn question opened.",
+      "caption": "Each card credits its maker's public account, states the decision a player makes and keeps a debrief question for the table after a turn.",
+      "credit": "Screenshot of the Ethical Tech Game Summit site",
+      "source": "screenshot of docs/games/index.html, game shelf with one question opened"
+    },
+    {
+      "id": "witness-desk",
+      "src": ".portfolio/witness-desk.webp",
+      "alt": "The Witness Desk page on light paper: the headline The paperwork is here. Whose account is missing?, an intake slip for RED FLAG: Port of Entry, three Before you file questions and the lens buttons with NGO selected.",
+      "caption": "The NGO edition frames the same catalog as a field dispatch and intake slip. One builder generates all five pages from a single game inventory.",
+      "credit": "Screenshot of the Ethical Tech Game Summit site",
+      "source": "screenshot of docs/games/witness-desk/index.html"
+    }
+  ],
+  "defaultImageId": "overview"
+}
