@@ -15,7 +15,7 @@
     "ai-governance"
   ],
   "contribution": {
-    "date": "2026-11-26",
+    "date": "2026-11-29",
     "role": "built",
     "credits": []
   },
@@ -31,13 +31,13 @@
     "links": [
       {
         "label": "Latest commit",
-        "url": "https://github.com/yorkerhodes3/agentic-ontology/commit/b6d7f5c4923f274c113ba415710ad1d5e8b152a9",
-        "date": "2026-11-26"
+        "url": "https://github.com/yorkerhodes3/agentic-ontology/commit/7581c64b589d993f7a41092fd4ebb030b175069d",
+        "date": "2026-11-29"
       },
       {
         "label": "README",
         "url": "https://github.com/yorkerhodes3/agentic-ontology#readme",
-        "date": "2026-11-26"
+        "date": "2026-11-29"
       },
       {
         "label": "Concept (CONCEPT-IDEA.md)",

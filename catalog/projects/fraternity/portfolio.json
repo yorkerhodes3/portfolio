@@ -6,7 +6,7 @@
   "aliases": [
     "Ethical-Tech-CoLab/Fraternity"
   ],
-  "summary": "Comparative situation research across protracted refugee and displacement crises, building a sourced evidence base to find high-leverage intervention opportunities before narrowing to one.",
+  "summary": "A research prototype of cross-border name intelligence for missing-person search, listing candidate records for tracing caseworkers to check when a name was written differently across countries; synthetic data only.",
   "kind": "research",
   "methodTags": [
     "open-source"
@@ -16,7 +16,7 @@
     "global-affairs"
   ],
   "contribution": {
-    "date": "2026-11-23",
+    "date": "2026-12-14",
     "role": "advisor-prof",
     "roleNote": "NYU student independent study for the fall 2026 semester.",
     "credits": [
@@ -28,23 +28,24 @@
     ]
   },
   "narrative": {
-    "problem": "Protracted refugee and displacement crises differ in their legal and policy settings, funding, disaster risk and protection pathways. Finding a lever that is high-leverage, tractable and neglected needs comparable, sourced situation data across several sites, not one case studied in isolation.",
-    "decision": "Breadth before depth: one reusable four-pathway method is applied across camps, with one case file per crisis following the same structure so cases can be compared side by side before going deep on any single opportunity.",
-    "tradeoff": "Prioritising breadth defers deep work on any one site until a cross-case comparison surfaces an opportunity, and figures that diverge across sources are kept unreconciled, so each must be checked by date before it is used comparatively.",
-    "limitation": "Since 19 October 2026 the work has shifted to NameBridge, cross-border name intelligence for missing-person search, which is a research prototype: offline, synthetic data only, no live case decisions. The situation research is kept for reference only."
+    "problem": "A person displaced across borders may be recorded under a name written differently in each country, language or registry, and relatives need not share a surname. Search that treats a name as one fixed given name plus surname misses these records; in Dzaleka refugee camp, Malawi, the Red Cross tracing unaccompanied and separated children can only cross-reference lists from other camps in the region.",
+    "decision": "The tool never confirms identity: matching returns an internal list of 20 leads, each labelled as unconfirmed, and a trained caseworker checks every lead with the person concerned, outside the tool.",
+    "tradeoff": "Because the tool never confirms identity, it can shorten a search but not finish it: people who share or nearly share a name land in the same list of leads and can be told apart only by birth year, sex or place, which a caseworker must check.",
+    "limitation": "A research prototype: offline, synthetic data only, no live case decisions. No matching method reaches the 0.95 recall@20 target on the synthetic benchmark (best: 0.804 on the development split), 429 of the 503 name links are unreviewed proposals, and no real case or partner organisation is involved yet. The earlier comparative situation research is kept for reference only.",
+    "caveat": "Synthetic data only: every name, family and record in the demo is invented, the story's opening scene was made with generative AI and names are read by a generated voice. Not for use on real cases."
   },
   "evidence": {
     "level": "working-demo",
     "links": [
       {
         "label": "Latest commit",
-        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
-        "date": "2026-11-23"
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/31c2e03831484ea1065e55f6de32b56ff8f6051c",
+        "date": "2026-12-14"
       },
       {
         "label": "README",
         "url": "https://github.com/Ethical-Tech-CoLab/NameBridge#readme",
-        "date": "2026-11-23"
+        "date": "2026-12-14"
       },
       {
         "label": "Research methodology (CONCEPT.md)",
@@ -59,12 +60,17 @@
       {
         "label": "NameBridge concept",
         "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/CONCEPT-IDEA.md",
-        "date": "2026-11-23"
+        "date": "2026-12-12"
       },
       {
         "label": "NameBridge benchmark protocol",
         "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/BENCHMARK_PROTOCOL.md",
-        "date": "2026-11-23"
+        "date": "2026-12-12"
+      },
+      {
+        "label": "NameBridge evaluation report v0.1",
+        "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/EVALUATION_REPORT_v0.1_DRAFT.md",
+        "date": "2026-12-12"
       }
     ]
   },
@@ -73,12 +79,12 @@
   },
   "images": [
     {
-      "id": "research-scope",
-      "src": ".portfolio/research-scope.webp",
-      "alt": "Document-excerpt card titled \"Fraternity\" quoting the README's description of broad, comparative research across protracted refugee and displacement crises.",
-      "caption": "The research question: compare crises broadly first, then narrow to the intervention opportunity the comparison surfaces.",
-      "credit": "Excerpt from the Fraternity README",
-      "source": "README excerpt"
+      "id": "search",
+      "src": ".portfolio/search.webp",
+      "alt": "The NameBridge story's search scene: a request for Temmoh Dunven above five invented registry records ranked by name-similarity score, with the person sought in third place.",
+      "caption": "A search returns leads, not an answer: in this invented example the person sought is in the list but not at the top, so a caseworker starts from the list and checks it.",
+      "credit": "Screenshot of the NameBridge demo site",
+      "source": "https://ethical-tech-colab.github.io/NameBridge/ @ 0c931ad997861a67467f58cc564a0719b2cf455e"
     },
     {
       "id": "namebridge",
@@ -89,13 +95,13 @@
       "source": "README excerpt (namebridge/README.md)"
     },
     {
-      "id": "sourcing-discipline",
-      "src": ".portfolio/sourcing-discipline.webp",
-      "alt": "Document-excerpt card titled \"Sourcing discipline\" quoting the README rule that every figure keeps its source, date and reporting period.",
-      "caption": "The sourcing rule behind every case file: divergent figures stay visible rather than being silently reconciled.",
-      "credit": "Excerpt from the Fraternity README",
-      "source": "README excerpt"
+      "id": "measurement",
+      "src": ".portfolio/measurement.webp",
+      "alt": "The NameBridge story's measurement scene: recall@20 bars of 0.747 for Jaro-Winkler name-only matching and 0.804 for Double Metaphone stop short of a 0.95 project-target line.",
+      "caption": "The measured result on synthetic data: neither method shown reaches the project's 0.95 recall@20 target, and none is meant for decisions on real cases.",
+      "credit": "Screenshot of the NameBridge demo site",
+      "source": "https://ethical-tech-colab.github.io/NameBridge/ @ 0c931ad997861a67467f58cc564a0719b2cf455e"
     }
   ],
-  "defaultImageId": "research-scope"
+  "defaultImageId": "search"
 }

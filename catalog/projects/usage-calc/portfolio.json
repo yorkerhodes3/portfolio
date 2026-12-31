@@ -13,7 +13,7 @@
     "ai-governance"
   ],
   "contribution": {
-    "date": "2026-08-11",
+    "date": "2026-12-10",
     "role": "built",
     "credits": []
   },
@@ -21,20 +21,21 @@
     "problem": "Almost every public claim about what AI-assisted work costs rests on an invented denominator: a remembered number of hours, a guessed number of requests, a rate nobody published.",
     "decision": "It reads the per-request SQLite ledger the Copilot CLI writes as it works, with the model, token counts, duration and billed price, and refuses to print a total it cannot reconcile; the output is a single HTML page with no CDN, build step or server.",
     "tradeoff": "The ledger is per machine, so a dashboard built on one laptop is a floor, not a total: other machines must be exported and merged by hand, and a machine nobody remembers stays invisible.",
-    "limitation": "The dollar figure is a list-price equivalent, not a bill; person time is an inferred residual that cannot distinguish thinking from lunch; the energy panel is an estimate whose bracket spans a factor of 24; and nothing measures whether the output was worth having."
+    "limitation": "The dollar figure is a list-price equivalent, not a bill; person time is an inferred residual that cannot distinguish thinking from lunch; the energy panel is an estimate whose bracket spans a factor of 24; and nothing measures whether the output was worth having.",
+    "caveat": "The published sample uses invented teaching numbers, not any project's measured history; its provider selector switches between fictional datasets and never connects to an account."
   },
   "evidence": {
     "level": "working-demo",
     "links": [
       {
         "label": "Latest commit",
-        "url": "https://github.com/Ethical-Tech-CoLab/usage-calc/commit/d688a913d298cec5cca722d73c328f756b3dd685",
-        "date": "2026-08-11"
+        "url": "https://github.com/Ethical-Tech-CoLab/usage-calc/commit/0bba3cb28e3e581cc8467443a47ac40515c111c0",
+        "date": "2026-12-10"
       },
       {
         "label": "README",
         "url": "https://github.com/Ethical-Tech-CoLab/usage-calc#readme",
-        "date": "2026-08-11"
+        "date": "2026-12-10"
       }
     ]
   },

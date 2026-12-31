@@ -496,7 +496,7 @@ test('a record cannot take a published project\'s id, or change its own publishe
   assert.match(changed.out, /x \/id changed from "agentic-ontology" to "wayfinder"; ids are stable/);
   const own = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...renamed, id: 'agentic-ontology' }) });
   assert.doesNotMatch(own.out, /belongs to|ids are stable/, 'the project itself may use its id');
-  assert.match(own.out, /Order {7}\d+ of 56 in the default order/, 'and replaces its published entry in the order');
+  assert.match(own.out, new RegExp(`Order {7}\\d+ of ${snapshot.projects.length} in the default order`), 'and replaces its published entry in the order');
   const moved = snapshot.projects.find(p => p.id === 'reverse-stress');
   const fromAlias = await runKit(['check', '--contract', contract], { cwd: await exampleProject({ ...structuredClone(base), id: moved.id, repo: moved.aliases[0], links: { source: `https://github.com/${moved.aliases[0]}` } }) });
   assert.doesNotMatch(fromAlias.out, /belongs to|ids are stable/, 'a published alias is the same project, as in the refresh');

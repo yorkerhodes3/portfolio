@@ -230,8 +230,11 @@
     {
       "repo": "Ethical-Tech-CoLab/event-badges",
       "id": "event-badges",
-      "disposition": "awaiting confirmation",
-      "reason": "No portfolio.json yet."
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "homepage": "https://ethical-tech-colab.github.io/event-badges/",
+      "branch": "main"
     },
     {
       "repo": "Ethical-Tech-CoLab/Exodus",
@@ -267,8 +270,10 @@
     {
       "repo": "Ethical-Tech-CoLab/frontier-half-life",
       "id": "frontier-half-life",
-      "disposition": "awaiting confirmation",
-      "reason": "No portfolio.json yet."
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "branch": "main"
     },
     {
       "repo": "Ethical-Tech-CoLab/GBV-patterns",
@@ -474,8 +479,11 @@
     {
       "repo": "yorkerhodes3/concert-crowd-sim",
       "id": "concert-crowd-sim",
-      "disposition": "awaiting confirmation",
-      "reason": "No portfolio.json yet."
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "homepage": "https://yorkerhodes3.github.io/concert-crowd-sim/",
+      "branch": "main"
     },
     {
       "repo": "yorkerhodes3/crowddeck",
@@ -495,8 +503,10 @@
     {
       "repo": "yorkerhodes3/earth-titans",
       "id": "earth-titans",
-      "disposition": "awaiting confirmation",
-      "reason": "No portfolio.json yet."
+      "disposition": "included",
+      "source": "draft",
+      "pages": true,
+      "branch": "main"
     },
     {
       "repo": "yorkerhodes3/ethical-ai-field-guide",
@@ -571,8 +581,11 @@
     {
       "repo": "yorkerhodes3/synthetic-intestine",
       "id": "synthetic-intestine",
-      "disposition": "awaiting confirmation",
-      "reason": "No portfolio.json yet."
+      "disposition": "included",
+      "source": "upstream",
+      "pages": true,
+      "homepage": "https://yorkerhodes3.github.io/synthetic-intestine/",
+      "branch": "main"
     },
     {
       "repo": "yorkerhodes3/teardown-3D",

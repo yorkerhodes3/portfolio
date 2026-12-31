@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventoryDate": "2026-12-24",
+  "inventoryDate": "2026-12-31",
   "cutoff": "2026-01-01",
   "owners": [
     "yorkerhodes3",
@@ -8,64 +8,66 @@
   ],
   "complete": true,
   "counts": {
-    "projects": 56,
-    "withDemo": 53,
+    "projects": 61,
+    "withDemo": 58,
     "byOwner": {
-      "Ethical-Tech-CoLab": 44,
-      "yorkerhodes3": 12
+      "Ethical-Tech-CoLab": 46,
+      "yorkerhodes3": 15
     },
     "byMonth": {
-      "2026-11": 11,
+      "2026-11": 10,
       "2026-10": 12,
       "2026-09": 6,
       "2026-07": 11,
-      "2026-08": 15,
+      "2026-08": 14,
+      "2026-12": 7,
       "2026-02": 1
     },
     "byKind": {
       "decision-model": 12,
-      "research": 14,
-      "tool": 9,
-      "application": 16,
+      "research": 15,
+      "tool": 11,
+      "application": 18,
       "infrastructure": 5
     },
     "byRole": {
       "co-built": 8,
       "advisor-prof": 22,
-      "built": 26
+      "built": 31
     },
     "byEvidence": {
-      "working-demo": 33,
+      "working-demo": 36,
       "design": 5,
-      "evaluated-result": 17,
+      "evaluated-result": 19,
       "field-use": 1
     },
     "byMethod": {
-      "decision-models": 21,
-      "digital-twins": 14,
-      "data-visualization": 12,
-      "open-source": 24,
+      "decision-models": 24,
+      "digital-twins": 16,
+      "data-visualization": 14,
+      "open-source": 26,
       "applied-ai": 18,
       "agentic-workloads": 10,
-      "provenance": 16,
-      "frontier-models": 10,
+      "provenance": 17,
+      "frontier-models": 11,
       "blockchain": 4,
       "ethereum": 4,
       "edge-hardware": 4,
-      "collaboration-tools": 2
+      "collaboration-tools": 3
     },
     "byDomain": {
       "humanitarian-response": 12,
       "civic-infrastructure": 9,
       "human-rights": 4,
-      "ai-governance": 12,
-      "education": 17,
-      "climate-energy": 3,
+      "ai-governance": 13,
+      "education": 19,
+      "climate-energy": 4,
       "cultural-heritage": 9,
       "commerce": 4,
-      "creative-media": 4,
+      "creative-media": 6,
       "cybersecurity": 5,
-      "global-affairs": 11,
+      "global-affairs": 12,
+      "collaboration": 1,
       "supply-chain-resilience": 5
     }
   },
@@ -617,7 +619,7 @@
         "ai-governance"
       ],
       "contribution": {
-        "date": "2026-11-26",
+        "date": "2026-11-29",
         "role": "built",
         "credits": []
       },
@@ -633,13 +635,13 @@
         "links": [
           {
             "label": "Latest commit",
-            "url": "https://github.com/yorkerhodes3/agentic-ontology/commit/b6d7f5c4923f274c113ba415710ad1d5e8b152a9",
-            "date": "2026-11-26"
+            "url": "https://github.com/yorkerhodes3/agentic-ontology/commit/7581c64b589d993f7a41092fd4ebb030b175069d",
+            "date": "2026-11-29"
           },
           {
             "label": "README",
             "url": "https://github.com/yorkerhodes3/agentic-ontology#readme",
-            "date": "2026-11-26"
+            "date": "2026-11-29"
           },
           {
             "label": "Concept (CONCEPT-IDEA.md)",
@@ -2031,6 +2033,113 @@
       }
     },
     {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+      "schemaVersion": 1,
+      "id": "concert-crowd-sim",
+      "title": "Concert Crowd Sim",
+      "repo": "yorkerhodes3/concert-crowd-sim",
+      "summary": "A silent, code-drawn concert audience for the foreground of a web showcase: it waits while the presenter holds a reveal, then answers on the beat.",
+      "kind": "tool",
+      "methodTags": [
+        "open-source"
+      ],
+      "domainTags": [
+        "creative-media"
+      ],
+      "contribution": {
+        "date": "2026-12-13",
+        "role": "built",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "A presenter can hold a reveal for one more beat, but a crowd clip keeps cheering anyway; a silent page has the opposite problem, with nothing to separate the invitation from the audience's turn. Authors must accept the mismatch, edit to a fixed timeline, or leave the audience out.",
+        "decision": "Draw the audience in code on a transparent, click-through canvas and drive its responses with named host cues and an authored beat, with no footage, microphone or live beat detection. The beat sets when people move; only a designated reveal lets a section answer.",
+        "tradeoff": "Gestures and timings are authored from observed references, not measured or learned from real audiences. The 2D crowd can follow a concert's timing and changing participation, but not an occupied hand, a friend's weight on a shoulder or a face, and each song edit needs its own reviewed score.",
+        "limitation": "Not the full v1: one-time beat sampling of a permitted edit and review of the detected beat map are still planned, and the 500-figure frame-time target and five-viewer readability review are acceptance targets, not published results. Crowd Pad pairing is tested between two local browsers, not on physical phones or a venue network.",
+        "caveat": "The crowd is simulated and silent: it plays no sound, and its gestures are authored animation, not footage or a model of real attendees."
+      },
+      "evidence": {
+        "level": "working-demo",
+        "links": [
+          {
+            "label": "README",
+            "url": "https://github.com/yorkerhodes3/concert-crowd-sim#readme",
+            "date": "2026-12-13"
+          },
+          {
+            "label": "Latest commit",
+            "url": "https://github.com/yorkerhodes3/concert-crowd-sim/commit/c7e64aceb40c341fde203a5246044c46937dc281",
+            "date": "2026-12-13"
+          },
+          {
+            "label": "Full-edit comparison study (HERÓP)",
+            "url": "https://github.com/yorkerhodes3/concert-crowd-sim/blob/main/score-study.md",
+            "date": "2026-12-13"
+          },
+          {
+            "label": "Backlog with verification evidence",
+            "url": "https://github.com/yorkerhodes3/concert-crowd-sim/blob/main/BACKLOG.md",
+            "date": "2026-12-13"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/yorkerhodes3/concert-crowd-sim",
+        "demo": "https://yorkerhodes3.github.io/concert-crowd-sim/"
+      },
+      "images": [
+        {
+          "id": "overview",
+          "src": ".portfolio/overview.webp",
+          "alt": "The rehearsal page: a dark showcase panel titled Blue hour with a code-drawn crowd along its lower edge, where the left section raises its hands, above a rehearsal desk with Invite left, Reveal exhibit and Settle crowd buttons.",
+          "caption": "After Invite left and Reveal exhibit, the left section answers on the beat while others keep watching; the showcase above the crowd stays clear.",
+          "credit": "Screenshot of the Concert Crowd Sim rehearsal",
+          "source": "screenshot of docs/index.html after Invite left, then Reveal exhibit (headless Chrome, 1280×800)"
+        },
+        {
+          "id": "floor-claps",
+          "src": ".portfolio/floor-claps.webp",
+          "alt": "Full-screen rehearsal in the raised three-quarter floor view: rows of small standing figures with their hands meeting above their heads, below the First light exhibit and its amber disc.",
+          "caption": "The Overhead claps performer cue seen from the raised floor view. The same seeded people move in the rear view; the camera changes the projection, not who takes part.",
+          "credit": "Screenshot of the Concert Crowd Sim rehearsal",
+          "source": "screenshot of docs/index.html in Full screen, Raised / three-quarter floor view, Overhead claps cue (headless Chrome, 1600×1000)"
+        },
+        {
+          "id": "comparison",
+          "src": ".portfolio/comparison.webp",
+          "alt": "The comparison room at 1:12 of the HERÓP score: an unconnected reference monitor beside a code-drawn crowd with many raised arms, a cue timeline, and a passage card titled Palms & pauses.",
+          "caption": "The 147.9-second HERÓP score runs without the reference video. Its passage card records the limit: the clap cycle is an interpretation, and the phone and occupied hand are not modeled.",
+          "credit": "Screenshot of the Concert Crowd Sim comparison room",
+          "source": "screenshot of docs/compare.html, passage 06 played to 1:12 in Score only mode (headless Chrome, 1600×1000)"
+        }
+      ],
+      "defaultImageId": "overview",
+      "source": "draft",
+      "media": {
+        "overview": {
+          "full": "media/concert-crowd-sim/overview.webp",
+          "thumb": "media/concert-crowd-sim/overview-640.webp",
+          "width": 1280,
+          "height": 800,
+          "sourceSha256": "a3c05bfb78d6e0b0af2b17acf952484c05ed3ac6b93d003f4d4ad5135149519f"
+        },
+        "floor-claps": {
+          "full": "media/concert-crowd-sim/floor-claps.webp",
+          "thumb": "media/concert-crowd-sim/floor-claps-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "9f17a35c3b5ff480f111b0798ec2690303d91b2de596bb77e6d175eedb74522a"
+        },
+        "comparison": {
+          "full": "media/concert-crowd-sim/comparison.webp",
+          "thumb": "media/concert-crowd-sim/comparison-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "1ff1564c750a75115fea399e4e89d43cf0a4c4095b29acd238429ea6b945c606"
+        }
+      }
+    },
+    {
       "schemaVersion": 1,
       "id": "crowddeck",
       "title": "CrowdDeck",
@@ -3104,6 +3213,121 @@
       }
     },
     {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+      "schemaVersion": 1,
+      "id": "earth-titans",
+      "title": "Earth Titans",
+      "repo": "yorkerhodes3/earth-titans",
+      "summary": "Earth Titans is an eight-seat, single-laptop strategy game for a global-affairs seminar: delegations negotiate over water, power, grain and metal while a shared ecological redline overrides every score.",
+      "kind": "application",
+      "methodTags": [
+        "decision-models",
+        "digital-twins"
+      ],
+      "domainTags": [
+        "global-affairs",
+        "education",
+        "creative-media"
+      ],
+      "contribution": {
+        "date": "2026-12-26",
+        "role": "built",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "A global-affairs class can debate mineral security, debt and the right to water in separate weeks without ever making all three decisions on the same afternoon. A national output figure cannot show whether a clinic received power or whether its patients could contest the allocation, and a discussion alone rarely records what a different choice might have changed.",
+        "decision": "Settle each round with auditable token arithmetic in a static page that runs offline on one shared laptop, and drive the 3D district's walking residents from that ledger with seeded, deterministic errands, so no generative model invents a delivery.",
+        "tradeoff": "Authored cases and token arithmetic keep every receipt reproducible and hand-checkable, but they are not calibrated: the field manual notes that the result that information cannot raise total supply is substantially built into the model, and a shared screen offers no private caucus or access control.",
+        "limitation": "A concept prototype whose review gate is still pending: no class pilot results have been reported, and the first synthetic seminar, with agents playing fictional learners, is a design rehearsal, not classroom evidence. Stocks and receipts are fictional; meters and errands rest on teaching assumptions.",
+        "caveat": "Concept prototype, not a forecast: every place, stock and receipt is fictional, and the seat briefs do not represent any real leader's private beliefs. Generation meters and street errands are modeled, not measured."
+      },
+      "evidence": {
+        "level": "working-demo",
+        "links": [
+          {
+            "label": "README",
+            "url": "https://github.com/yorkerhodes3/earth-titans#readme",
+            "date": "2026-12-26"
+          },
+          {
+            "label": "Latest commit",
+            "url": "https://github.com/yorkerhodes3/earth-titans/commit/342668efc585b0f30965e2a8bdcc112d1d934f6a",
+            "date": "2026-12-26"
+          },
+          {
+            "label": "Concept and review gate",
+            "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/CONCEPT-IDEA.md",
+            "date": "2026-12-26"
+          },
+          {
+            "label": "Instructor's field manual",
+            "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/FIELD-MANUAL.md",
+            "date": "2026-12-11"
+          },
+          {
+            "label": "Backlog review",
+            "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/concepts/BACKLOG-REVIEW.md",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/yorkerhodes3/earth-titans",
+        "demo": "https://yorkerhodes3.github.io/earth-titans/"
+      },
+      "images": [
+        {
+          "id": "board",
+          "src": ".portfolio/board.webp",
+          "alt": "Earth supply atlas: a dark schematic world map with dashed routes from water, power, grain and metal origins to the Meridian Basin, beside the round-one dispatch \"The low-water passage\" and a planetary integrity bar at 18 of 18.",
+          "caption": "The assembly board: four supply routes converge on one fictional basin, and a shared integrity bar ends the game for everyone at 6 or below, whatever the individual scores.",
+          "credit": "Screenshot of the Earth Titans game",
+          "source": "screenshot of docs/index.html (Earth view, round 1 settled)"
+        },
+        {
+          "id": "hearing",
+          "src": ".portfolio/hearing.webp",
+          "alt": "A closed hearing lists eight delegations' arguments or challenges, each with its basis and a forecast beside the observed public lots, above a settlement table of each seat's filed order, result, mandate and points.",
+          "caption": "Settling the built-in example sheet puts each delegation's forecast beside the observed receipt, so a class can test claims made on the floor against what the ledger delivered.",
+          "credit": "Screenshot of the Earth Titans game",
+          "source": "screenshot of docs/index.html (Meridian floor after Load example sheet and Settle round)"
+        },
+        {
+          "id": "district",
+          "src": ".portfolio/district.webp",
+          "alt": "Sky view of a low-poly 3D island port: a colonnaded forum with banners, market stalls, round storage tanks, a lighthouse, a plank pontoon, a moored two-masted trader and a small sailboat, with tiny residents in the streets.",
+          "caption": "The dollhouse view of the living district replays the filed choices as residents' errands in a fictional teaching port, not a reconstruction of a real city.",
+          "credit": "Screenshot of the Earth Titans game",
+          "source": "screenshot of docs/index.html (Full screen, Dollhouse camera, filed choices)"
+        }
+      ],
+      "defaultImageId": "board",
+      "source": "draft",
+      "media": {
+        "board": {
+          "full": "media/earth-titans/board.webp",
+          "thumb": "media/earth-titans/board-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "7a63a7ccff0910845800fce0514d6e182e468a9ac090c1d47d000ae332a09e76"
+        },
+        "hearing": {
+          "full": "media/earth-titans/hearing.webp",
+          "thumb": "media/earth-titans/hearing-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "2984dcc748da0ea2bba24221c417d1d9c90433259a204a501d2b60c89d2c7f4a"
+        },
+        "district": {
+          "full": "media/earth-titans/district.webp",
+          "thumb": "media/earth-titans/district-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "5d9340fcc7c68222e17d6bd192b3b4b14d3472019f09b3671c0e94f3e47e2fac"
+        }
+      }
+    },
+    {
       "schemaVersion": 1,
       "id": "energy-cyber-society",
       "title": "Energy Cyber Society",
@@ -3853,6 +4077,109 @@
       }
     },
     {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+      "schemaVersion": 1,
+      "id": "event-badges",
+      "title": "Event badges",
+      "repo": "Ethical-Tech-CoLab/event-badges",
+      "summary": "A reusable, local-first badge framework for Ethical Tech CoLab and The Uncommon Room that turns event registrations into offline HTML proofs, source-backed badge data and front/back print sheets for organizers.",
+      "kind": "tool",
+      "methodTags": [
+        "provenance",
+        "collaboration-tools"
+      ],
+      "domainTags": [
+        "collaboration"
+      ],
+      "contribution": {
+        "date": "2026-12-12",
+        "role": "built",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "Personalized event badges print a researched title, organization and three short tags for each guest. That research can describe a namesake rather than the attendee, registrations can be lost or merged by mistake, and a biography can reach print without organizer or guest review, while the guest list itself is private data.",
+        "decision": "Real-event data stays local: a Git allowlist keeps guest manifests, registration CSVs, research notes and approvals out of the repository, the review editor binds only to 127.0.0.1, and the public site is built only from a bundled fictional manifest.",
+        "tradeoff": "The editor cannot be a writable GitHub Pages page, so organizers run it as a local Node.js 20+ application on their own machine, and the public site can show only fictional examples, never a real event's proofs.",
+        "limitation": "Badge dimensions and label stock are deliberately unset, so the outputs are design proofs, not production sheets. Brand artwork and installed fonts still need approval, and the renderer does not pick duplex flip direction, account for bleed or infer a printer's unprintable area.",
+        "caveat": "The public demo shows fictional example guests only. Its badges are design proofs, not print-ready labels, and real-event research and approval happen only in a private local workspace."
+      },
+      "evidence": {
+        "level": "working-demo",
+        "links": [
+          {
+            "label": "README",
+            "url": "https://github.com/Ethical-Tech-CoLab/event-badges#readme",
+            "date": "2026-12-12"
+          },
+          {
+            "label": "Latest commit",
+            "url": "https://github.com/Ethical-Tech-CoLab/event-badges/commit/d36b8f0f8ab83586f771f58d4a2fd89d556c83fb",
+            "date": "2026-12-12"
+          },
+          {
+            "label": "Uncommon Room style guide",
+            "url": "https://github.com/Ethical-Tech-CoLab/event-badges/blob/main/docs/brand/STYLE-GUIDE.md",
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/Ethical-Tech-CoLab/event-badges",
+        "demo": "https://ethical-tech-colab.github.io/event-badges/"
+      },
+      "images": [
+        {
+          "id": "overview",
+          "src": ".portfolio/overview.webp",
+          "alt": "The Ivory Invitation badge for the fictional guest Jordan Sample: a front with the room mark, name, title, organization and three tags, and a shared back with the room mark above The Uncommon Room, each with a draft status line.",
+          "caption": "The recommended Ivory Invitation front and shared back, rendered for a fictional guest under a notice that these are design proofs, not print-ready labels.",
+          "credit": "Screenshot of the Event badges demo",
+          "source": "screenshot of site/index.html (scrolled to 01 / Ivory Invitation)"
+        },
+        {
+          "id": "review",
+          "src": ".portfolio/review.webp",
+          "alt": "Research and review page counting 5 registrations, 4 retained profiles, 2 matched and 2 unresolved, a notice that research is not consent or final approval, and the fictional profile Alex Example with its evidence and print blockers expanded.",
+          "caption": "The review snapshot accounts for every registration and lists each profile's evidence and remaining print blockers; here two fictional registrations are reconciled into one profile.",
+          "credit": "Screenshot of the Event badges demo",
+          "source": "screenshot of site/guest-review.html (first evidence panel opened)"
+        },
+        {
+          "id": "proofs",
+          "src": ".portfolio/proofs.webp",
+          "alt": "Draft badge fronts for the fictional unresolved guests Casey Pending and River [surname pending], with [title pending] and [tag pending] placeholders and status lines, above the shared badge back.",
+          "caption": "Unresolved registrations stay visible as placeholder proofs instead of disappearing or being filled with guesses, and their status lines list what still blocks printing.",
+          "credit": "Screenshot of the Event badges demo",
+          "source": "screenshot of site/proofs.html (scrolled)"
+        }
+      ],
+      "defaultImageId": "overview",
+      "source": "draft",
+      "media": {
+        "overview": {
+          "full": "media/event-badges/overview.webp",
+          "thumb": "media/event-badges/overview-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "8278a1fc53a48f8cb6231d98c81b94649457e9080aed59fb8f693f5d05260a7b"
+        },
+        "review": {
+          "full": "media/event-badges/review.webp",
+          "thumb": "media/event-badges/review-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "b07207379d064c8c034ccd5c827a76612865db67dd82c44cbf5f229d2e9c62f3"
+        },
+        "proofs": {
+          "full": "media/event-badges/proofs.webp",
+          "thumb": "media/event-badges/proofs-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "cd94d3b3c80945d6468652ce447d92ded4927613ba7cc0cae6dca5c9a65392b8"
+        }
+      }
+    },
+    {
       "schemaVersion": 1,
       "id": "exodus",
       "title": "Civilian Risk Evac Model",
@@ -4228,7 +4555,7 @@
       "aliases": [
         "Ethical-Tech-CoLab/Fraternity"
       ],
-      "summary": "Comparative situation research across protracted refugee and displacement crises, building a sourced evidence base to find high-leverage intervention opportunities before narrowing to one.",
+      "summary": "A research prototype of cross-border name intelligence for missing-person search, listing candidate records for tracing caseworkers to check when a name was written differently across countries; synthetic data only.",
       "kind": "research",
       "methodTags": [
         "open-source"
@@ -4238,7 +4565,7 @@
         "global-affairs"
       ],
       "contribution": {
-        "date": "2026-11-23",
+        "date": "2026-12-14",
         "role": "advisor-prof",
         "roleNote": "NYU student independent study for the fall 2026 semester.",
         "credits": [
@@ -4250,23 +4577,24 @@
         ]
       },
       "narrative": {
-        "problem": "Protracted refugee and displacement crises differ in their legal and policy settings, funding, disaster risk and protection pathways. Finding a lever that is high-leverage, tractable and neglected needs comparable, sourced situation data across several sites, not one case studied in isolation.",
-        "decision": "Breadth before depth: one reusable four-pathway method is applied across camps, with one case file per crisis following the same structure so cases can be compared side by side before going deep on any single opportunity.",
-        "tradeoff": "Prioritising breadth defers deep work on any one site until a cross-case comparison surfaces an opportunity, and figures that diverge across sources are kept unreconciled, so each must be checked by date before it is used comparatively.",
-        "limitation": "Since 19 October 2026 the work has shifted to NameBridge, cross-border name intelligence for missing-person search, which is a research prototype: offline, synthetic data only, no live case decisions. The situation research is kept for reference only."
+        "problem": "A person displaced across borders may be recorded under a name written differently in each country, language or registry, and relatives need not share a surname. Search that treats a name as one fixed given name plus surname misses these records; in Dzaleka refugee camp, Malawi, the Red Cross tracing unaccompanied and separated children can only cross-reference lists from other camps in the region.",
+        "decision": "The tool never confirms identity: matching returns an internal list of 20 leads, each labelled as unconfirmed, and a trained caseworker checks every lead with the person concerned, outside the tool.",
+        "tradeoff": "Because the tool never confirms identity, it can shorten a search but not finish it: people who share or nearly share a name land in the same list of leads and can be told apart only by birth year, sex or place, which a caseworker must check.",
+        "limitation": "A research prototype: offline, synthetic data only, no live case decisions. No matching method reaches the 0.95 recall@20 target on the synthetic benchmark (best: 0.804 on the development split), 429 of the 503 name links are unreviewed proposals, and no real case or partner organisation is involved yet. The earlier comparative situation research is kept for reference only.",
+        "caveat": "Synthetic data only: every name, family and record in the demo is invented, the story's opening scene was made with generative AI and names are read by a generated voice. Not for use on real cases."
       },
       "evidence": {
         "level": "working-demo",
         "links": [
           {
             "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/5526e52df91f40b1af7b4bcbb271e5f0fcb1e6e6",
-            "date": "2026-11-23"
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/commit/31c2e03831484ea1065e55f6de32b56ff8f6051c",
+            "date": "2026-12-14"
           },
           {
             "label": "README",
             "url": "https://github.com/Ethical-Tech-CoLab/NameBridge#readme",
-            "date": "2026-11-23"
+            "date": "2026-12-14"
           },
           {
             "label": "Research methodology (CONCEPT.md)",
@@ -4281,12 +4609,17 @@
           {
             "label": "NameBridge concept",
             "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/CONCEPT-IDEA.md",
-            "date": "2026-11-23"
+            "date": "2026-12-12"
           },
           {
             "label": "NameBridge benchmark protocol",
             "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/BENCHMARK_PROTOCOL.md",
-            "date": "2026-11-23"
+            "date": "2026-12-12"
+          },
+          {
+            "label": "NameBridge evaluation report v0.1",
+            "url": "https://github.com/Ethical-Tech-CoLab/NameBridge/blob/main/docs/EVALUATION_REPORT_v0.1_DRAFT.md",
+            "date": "2026-12-12"
           }
         ]
       },
@@ -4296,12 +4629,12 @@
       },
       "images": [
         {
-          "id": "research-scope",
-          "src": ".portfolio/research-scope.webp",
-          "alt": "Document-excerpt card titled \"Fraternity\" quoting the README's description of broad, comparative research across protracted refugee and displacement crises.",
-          "caption": "The research question: compare crises broadly first, then narrow to the intervention opportunity the comparison surfaces.",
-          "credit": "Excerpt from the Fraternity README",
-          "source": "README excerpt"
+          "id": "search",
+          "src": ".portfolio/search.webp",
+          "alt": "The NameBridge story's search scene: a request for Temmoh Dunven above five invented registry records ranked by name-similarity score, with the person sought in third place.",
+          "caption": "A search returns leads, not an answer: in this invented example the person sought is in the list but not at the top, so a caseworker starts from the list and checks it.",
+          "credit": "Screenshot of the NameBridge demo site",
+          "source": "https://ethical-tech-colab.github.io/NameBridge/ @ 0c931ad997861a67467f58cc564a0719b2cf455e"
         },
         {
           "id": "namebridge",
@@ -4312,23 +4645,23 @@
           "source": "README excerpt (namebridge/README.md)"
         },
         {
-          "id": "sourcing-discipline",
-          "src": ".portfolio/sourcing-discipline.webp",
-          "alt": "Document-excerpt card titled \"Sourcing discipline\" quoting the README rule that every figure keeps its source, date and reporting period.",
-          "caption": "The sourcing rule behind every case file: divergent figures stay visible rather than being silently reconciled.",
-          "credit": "Excerpt from the Fraternity README",
-          "source": "README excerpt"
+          "id": "measurement",
+          "src": ".portfolio/measurement.webp",
+          "alt": "The NameBridge story's measurement scene: recall@20 bars of 0.747 for Jaro-Winkler name-only matching and 0.804 for Double Metaphone stop short of a 0.95 project-target line.",
+          "caption": "The measured result on synthetic data: neither method shown reaches the project's 0.95 recall@20 target, and none is meant for decisions on real cases.",
+          "credit": "Screenshot of the NameBridge demo site",
+          "source": "https://ethical-tech-colab.github.io/NameBridge/ @ 0c931ad997861a67467f58cc564a0719b2cf455e"
         }
       ],
-      "defaultImageId": "research-scope",
+      "defaultImageId": "search",
       "source": "draft",
       "media": {
-        "research-scope": {
-          "full": "media/fraternity/research-scope.webp",
-          "thumb": "media/fraternity/research-scope-640.webp",
+        "search": {
+          "full": "media/fraternity/search.webp",
+          "thumb": "media/fraternity/search-640.webp",
           "width": 1600,
-          "height": 900,
-          "sourceSha256": "60f53b015396cbbe1c932068d9daf80304a81184d63615b78ce10ead35ccab47"
+          "height": 1000,
+          "sourceSha256": "792d2db3c12d38029ed15089a7947d86fec17b551d3c86f635125c5014796ba2"
         },
         "namebridge": {
           "full": "media/fraternity/namebridge.webp",
@@ -4337,12 +4670,148 @@
           "height": 900,
           "sourceSha256": "2211618dcd2cd12ca4136b08d255e7ab41023c3b3f65053422181bfd911041bd"
         },
-        "sourcing-discipline": {
-          "full": "media/fraternity/sourcing-discipline.webp",
-          "thumb": "media/fraternity/sourcing-discipline-640.webp",
+        "measurement": {
+          "full": "media/fraternity/measurement.webp",
+          "thumb": "media/fraternity/measurement-640.webp",
           "width": 1600,
-          "height": 900,
-          "sourceSha256": "2a49ac7a4af6e05d56e5d44b274caa05711e96c1551fc4552b71672a7d5e73c5"
+          "height": 1000,
+          "sourceSha256": "6c7abc91b9097ad46a1e8a1470a9999bdc56cf61b14d5c5f1e279e7760311a55"
+        }
+      }
+    },
+    {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+      "schemaVersion": 1,
+      "id": "frontier-half-life",
+      "title": "Models, Megawatts, and Moats",
+      "repo": "Ethical-Tech-CoLab/frontier-half-life",
+      "summary": "A review-draft paper and site testing the six-month open-model equivalency hypothesis and its consequences for Anthropic, neoclouds and energy demand, for public-interest AI researchers and infrastructure analysts.",
+      "kind": "research",
+      "methodTags": [
+        "frontier-models",
+        "decision-models",
+        "data-visualization",
+        "open-source"
+      ],
+      "domainTags": [
+        "climate-energy",
+        "ai-governance"
+      ],
+      "contribution": {
+        "date": "2026-11-29",
+        "role": "built",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "Evidence on frontier-AI economics and physical impacts is scattered across company filings, model releases, provider disclosures, energy records and research papers. A lower compute-cost ratio or a benchmark score can be mistaken for proof that useful tasks use fewer resources, and the hypothesis that open-weight models reach frontier equivalence within four to six months can be tested only once equivalence is defined.",
+        "decision": "Fixes a versioned rubric before gathering data (named task sets per workload, a match margin that shrinks with task count, and a Kaplan–Meier median lag read as consistent, refuted or inconclusive against four to six months), then applies it to published leaderboard results while the project's own model runs are paused.",
+        "tradeoff": "Reusing published results runs no model, but coverage is whatever leaderboards report: two frontier references each on the primary coding and agent sets and almost no 2026 frontier release. Under the rubric's five-reference minimum, no primary task set can yet decide the hypothesis, and no energy per successful task is measured.",
+        "limitation": "A v0.4 review draft, not an analytical release: benchmark-clock and model claims are unreviewed and three reviewers are still required. No elasticity, workload or commercial catch-up lag, cost or energy per successful task, or company energy estimate is claimed. The one \"refuted\" reading, on a secondary agent set, rests on two matches.",
+        "caveat": "Rebound-lab futures are illustrative indexed scenarios, not calibrated forecasts, and stress triggers are illustrative, not viability verdicts. Brand themes are approximations with no affiliation or endorsement; nothing on the site is investment, financial or energy-planning advice."
+      },
+      "evidence": {
+        "level": "evaluated-result",
+        "links": [
+          {
+            "label": "README",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life#readme",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Latest commit",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/commit/09f91bc3d258613e612dcf033c4d5311e938133e",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Paper draft P00–P12 (v0.4 review draft)",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/paper/PAPER-DRAFT.md",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Review snapshot r2 paper PDF",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/docs/snapshots/v0.4-review.2/frontier-half-life-v0.4-review.2-paper.pdf",
+            "date": "2026-11-28"
+          },
+          {
+            "label": "W1 filing reconstruction",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/W1-FILING-RECONSTRUCTION.md",
+            "date": "2026-11-28"
+          },
+          {
+            "label": "Workload rubrics and decision rule (0.4.2)",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/WORKLOAD-RUBRICS.md",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Phase 1 primary coding clock (SWE-Bench Pro)",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/PHASE1-CODING-PRO.md",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Phase 1 agent clocks (τ²-bench)",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/PHASE1-AGENT-HISTORY.md",
+            "date": "2026-11-29"
+          },
+          {
+            "label": "Claim ledger",
+            "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/CLAIM-LEDGER.csv",
+            "date": "2026-11-29"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/Ethical-Tech-CoLab/frontier-half-life",
+        "demo": "https://ethical-tech-colab.github.io/frontier-half-life/"
+      },
+      "images": [
+        {
+          "id": "overview",
+          "src": ".portfolio/overview.webp",
+          "alt": "The site overview: the heading \"Models, Megawatts, and Moats.\", the question \"When useful AI gets cheaper, do we use fewer resources—or just more AI?\", a three-step research chain from models to demand to infrastructure, and three status cards.",
+          "caption": "The overview frames the research question and the chain it examines, from model capability to price, demand and physical footprint, and states that the site is a review draft with no calibrated results.",
+          "credit": "Screenshot of the Frontier Half-Life site",
+          "source": "screenshot of docs/index.html"
+        },
+        {
+          "id": "reader",
+          "src": ".portfolio/reader.webp",
+          "alt": "The live research reader at section P04, \"What it would mean for an open model to catch up\", with the P00–P12 section list on the left and inline claim and source links such as SRC-004 and CL-006.",
+          "caption": "The reader renders the paper from its manuscript source, and each claim ID opens the evidence room. P04 separates benchmark, workload and commercial catch-up before the four-to-six-month hypothesis is tested.",
+          "credit": "Screenshot of the Frontier Half-Life site",
+          "source": "screenshot of docs/paper.html#p04"
+        },
+        {
+          "id": "release-pairs",
+          "src": ".portfolio/release-pairs.webp",
+          "alt": "Release-pair clock tables for SWE-Bench Pro: Claude Sonnet 4 and Claude Sonnet 4.5 show \"Not observed by 2025-10-22\", followed by an \"insufficient references\" label; below, two V2 rows matched after 16 and 17 days are marked report only (saturated).",
+          "caption": "F03 shows the draft's benchmark-clock reading on the primary coding set: no open-weight match for either 2025 reference when the per-task data end, too few references for a label, and saturated 2026 matches that do not count.",
+          "credit": "Screenshot of the Frontier Half-Life site",
+          "source": "screenshot of docs/equivalency.html#release-pairs"
+        }
+      ],
+      "defaultImageId": "overview",
+      "source": "draft",
+      "media": {
+        "overview": {
+          "full": "media/frontier-half-life/overview.webp",
+          "thumb": "media/frontier-half-life/overview-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "f2d4b06cb387915abe96853c94d49cb83654533b43736f4ac46a1e6140f9bf4e"
+        },
+        "reader": {
+          "full": "media/frontier-half-life/reader.webp",
+          "thumb": "media/frontier-half-life/reader-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "3b13a57f146eecd79e9e62746fcecffbc52e5dbb6facfbd069b8ad1fc40abcf4"
+        },
+        "release-pairs": {
+          "full": "media/frontier-half-life/release-pairs.webp",
+          "thumb": "media/frontier-half-life/release-pairs-640.webp",
+          "width": 1600,
+          "height": 1000,
+          "sourceSha256": "5c95ddc57beb1f2acf974567c4765cb0bef9ef42502db377d434d0eade945c36"
         }
       }
     },
@@ -6212,11 +6681,130 @@
       }
     },
     {
+      "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+      "schemaVersion": 1,
+      "id": "synthetic-intestine",
+      "title": "Synthetic Intestine",
+      "repo": "yorkerhodes3/synthetic-intestine",
+      "summary": "Students can follow one fold in a 3D model of the small intestine, peel back the wall and compare how two synthetic walls respond to the same pressure.",
+      "kind": "application",
+      "methodTags": [
+        "digital-twins",
+        "decision-models",
+        "data-visualization"
+      ],
+      "domainTags": [
+        "education"
+      ],
+      "contribution": {
+        "date": "2026-12-27",
+        "role": "built",
+        "credits": []
+      },
+      "narrative": {
+        "problem": "A fold can look smaller because the wall narrows, the segment shortens or the camera moves. How can a student tell these changes apart?",
+        "decision": "The workbench tracks two distances on the intact model: one around the fold and one along the segment. Changing the view or separating the layers leaves both measurements in place.",
+        "tradeoff": "Students can take the wall apart and compare readings at the same instant, but a gap in the display cannot show how an actual cut would redistribute tension.",
+        "limitation": "The pressure comparison uses assumed stiffness for the whole wall. Numerical checks test the calculation, not the strength of a human tissue layer. Testing the model against living tissue would require matched pressure and deformation measurements.",
+        "caveat": "The anatomy and loads are synthetic. The camera is a viewing tool, not a simulation of capsule travel or a patient scan."
+      },
+      "evidence": {
+        "level": "evaluated-result",
+        "links": [
+          {
+            "label": "README",
+            "url": "https://github.com/yorkerhodes3/synthetic-intestine#readme",
+            "date": "2026-12-27"
+          },
+          {
+            "label": "Latest commit",
+            "url": "https://github.com/yorkerhodes3/synthetic-intestine/commit/e164344ae2e0f9b82ef281bd7300ab62d6f22edf",
+            "date": "2026-12-27"
+          },
+          {
+            "label": "The inspection camera and the intact measurement surface",
+            "url": "https://github.com/yorkerhodes3/synthetic-intestine/blob/main/RESEARCH.md#shared-mucosa-and-inspection-camera",
+            "date": "2026-12-27"
+          },
+          {
+            "label": "Pressure and stiffness comparison (PDF)",
+            "url": "https://github.com/yorkerhodes3/synthetic-intestine/blob/main/review/ring-comparison.pdf",
+            "date": "2026-12-26"
+          },
+          {
+            "label": "Numerical refinement across 16 paired scenarios",
+            "url": "https://github.com/yorkerhodes3/synthetic-intestine/blob/main/RESEARCH.md#numerical-challenge",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/yorkerhodes3/synthetic-intestine",
+        "demo": "https://yorkerhodes3.github.io/synthetic-intestine/"
+      },
+      "images": [
+        {
+          "id": "fold-camera",
+          "src": ".portfolio/fold-camera.webp",
+          "alt": "A lengthwise view of the jejunum shows Fold 03, landmarks A and B, a camera marker and a close-up of the textured lining beside the model.",
+          "caption": "At 3.00 seconds in Combined motion, the circumference is 20% smaller and the span from A to B is 5% shorter than at the start. Moving the camera changes neither reading.",
+          "credit": "Screenshot of the Synthetic Intestine workbench",
+          "source": "Lengthwise view, Fold 03, Combined motion, Wall detail camera at 32 mm"
+        },
+        {
+          "id": "wall-layers",
+          "src": ".portfolio/wall-layers.webp",
+          "alt": "Four labeled layers peel up from a curved intestinal segment, exposing the pink folded mucosa. The motion traces remain visible below.",
+          "caption": "Peeling back the wall exposes the lining at the same instant. The readings still describe the intact segment, not the spaces between the layers.",
+          "credit": "Screenshot of the Synthetic Intestine workbench",
+          "source": "Exterior view, Fold 03, Combined motion at 3.00 s, Peel step 4"
+        },
+        {
+          "id": "ring-comparison",
+          "src": ".portfolio/ring-comparison.webp",
+          "alt": "A cross-section labels five concentric wall layers. Beside it, a table compares baseline and stiffer rings, with two radius traces below.",
+          "caption": "Under the same 100 Pa load at 3.00 seconds, doubling hoop stiffness reduces the calculated radius from 11.11 to 10.53 mm. This comparison does not measure tissue strength.",
+          "credit": "Screenshot of the Synthetic Intestine workbench",
+          "source": "Mechanics, Fold 03, passive half-full pair, Cross-section and Radius at 3.00 s"
+        }
+      ],
+      "defaultImageId": "wall-layers",
+      "icons": {
+        "favicon": "src/views/mark.svg",
+        "shareImage": "public/og-image.png"
+      },
+      "source": "upstream",
+      "sourceCommit": "3016ee497c458e91511d6f6e438b6da23110d88e",
+      "media": {
+        "fold-camera": {
+          "full": "media/synthetic-intestine/fold-camera.webp",
+          "thumb": "media/synthetic-intestine/fold-camera-640.webp",
+          "width": 1600,
+          "height": 900,
+          "sourceSha256": "ccf4c927a2b26143b355c44df71a451cfd47263822d2bbd4275b54de55c6a7fe"
+        },
+        "wall-layers": {
+          "full": "media/synthetic-intestine/wall-layers.webp",
+          "thumb": "media/synthetic-intestine/wall-layers-640.webp",
+          "width": 1600,
+          "height": 900,
+          "sourceSha256": "e5877d53b3bffa907378c19bbf041476288c4f3818418ac44beda1587fcbc743"
+        },
+        "ring-comparison": {
+          "full": "media/synthetic-intestine/ring-comparison.webp",
+          "thumb": "media/synthetic-intestine/ring-comparison-640.webp",
+          "width": 1600,
+          "height": 900,
+          "sourceSha256": "c780859f05979492799aa0ecb907a5725d2e337576d32244d0801c82b2fb3ac2"
+        }
+      }
+    },
+    {
       "schemaVersion": 1,
       "id": "teardown-3d",
       "title": "teardown",
       "repo": "yorkerhodes3/teardown-3D",
-      "summary": "A Claude Code skill that builds any machine as an offline 3D simulator you can take apart, extended here with a BOM-driven Lenovo AI rack teardown that highlights parts named by external risk signals.",
+      "summary": "A Claude Code skill that builds any machine as an offline 3D simulator you can take apart, extended here with an AMD Ryzen AI Halo desktop and a BOM-driven Lenovo AI rack that highlights parts named by risk signals.",
       "kind": "tool",
       "methodTags": [
         "digital-twins",
@@ -6229,7 +6817,7 @@
         "creative-media"
       ],
       "contribution": {
-        "date": "2026-11-11",
+        "date": "2026-12-14",
         "role": "co-built",
         "roleNote": "Extends elvarofficial/teardown.",
         "credits": [
@@ -6254,7 +6842,7 @@
         "problem": "Seeing how a machine works, or which physical part a component or supplier risk signal affects, usually means reading diagrams, spec sheets and bills of materials separately instead of inspecting the parts in context.",
         "decision": "Has Claude build each machine as one offline HTML page of procedural Three.js geometry; the Lenovo rack reads every part, count, dimension and wattage from a swappable BOM file and accepts risk signals by URL, postMessage or a JavaScript API.",
         "tradeoff": "Procedural geometry is not vendor CAD, so dimensions and wattages are illustrative, and different mechanical architectures need new geometry rather than a same-shape SKU swap.",
-        "limitation": "Rack presets are illustrative examples, not certified order BOMs; the default risk signals are fictional, and the fan switch animates rotors without simulating airflow, cooling or electrical state.",
+        "limitation": "Rack presets are illustrative examples, not certified order BOMs; the default risk signals are fictional, and the fan switch animates rotors without simulating airflow, cooling or electrical state. The Halo desktop is an M3 candidate (v0.4.4), not yet signed off for release, and the count and density of the PRO 495's physical memory packages are still unknown.",
         "caveat": "Not affiliated with or endorsed by Lenovo, NVIDIA or AMD. Dimensions, specifications and wattages are illustrative, and the default risk signals are fictional demo data, not findings about any real product or supplier."
       },
       "evidence": {
@@ -6262,13 +6850,13 @@
         "links": [
           {
             "label": "Latest commit",
-            "url": "https://github.com/yorkerhodes3/teardown-3D/commit/9169d94cd3500bd7609b4b18a90ca6d6a4547440",
-            "date": "2026-11-11"
+            "url": "https://github.com/yorkerhodes3/teardown-3D/commit/1070330952525a66ef45d903268a05d515498b41",
+            "date": "2026-12-13"
           },
           {
             "label": "README",
             "url": "https://github.com/yorkerhodes3/teardown-3D#readme",
-            "date": "2026-11-11"
+            "date": "2026-12-14"
           }
         ]
       },
@@ -6475,7 +7063,7 @@
         "ai-governance"
       ],
       "contribution": {
-        "date": "2026-08-11",
+        "date": "2026-12-10",
         "role": "built",
         "credits": []
       },
@@ -6483,20 +7071,21 @@
         "problem": "Almost every public claim about what AI-assisted work costs rests on an invented denominator: a remembered number of hours, a guessed number of requests, a rate nobody published.",
         "decision": "It reads the per-request SQLite ledger the Copilot CLI writes as it works, with the model, token counts, duration and billed price, and refuses to print a total it cannot reconcile; the output is a single HTML page with no CDN, build step or server.",
         "tradeoff": "The ledger is per machine, so a dashboard built on one laptop is a floor, not a total: other machines must be exported and merged by hand, and a machine nobody remembers stays invisible.",
-        "limitation": "The dollar figure is a list-price equivalent, not a bill; person time is an inferred residual that cannot distinguish thinking from lunch; the energy panel is an estimate whose bracket spans a factor of 24; and nothing measures whether the output was worth having."
+        "limitation": "The dollar figure is a list-price equivalent, not a bill; person time is an inferred residual that cannot distinguish thinking from lunch; the energy panel is an estimate whose bracket spans a factor of 24; and nothing measures whether the output was worth having.",
+        "caveat": "The published sample uses invented teaching numbers, not any project's measured history; its provider selector switches between fictional datasets and never connects to an account."
       },
       "evidence": {
         "level": "working-demo",
         "links": [
           {
             "label": "Latest commit",
-            "url": "https://github.com/Ethical-Tech-CoLab/usage-calc/commit/d688a913d298cec5cca722d73c328f756b3dd685",
-            "date": "2026-08-11"
+            "url": "https://github.com/Ethical-Tech-CoLab/usage-calc/commit/0bba3cb28e3e581cc8467443a47ac40515c111c0",
+            "date": "2026-12-10"
           },
           {
             "label": "README",
             "url": "https://github.com/Ethical-Tech-CoLab/usage-calc#readme",
-            "date": "2026-08-11"
+            "date": "2026-12-10"
           }
         ]
       },

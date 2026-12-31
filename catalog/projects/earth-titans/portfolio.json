@@ -1,0 +1,90 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "earth-titans",
+  "title": "Earth Titans",
+  "repo": "yorkerhodes3/earth-titans",
+  "summary": "Earth Titans is an eight-seat, single-laptop strategy game for a global-affairs seminar: delegations negotiate over water, power, grain and metal while a shared ecological redline overrides every score.",
+  "kind": "application",
+  "methodTags": [
+    "decision-models",
+    "digital-twins"
+  ],
+  "domainTags": [
+    "global-affairs",
+    "education",
+    "creative-media"
+  ],
+  "contribution": {
+    "date": "2026-12-26",
+    "role": "built",
+    "credits": []
+  },
+  "narrative": {
+    "problem": "A global-affairs class can debate mineral security, debt and the right to water in separate weeks without ever making all three decisions on the same afternoon. A national output figure cannot show whether a clinic received power or whether its patients could contest the allocation, and a discussion alone rarely records what a different choice might have changed.",
+    "decision": "Settle each round with auditable token arithmetic in a static page that runs offline on one shared laptop, and drive the 3D district's walking residents from that ledger with seeded, deterministic errands, so no generative model invents a delivery.",
+    "tradeoff": "Authored cases and token arithmetic keep every receipt reproducible and hand-checkable, but they are not calibrated: the field manual notes that the result that information cannot raise total supply is substantially built into the model, and a shared screen offers no private caucus or access control.",
+    "limitation": "A concept prototype whose review gate is still pending: no class pilot results have been reported, and the first synthetic seminar, with agents playing fictional learners, is a design rehearsal, not classroom evidence. Stocks and receipts are fictional; meters and errands rest on teaching assumptions.",
+    "caveat": "Concept prototype, not a forecast: every place, stock and receipt is fictional, and the seat briefs do not represent any real leader's private beliefs. Generation meters and street errands are modeled, not measured."
+  },
+  "evidence": {
+    "level": "working-demo",
+    "links": [
+      {
+        "label": "README",
+        "url": "https://github.com/yorkerhodes3/earth-titans#readme",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "Latest commit",
+        "url": "https://github.com/yorkerhodes3/earth-titans/commit/342668efc585b0f30965e2a8bdcc112d1d934f6a",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "Concept and review gate",
+        "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/CONCEPT-IDEA.md",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "Instructor's field manual",
+        "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/FIELD-MANUAL.md",
+        "date": "2026-12-11"
+      },
+      {
+        "label": "Backlog review",
+        "url": "https://github.com/yorkerhodes3/earth-titans/blob/main/concepts/BACKLOG-REVIEW.md",
+        "date": "2026-12-26"
+      }
+    ]
+  },
+  "links": {
+    "source": "https://github.com/yorkerhodes3/earth-titans"
+  },
+  "images": [
+    {
+      "id": "board",
+      "src": ".portfolio/board.webp",
+      "alt": "Earth supply atlas: a dark schematic world map with dashed routes from water, power, grain and metal origins to the Meridian Basin, beside the round-one dispatch \"The low-water passage\" and a planetary integrity bar at 18 of 18.",
+      "caption": "The assembly board: four supply routes converge on one fictional basin, and a shared integrity bar ends the game for everyone at 6 or below, whatever the individual scores.",
+      "credit": "Screenshot of the Earth Titans game",
+      "source": "screenshot of docs/index.html (Earth view, round 1 settled)"
+    },
+    {
+      "id": "hearing",
+      "src": ".portfolio/hearing.webp",
+      "alt": "A closed hearing lists eight delegations' arguments or challenges, each with its basis and a forecast beside the observed public lots, above a settlement table of each seat's filed order, result, mandate and points.",
+      "caption": "Settling the built-in example sheet puts each delegation's forecast beside the observed receipt, so a class can test claims made on the floor against what the ledger delivered.",
+      "credit": "Screenshot of the Earth Titans game",
+      "source": "screenshot of docs/index.html (Meridian floor after Load example sheet and Settle round)"
+    },
+    {
+      "id": "district",
+      "src": ".portfolio/district.webp",
+      "alt": "Sky view of a low-poly 3D island port: a colonnaded forum with banners, market stalls, round storage tanks, a lighthouse, a plank pontoon, a moored two-masted trader and a small sailboat, with tiny residents in the streets.",
+      "caption": "The dollhouse view of the living district replays the filed choices as residents' errands in a fictional teaching port, not a reconstruction of a real city.",
+      "credit": "Screenshot of the Earth Titans game",
+      "source": "screenshot of docs/index.html (Full screen, Dollhouse camera, filed choices)"
+    }
+  ],
+  "defaultImageId": "board"
+}

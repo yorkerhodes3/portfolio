@@ -1,0 +1,78 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "event-badges",
+  "title": "Event badges",
+  "repo": "Ethical-Tech-CoLab/event-badges",
+  "summary": "A reusable, local-first badge framework for Ethical Tech CoLab and The Uncommon Room that turns event registrations into offline HTML proofs, source-backed badge data and front/back print sheets for organizers.",
+  "kind": "tool",
+  "methodTags": [
+    "provenance",
+    "collaboration-tools"
+  ],
+  "domainTags": [
+    "collaboration"
+  ],
+  "contribution": {
+    "date": "2026-12-12",
+    "role": "built",
+    "credits": []
+  },
+  "narrative": {
+    "problem": "Personalized event badges print a researched title, organization and three short tags for each guest. That research can describe a namesake rather than the attendee, registrations can be lost or merged by mistake, and a biography can reach print without organizer or guest review, while the guest list itself is private data.",
+    "decision": "Real-event data stays local: a Git allowlist keeps guest manifests, registration CSVs, research notes and approvals out of the repository, the review editor binds only to 127.0.0.1, and the public site is built only from a bundled fictional manifest.",
+    "tradeoff": "The editor cannot be a writable GitHub Pages page, so organizers run it as a local Node.js 20+ application on their own machine, and the public site can show only fictional examples, never a real event's proofs.",
+    "limitation": "Badge dimensions and label stock are deliberately unset, so the outputs are design proofs, not production sheets. Brand artwork and installed fonts still need approval, and the renderer does not pick duplex flip direction, account for bleed or infer a printer's unprintable area.",
+    "caveat": "The public demo shows fictional example guests only. Its badges are design proofs, not print-ready labels, and real-event research and approval happen only in a private local workspace."
+  },
+  "evidence": {
+    "level": "working-demo",
+    "links": [
+      {
+        "label": "README",
+        "url": "https://github.com/Ethical-Tech-CoLab/event-badges#readme",
+        "date": "2026-12-12"
+      },
+      {
+        "label": "Latest commit",
+        "url": "https://github.com/Ethical-Tech-CoLab/event-badges/commit/d36b8f0f8ab83586f771f58d4a2fd89d556c83fb",
+        "date": "2026-12-12"
+      },
+      {
+        "label": "Uncommon Room style guide",
+        "url": "https://github.com/Ethical-Tech-CoLab/event-badges/blob/main/docs/brand/STYLE-GUIDE.md",
+        "date": "2026-12-09"
+      }
+    ]
+  },
+  "links": {
+    "source": "https://github.com/Ethical-Tech-CoLab/event-badges"
+  },
+  "images": [
+    {
+      "id": "overview",
+      "src": ".portfolio/overview.webp",
+      "alt": "The Ivory Invitation badge for the fictional guest Jordan Sample: a front with the room mark, name, title, organization and three tags, and a shared back with the room mark above The Uncommon Room, each with a draft status line.",
+      "caption": "The recommended Ivory Invitation front and shared back, rendered for a fictional guest under a notice that these are design proofs, not print-ready labels.",
+      "credit": "Screenshot of the Event badges demo",
+      "source": "screenshot of site/index.html (scrolled to 01 / Ivory Invitation)"
+    },
+    {
+      "id": "review",
+      "src": ".portfolio/review.webp",
+      "alt": "Research and review page counting 5 registrations, 4 retained profiles, 2 matched and 2 unresolved, a notice that research is not consent or final approval, and the fictional profile Alex Example with its evidence and print blockers expanded.",
+      "caption": "The review snapshot accounts for every registration and lists each profile's evidence and remaining print blockers; here two fictional registrations are reconciled into one profile.",
+      "credit": "Screenshot of the Event badges demo",
+      "source": "screenshot of site/guest-review.html (first evidence panel opened)"
+    },
+    {
+      "id": "proofs",
+      "src": ".portfolio/proofs.webp",
+      "alt": "Draft badge fronts for the fictional unresolved guests Casey Pending and River [surname pending], with [title pending] and [tag pending] placeholders and status lines, above the shared badge back.",
+      "caption": "Unresolved registrations stay visible as placeholder proofs instead of disappearing or being filled with guesses, and their status lines list what still blocks printing.",
+      "credit": "Screenshot of the Event badges demo",
+      "source": "screenshot of site/proofs.html (scrolled)"
+    }
+  ],
+  "defaultImageId": "overview"
+}

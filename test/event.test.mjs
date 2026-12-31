@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 import { pictureVersions } from '../src/lib/picture.mjs';
-import { buildFeatureCuts, renderShowcase } from '../src/build/showcase.mjs';
+import { buildFeatureCuts, filmProblem, renderShowcase } from '../src/build/showcase.mjs';
 import { selectLineup } from '../src/site/js/lineup.js';
 import { caseStudyStills, filmEvidence } from '../src/lib/project-film.mjs';
 import { chromePath } from '../src/build/capture.mjs';
@@ -18,6 +18,12 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const built = existsSync(rootFile('dist/showcase/index.html'));
 const browserBranch = { skip: !built && 'build the site before browser tests' };
 const offlinePage = pathToFileURL(rootFile('dist/showcase/index.html')).href;
+// A project reel the build published (films whose record changed since rendering are withheld until re-rendered).
+const publishedReel = built ? (() => {
+  const entries = JSON.parse(readFileSync(rootFile('dist/showcase/index.html'), 'utf8').match(/id="lineup" type="application\/json">([^<]*)</)[1]);
+  const reels = selectLineup(entries, '?reels=project-reels').map(c => c.id).filter(id => id !== 'vango');
+  return reels.includes('agentic-ontology') ? 'agentic-ontology' : reels[0];
+})() : null;
 const ids = ['first', '2nd-study', 'last'].map((id, i) => ({ id, ...(i !== 1 ? { video: `${id}.mp4` } : {}) }));
 function temp(t) {
   const scratch = rootFile('.work');
@@ -139,7 +145,10 @@ test('event page packages only selected, extant public-output files and defaults
   assert.deepEqual(items.map(p => p.id), projects.map(p => p.id));
   const configured = read(rootFile('config/showcase.json')).reels;
   assert.deepEqual(selectLineup(entries,'?reels=films').map(p => p.id).sort(), configured.filter(id => items.some(p => p.id === id)).sort());
-  const commissioned = Object.keys(read(rootFile('config/project-film-edits.json'))).filter(id=>items.some(p=>p.id===id)).sort();
+  // Every commissioned film is published unless the build withheld it because its record changed since rendering.
+  const site = read(rootFile('config/site.json')), approved = read(rootFile('catalog/snapshot.json')).projects;
+  const commissioned = Object.keys(read(rootFile('config/project-film-edits.json'))).filter(id=>items.some(p=>p.id===id))
+    .filter(id => filmProblem(approved.find(p => p.id === id), site) !== 'stale').sort();
   for (const [selector,seconds,duration] of [['project-reels',73,'1:13'],['project-epics',158,'2:38']]) {
     const cuts=selectLineup(entries,`?reels=${selector}`);
     assert.deepEqual(cuts.map(c=>c.id).sort(),commissioned);
@@ -260,13 +269,13 @@ test('real Reel/Epic end events preserve both showcase and video-element fullscr
   const browser = await chromium.launch({ executablePath: chromePath() }); t.after(() => browser.close());
   for (const native of [true, false]) {
     const page = await browser.newPage({ offline: true });
-    await page.goto(offlinePage + '?reels=reel:agentic-ontology,epic:vango' + (native ? '' : ',dtsf'));
+    await page.goto(offlinePage + `?reels=reel:${publishedReel},epic:vango` + (native ? '' : ',dtsf'));
     const film = page.locator('#stage video');
     const playing = path => page.waitForFunction(path => {
       const v = document.querySelector('#stage video');
       return v?.getAttribute('src') === path && !v.paused && v.currentTime > .05;
     }, path);
-    const start = '../media/project-films/agentic-ontology/reel.mp4';
+    const start = `../media/project-films/${publishedReel}/reel.mp4`;
     await playing(start);
     const original = await film.elementHandle();
     if (native) {
@@ -314,7 +323,7 @@ test('screening fits the viewport without cropping films or overflowing gallery 
     const el = document.scrollingElement; window.scrollTo(0,el.scrollHeight); return window.scrollY > 0;
   }), 'the chooser is an ordinary scrollable page');
   const sizes = [[3840,1080],[1366,768],[1024,768],[900,1440],[320,568],[640,320],[480,240],[320,256]];
-  for (const token of ['reel:agentic-ontology','ariane-501-blind-spot-lab']) {
+  for (const token of [`reel:${publishedReel}`,'ariane-501-blind-spot-lab']) {
     await page.goto(offlinePage + `?reels=${token}&autoplay=1`);
     const film = token.startsWith('reel:');
     if (film) await page.waitForFunction(() => document.querySelector('video')?.currentTime > .05);
