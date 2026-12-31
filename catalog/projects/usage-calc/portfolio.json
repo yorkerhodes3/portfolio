@@ -3,7 +3,7 @@
   "id": "usage-calc",
   "title": "usage-calc",
   "repo": "Ethical-Tech-CoLab/usage-calc",
-  "summary": "A command-line tool that reads the GitHub Copilot CLI's local request ledger and publishes what an AI-assisted project cost in money, tokens, model time and human time as one self-contained page.",
+  "summary": "A command-line tool that reads the GitHub Copilot CLI's local request ledger and publishes an AI-assisted project's cost in money, tokens, model and human time, with energy and water use estimates, as one page.",
   "kind": "tool",
   "methodTags": [
     "data-visualization",

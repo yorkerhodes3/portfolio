@@ -420,6 +420,13 @@
       "yorke": 21,
       "agents": 0,
       "others": 0
+    },
+    "ethical-tech-colab/ethical-tech-game-summit": {
+      "commit": "7f652f12762feaaba3e231ace6503572bcac1e7f",
+      "role": "built",
+      "yorke": 7,
+      "agents": 0,
+      "others": 0
     }
   }
 }
