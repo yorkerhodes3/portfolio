@@ -5,7 +5,8 @@
     "Ethical-Tech-CoLab/ethical-tech-colab.github.io": "Organization redirect page; no project content.",
     "Ethical-Tech-CoLab/haste": "Fork of microsoft/haste with minor lab changes; the project belongs to its upstream authors.",
     "Ethical-Tech-CoLab/Summer-2026-Tech-Rehearsal": "Event slide deck; the projects it presents are listed individually.",
-    "Ethical-Tech-CoLab/us-entity-structure-guide": "Organizational research for the lab rather than a project."
+    "Ethical-Tech-CoLab/us-entity-structure-guide": "Organizational research for the lab rather than a project.",
+    "Ethical-Tech-CoLab/land": "Event invitation pages; event material rather than a project."
   },
   "duplicates": {
     "Ethical-Tech-CoLab/race-condition-mod": "yorkerhodes3/race-condition-mod",

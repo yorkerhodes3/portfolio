@@ -31,9 +31,9 @@
       "infrastructure": 5
     },
     "byRole": {
-      "co-built": 8,
+      "co-built": 5,
       "advisor-prof": 22,
-      "built": 32
+      "built": 35
     },
     "byEvidence": {
       "working-demo": 37,
@@ -1437,7 +1437,7 @@
       ],
       "contribution": {
         "date": "2026-09-15",
-        "role": "co-built",
+        "role": "built",
         "roleNote": "Fall 2025 Generative AI for Good cohort project: students made the avatar stories, advised by Shiran Mlamdovsky Somech; Yorke maintains the kiosk.",
         "credits": [
           {
@@ -2877,7 +2877,7 @@
       ],
       "contribution": {
         "date": "2026-08-19",
-        "role": "co-built",
+        "role": "built",
         "roleNote": "Consolidates five upstream prototypes; most package code was written by others and vendored (see ATTRIBUTION.md).",
         "credits": [
           {
@@ -6932,7 +6932,7 @@
       ],
       "contribution": {
         "date": "2026-12-14",
-        "role": "co-built",
+        "role": "built",
         "roleNote": "Extends elvarofficial/teardown.",
         "credits": [
           {

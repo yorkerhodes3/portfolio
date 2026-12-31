@@ -4,15 +4,16 @@ Run 2026-12-31. Review this with the snapshot diff; merging the PR publishes it.
 
 | Included | New | Changed | Unchanged | Blocked | Withdrawn | Awaiting a record | Pending upstream adoption | Private exclusions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 62 | 1 | 2 | 59 | 0 | 0 | 3 | 59 | 1 |
+| 62 | 0 | 3 | 59 | 0 | 0 | 2 | 59 | 1 |
 
 ## New
 
-- ethical-tech-game-summit
+- none
 
 ## Changed
 
-- usage-calc
+- avatar-impact-stories
+- dpa
 - teardown-3d
 
 ## Blocked
@@ -27,7 +28,6 @@ Run 2026-12-31. Review this with the snapshot diff; merging the PR publishes it.
 
 - Ethical-Tech-CoLab/final-boss-fall-2026
 - Ethical-Tech-CoLab/knowable-past
-- Ethical-Tech-CoLab/land
 
 ## Pending upstream adoption (read from catalog/projects)
 
@@ -230,13 +230,7 @@ Source: the project's own record (`upstream`), this repository's draft (`draft`)
 
 ## Role to review
 
-Each record is published as written. The commit-history role counts AI-agent commits as Yorke's in yorkerhodes3 repositories.
-
-| Project | Record | Commit history | Yorke's commits | Agent commits | Others' commits |
-| --- | --- | --- | --- | --- | --- |
-| avatar-impact-stories | co-built | built | 14 | 0 | 3 |
-| dpa | co-built | built | 20 | 0 | 0 |
-| teardown-3d | co-built | built | 40 | 0 | 2 |
+- none
 
 ## Corrections
 

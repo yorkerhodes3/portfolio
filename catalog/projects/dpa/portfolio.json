@@ -16,7 +16,7 @@
   ],
   "contribution": {
     "date": "2026-08-19",
-    "role": "co-built",
+    "role": "built",
     "roleNote": "Consolidates five upstream prototypes; most package code was written by others and vendored (see ATTRIBUTION.md).",
     "credits": [
       {
