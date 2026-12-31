@@ -1,3 +1,425 @@
 {
-  "demos": {}
+  "demos": {},
+  "roles": {
+    "ethical-tech-colab/3d-agentic-evacuation-simulation": {
+      "commit": "e9bc726c6fc9157acb2fe4426f7ea357e4a25a7b",
+      "role": "co-built",
+      "yorke": 3,
+      "agents": 0,
+      "others": 13
+    },
+    "ethical-tech-colab/after-the-corridor-report": {
+      "commit": "9f425449e6e944d06179f3407f341f52f1545c16",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 7
+    },
+    "ethical-tech-colab/agentic-behavior-observatory": {
+      "commit": "9b3c6e1a97cdce7ae5ab43909726a5a8dd41ba73",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 9
+    },
+    "ethical-tech-colab/agentic-language-development": {
+      "commit": "feb68708333d2a1212bc7789480fa48e999ae643",
+      "role": "built",
+      "yorke": 11,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/ai-carbon-footprint": {
+      "commit": "188c2304eddf8d8ea87a10545628dcc84ead3146",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 18
+    },
+    "ethical-tech-colab/ai-models-research": {
+      "commit": "379d7200009b35dc324e7f5ab226328b1b999eef",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 10
+    },
+    "ethical-tech-colab/ai-research-question-assistant": {
+      "commit": "5052adde3a2f4a52999da768f31f2d7922075a53",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 20
+    },
+    "ethical-tech-colab/ariane-501-blind-spot-lab": {
+      "commit": "3e0d206576ca7c6b235a9257689de6442ad95432",
+      "role": "built",
+      "yorke": 5,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/arts-provenance-agent": {
+      "commit": "2e29c192bb4979e509975d001a13505bf70c4b09",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 34
+    },
+    "ethical-tech-colab/avatar-impact-stories": {
+      "commit": "adef8013bf5fe8516c590e4cdb4f13978f178bbf",
+      "role": "built",
+      "yorke": 14,
+      "agents": 0,
+      "others": 3
+    },
+    "ethical-tech-colab/brooklyn-bridge-3d": {
+      "commit": "f232cf92953e59e74057633847badab92f9bd4d1",
+      "role": "built",
+      "yorke": 13,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/cerai_ar": {
+      "commit": "3f6051506cca4b3a82e6b26c6b8b41e5340a57e7",
+      "role": "co-built",
+      "yorke": 1,
+      "agents": 0,
+      "others": 22
+    },
+    "ethical-tech-colab/commons-collective": {
+      "commit": "6de0faa59d112f0ffb7af8e9f5f0673cdd7f6898",
+      "role": "built",
+      "yorke": 30,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/cyber-dictionary": {
+      "commit": "176036b9a929735d3b134a29102d4c4432d67521",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 33
+    },
+    "ethical-tech-colab/digital-3d-shared-contracts": {
+      "commit": "5cbff0d5cf5419affe93f80690290582406412b8",
+      "role": "built",
+      "yorke": 14,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/digital-passport-artworks": {
+      "commit": "cdda2bb64ed30f625d0d2778b4b1f31aacf24805",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 8
+    },
+    "ethical-tech-colab/diplomacy-table-live": {
+      "commit": "fd0e708e45f11b9bb97c865804d91b559911a8c7",
+      "role": "built",
+      "yorke": 9,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/diplomatic-simulator": {
+      "commit": "cf2bfdd9ee71d657f7b761e5132d3afcba6d5298",
+      "role": "co-built",
+      "yorke": 27,
+      "agents": 0,
+      "others": 71
+    },
+    "ethical-tech-colab/dpa": {
+      "commit": "cc0091782bb7aacaf9db3fbb069d134c4fe25d02",
+      "role": "built",
+      "yorke": 20,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/dumbo-district-3d": {
+      "commit": "be41ddd3d29ca2e2d2dec20d1c69609d93ed8672",
+      "role": "built",
+      "yorke": 20,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/energy-cyber-society": {
+      "commit": "b0afd93982fd9d849cacb2106945f5c703d7253d",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 65
+    },
+    "ethical-tech-colab/ercf": {
+      "commit": "ff2cb5ebee3eabaee3200a9df13241bcd2972802",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 82
+    },
+    "ethical-tech-colab/ethical-ai-proxy": {
+      "commit": "bcb924cf0480b8e802b009d2e4b204adb563b33b",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 3
+    },
+    "ethical-tech-colab/evac-sim-melanie": {
+      "commit": "bf67959de2fda7e2c6ce454165719f4baae08120",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 35
+    },
+    "ethical-tech-colab/evacuation-inform-index-carolina": {
+      "commit": "d2caf17969d57d0f7a9d6cfae4e6a144380553aa",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 61
+    },
+    "ethical-tech-colab/exodus": {
+      "commit": "0d8ee48b0a8108c4fd4354b4e8d1a98dcc766e37",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 14
+    },
+    "ethical-tech-colab/felementum": {
+      "commit": "bb23f6b6b1935ac4e9c97ebf2e7d6a6fe020220a",
+      "role": "built",
+      "yorke": 32,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/forced-labor-structural-risk-index": {
+      "commit": "8c95b220a924a2211568ffb7a3d492fa1cf0ec1e",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 19
+    },
+    "ethical-tech-colab/gbv-patterns": {
+      "commit": "9e38644a5cb43111246f789209efb73e95d0bfbf",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 84
+    },
+    "ethical-tech-colab/india-evacsimulation": {
+      "commit": "b6e99d8d4d3e54ede2483503d6f299059096b75e",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 47
+    },
+    "ethical-tech-colab/manhattan-bridge-3d": {
+      "commit": "e5ddb9b14eb1fb31c69135e6c0ca11cc015b428f",
+      "role": "built",
+      "yorke": 42,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/manhattan-bridge-noise-dumbo": {
+      "commit": "8f773706699643382299444db2245b20e6697119",
+      "role": "built",
+      "yorke": 57,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/mariupol-evacuation-model": {
+      "commit": "47af9d5decd9502a1084cc5958c0ee5b0e175e05",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 24
+    },
+    "ethical-tech-colab/namebridge": {
+      "commit": "31c2e03831484ea1065e55f6de32b56ff8f6051c",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 340
+    },
+    "ethical-tech-colab/plumb": {
+      "commit": "6ec6d48092b2bc1d45f029ee4b0241fddaf5f9ca",
+      "role": "built",
+      "yorke": 17,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/project-startup-guide": {
+      "commit": "bebbb08d23ee22c6bf7099a165024c955cb7156b",
+      "role": "built",
+      "yorke": 6,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/provenance-search": {
+      "commit": "b9a0304c4a502c90a50ef44d0436ed40a56b25ad",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 34
+    },
+    "ethical-tech-colab/reverse-stress": {
+      "commit": "a7c5eb47c7550842c586aa26e56c934e5b4320e2",
+      "role": "built",
+      "yorke": 4,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/turnstone": {
+      "commit": "6355964f89dd1fa6d242ae9b7876baf650cec09e",
+      "role": "built",
+      "yorke": 21,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/usage-calc": {
+      "commit": "0bba3cb28e3e581cc8467443a47ac40515c111c0",
+      "role": "built",
+      "yorke": 10,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/vango": {
+      "commit": "de5b8a3d4a6b2cb59a308fc4b6363b60443646c6",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 60
+    },
+    "ethical-tech-colab/war-games": {
+      "commit": "39e671a50919de9515e44f11dbe8c9266e109f29",
+      "role": "co-built",
+      "yorke": 51,
+      "agents": 0,
+      "others": 73
+    },
+    "ethical-tech-colab/what-is-ethical-ai": {
+      "commit": "30a26ead1cb92258047dca8c4644673b8c830fb2",
+      "role": "advisor-prof",
+      "yorke": 0,
+      "agents": 0,
+      "others": 5
+    },
+    "ethical-tech-colab/williamsburg-bridge-3d": {
+      "commit": "b3e77588a7e72e05e3ccd7b7d2e9c12117ad882d",
+      "role": "built",
+      "yorke": 15,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/agentic-ontology": {
+      "commit": "7581c64b589d993f7a41092fd4ebb030b175069d",
+      "role": "built",
+      "yorke": 29,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/bare-metal-jacket": {
+      "commit": "12dfc43299594d43fd035acaaf11c667fe23fd0c",
+      "role": "built",
+      "yorke": 20,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/crowddeck": {
+      "commit": "68e207d77f6a7b73a366b9967e36ea1f8e02a91a",
+      "role": "built",
+      "yorke": 54,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/ethical-ai-field-guide": {
+      "commit": "3ed42c0a4b6373f1ab1551f4185172522ce1ce34",
+      "role": "built",
+      "yorke": 4,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/neocloud-supply-os": {
+      "commit": "96a6161c6d2b5e70b86c354cf1f164e67d74fec2",
+      "role": "built",
+      "yorke": 13,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/nyu-violet-lab-preview": {
+      "commit": "905cdd34ad3ad3176d5d2337e0657c0eb8bc6bb2",
+      "role": "built",
+      "yorke": 5,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/pageturn-book": {
+      "commit": "9b0b94052e57caff72647bb496b254d4eaff5f4f",
+      "role": "built",
+      "yorke": 52,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/quest-payments": {
+      "commit": "dfef521c079b681604e56b6821d2865e5fd8261f",
+      "role": "built",
+      "yorke": 16,
+      "agents": 14,
+      "others": 0
+    },
+    "yorkerhodes3/race-condition-mod": {
+      "commit": "4c8d01fd709d1492bd6f5875290633d7900a390a",
+      "role": "co-built",
+      "yorke": 46,
+      "agents": 0,
+      "others": 19
+    },
+    "yorkerhodes3/sovereign-agent-trust-mesh": {
+      "commit": "4ac35b566fbd59f28fa9c3affb0acf1d4fed8fdd",
+      "role": "built",
+      "yorke": 19,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/synthetic-intestine": {
+      "commit": "3016ee497c458e91511d6f6e438b6da23110d88e",
+      "role": "built",
+      "yorke": 7,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/teardown-3d": {
+      "commit": "1070330952525a66ef45d903268a05d515498b41",
+      "role": "built",
+      "yorke": 40,
+      "agents": 0,
+      "others": 2
+    },
+    "ethical-tech-colab/event-badges": {
+      "commit": "d36b8f0f8ab83586f771f58d4a2fd89d556c83fb",
+      "role": "built",
+      "yorke": 3,
+      "agents": 0,
+      "others": 0
+    },
+    "ethical-tech-colab/frontier-half-life": {
+      "commit": "09f91bc3d258613e612dcf033c4d5311e938133e",
+      "role": "built",
+      "yorke": 123,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/concert-crowd-sim": {
+      "commit": "c7e64aceb40c341fde203a5246044c46937dc281",
+      "role": "built",
+      "yorke": 8,
+      "agents": 0,
+      "others": 0
+    },
+    "yorkerhodes3/earth-titans": {
+      "commit": "342668efc585b0f30965e2a8bdcc112d1d934f6a",
+      "role": "built",
+      "yorke": 21,
+      "agents": 0,
+      "others": 0
+    }
+  }
 }

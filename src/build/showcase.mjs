@@ -40,15 +40,23 @@ export function featureLink(cut, player) {
   return `<a class="btn" href="${player}?reels=${cut.format}:${cut.id}">Play ${cut.format}: ${esc(cut.title)} (${runtime(cut.seconds)})</a>`;
 }
 
+/** Why a commissioned project's films cannot be published from its current record, or null when they can. */
+export function filmProblem(p, site) {
+  const evidence = filmEvidence(p, site.siteUrl);
+  if (!evidence) return 'evidence not cleared';
+  const receipt = JSON.parse(readFileSync(join(`media/project-films/${p.id}`, 'film.json'), 'utf8'));
+  if (receipt.id !== p.id || receipt.evidence !== sha256(JSON.stringify(evidence)) || receipt.caseStudy !== evidence.isCase || receipt.claimUrl !== site.colabUrl) return 'stale';
+  return null;
+}
+
 export function buildProjectCuts(briefs, projects, site, dist) {
   const cuts = [];
   for (const p of projects.filter(p => Object.hasOwn(briefs, p.id))) {
+    const problem = filmProblem(p, site);
+    if (problem === 'evidence not cleared') { console.warn(`showcase: withholding ${p.id} project films: evidence not cleared`); continue; }
+    if (problem) { console.warn(`showcase: withholding stale project films for ${p.id}; re-render against the current public record and CoLab URL`); continue; }
     const evidence = filmEvidence(p, site.siteUrl);
-    if (!evidence) { console.warn(`showcase: withholding ${p.id} project films: evidence not cleared`); continue; }
     const dir = `media/project-films/${p.id}`, receipt = JSON.parse(readFileSync(join(dir, 'film.json'), 'utf8'));
-    if (receipt.id !== p.id || receipt.evidence !== sha256(JSON.stringify(evidence)) || receipt.caseStudy !== evidence.isCase || receipt.claimUrl !== site.colabUrl) {
-      console.warn(`showcase: withholding stale project films for ${p.id}; re-render against the current public record and CoLab URL`); continue;
-    }
     for (const [format, seconds] of Object.entries(projectCuts)) {
       if (receipt.cuts[format]?.seconds !== seconds) throw new Error(`Wrong ${format} runtime for ${p.id}`);
       for (const file of [`${format}.mp4`, `${format}.vtt`, 'credits.txt']) {

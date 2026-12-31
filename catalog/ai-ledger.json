@@ -1,9 +1,9 @@
 {
  "schema": "ai-ledger/1",
- "generated": "2026-12-17",
+ "generated": "2026-12-31",
  "window": {
   "since": "2026-01-01",
-  "until": "2026-12-17"
+  "until": "2026-12-31"
  },
  "machines": [
   {
@@ -14,20 +14,25 @@
   {
    "label": "Machine B",
    "os": "Windows",
-   "exported": "2026-12-18"
+   "exported": "2026-12-31"
+  },
+  {
+   "label": "Machine C",
+   "os": "Linux",
+   "exported": "2026-12-31"
   }
  ],
  "ledger": "Personal projects and Ethical Tech CoLab",
  "written": {
-  "added": 525908,
-  "removed": 46896,
-  "net": 479012,
-  "generated_added": 1718,
-  "code_added": 386542,
-  "sessions": 60,
-  "models": 16,
-  "days": 88,
-  "calls": 10534,
+  "added": 563453,
+  "removed": 53596,
+  "net": 509857,
+  "generated_added": 1831,
+  "code_added": 417507,
+  "sessions": 66,
+  "models": 19,
+  "days": 99,
+  "calls": 11236,
   "peak_day": {
    "day": "2026-08-09",
    "added": 53401
@@ -102,6 +107,28 @@
     "sources": {
      "copilot-cli": 249,
      "vscode": 40096
+    }
+   },
+   {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "added": 35282,
+    "removed": 6544,
+    "calls": 589,
+    "sessions": 5,
+    "days": 12,
+    "first": "2026-12-17",
+    "last": "2026-12-30",
+    "cats": {
+     "code": 29813,
+     "docs": 3912,
+     "data": 1300,
+     "generated": 0,
+     "other": 257
+    },
+    "sources": {
+     "copilot-cli": 35282
     }
    },
    {
@@ -218,22 +245,22 @@
     "id": "claude-opus-5.5",
     "label": "Claude Opus 5.5",
     "vendor": "Anthropic",
-    "added": 3200,
-    "removed": 323,
-    "calls": 163,
-    "sessions": 2,
-    "days": 3,
+    "added": 3876,
+    "removed": 378,
+    "calls": 223,
+    "sessions": 3,
+    "days": 5,
     "first": "2026-10-06",
-    "last": "2026-12-17",
+    "last": "2026-12-20",
     "cats": {
-     "code": 1734,
-     "docs": 1136,
-     "data": 165,
+     "code": 1974,
+     "docs": 1561,
+     "data": 171,
      "generated": 0,
-     "other": 165
+     "other": 170
     },
     "sources": {
-     "copilot-cli": 3200
+     "copilot-cli": 3876
     }
    },
    {
@@ -257,6 +284,28 @@
     "sources": {
      "copilot-cli": 1538,
      "vscode": 694
+    }
+   },
+   {
+    "id": "claude-opus-5.6",
+    "label": "Claude Opus 5.6",
+    "vendor": "Anthropic",
+    "added": 1320,
+    "removed": 46,
+    "calls": 41,
+    "sessions": 1,
+    "days": 1,
+    "first": "2026-12-23",
+    "last": "2026-12-23",
+    "cats": {
+     "code": 650,
+     "docs": 642,
+     "data": 0,
+     "generated": 0,
+     "other": 28
+    },
+    "sources": {
+     "copilot-cli": 1320
     }
    },
    {
@@ -348,6 +397,28 @@
     }
    },
    {
+    "id": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol",
+    "vendor": "OpenAI",
+    "added": 263,
+    "removed": 55,
+    "calls": 10,
+    "sessions": 1,
+    "days": 1,
+    "first": "2026-12-26",
+    "last": "2026-12-26",
+    "cats": {
+     "code": 262,
+     "docs": 1,
+     "data": 0,
+     "generated": 0,
+     "other": 0
+    },
+    "sources": {
+     "copilot-cli": 263
+    }
+   },
+   {
     "id": "gpt-5.5",
     "label": "GPT-5.5",
     "vendor": "OpenAI",
@@ -373,33 +444,34 @@
     "id": "mai-code-2-flash",
     "label": "MAI Code 2 Flash",
     "vendor": "Microsoft AI",
-    "added": 8,
+    "added": 12,
     "removed": 0,
-    "calls": 0,
-    "sessions": 1,
-    "days": 1,
+    "calls": 2,
+    "sessions": 2,
+    "days": 2,
     "first": "2026-11-26",
-    "last": "2026-11-26",
+    "last": "2026-12-18",
     "cats": {
      "code": 8,
      "docs": 0,
      "data": 0,
      "generated": 0,
-     "other": 0
+     "other": 4
     },
     "sources": {
-     "vscode": 8
+     "vscode": 8,
+     "copilot-cli": 4
     }
    }
   ],
   "by_vendor": [
    {
     "vendor": "Anthropic",
-    "added": 316988
+    "added": 318984
    },
    {
     "vendor": "OpenAI",
-    "added": 207631
+    "added": 243176
    },
    {
     "vendor": "xAI",
@@ -407,44 +479,44 @@
    },
    {
     "vendor": "Microsoft AI",
-    "added": 8
+    "added": 12
    }
   ],
   "by_category": {
-   "code": 386542,
-   "docs": 106849,
-   "data": 27790,
+   "code": 417507,
+   "docs": 111829,
+   "data": 29096,
    "generated": 0,
-   "other": 4727
+   "other": 5021
   },
   "by_language": [
    {
     "ext": ".md",
-    "added": 106849
+    "added": 111829
+   },
+   {
+    "ext": ".js",
+    "added": 93340
    },
    {
     "ext": ".ts",
     "added": 90353
    },
    {
-    "ext": ".js",
-    "added": 71226
-   },
-   {
     "ext": ".py",
-    "added": 66387
+    "added": 67614
    },
    {
     "ext": ".mjs",
-    "added": 47956
+    "added": 52459
    },
    {
     "ext": ".html",
-    "added": 40395
+    "added": 41703
    },
    {
     "ext": ".css",
-    "added": 34326
+    "added": 36096
    },
    {
     "ext": ".tsx",
@@ -452,7 +524,7 @@
    },
    {
     "ext": ".json",
-    "added": 16586
+    "added": 17776
    },
    {
     "ext": ".go",
@@ -460,15 +532,15 @@
    },
    {
     "ext": ".yml",
-    "added": 4790
+    "added": 4886
    },
    {
     "ext": ".svg",
-    "added": 2924
+    "added": 2941
    },
    {
     "ext": ".not-safe",
-    "added": 2498
+    "added": 2719
    },
    {
     "ext": ".yaml",
@@ -476,7 +548,7 @@
    }
   ],
   "by_source": {
-   "copilot-cli": 483253,
+   "copilot-cli": 520798,
    "vscode": 42655
   },
   "by_repo": [
@@ -540,7 +612,7 @@
    {
     "name": "Ethical-Tech-CoLab/DPA",
     "project": "dpa",
-    "title": "DPA — Digital Passport for Artworks",
+    "title": "Digital Passport for Artworks",
     "url": "https://github.com/Ethical-Tech-CoLab/DPA",
     "added": 25875,
     "models": [
@@ -582,7 +654,7 @@
    {
     "name": "yorkerhodes3/sovereign-agent-trust-mesh",
     "project": "sovereign-agent-trust-mesh",
-    "title": "Sovereign Agent Trust Mesh (SATM)",
+    "title": "Sovereign Agent Trust Mesh",
     "url": "https://github.com/yorkerhodes3/sovereign-agent-trust-mesh",
     "added": 23183,
     "models": [
@@ -678,7 +750,7 @@
    {
     "name": "yorkerhodes3/race-condition-mod",
     "project": "race-condition-mod",
-    "title": "Race Condition — Evacuation Twin",
+    "title": "Race Condition Evac Twin",
     "url": "https://github.com/yorkerhodes3/race-condition-mod",
     "added": 15056,
     "models": [
@@ -733,9 +805,24 @@
     ]
    },
    {
+    "name": "yorkerhodes3/synthetic-intestine",
+    "project": "synthetic-intestine",
+    "title": "Synthetic Intestine",
+    "url": "https://github.com/yorkerhodes3/synthetic-intestine",
+    "added": 11271,
+    "models": [
+     {
+      "id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "added": 11271
+     }
+    ]
+   },
+   {
     "name": "yorkerhodes3/ethical-ai-field-guide",
     "project": "ethical-ai-field-guide",
-    "title": "The Human Choice: AI, Power & Dignity Field Guide",
+    "title": "The Human Choice",
     "url": "https://github.com/yorkerhodes3/ethical-ai-field-guide",
     "added": 11190,
     "models": [
@@ -752,68 +839,53 @@
       "added": 3290
      }
     ]
-   },
-   {
-    "name": "Ethical-Tech-CoLab/digital-3d-shared-contracts",
-    "project": "digital-3d-shared-contracts",
-    "title": "Digital 3D — Shared Contracts",
-    "url": "https://github.com/Ethical-Tech-CoLab/digital-3d-shared-contracts",
-    "added": 10370,
-    "models": [
-     {
-      "id": "claude-opus-5",
-      "label": "Claude Opus 5",
-      "vendor": "Anthropic",
-      "added": 10370
-     }
-    ]
    }
   ],
-  "repos_named": 35,
+  "repos_named": 37,
   "unlisted": {
-   "repos": 16,
-   "added": 61573
+   "repos": 19,
+   "added": 82925
   }
  },
  "landed": {
-  "commits": 1149,
-  "added": 1916940,
-  "attributable": 786766,
-  "code_added": 554317,
-  "removed": 324300,
-  "generated_added": 98167,
+  "commits": 1203,
+  "added": 1957859,
+  "attributable": 822498,
+  "code_added": 584070,
+  "removed": 328977,
+  "generated_added": 101889,
   "by_category": {
-   "code": 554317,
-   "docs": 232449,
-   "data": 1118012,
-   "generated": 98167,
-   "other": 12162
+   "code": 584070,
+   "docs": 238428,
+   "data": 1123128,
+   "generated": 101889,
+   "other": 12233
   },
   "by_label": {
-   "ai-coauthored": 1309870,
-   "agent": 141929,
-   "self": 465141
+   "ai-coauthored": 1352050,
+   "agent": 143269,
+   "self": 462540
   },
   "by_basis": {
-   "agent": 50316,
-   "trailer": 23875,
-   "joined": 648784,
-   "none": 52349,
+   "agent": 53481,
+   "trailer": 25199,
+   "joined": 682607,
+   "none": 49769,
    "stats": 11442
   },
-  "explained_share": 0.9335,
-  "local_only_added": 1553,
-  "local_only_commits": 5,
-  "local_only_repos": 2,
-  "local_duplicate_commits": 578,
+  "explained_share": 0.9395,
+  "local_only_added": 9751,
+  "local_only_commits": 46,
+  "local_only_repos": 4,
+  "local_duplicate_commits": 538,
   "uploaded_added": 316766,
-  "unmerged_commits": 78,
-  "unmerged_added": 26845,
-  "squashed_commits": 91,
+  "unmerged_commits": 80,
+  "unmerged_added": 26969,
+  "squashed_commits": 2,
   "agents": {
-   "copilot-coding-agent": 170,
-   "copilot": 742,
-   "claude": 10
+   "copilot-coding-agent": 192,
+   "copilot": 781,
+   "claude": 11
   },
   "by_model": [
    {
@@ -829,16 +901,16 @@
     "added": 156360
    },
    {
-    "id": "none",
-    "label": "No AI evidence",
-    "vendor": "None",
-    "added": 52349
-   },
-   {
     "id": "copilot-coding-agent",
     "label": "Cloud agent, model unknown",
     "vendor": "Unrecorded",
-    "added": 50316
+    "added": 53481
+   },
+   {
+    "id": "none",
+    "label": "No AI evidence",
+    "vendor": "None",
+    "added": 49769
    },
    {
     "id": "claude-sonnet-4.6",
@@ -853,10 +925,16 @@
     "added": 43269
    },
    {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "added": 31388
+   },
+   {
     "id": "copilot-unrecorded",
     "label": "Copilot, model unknown",
     "vendor": "Unrecorded",
-    "added": 23875
+    "added": 23855
    },
    {
     "id": "gpt-6-astra",
@@ -880,7 +958,7 @@
     "id": "claude-opus-5.5",
     "label": "Claude Opus 5.5",
     "vendor": "Anthropic",
-    "added": 9878
+    "added": 10070
    },
    {
     "id": "gpt-6.1-sol",
@@ -901,6 +979,18 @@
     "added": 2999
    },
    {
+    "id": "claude-opus-5.6",
+    "label": "Claude Opus 5.6",
+    "vendor": "Anthropic",
+    "added": 1861
+   },
+   {
+    "id": "claude-unrecorded",
+    "label": "Claude, model unknown",
+    "vendor": "Anthropic",
+    "added": 1344
+   },
+   {
     "id": "grok-4.7",
     "label": "Grok 4.7",
     "vendor": "xAI",
@@ -917,13 +1007,19 @@
     "label": "GPT-5.5",
     "vendor": "OpenAI",
     "added": 451
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol",
+    "vendor": "OpenAI",
+    "added": 382
    }
   ],
   "by_repo": [
    {
     "name": "Ethical-Tech-CoLab/frontier-half-life",
-    "project": null,
-    "title": null,
+    "project": "frontier-half-life",
+    "title": "Models, Megawatts, and Moats",
     "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life",
     "commits": 79,
     "added": 514086,
@@ -1030,14 +1126,14 @@
     "project": null,
     "title": null,
     "url": "https://github.com/yorkerhodes3/portfolio",
-    "commits": 29,
-    "added": 50277,
-    "removed": 5141,
-    "attributable": 10251,
+    "commits": 55,
+    "added": 56100,
+    "removed": 6769,
+    "attributable": 14519,
     "top_model": {
-     "id": "gpt-6.2-astra",
-     "label": "GPT-6.2 Astra",
-     "vendor": "OpenAI"
+     "id": "copilot-coding-agent",
+     "label": "Cloud agent, model unknown",
+     "vendor": "Unrecorded"
     }
    },
    {
@@ -1073,7 +1169,7 @@
    {
     "name": "Ethical-Tech-CoLab/DPA",
     "project": "dpa",
-    "title": "DPA — Digital Passport for Artworks",
+    "title": "Digital Passport for Artworks",
     "url": "https://github.com/Ethical-Tech-CoLab/DPA",
     "commits": 22,
     "added": 33504,
@@ -1103,12 +1199,12 @@
    {
     "name": "yorkerhodes3/sovereign-agent-trust-mesh",
     "project": "sovereign-agent-trust-mesh",
-    "title": "Sovereign Agent Trust Mesh (SATM)",
+    "title": "Sovereign Agent Trust Mesh",
     "url": "https://github.com/yorkerhodes3/sovereign-agent-trust-mesh",
-    "commits": 19,
-    "added": 23767,
+    "commits": 21,
+    "added": 24309,
     "removed": 418,
-    "attributable": 21832,
+    "attributable": 22268,
     "top_model": {
      "id": "claude-opus-5",
      "label": "Claude Opus 5",
@@ -1118,7 +1214,7 @@
    {
     "name": "Ethical-Tech-CoLab/williamsburg-bridge-3d",
     "project": "williamsburg-bridge-3d",
-    "title": "Williamsburg Bridge — source-governed digital twin",
+    "title": "Williamsburg Bridge Twin",
     "url": "https://github.com/Ethical-Tech-CoLab/williamsburg-bridge-3d",
     "commits": 16,
     "added": 22884,
@@ -1161,34 +1257,34 @@
     }
    }
   ],
-  "repos": 80,
-  "repos_named": 60,
-  "repos_scanned": 94,
+  "repos": 84,
+  "repos_named": 61,
+  "repos_scanned": 90,
   "unlisted": {
-   "repos": 20,
-   "commits": 227,
-   "added": 161487
+   "repos": 23,
+   "commits": 234,
+   "added": 179412
   },
   "by_language": [
    {
     "ext": ".json",
-    "added": 626852
+    "added": 628932
    },
    {
     "ext": ".md",
-    "added": 462900
-   },
-   {
-    "ext": ".txt",
-    "added": 125097
-   },
-   {
-    "ext": ".html",
-    "added": 115089
+    "added": 464462
    },
    {
     "ext": ".js",
-    "added": 108049
+    "added": 125434
+   },
+   {
+    "ext": ".txt",
+    "added": 125324
+   },
+   {
+    "ext": ".html",
+    "added": 112816
    },
    {
     "ext": ".ts",
@@ -1196,7 +1292,7 @@
    },
    {
     "ext": ".py",
-    "added": 68155
+    "added": 68316
    },
    {
     "ext": ".gltf",
@@ -1204,15 +1300,15 @@
    },
    {
     "ext": ".mjs",
-    "added": 56307
+    "added": 61698
    },
    {
     "ext": ".css",
-    "added": 43901
+    "added": 44627
    },
    {
     "ext": ".csv",
-    "added": 35128
+    "added": 35219
    },
    {
     "ext": ".sol",
@@ -1404,26 +1500,23 @@
     "id": "claude-opus-4.8",
     "label": "Claude Opus 4.8"
    },
-   "landed": 53344,
-   "landed_attributable": 45724,
-   "commits": 125,
+   "landed": 52083,
+   "landed_attributable": 44484,
+   "commits": 117,
    "landed_cats": {
-    "code": 27335,
-    "docs": 18389,
+    "code": 25940,
+    "docs": 18544,
     "data": 7245,
     "generated": 4292,
-    "other": 375
+    "other": 354
    },
    "landed_basis": {
     "joined": 43140,
-    "none": 2580,
     "empty": 0,
-    "agent": 4
+    "trailer": 1344
    },
    "landed_by_vendor": {
-    "Anthropic": 43140,
-    "None": 2580,
-    "Unrecorded": 4
+    "Anthropic": 44484
    }
   },
   {
@@ -1441,25 +1534,25 @@
     "id": "claude-opus-5",
     "label": "Claude Opus 5"
    },
-   "landed": 1006904,
-   "landed_attributable": 442378,
-   "commits": 537,
+   "landed": 1007096,
+   "landed_attributable": 442566,
+   "commits": 538,
    "landed_cats": {
-    "code": 323290,
-    "docs": 119088,
+    "code": 323460,
+    "docs": 119106,
     "data": 560671,
     "generated": 39536,
-    "other": 3855
+    "other": 3859
    },
    "landed_basis": {
-    "joined": 442280,
+    "joined": 442468,
     "empty": 0,
     "none": 1,
     "trailer": 97
    },
    "landed_by_vendor": {
     "Anthropic": 334820,
-    "OpenAI": 107460,
+    "OpenAI": 107648,
     "None": 1,
     "Unrecorded": 97
    }
@@ -1479,22 +1572,22 @@
     "id": "gpt-5.6-sol",
     "label": "GPT-5.6 Sol"
    },
-   "landed": 101044,
-   "landed_attributable": 76150,
-   "commits": 75,
+   "landed": 100852,
+   "landed_attributable": 75962,
+   "commits": 74,
    "landed_cats": {
-    "code": 61252,
-    "docs": 14898,
+    "code": 61082,
+    "docs": 14880,
     "data": 24730,
     "generated": 2367,
-    "other": 164
+    "other": 160
    },
    "landed_basis": {
-    "joined": 76150,
+    "joined": 75962,
     "empty": 0
    },
    "landed_by_vendor": {
-    "OpenAI": 69770,
+    "OpenAI": 69582,
     "Anthropic": 6380
    }
   },
@@ -1513,25 +1606,25 @@
     "id": "gpt-6-astra",
     "label": "GPT-6 Astra"
    },
-   "landed": 27580,
-   "landed_attributable": 8193,
-   "commits": 59,
+   "landed": 27542,
+   "landed_attributable": 8155,
+   "commits": 58,
    "landed_cats": {
     "code": 4241,
-    "docs": 3952,
+    "docs": 3914,
     "data": 19231,
     "generated": 15576,
     "other": 156
    },
    "landed_basis": {
     "agent": 1139,
-    "trailer": 2537,
+    "trailer": 2499,
     "joined": 4515,
     "empty": 0,
     "none": 2
    },
    "landed_by_vendor": {
-    "Unrecorded": 3676,
+    "Unrecorded": 3638,
     "OpenAI": 4392,
     "Anthropic": 123,
     "None": 2
@@ -1555,25 +1648,25 @@
     "id": "gpt-6.1-sol",
     "label": "GPT-6.1 Sol"
    },
-   "landed": 606516,
-   "landed_attributable": 114866,
-   "commits": 184,
+   "landed": 605173,
+   "landed_attributable": 113523,
+   "commits": 183,
    "landed_cats": {
     "code": 52598,
-    "docs": 62268,
+    "docs": 60925,
     "data": 484446,
     "generated": 28340,
     "other": 7204
    },
    "landed_basis": {
-    "agent": 39768,
+    "agent": 38425,
     "joined": 12024,
     "empty": 0,
     "none": 41833,
     "trailer": 21241
    },
    "landed_by_vendor": {
-    "Unrecorded": 61009,
+    "Unrecorded": 59666,
     "Anthropic": 7213,
     "None": 41833,
     "OpenAI": 3768,
@@ -1582,44 +1675,47 @@
   },
   {
    "month": "2026-12",
-   "written": 31086,
+   "written": 68631,
    "written_by_vendor": {
-    "OpenAI": 29099,
-    "Anthropic": 1987
+    "OpenAI": 64644,
+    "Anthropic": 3983,
+    "Microsoft AI": 4
    },
    "written_by_source": {
-    "copilot-cli": 31086
+    "copilot-cli": 68631
    },
    "telemetry": true,
    "top_model": {
-    "id": "gpt-6.2-astra",
-    "label": "GPT-6.2 Astra"
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra"
    },
-   "landed": 58843,
-   "landed_attributable": 37986,
-   "commits": 83,
+   "landed": 102404,
+   "landed_attributable": 76339,
+   "commits": 147,
    "landed_cats": {
-    "code": 32020,
-    "docs": 5966,
-    "data": 20740,
-    "generated": 1186,
-    "other": 117
+    "code": 63168,
+    "docs": 13171,
+    "data": 25856,
+    "generated": 4908,
+    "other": 209
    },
    "landed_basis": {
-    "joined": 31853,
-    "agent": 6133
+    "joined": 65676,
+    "empty": 0,
+    "trailer": 18,
+    "agent": 10645
    },
    "landed_by_vendor": {
-    "OpenAI": 29188,
-    "Anthropic": 2665,
-    "Unrecorded": 6133
+    "OpenAI": 60958,
+    "Anthropic": 4718,
+    "Unrecorded": 10663
    }
   }
  ],
  "spend": {
   "cli": {
-   "requests": 44248,
-   "usd": 9284.94,
+   "requests": 47347,
+   "usd": 11145.08,
    "models": [
     {
      "id": "claude-opus-5",
@@ -1652,6 +1748,22 @@
      "hours": 37.3,
      "written": 145576,
      "usd_per_kloc": 17.62
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "label": "GPT-6.3 Astra",
+     "vendor": "OpenAI",
+     "requests": 2736,
+     "usd": 1816.18,
+     "tokens": 46192083,
+     "input": 10502,
+     "output": 3855612,
+     "cache_read": 1071764902,
+     "cache_write": 42325969,
+     "reasoning": 1458970,
+     "hours": 19.02,
+     "written": 35282,
+     "usd_per_kloc": 51.48
     },
     {
      "id": "gpt-6.2-astra",
@@ -1705,17 +1817,17 @@
      "id": "claude-opus-5.5",
      "label": "Claude Opus 5.5",
      "vendor": "Anthropic",
-     "requests": 440,
-     "usd": 73.38,
-     "tokens": 6538779,
-     "input": 914,
-     "output": 637587,
-     "cache_read": 155611877,
-     "cache_write": 5900278,
-     "reasoning": 274899,
-     "hours": 1.68,
-     "written": 3200,
-     "usd_per_kloc": 22.93
+     "requests": 653,
+     "usd": 99.09,
+     "tokens": 9321737,
+     "input": 1366,
+     "output": 879748,
+     "cache_read": 203905735,
+     "cache_write": 8440623,
+     "reasoning": 408821,
+     "hours": 2.33,
+     "written": 3876,
+     "usd_per_kloc": 25.56
     },
     {
      "id": "gpt-6.1-sol",
@@ -1764,6 +1876,22 @@
      "hours": 1.08,
      "written": 1281,
      "usd_per_kloc": 33.32
+    },
+    {
+     "id": "claude-opus-5.6",
+     "label": "Claude Opus 5.6",
+     "vendor": "Anthropic",
+     "requests": 85,
+     "usd": 17.5,
+     "tokens": 1903485,
+     "input": 200,
+     "output": 297989,
+     "cache_read": 17577595,
+     "cache_write": 1605296,
+     "reasoning": 174429,
+     "hours": 0.68,
+     "written": 1320,
+     "usd_per_kloc": 13.26
     },
     {
      "id": "claude-opus-4.6",
@@ -1878,25 +2006,41 @@
      "usd_per_kloc": null
     },
     {
+     "id": "gpt-6.2-sol",
+     "label": "GPT-6.2 Sol",
+     "vendor": "OpenAI",
+     "requests": 54,
+     "usd": 0.74,
+     "tokens": 188261,
+     "input": 162,
+     "output": 25334,
+     "cache_read": 3962986,
+     "cache_write": 162765,
+     "reasoning": 8149,
+     "hours": 0.09,
+     "written": 263,
+     "usd_per_kloc": null
+    },
+    {
      "id": "gpt-6-luna",
      "label": "GPT-6 Luna",
      "vendor": "OpenAI",
-     "requests": 1,
-     "usd": 0.18,
-     "tokens": 702387,
-     "input": 75,
-     "output": 2946,
-     "cache_read": 0,
-     "cache_write": 699366,
-     "reasoning": 0,
-     "hours": 0.01,
+     "requests": 12,
+     "usd": 0.19,
+     "tokens": 777552,
+     "input": 108,
+     "output": 5871,
+     "cache_read": 393942,
+     "cache_write": 771573,
+     "reasoning": 2300,
+     "hours": 0.02,
      "written": 0,
      "usd_per_kloc": null
     }
    ],
-   "hours": 158.2,
-   "tokens": 90996788,
-   "cache_read": 11130172695
+   "hours": 178.6,
+   "tokens": 95432158,
+   "cache_read": 12272165978
   },
   "vscode": {
    "requests": 263,
@@ -1992,38 +2136,38 @@
    "first": null,
    "last": null
   },
-  "total_usd": 10197.27,
-  "model_requests": 44248,
+  "total_usd": 12057.41,
+  "model_requests": 47347,
   "resources": [
    {
     "scenario": "mean",
     "wh_per_request": 2.9,
-    "kwh": 128.3,
-    "dc_water_l": 42.9,
-    "grid_water_l": 486.7
+    "kwh": 137.3,
+    "dc_water_l": 45.9,
+    "grid_water_l": 520.8
    },
    {
     "scenario": "median",
     "wh_per_request": 0.33,
-    "kwh": 14.6,
+    "kwh": 15.6,
     "dc_water_l": 0.1,
-    "grid_water_l": 40.3
+    "grid_water_l": 43.1
    },
    {
     "scenario": "p90",
     "wh_per_request": 2.7,
-    "kwh": 119.5,
-    "dc_water_l": 44.2,
-    "grid_water_l": 486.7
+    "kwh": 127.8,
+    "dc_water_l": 47.3,
+    "grid_water_l": 520.8
    }
   ],
   "household_kwh_year": 10500
  },
  "other_ledgers": {
   "offgithub": {
-   "added": 40347,
-   "sessions": 30,
-   "models": 12
+   "added": 42476,
+   "sessions": 32,
+   "models": 13
   },
   "external": {
    "added": 3512,
@@ -2031,9 +2175,9 @@
    "models": 1
   },
   "scratch": {
-   "added": 25355,
-   "sessions": 33,
-   "models": 11
+   "added": 29367,
+   "sessions": 38,
+   "models": 12
   },
   "unattributed": {
    "added": 0,
@@ -2048,10 +2192,11 @@
   "sources": {
    "copilot-cli": {
     "first": "2026-02-14",
-    "last": "2026-12-18",
+    "last": "2026-12-31",
     "machines": [
      "Machine A",
-     "Machine B"
+     "Machine B",
+     "Machine C"
     ]
    },
    "vscode": {
@@ -2059,7 +2204,8 @@
     "last": "2026-11-26",
     "machines": [
      "Machine A",
-     "Machine B"
+     "Machine B",
+     "Machine C"
     ]
    },
    "claude-code": {
@@ -2067,7 +2213,8 @@
     "last": null,
     "machines": [
      "Machine A",
-     "Machine B"
+     "Machine B",
+     "Machine C"
     ]
    },
    "codex": {
@@ -2075,7 +2222,8 @@
     "last": null,
     "machines": [
      "Machine A",
-     "Machine B"
+     "Machine B",
+     "Machine C"
     ]
    },
    "git": {
@@ -2083,7 +2231,8 @@
     "last": null,
     "machines": [
      "Machine A",
-     "Machine B"
+     "Machine B",
+     "Machine C"
     ]
    }
   },
@@ -2106,39 +2255,41 @@
    "added": 11442
   },
   "via_github": {
-   "commits": 105,
-   "added": 555910
+   "commits": 126,
+   "added": 560226
   },
   "receipts": {
-   "files": 5,
+   "files": 0,
    "sessions": 0,
-   "skipped_measured": 5,
+   "skipped_measured": 0,
    "skipped_merged": 0
   },
   "cloud_agent_sessions": 49,
   "cloud_agent_prs": 3,
-  "cloud_agent_commits": 170,
-  "cloud_agent_added": 50316,
-  "copilot_unrecorded_added": 23875,
-  "claude_unrecorded_added": 0,
-  "no_marker_added": 52349,
+  "cloud_agent_checked": "2026-12-17",
+  "cloud_agent_commits": 192,
+  "cloud_agent_added": 53481,
+  "copilot_unrecorded_added": 23855,
+  "claude_unrecorded_added": 1344,
+  "no_marker_added": 49769,
   "trailer_added_by_vendor": {
-   "Unrecorded": 23875
+   "Unrecorded": 23855,
+   "Anthropic": 1344
   },
-  "github_graph_commits": 403,
-  "restricted_contributions": 59,
+  "github_graph_commits": 456,
+  "restricted_contributions": 66,
   "billing": {
-   "checked": "2026-12-17",
+   "checked": "2026-12-31",
    "accounts": 2,
-   "readable": 2,
+   "readable": 0,
    "premium_requests": 0,
    "ai_credits": 0,
    "by_model": []
   },
-  "found_commits": 1149,
-  "landed_self_added": 465141,
-  "cli_failed_edits": 140,
-  "cli_usage_db_rows": 48544,
+  "found_commits": 1203,
+  "landed_self_added": 462540,
+  "cli_failed_edits": 149,
+  "cli_usage_db_rows": 52631,
   "cli_usage_event_rows": 785
  }
 }

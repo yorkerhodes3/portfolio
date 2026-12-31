@@ -1,0 +1,82 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "concert-crowd-sim",
+  "title": "Concert Crowd Sim",
+  "repo": "yorkerhodes3/concert-crowd-sim",
+  "summary": "A silent, code-drawn concert audience for the foreground of a web showcase: it waits while the presenter holds a reveal, then answers on the beat.",
+  "kind": "tool",
+  "methodTags": [
+    "open-source"
+  ],
+  "domainTags": [
+    "creative-media"
+  ],
+  "contribution": {
+    "date": "2026-12-13",
+    "role": "built",
+    "credits": []
+  },
+  "narrative": {
+    "problem": "A presenter can hold a reveal for one more beat, but a crowd clip keeps cheering anyway; a silent page has the opposite problem, with nothing to separate the invitation from the audience's turn. Authors must accept the mismatch, edit to a fixed timeline, or leave the audience out.",
+    "decision": "Draw the audience in code on a transparent, click-through canvas and drive its responses with named host cues and an authored beat, with no footage, microphone or live beat detection. The beat sets when people move; only a designated reveal lets a section answer.",
+    "tradeoff": "Gestures and timings are authored from observed references, not measured or learned from real audiences. The 2D crowd can follow a concert's timing and changing participation, but not an occupied hand, a friend's weight on a shoulder or a face, and each song edit needs its own reviewed score.",
+    "limitation": "Not the full v1: one-time beat sampling of a permitted edit and review of the detected beat map are still planned, and the 500-figure frame-time target and five-viewer readability review are acceptance targets, not published results. Crowd Pad pairing is tested between two local browsers, not on physical phones or a venue network.",
+    "caveat": "The crowd is simulated and silent: it plays no sound, and its gestures are authored animation, not footage or a model of real attendees."
+  },
+  "evidence": {
+    "level": "working-demo",
+    "links": [
+      {
+        "label": "README",
+        "url": "https://github.com/yorkerhodes3/concert-crowd-sim#readme",
+        "date": "2026-12-13"
+      },
+      {
+        "label": "Latest commit",
+        "url": "https://github.com/yorkerhodes3/concert-crowd-sim/commit/c7e64aceb40c341fde203a5246044c46937dc281",
+        "date": "2026-12-13"
+      },
+      {
+        "label": "Full-edit comparison study (HERÓP)",
+        "url": "https://github.com/yorkerhodes3/concert-crowd-sim/blob/main/score-study.md",
+        "date": "2026-12-13"
+      },
+      {
+        "label": "Backlog with verification evidence",
+        "url": "https://github.com/yorkerhodes3/concert-crowd-sim/blob/main/BACKLOG.md",
+        "date": "2026-12-13"
+      }
+    ]
+  },
+  "links": {
+    "source": "https://github.com/yorkerhodes3/concert-crowd-sim"
+  },
+  "images": [
+    {
+      "id": "overview",
+      "src": ".portfolio/overview.webp",
+      "alt": "The rehearsal page: a dark showcase panel titled Blue hour with a code-drawn crowd along its lower edge, where the left section raises its hands, above a rehearsal desk with Invite left, Reveal exhibit and Settle crowd buttons.",
+      "caption": "After Invite left and Reveal exhibit, the left section answers on the beat while others keep watching; the showcase above the crowd stays clear.",
+      "credit": "Screenshot of the Concert Crowd Sim rehearsal",
+      "source": "screenshot of docs/index.html after Invite left, then Reveal exhibit (headless Chrome, 1280×800)"
+    },
+    {
+      "id": "floor-claps",
+      "src": ".portfolio/floor-claps.webp",
+      "alt": "Full-screen rehearsal in the raised three-quarter floor view: rows of small standing figures with their hands meeting above their heads, below the First light exhibit and its amber disc.",
+      "caption": "The Overhead claps performer cue seen from the raised floor view. The same seeded people move in the rear view; the camera changes the projection, not who takes part.",
+      "credit": "Screenshot of the Concert Crowd Sim rehearsal",
+      "source": "screenshot of docs/index.html in Full screen, Raised / three-quarter floor view, Overhead claps cue (headless Chrome, 1600×1000)"
+    },
+    {
+      "id": "comparison",
+      "src": ".portfolio/comparison.webp",
+      "alt": "The comparison room at 1:12 of the HERÓP score: an unconnected reference monitor beside a code-drawn crowd with many raised arms, a cue timeline, and a passage card titled Palms & pauses.",
+      "caption": "The 147.9-second HERÓP score runs without the reference video. Its passage card records the limit: the clap cycle is an interpretation, and the phone and occupied hand are not modeled.",
+      "credit": "Screenshot of the Concert Crowd Sim comparison room",
+      "source": "screenshot of docs/compare.html, passage 06 played to 1:12 in Score only mode (headless Chrome, 1600×1000)"
+    }
+  ],
+  "defaultImageId": "overview"
+}

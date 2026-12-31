@@ -3,7 +3,7 @@
   "id": "teardown-3d",
   "title": "teardown",
   "repo": "yorkerhodes3/teardown-3D",
-  "summary": "A Claude Code skill that builds any machine as an offline 3D simulator you can take apart, extended here with a BOM-driven Lenovo AI rack teardown that highlights parts named by external risk signals.",
+  "summary": "A Claude Code skill that builds any machine as an offline 3D simulator you can take apart, extended here with an AMD Ryzen AI Halo desktop and a BOM-driven Lenovo AI rack that highlights parts named by risk signals.",
   "kind": "tool",
   "methodTags": [
     "digital-twins",
@@ -16,7 +16,7 @@
     "creative-media"
   ],
   "contribution": {
-    "date": "2026-11-11",
+    "date": "2026-12-14",
     "role": "co-built",
     "roleNote": "Extends elvarofficial/teardown.",
     "credits": [
@@ -41,7 +41,7 @@
     "problem": "Seeing how a machine works, or which physical part a component or supplier risk signal affects, usually means reading diagrams, spec sheets and bills of materials separately instead of inspecting the parts in context.",
     "decision": "Has Claude build each machine as one offline HTML page of procedural Three.js geometry; the Lenovo rack reads every part, count, dimension and wattage from a swappable BOM file and accepts risk signals by URL, postMessage or a JavaScript API.",
     "tradeoff": "Procedural geometry is not vendor CAD, so dimensions and wattages are illustrative, and different mechanical architectures need new geometry rather than a same-shape SKU swap.",
-    "limitation": "Rack presets are illustrative examples, not certified order BOMs; the default risk signals are fictional, and the fan switch animates rotors without simulating airflow, cooling or electrical state.",
+    "limitation": "Rack presets are illustrative examples, not certified order BOMs; the default risk signals are fictional, and the fan switch animates rotors without simulating airflow, cooling or electrical state. The Halo desktop is an M3 candidate (v0.4.4), not yet signed off for release, and the count and density of the PRO 495's physical memory packages are still unknown.",
     "caveat": "Not affiliated with or endorsed by Lenovo, NVIDIA or AMD. Dimensions, specifications and wattages are illustrative, and the default risk signals are fictional demo data, not findings about any real product or supplier."
   },
   "evidence": {
@@ -49,13 +49,13 @@
     "links": [
       {
         "label": "Latest commit",
-        "url": "https://github.com/yorkerhodes3/teardown-3D/commit/9169d94cd3500bd7609b4b18a90ca6d6a4547440",
-        "date": "2026-11-11"
+        "url": "https://github.com/yorkerhodes3/teardown-3D/commit/1070330952525a66ef45d903268a05d515498b41",
+        "date": "2026-12-13"
       },
       {
         "label": "README",
         "url": "https://github.com/yorkerhodes3/teardown-3D#readme",
-        "date": "2026-11-11"
+        "date": "2026-12-14"
       }
     ]
   },

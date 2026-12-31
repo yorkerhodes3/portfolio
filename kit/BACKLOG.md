@@ -5,8 +5,8 @@
 
 | Field | Value |
 | --- | --- |
-| Last groomed | 2026-12-24 |
-| Current milestone | M5 (in review); M4 done |
+| Last groomed | 2026-12-31 |
+| Current milestone | M6 next; M4 and M5 done |
 | Kit version | **v0.4** (next release `0.4.0`) |
 
 ---
@@ -20,13 +20,10 @@
 
 ---
 
-## 🔥 Now: M5 the refresh knows the kit
+## 🔥 Now: M6 v0.4.0 released (next)
 
 | ID | Task | Ref | Size | Status | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| K-050 | Refresh report table: source, check, skill copy, superseded draft; the kit's presentation rules reported, never blocking. | FR-12 | M | review | A fixture shows `upstream`/`override`, `pass`, `current` (a CRLF copy too), `missing` and `superseded`. The real pilots follow once yorkerhodes3/sovereign-agent-trust-mesh#3 merges. |
-| K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by the default branch's latest commit in `catalog/checks.json`. | FR-13, D-11 | M | review | A record saying `built` whose history yields `advisor-prof` is published as `built` and listed under Role to review with the counts; an unchanged branch is not reread. A GitHub error only adds a warning. |
-| K-052 | `catalog/overrides.json` and `kit/owner/correct.mjs`. | FR-14, D-12 | M | review | On a fixture: applied while the pull request is open, dropped once merged, flagged once closed unmerged. Overrides on draft-published projects are ignored and reported. |
 | K-036 | Fresh-agent dry runs in Claude Code and Codex. | FR-02, R-03 | S | todo (Yorke, Q-05) | Each harness picks up the skill and reaches a passing `check`. |
 
 ## ⏭️ Next: M6 v0.4.0 released
@@ -90,6 +87,9 @@
 | K-046 | First release: `kit-v0` at 972dfa7; the live `kit.json` names the tag and commit, and the served command matches its digest | D-05 | 2026-12-24 | #13 |
 | K-045 | `adopt.mjs --open` pushes with the `gh` login that cloned the project (found on the first real adoption) | FR-15 | 2026-12-24 | #14 |
 | K-042 | Pilot 1: sovereign-agent-trust-mesh adopted (yorkerhodes3/sovereign-agent-trust-mesh#3 merged, stale #2 closed). The Portfolio record check passes on its main (run 51646933460); the November title fails it with both errors (run 51645794740, demo #4 closed). The next refresh publishes it from its own record with its films unchanged (#16) | M4 | 2026-12-24 | #13, #14 |
+| K-050 | Refresh report table: source, check, skill copy, superseded draft; the kit's presentation rules reported, never blocking | FR-12 | 2026-12-24 | #15 |
+| K-051 | Role recompute with agent commits counted in yorkerhodes3 repositories; cached by the default branch's latest commit in `catalog/checks.json` | FR-13, D-11 | 2026-12-24 | #15 |
+| K-052 | `catalog/overrides.json` and `kit/owner/correct.mjs` | FR-14, D-12 | 2026-12-24 | #15 |
 
 ---
 

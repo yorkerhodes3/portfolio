@@ -1,0 +1,111 @@
+{
+  "$schema": "https://yorkerhodes3.github.io/portfolio/schema/portfolio.schema.json",
+  "schemaVersion": 1,
+  "id": "frontier-half-life",
+  "title": "Models, Megawatts, and Moats",
+  "repo": "Ethical-Tech-CoLab/frontier-half-life",
+  "summary": "A review-draft paper and site testing the six-month open-model equivalency hypothesis and its consequences for Anthropic, neoclouds and energy demand, for public-interest AI researchers and infrastructure analysts.",
+  "kind": "research",
+  "methodTags": [
+    "frontier-models",
+    "decision-models",
+    "data-visualization",
+    "open-source"
+  ],
+  "domainTags": [
+    "climate-energy",
+    "ai-governance"
+  ],
+  "contribution": {
+    "date": "2026-11-29",
+    "role": "built",
+    "credits": []
+  },
+  "narrative": {
+    "problem": "Evidence on frontier-AI economics and physical impacts is scattered across company filings, model releases, provider disclosures, energy records and research papers. A lower compute-cost ratio or a benchmark score can be mistaken for proof that useful tasks use fewer resources, and the hypothesis that open-weight models reach frontier equivalence within four to six months can be tested only once equivalence is defined.",
+    "decision": "Fixes a versioned rubric before gathering data (named task sets per workload, a match margin that shrinks with task count, and a Kaplan–Meier median lag read as consistent, refuted or inconclusive against four to six months), then applies it to published leaderboard results while the project's own model runs are paused.",
+    "tradeoff": "Reusing published results runs no model, but coverage is whatever leaderboards report: two frontier references each on the primary coding and agent sets and almost no 2026 frontier release. Under the rubric's five-reference minimum, no primary task set can yet decide the hypothesis, and no energy per successful task is measured.",
+    "limitation": "A v0.4 review draft, not an analytical release: benchmark-clock and model claims are unreviewed and three reviewers are still required. No elasticity, workload or commercial catch-up lag, cost or energy per successful task, or company energy estimate is claimed. The one \"refuted\" reading, on a secondary agent set, rests on two matches.",
+    "caveat": "Rebound-lab futures are illustrative indexed scenarios, not calibrated forecasts, and stress triggers are illustrative, not viability verdicts. Brand themes are approximations with no affiliation or endorsement; nothing on the site is investment, financial or energy-planning advice."
+  },
+  "evidence": {
+    "level": "evaluated-result",
+    "links": [
+      {
+        "label": "README",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life#readme",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Latest commit",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/commit/09f91bc3d258613e612dcf033c4d5311e938133e",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Paper draft P00–P12 (v0.4 review draft)",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/paper/PAPER-DRAFT.md",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Review snapshot r2 paper PDF",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/docs/snapshots/v0.4-review.2/frontier-half-life-v0.4-review.2-paper.pdf",
+        "date": "2026-11-28"
+      },
+      {
+        "label": "W1 filing reconstruction",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/W1-FILING-RECONSTRUCTION.md",
+        "date": "2026-11-28"
+      },
+      {
+        "label": "Workload rubrics and decision rule (0.4.2)",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/WORKLOAD-RUBRICS.md",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Phase 1 primary coding clock (SWE-Bench Pro)",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/PHASE1-CODING-PRO.md",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Phase 1 agent clocks (τ²-bench)",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/research/PHASE1-AGENT-HISTORY.md",
+        "date": "2026-11-29"
+      },
+      {
+        "label": "Claim ledger",
+        "url": "https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/CLAIM-LEDGER.csv",
+        "date": "2026-11-29"
+      }
+    ]
+  },
+  "links": {
+    "source": "https://github.com/Ethical-Tech-CoLab/frontier-half-life"
+  },
+  "images": [
+    {
+      "id": "overview",
+      "src": ".portfolio/overview.webp",
+      "alt": "The site overview: the heading \"Models, Megawatts, and Moats.\", the question \"When useful AI gets cheaper, do we use fewer resources—or just more AI?\", a three-step research chain from models to demand to infrastructure, and three status cards.",
+      "caption": "The overview frames the research question and the chain it examines, from model capability to price, demand and physical footprint, and states that the site is a review draft with no calibrated results.",
+      "credit": "Screenshot of the Frontier Half-Life site",
+      "source": "screenshot of docs/index.html"
+    },
+    {
+      "id": "reader",
+      "src": ".portfolio/reader.webp",
+      "alt": "The live research reader at section P04, \"What it would mean for an open model to catch up\", with the P00–P12 section list on the left and inline claim and source links such as SRC-004 and CL-006.",
+      "caption": "The reader renders the paper from its manuscript source, and each claim ID opens the evidence room. P04 separates benchmark, workload and commercial catch-up before the four-to-six-month hypothesis is tested.",
+      "credit": "Screenshot of the Frontier Half-Life site",
+      "source": "screenshot of docs/paper.html#p04"
+    },
+    {
+      "id": "release-pairs",
+      "src": ".portfolio/release-pairs.webp",
+      "alt": "Release-pair clock tables for SWE-Bench Pro: Claude Sonnet 4 and Claude Sonnet 4.5 show \"Not observed by 2025-10-22\", followed by an \"insufficient references\" label; below, two V2 rows matched after 16 and 17 days are marked report only (saturated).",
+      "caption": "F03 shows the draft's benchmark-clock reading on the primary coding set: no open-weight match for either 2025 reference when the per-task data end, too few references for a label, and saturated 2026 matches that do not count.",
+      "credit": "Screenshot of the Frontier Half-Life site",
+      "source": "screenshot of docs/equivalency.html#release-pairs"
+    }
+  ],
+  "defaultImageId": "overview"
+}

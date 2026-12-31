@@ -954,9 +954,17 @@ def gaps_and_coverage(B, pub):
     first_written = min((r["month"] for r in pub["months"] if r["written"]), default=None)
     zero_months = [r["month"] for r in pub["months"] if r["landed"] and not r["written"]]
     aux = os.path.join(WORK, "aux")
-    tasks = []
+    # The cloud-agent task list needs an OAuth login (gh agent-task list). Without it, the last published
+    # counts are carried forward with the date they were measured, rather than reported as zero.
+    tasks, tasks_checked = None, None
     if os.path.exists(os.path.join(aux, "agent-tasks.json")):
         tasks = json.load(open(os.path.join(aux, "agent-tasks.json"), encoding="utf-8"))
+        tasks_checked = dt.date.today().isoformat()
+    prior_cov = {}
+    if tasks is None and os.path.exists(os.path.join(ROOT, "catalog", "ai-ledger.json")):
+        prior = read("catalog", "ai-ledger.json")
+        prior_cov = dict(prior.get("coverage", {}))
+        prior_cov.setdefault("cloud_agent_checked", prior.get("generated"))
     contrib = {}
     if os.path.exists(os.path.join(aux, "gh-contrib-yorkerhodes3.json")):
         cc = json.load(open(os.path.join(aux, "gh-contrib-yorkerhodes3.json"), encoding="utf-8"))["data"]["user"]["contributionsCollection"]
@@ -1028,8 +1036,9 @@ def gaps_and_coverage(B, pub):
         "via_github": via_github,
         "receipts": {"files": ri["files"], "sessions": ri["sessions"], "skipped_measured": ri["skipped_measured"],
                      "skipped_merged": ri["skipped_merged"]},
-        "cloud_agent_sessions": len([t for t in tasks if (t.get("createdAt") or "") >= SINCE]),
-        "cloud_agent_prs": len([t for t in tasks if t.get("pullRequestNumber")]),
+        "cloud_agent_sessions": len([t for t in tasks if (t.get("createdAt") or "") >= SINCE]) if tasks is not None else prior_cov.get("cloud_agent_sessions"),
+        "cloud_agent_prs": len([t for t in tasks if t.get("pullRequestNumber")]) if tasks is not None else prior_cov.get("cloud_agent_prs"),
+        "cloud_agent_checked": tasks_checked or prior_cov.get("cloud_agent_checked"),
         "cloud_agent_commits": agent_commits,
         "cloud_agent_added": round(by_attr.get("copilot-coding-agent", 0)),
         "copilot_unrecorded_added": round(by_attr.get("copilot-unrecorded", 0)),
